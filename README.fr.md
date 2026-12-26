@@ -1,15 +1,15 @@
-# Trois astres, une IA et dix-sept résultats
+# Trois astres, une IA et dix-huit résultats
 
 [English](README.md) | **Français**
 
 [![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
 
-**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient dix-sept résultats sur cette question et ses voisines, avec leurs preuves. Ils ont été trouvés par une IA, Claude, en décembre 2026.
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient dix-huit résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
 
 | Vous êtes curieux | Vous êtes mathématicien |
 |---|---|
 | [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [Les dix-sept résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
+| [Les dix-huit résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
 | | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -33,6 +33,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [IX](results/09-dropped-at-rest) | Lâchés sans élan, ils peuvent danser, s'arrêter ensemble et recommencer, d'une infinité de façons. | Coq | 3 |
 | [XII](results/12-from-rest-to-rest) | Lâchés sans élan, ils peuvent danser la famille que l'on veut, puis s'arrêter tous ensemble. | Coq | 3 |
 | [II](results/02-nobody-keeps-the-middle) | Aucun ne peut garder le milieu pour lui seul, sauf peut-être le plus léger. | Coq | 2 |
+| [XIX](results/19-the-pythagorean-problem) | **Le problème pythagoricien.** Trois astres de masses 3, 4 et 5 sont lâchés des coins d'un triangle rectangle, un défi qui date de 1893. Le plus léger s'en va pour toujours, et aucun ne touche jamais un autre. Trois autres personnes l'ont démontré un peu plus tôt, en décembre 2026. Ici, c'est vérifié par un assistant de preuve. | Coq | 2 |
 | [V](results/05-nine-more-families) | Neuf danses courtes, dont l'existence est maintenant sûre. | calcul certifié | 2 |
 | [VIII](results/08-2375-catalogue-orbits) | 2 375 danses trouvées par ordinateur existent bel et bien. | calcul certifié | 2 |
 | [IV](results/04-a-light-body-can-be-forgotten) | S'il est deux fois plus léger, un astre peut éviter le milieu pour toujours. | Coq | 1 |
@@ -47,6 +48,7 @@ S'approche-t-on de la réponse au problème des trois corps ? Aucun pourcentage 
 |---|---|---|
 | Poincaré, 1890 | Une formule peut-elle tout prévoir ? | Pas par la voie habituelle. La série de Sundman (1912) est exacte, mais inutilisable en pratique. |
 | Poincaré, 1892 | Aussi près qu'on veut de n'importe quel mouvement, y en a-t-il un qui se répète ? | Ouverte. Le [IX](results/09-dropped-at-rest) dit oui autour d'une infinité de départs, tous très particuliers. |
+| Meissel, 1893, puis Burrau, 1913 | Trois astres de masses 3, 4 et 5 lâchés d'un triangle rectangle : que se passe-t-il ? | Le plus léger s'en va pour toujours. C'était connu par simulation depuis [1967](https://ui.adsabs.harvard.edu/abs/1967AJ.....72..876S), et démontré en décembre 2026 par [Sousa](https://github.com/pablosousa7/burrau-three-body-escape), [Alsahali](https://github.com/Az1z-TheCoder/pythagorean-three-body-proof) et [Patel](https://github.com/ronak14p/burrau-pythagorean-three-body-escape). Le [XIX](results/19-the-pythagorean-problem) le fait vérifier par Coq. |
 | Chazy, 1922 | Un astre peut-il partir toujours plus loin, et toujours revenir ? | Oui : dans des cas particuliers depuis 1960, pour toutes les masses sauf trois masses égales [en 2022](https://arxiv.org/abs/2207.14351). Le [VII](results/07-ever-farther-and-back) règle ce dernier cas, par un calcul certifié. |
 | Birkhoff, 1927, puis Herman, 1998 | Aussi près qu'on veut de n'importe quel départ, y en a-t-il un où un astre s'en va pour toujours ? | [Ouverte](https://arxiv.org/abs/1305.3191). Le [XIII](results/13-the-ending) dit oui autour d'une infinité de départs, là aussi très particuliers. |
 | Alekseev, 1970, après Kolmogorov | Les mouvements qui partent et reviennent sans fin ont-ils une mesure nulle ? | [Ouverte](https://arxiv.org/abs/2212.05684). Rien ici n'en rapproche. |
@@ -63,7 +65,7 @@ La même liste, [dessinée comme une route](https://dubrzr.github.io/three-body-
 ## Ce qu'il faut savoir avant d'y croire
 
 - **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
-- **Quatorze résultats sur dix-sept sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Quinze résultats sur dix-huit sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
 

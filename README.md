@@ -1,15 +1,15 @@
-# Three bodies, one AI, seventeen results
+# Three bodies, one AI, eighteen results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds seventeen results on this question and its neighbours, with their proofs. They were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds eighteen results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The seventeen results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The eighteen results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -33,6 +33,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [IX](results/09-dropped-at-rest) | Dropped at rest, they can dance, stop together and start again, in infinitely many ways. | Coq | 3 |
 | [XII](results/12-from-rest-to-rest) | Dropped at rest, they can dance any family that one chooses, then stop together. | Coq | 3 |
 | [II](results/02-nobody-keeps-the-middle) | None can keep the middle for itself, except perhaps the lightest. | Coq | 2 |
+| [XIX](results/19-the-pythagorean-problem) | **The Pythagorean problem.** Three bodies of masses 3, 4 and 5 are dropped from the corners of a right triangle, a challenge that dates from 1893. The lightest one leaves for ever, and no two bodies ever touch. Three other people proved it a little earlier, in December 2026. Here it is checked by a proof assistant. | Coq | 2 |
 | [V](results/05-nine-more-families) | Nine short dances whose existence is now certain. | validated numerics | 2 |
 | [VIII](results/08-2375-catalogue-orbits) | 2,375 dances found by computers do exist. | validated numerics | 2 |
 | [IV](results/04-a-light-body-can-be-forgotten) | A body half as heavy as the others can avoid the middle for ever. | Coq | 1 |
@@ -47,6 +48,7 @@ Is the three-body problem getting closer to an answer? No percentage would make 
 |---|---|---|
 | Poincaré, 1890 | Can a formula foresee everything? | Not by the usual way. Sundman's series (1912) is exact, but of no practical use. |
 | Poincaré, 1892 | As close as one likes to any motion, is there a periodic one? | Open. [IX](results/09-dropped-at-rest) says yes around infinitely many starts, all of them very special. |
+| Meissel, 1893, then Burrau, 1913 | Three bodies of masses 3, 4 and 5 dropped from a right triangle: what happens? | The lightest one leaves for ever. This was known from simulations since [1967](https://ui.adsabs.harvard.edu/abs/1967AJ.....72..876S), and proved in December 2026 by [Sousa](https://github.com/pablosousa7/burrau-three-body-escape), [Alsahali](https://github.com/Az1z-TheCoder/pythagorean-three-body-proof) and [Patel](https://github.com/ronak14p/burrau-pythagorean-three-body-escape). [XIX](results/19-the-pythagorean-problem) has it checked by Coq. |
 | Chazy, 1922 | Can a body go ever farther, and always come back? | Yes: in special cases since 1960, for all masses except three equal ones [in 2022](https://arxiv.org/abs/2207.14351). [VII](results/07-ever-farther-and-back) settles this last case, by validated numerics. |
 | Birkhoff, 1927, then Herman, 1998 | As close as one likes to any start, is there one from which a body leaves for ever? | [Open](https://arxiv.org/abs/1305.3191). [XIII](results/13-the-ending) says yes around infinitely many starts, again very special ones. |
 | Alekseev, 1970, after Kolmogorov | Do the motions which go away and come back for ever have measure zero? | [Open](https://arxiv.org/abs/2212.05684). Nothing here brings it closer. |
@@ -63,7 +65,7 @@ The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
-- **Fourteen results out of seventeen are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Fifteen results out of eighteen are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 

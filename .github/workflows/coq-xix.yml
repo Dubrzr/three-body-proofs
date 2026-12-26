@@ -1,0 +1,20 @@
+# Rebuilds the Coq proof of result XIX on GitHub's machines and prints its axioms.
+name: Coq, result XIX
+on:
+  push:
+    paths:
+      - 'results/19-the-pythagorean-problem/coq/**'
+      - '!results/19-the-pythagorean-problem/**/*.md'
+      - '.github/workflows/coq-xix.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XIX
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile the proof
+        run: bash results/19-the-pythagorean-problem/coq/verify.sh
