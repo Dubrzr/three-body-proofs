@@ -81,6 +81,31 @@ python3 numerics/replay.py orbit.csv
 
 GitHub's own machines rebuild the whole Coq proof: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab.
 
+## When each proof was checked
+
+GitHub's machines rebuilt every Coq proof below from the published files. The times are GitHub's own (UTC): they come from its servers, not from the author's computer. Each link opens the public record of the check, with the exact version of the files that were checked.
+
+| Result | First successful check, finished at | Version | Record |
+|---|---|---|---|
+| [X](results/10-every-family) | 24 December 2026, 23:57:53 UTC | [`bb277b9`](https://github.com/Dubrzr/three-body-proofs/commit/bb277b9) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51682418163/job/159760853265) |
+| [I](results/01-nobody-is-forgotten) | 25 December 2026, 08:14:26 UTC | [`fc1a012`](https://github.com/Dubrzr/three-body-proofs/commit/fc1a012) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996952) |
+| [III](results/03-a-refuted-conjecture) | 25 December 2026, 08:20:52 UTC | [`fc1a012`](https://github.com/Dubrzr/three-body-proofs/commit/fc1a012) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996970) |
+| [IV](results/04-a-light-body-can-be-forgotten) | 25 December 2026, 08:20:52 UTC | [`fc1a012`](https://github.com/Dubrzr/three-body-proofs/commit/fc1a012) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996970) |
+| [II](results/02-nobody-keeps-the-middle) | 25 December 2026, 08:29:32 UTC | [`fc1a012`](https://github.com/Dubrzr/three-body-proofs/commit/fc1a012) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996792) |
+| [IX](results/09-dropped-at-rest) | 25 December 2026, 08:51:23 UTC | [`fc1a012`](https://github.com/Dubrzr/three-body-proofs/commit/fc1a012) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996928) |
+| [VI](results/06-any-list-of-numbers) | 25 December 2026, 08:51:53 UTC | [`fc1a012`](https://github.com/Dubrzr/three-body-proofs/commit/fc1a012) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996751) |
+| [XII](results/12-from-rest-to-rest) | 25 December 2026, 11:41:11 UTC | [`dbdd19c`](https://github.com/Dubrzr/three-body-proofs/commit/dbdd19c) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51772403061/job/160052661271) |
+| [XI](results/11-every-braid) | 25 December 2026, 14:24:55 UTC | [`dbdd19c`](https://github.com/Dubrzr/three-body-proofs/commit/dbdd19c) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51772403061/job/160052661221) |
+| [XIII](results/13-the-ending) | 25 December 2026, 22:15:43 UTC | [`79407d4`](https://github.com/Dubrzr/three-body-proofs/commit/79407d4) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51826782127/job/160226109005) |
+| [XV](results/15-seven-questions) | 25 December 2026, 23:35:31 UTC | [`1fcd0d8`](https://github.com/Dubrzr/three-body-proofs/commit/1fcd0d8) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51864074765/job/160345544771) |
+| [XVI](results/16-next-to-a-triple-collision) | 26 December 2026, 13:14:29 UTC | [`e22b720`](https://github.com/Dubrzr/three-body-proofs/commit/e22b720) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51944812051/job/160603266792) |
+| [XVII](results/17-the-longest-wait) | 26 December 2026, 15:45:37 UTC | [`1c3341a`](https://github.com/Dubrzr/three-body-proofs/commit/1c3341a) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51969462805/job/160680796892) |
+| [XVIII](results/18-only-one-figure-eight) | 26 December 2026, 19:36:32 UTC | [`7179fa1`](https://github.com/Dubrzr/three-body-proofs/commit/7179fa1) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51996468787/job/160766373042) |
+| [XIX](results/19-the-pythagorean-problem) | 26 December 2026, 21:36:52 UTC | [`92d08fe`](https://github.com/Dubrzr/three-body-proofs/commit/92d08fe) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52009077757/job/160806947046) |
+
+The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
+
+
 ## Cite, reuse
 
 See [`CITATION.cff`](CITATION.cff). Code and proofs: MIT. Paper, texts and pictures: CC BY 4.0.
