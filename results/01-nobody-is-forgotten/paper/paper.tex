@@ -1,0 +1,125 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Three equal masses with zero angular momentum: no letter can be omitted},pdfauthor={Julien Dubiel},pdfkeywords={three-body problem, zero angular momentum, syzygy sequence, periodic solution, monotone function}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\repo}{https://github.com/Dubrzr/three-body-proofs/blob/main/results}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[No letter can be omitted]{Three equal masses with zero angular momentum:\\ no letter can be omitted}
+\author{Julien Dubiel}
+\date{26 December 2026. Preliminary version, not peer reviewed.}
+\begin{document}
+\begin{abstract}
+Three equal point masses move in the plane under Newton's law, without collision and with zero angular momentum. We show that if the motion is periodic, even only up to isometry, then each body passes between the two others. So no periodic solution has a syzygy sequence that uses only two of the three letters, and none realizes the class of $1212\cdots12$ without stutters. An explicit function, linear in the momenta, decreases strictly as long as body~3 is not in the middle. The inequality behind it is the expansion of four integer polynomials, which takes less than a second.
+\end{abstract}
+\maketitle
+\vspace{-1.2em}
+\begin{center}\fbox{\begin{minipage}{.93\textwidth}\small\smallskip
+\textbf{Who did what.} The mathematics, the programs and this text were produced by Claude, an artificial intelligence (Claude Opus~5.6, Anthropic), at the request and under the direction of Julien Dubiel, who publishes this work and answers for it. No specialist has reviewed it yet. Corrections are welcome.\smallskip
+\end{minipage}}\end{center}
+
+\section{Statement}
+
+Let $q_1,q_2,q_3\in\R^2$ be three bodies of mass $1$ with $\ddot q_i=\sum_{j\ne i}(q_j-q_i)/|q_j-q_i|^3$, centre of mass at rest. A \emph{syzygy} of type $k$ is an instant when the bodies are on a line with body $k$ strictly between the two others.
+
+\begin{theorem}\label{main}
+Let a collision-free solution have zero angular momentum, and let its three mutual distances be periodic functions of time. Then each of the three bodies has a syzygy of its type in every period.
+\end{theorem}
+
+In particular no such solution has a syzygy sequence written with two letters only, with or without stutters. Suppose now that a solution realizes the free homotopy class of $1212\cdots12$ and has no stutter. Its syzygy sequence is already cyclically reduced, so it is $1212\cdots12$ itself, and the theorem excludes it.
+
+\section{Coordinates}
+
+Let $r_{ij}=|q_i-q_j|$ and $s=\frac12(r_{12}+r_{13}+r_{23})$, and put
+\[ t_1=s-r_{23},\qquad t_2=s-r_{13},\qquad t_3=s-r_{12}. \]
+Then $t_i\ge0$, $r_{ij}=t_i+t_j$ and $s=t_1+t_2+t_3$. These are the squares of Lema\^{\i}tre's regularizing variables. Without collision, $t_k=0$ exactly at the syzygies of type $k$.
+
+Let $p_i=\dot q_i$, and let the triangle be non-degenerate. Since $\sum p_i=0$ and $\sum q_i\wedge p_i=0$, there are numbers $S_{12},S_{13},S_{23}$ with $p_i=\sum_{j\ne i}S_{ij}(q_i-q_j)/r_{ij}$. They are the momenta conjugate to the $r_{ij}$, so $P_i=S_{ij}+S_{ik}$ is conjugate to $t_i$. Let $J$ be the centre of the inscribed circle. The projection of $q_i-J$ on each side through $q_i$ has length $t_i$, hence
+\begin{equation}\label{w}
+t_iP_i=p_i\cdot(q_i-J),\qquad J=\frac{r_{23}q_1+r_{13}q_2+r_{12}q_3}{2s}.
+\end{equation}
+If $\theta_i$ is the angle at $q_i$, then $\cos^2\frac{\theta_i}2=\frac{s\,t_i}{r_{ij}r_{ik}}$ and $\sin^2\frac{\theta_i}2=\frac{t_jt_k}{r_{ij}r_{ik}}$, and $|p_i|^2=P_i^2\cos^2\frac{\theta_i}2+(P_j-P_k)^2\sin^2\frac{\theta_i}2$. The reduced Hamiltonian is therefore $H=K-U$ with
+\begin{equation}\label{K}
+K=\frac12\sum_{i}\frac{s\,t_iP_i^2+t_jt_k(P_j-P_k)^2}{r_{ij}\,r_{ik}},\qquad U=\frac1{r_{12}}+\frac1{r_{13}}+\frac1{r_{23}},
+\end{equation}
+where $\{i,j,k\}=\{1,2,3\}$.
+
+\section{A function that decreases}
+
+Let
+\begin{align*}
+n_1&=-t_1(12\,t_2s+20\,t_1t_2+9\,t_1^2),\qquad n_2=-t_2(12\,t_1s+20\,t_1t_2+9\,t_2^2),\\
+n_3&=s\,(6\,s^2-3\,r_{12}s+18\,t_1t_2+2\,t_1^2+2\,t_2^2),
+\end{align*}
+\begin{equation}\label{F}
+F=\sqrt{\frac s{t_3}}\;\frac{n_1P_1+n_2P_2+n_3P_3}{s^3}.
+\end{equation}
+By \eqref{w}, $F$ is a smooth function of the positions and velocities as long as there is no collision and $t_3>0$. This includes the syzygies of types $1$ and $2$: only $t_1P_1$, $t_2P_2$ and $P_3$ appear.
+
+\begin{proposition}\label{dec}
+Along a solution, $dF/dt<0$ at every instant when $t_1,t_2,t_3>0$ and $K\le U$.
+\end{proposition}
+
+\begin{proof}
+Let $D=r_{12}r_{13}r_{23}$ and $V=UD=r_{12}r_{13}+r_{12}r_{23}+r_{13}r_{23}$. By \eqref{K}, $K=P^{\mathsf T}MP/(2D)$, where $M$ is a symmetric matrix whose entries are cubic forms in $t$. Hamilton's equations read
+\[ \dot t=\frac{MP}D,\qquad \dot P_l=-\frac12P^{\mathsf T}\,\partial_l\!\Bigl(\frac MD\Bigr)P-\frac{b_l}{D^2},\qquad b_i=r_{jk}^2(r_{ij}^2+r_{ik}^2). \]
+Differentiating \eqref{F} gives
+\begin{equation}\label{dF}
+-\frac{dF}{dt}=\sqrt{\frac s{t_3}}\;\frac{P^{\mathsf T}QP+4sB}{4\,s^4D^2},\qquad B=n_1b_1+n_2b_2+n_3b_3,
+\end{equation}
+where $Q$ is the symmetric matrix of forms of degree $9$ in $t$ defined by
+\[ P^{\mathsf T}QP=-4D\sum_{i,j}(s\,\partial_jn_i-3n_i)\,P_i\,(MP)_j-2D\,(n\cdot P)(g\cdot P)+2s\sum_ln_l\,P^{\mathsf T}(D\,\partial_lM-M\,\partial_lD)P, \]
+with $g_k=M_{1k}+M_{2k}+M_{3k}-sM_{3k}/t_3$ (every $M_{3k}$ is divisible by $t_3$). If $K\le U$ then $P^{\mathsf T}MP\le2V$. Since $B>0$ by the lemma below, it follows that
+\begin{equation}\label{N}
+P^{\mathsf T}QP+4sB\;\ge\;\frac{P^{\mathsf T}NP}V,\qquad N=VQ+2sBM.
+\end{equation}
+By the same lemma the right-hand side is positive if $P\ne0$. If $P=0$, the left-hand side is $4sB>0$.
+\end{proof}
+
+\begin{lemma}\label{pos}
+If $t_1,t_2,t_3>0$, then $B>0$ and the matrix $N$ is positive definite.
+\end{lemma}
+
+\begin{proof}
+Exchanging the bodies $1$ and $2$ exchanges $t_1$ and $t_2$, so we may assume $t_1=t_2+x$ with $x\ge0$. Expand
+\[ B,\qquad N_{11},\qquad N_{11}N_{22}-N_{12}^2,\qquad \det N \]
+in the variables $x,t_2,t_3$. These are integer polynomials of degrees $7,11,22,33$ with $33,71,235,519$ terms. None of them has a negative coefficient, and each has a term without $x$. So they are positive, and Sylvester's criterion gives the conclusion.
+\end{proof}
+
+This expansion is the only computation of the proof. The script \href{\repo/01-nobody-is-forgotten/paper/check.py}{\code{check.py}} does it in less than a second, in plain Python, without any library. It also compares \eqref{dF} with Newton's equations, in ordinary coordinates, at random states.
+
+\section{Proof of Theorem \ref{main}}
+
+\emph{The energy is negative.} The moment of inertia $I=\sum|q_i|^2=\frac13(r_{12}^2+r_{13}^2+r_{23}^2)$ is periodic, and $\ddot I=4K-2U$. So the averages over a period satisfy $2\langle K\rangle=\langle U\rangle$, and $E=K-U=-\frac12\langle U\rangle<0$. Hence $K<U$ at all times.
+
+\emph{Syzygies are isolated.} The signed area of the triangle is an analytic function of time. If it were identically zero, the motion would stay on a fixed line, since the angular momentum is zero. The same body would then remain in the middle, and the distance between the two others would be a positive, strictly concave function on $\R$. This is impossible.
+
+\emph{Conclusion.} Suppose that body $3$ has no syzygy of its type during some period. The distances are periodic, so $t_3>0$ at all times, and $F$ is defined at all times. By Proposition~\ref{dec}, $dF/dt<0$ except perhaps at the isolated syzygies of types $1$ and $2$, so $F$ is strictly decreasing. But when the triangle is non-degenerate, $P$ is determined by the $t_i$ and $\dot t_i$, so $F$ is a function of the mutual distances and their derivatives. It is periodic, a contradiction. The bodies $1$ and $2$ are treated in the same way, by symmetry.\qed
+
+\section{Remarks}
+
+\emph{More is true.} Periodicity is not needed. If a collision-free solution with zero angular momentum stays bounded for all $t\ge t_0$, each body has infinitely many syzygies of its type. If it is defined for all times with negative energy, each body has at least one. The proof uses a second function, with one cubic term,
+\begin{align*}
+\widetilde F={}&\frac{8s^2+35t_1t_2+4(t_1^2+t_2^2)}{8s^2}\,P_3-\frac{25t_2s+48t_1t_2+20t_1^2}{8s^3}\,t_1P_1\\
+&-\frac{25t_1s+48t_1t_2+20t_2^2}{8s^3}\,t_2P_2+\frac{3r_{12}t_1t_2}{4s^2}\,P_1P_2P_3,
+\end{align*}
+which satisfies $-d\widetilde F/dt\ge\frac{r_{12}}{64\,s^2}\,(U+P_3^2)$ when $K\le U$ and $t_3>0$.
+This stronger theorem, which contains Theorem~\ref{main}, is \href{\repo/01-nobody-is-forgotten}{checked by the Coq proof assistant}, starting from Newton's equations.
+
+\emph{Equal masses matter.} For the masses $1,1,\frac12$ there is a collision-free solution, periodic up to a rotation, with the syzygy sequence $1212\cdots$ and no stutter: $x=(-0.3172717687,\,1,\,-1)$, $y=0$, velocities along $y$ equal to $(1.2242356137,\,-0.4179101076,\,-1.6126510121)$, relative period $33.46999$. Its existence is \href{\repo/04-a-light-body-can-be-forgotten}{proved in Coq} too. In simulations this family persists until the light mass reaches about $0.615$. Between $0.615$ and $1$ we do not know.
+
+\emph{Stutters matter.} For equal masses the class of $12$ is realized by a solution with the sequence \href{\repo/03-a-refuted-conjecture}{$1\,2\,3\,3\,2\,3\,3\,2$}, in agreement with the theorem.
+
+\emph{What was known.} For the potential $1/r^2$ Montgomery proved the analogous statement in 2005 \cite{pants}. For Newton's potential he wrote in 2019 that there is some evidence that the periodic sequence $23$ is never realized \cite{sciam}. For a small non-zero angular momentum the answer is the opposite: every sequence occurs, up to stutters \cite{mm}.
+
+\begin{thebibliography}{9}
+\bibitem{pants} R. Montgomery, \emph{Fitting hyperbolic pants to a three-body problem}, Ergodic Theory Dynam. Systems 25 (2005), 921--947.
+\bibitem{sciam} R. Montgomery, \emph{The three-body problem}, Scientific American, August 2019.
+\bibitem{mm} R. Moeckel, R. Montgomery, \emph{Realizing all reduced syzygy sequences in the planar three-body problem}, Nonlinearity 28 (2015), 1919--1935.
+\end{thebibliography}
+\end{document}

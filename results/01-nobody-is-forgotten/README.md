@@ -15,6 +15,14 @@ So no periodic solution, even up to rotation, has a syzygy sequence that omits o
 
 The proof gives an explicit function of positions and velocities, cubic in the velocities, that strictly decreases as long as body 3 is not in the middle. The key inequality reduces to the positivity of a 6 × 6 matrix of integer polynomials.
 
+## The short proof
+
+For periodic motions there is a much shorter proof, with a function that is linear in the velocities: [three pages](paper/paper.pdf). Its only computation is the expansion of four integer polynomials. The script does it in less than a second, in plain Python, without any library:
+
+```
+python3 paper/check.py
+```
+
 ## What was known
 
 Montgomery proved it in 2005 for the 1/r² potential. For Newton's potential there was only numerical evidence. For small nonzero angular momentum the answer is the opposite: every sequence occurs, up to repeated letters (Moeckel and Montgomery, 2015).
@@ -24,10 +32,13 @@ Montgomery proved it in 2005 for the 1/r² potential. For Newton's potential the
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations |
+| Second proof | the periodic case, by hand, with another function: [paper](paper/paper.pdf) and [exact check](paper/check.py) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 
 ## Files
+
+[`paper/`](paper): the short proof and its script.
 
 [`coq/`](coq): 26 files. The statements are in `Suites2.v` (`chacun_son_tour`, `chacun_a_l_infini`, `periodique_chacun`, `periodique_2323`), the definitions in `Mouvement2.v`, `Perm2.v` and `Final2.v`. Names and comments are in French.
 

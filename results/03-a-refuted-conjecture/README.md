@@ -23,7 +23,7 @@ Montgomery conjectured that no such solution exists (Conjecture 1 of *Blow-up, h
 | Checked by Coq | yes, in full, from Newton's equations |
 | Second check | two independent interval programs (Arb, CAPD) |
 | Reviewed by a specialist | no |
-| New | as far as we know |
+| New | no: someone else had found a similar counterexample about a month earlier. We learned it after publishing. The reference will be added here as soon as we have it. The proof in Coq is independent |
 
 ## Files
 
