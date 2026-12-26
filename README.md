@@ -1,15 +1,15 @@
-# Three bodies, one AI, sixteen results
+# Three bodies, one AI, seventeen results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds sixteen results on this question and its neighbours, with their proofs. They were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds seventeen results on this question and its neighbours, with their proofs. They were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The sixteen results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The seventeen results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -24,6 +24,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [VI](results/06-any-list-of-numbers) | Dictate any list of numbers, a motion recites it. | Coq | 4 |
 | [VII](results/07-ever-farther-and-back) | A body can leave farther and farther, and always come back. | validated numerics | 4 |
 | [XI](results/11-every-braid) | **Every braid exists.** In space-time, three bodies can draw any braid with three strands, and come back exactly. | Coq | 4 |
+| [XVIII](results/18-only-one-figure-eight) | **Only one figure eight.** The famous dance on a curve shaped like an 8, proved to exist in 2000, is unique: for each period, there is exactly one. | Coq | 4 |
 | [XIII](results/13-the-ending) | **For some starts, the ending cannot be foretold.** However close one looks, each of the three bodies can be the one that is expelled. | Coq | 4 |
 | [XV](results/15-seven-questions) | **Released from rest, and stable.** Three stars of masses 8, 12 and 15, dropped without velocity, come back to rest for ever, without collision, and to first order no small disturbance grows exponentially. It answers one of seven questions asked on 18 December 2026. | Coq | 3 |
 | [XVI](results/16-next-to-a-triple-collision) | **Next to a triple collision.** Some starts at rest make three equal stars fall together at one point. Start just next to one of them: at the next alignment, at the one after, at every later one, the triangle is as small as one likes. It answers another of the seven questions. | Coq | 3 |
@@ -50,6 +51,7 @@ Is the three-body problem getting closer to an answer? No percentage would make 
 | Birkhoff, 1927, then Herman, 1998 | As close as one likes to any start, is there one from which a body leaves for ever? | [Open](https://arxiv.org/abs/1305.3191). [XIII](results/13-the-ending) says yes around infinitely many starts, again very special ones. |
 | Alekseev, 1970, after Kolmogorov | Do the motions which go away and come back for ever have measure zero? | [Open](https://arxiv.org/abs/2212.05684). Nothing here brings it closer. |
 | **Hsiang, 1996, then Montgomery** | **Does every family (free homotopy class) exist?** | **Yes for three equal masses: [X](results/10-every-family).** With a small rotation, Moeckel and Montgomery had proved it [in 2014](https://arxiv.org/abs/1412.2263). Open for very different masses. |
+| Chenciner and Montgomery, 2000 | Is there only one figure eight? | Yes: [XVIII](results/18-only-one-figure-eight), among all the motions with its symmetries and no extra alignment. It was still [an open problem](https://msp.org/pjm/2005/219-2/pjm-v219-n2-p05-s.pdf) in 2005. In December 2026, Stavriianov settled the case of the motions which [minimise the action](https://arxiv.org/abs/2612.12537). |
 | Montgomery, 2007, then Tsygvintsev, 2023 | Alignments always come. After how long, at most? | The best possible time, for three equal masses: [XVII](results/17-the-longest-wait). For all masses, Tsygvintsev gave [a first bound](https://arxiv.org/abs/2211.02512). |
 | Montgomery, 2012 | Does every sequence of alignments exist, repeats included? | No, whatever the masses: [II](results/02-nobody-keeps-the-middle). |
 | Montgomery, about 2015 | Are the families called tight binaries impossible, for equal masses? | No: [III](results/03-a-refuted-conjecture). |
@@ -61,7 +63,7 @@ The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
-- **Thirteen results out of sixteen are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Fourteen results out of seventeen are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 

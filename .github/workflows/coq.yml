@@ -9,6 +9,9 @@ on:
       - '!results/**/*.pdf'
       - '!results/14-a-proven-map/**'
       - '!results/15-seven-questions/**'
+      - '!results/16-next-to-a-triple-collision/**'
+      - '!results/17-the-longest-wait/**'
+      - '!results/18-only-one-figure-eight/**'
   workflow_dispatch:
 concurrency:            # a new push replaces the run of the previous one
   group: proofs

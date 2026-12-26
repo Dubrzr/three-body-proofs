@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Three bodies, one AI, sixteen results: computer-assisted proofs on the planar three-body problem"
+title: "Three bodies, one AI, seventeen results: computer-assisted proofs on the planar three-body problem"
 message: "If you use this work, please cite it as below."
 type: software
 authors:
@@ -23,14 +23,15 @@ keywords:
   - Coq
   - Rocq
 abstract: >-
-  Sixteen results on the planar three-body problem, most of them for three equal masses and zero angular momentum, with their proofs. The main one:
+  Seventeen results on the planar three-body problem, most of them for three equal masses and zero angular momentum, with their proofs. The main one:
   every free homotopy class of loops in the shape sphere minus the three binary collisions is realized by a collision-free solution that is
   periodic up to a rotation. For equal masses, this answers the case left open by Moeckel and Montgomery (2015). Others: every braid on three strands is drawn by a truly periodic solution with equal masses; every syzygy word is written by a motion between two
   instants of rest; some starts at rest have, arbitrarily close to them, starts from which each of the three bodies is the one expelled; for the masses
   8:12:15 there is a linearly stable periodic orbit without collision which starts at rest; for equal masses the maps from a start at rest to its k-th
   syzygy extend continuously to the starts that end in triple collision; for equal masses a motion without collision and without syzygy lasts at most as
-  long as the homothetic equilateral solution of the same energy, and this bound is the best possible.
-  Thirteen results are checked by
+  long as the homothetic equilateral solution of the same energy, and this bound is the best possible; for each period there is exactly one figure-eight
+  choreography with equal masses.
+  Fourteen results are checked by
   Coq from Newton's equations, three by validated numerics. The mathematics, the programs, the Coq developments and the texts were produced by
   Claude (Claude Opus 5.6, Anthropic), at the request and under the direction of Julien Dubiel. Preliminary version, not peer reviewed.
 preferred-citation:
