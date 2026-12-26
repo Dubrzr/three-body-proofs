@@ -1,0 +1,46 @@
+(* Le lemme central : d'un chemin a l'autre, avec une absence aussi longue que l'on veut. *)
+From Coq Require Import Reals ZArith Lra Lia Psatz List Classical. From Coquelicot Require Import Coquelicot.
+Require Import Outils Topo1 Phy Loin Orb Depart Passage Fen Chemin Chemin2. Open Scope R_scope.
+Definition Chem (gr gp:R->R) := (forall s, continuous gr s) /\ (forall s, continuous gp s) /\ (forall s, Box (gr s) (gp s)) /\ gp 0 = p0-Pp /\ gp 1 = p0+Pp.
+Definition Exc (n:nat) (r p r' p':R) := exists tau, T1<tau /\ INR n*(2*PI)-PI/6<=cth (Dep r p) tau-cth (Dep r p) T1<=INR n*(2*PI)+PI/6 /\ Rx (Dep r p) tau /\ cz (Dep r p) tau = 142 /\ cw (Dep r p) tau<0 /\ r' = cr (Dep r p) tau /\ p' = cp_ (Dep r p) tau.
+Definition Lg := 18/cst_c 1100000. Definition Lc := 18/cst_c (4/(3/1000000)).
+Lemma Lpos : 0<Lg /\ 0<Lc. Proof. split; unfold Lg,Lc; (apply Rmult_lt_0_compat; [lra|apply Rinv_0_lt_compat,cst_c0; lra]). Qed.
+Definition cl t := (1+Rabs t-Rabs (t-1))/2.
+Lemma cl_b t : 0<=cl t<=1. Proof. unfold cl,Rabs. destruct (Rcase_abs t),(Rcase_abs (t-1)); lra. Qed.
+Lemma cl_0 : cl 0 = 0. Proof. unfold cl. rewrite Rabs_R0,(Rabs_left (0-1)) by lra. lra. Qed. Lemma cl_1 : cl 1 = 1. Proof. unfold cl. rewrite (Rabs_right 1),(Rabs_right (1-1)) by lra. lra. Qed.
+Lemma cl_c s : continuous cl s.
+Proof. unfold cl. apply (continuous_ext (fun t => /2*(Rabs t+(-1*Rabs (t-1)+1))+0)). intro t. match goal with |- ?a = ?b => change (@eq R a b) end. field. apply (cont_lin (fun t => Rabs t+(-1*Rabs (t-1)+1))). apply (cont_add Rabs). apply continuous_Rabs. apply (cont_lin (fun t => Rabs (t-1))). apply (continuous_comp (fun t => t-1) Rabs). apply (continuous_minus (fun t => t) (fun _ => 1)). apply continuous_id. apply continuous_const. apply continuous_Rabs. Qed.
+(* sinus et cosinus pres d'un tour complet *)
+Lemma tour n f : INR n*(2*PI)-PI/6<=f<=INR n*(2*PI)+PI/6 -> -1/2<=sin f<=1/2 /\ 0.866<=cos f<=1.
+Proof. intro Hf. pose proof PI_RGT_0 as P. set (g := f-INR n*(2*PI)). assert (Eg: f = g+2*INR n*PI) by (unfold g; ring). rewrite Eg,sin_period,cos_period. assert (G: -(PI/6)<=g<=PI/6) by (unfold g; lra). assert (S: -1/2<=sin g<=1/2). { split. replace (-1/2) with (sin (-(PI/6))) by (rewrite sin_neg,sin_PI6; lra). apply sin_incr_1; lra. rewrite <- sin_PI6. apply sin_incr_1; lra. }
+ split; auto. split; [|apply COS_bound]. assert (C0: 0<cos g) by (apply cos_gt_0; lra). pose proof (sin2_cos2 g) as SC. unfold Rsqr in SC. nra. Qed.
+Lemma tour_b n : sin (INR n*(2*PI)-PI/6) = -1/2 /\ sin (INR n*(2*PI)+PI/6) = 1/2.
+Proof. split. replace (INR n*(2*PI)-PI/6) with (-(PI/6)+2*INR n*PI) by ring. rewrite sin_period,sin_neg,sin_PI6. lra. replace (INR n*(2*PI)+PI/6) with (PI/6+2*INR n*PI) by ring. rewrite sin_period,sin_PI6. lra. Qed.
+Theorem pas_chem : exists N0, forall n, (N0<=n)%nat -> forall gr gp, Chem gr gp -> exists sg gr' gp', (forall t, 0<=sg t<=1) /\ (forall t, continuous sg t) /\ Chem gr' gp' /\ forall t, Exc n (gr (sg t)) (gp (sg t)) (gr' t) (gp' t).
+Proof. destruct Lpos as [Lg0 Lc0]. pose proof PI_RGT_0 as PP. pose proof PI2_3_2 as P3. destruct (nfloor_ex (20*Lg+20*Lc+1) ltac:(lra)) as [N1 [_ HN]]. exists (S N1). intros n Hn gr gp [Cr [Cp [Bx [G0 G1']]]].
+ assert (Cn: 20*Lg+20*Lc+1<INR n*(2*PI)-PI/6). { apply le_INR in Hn. rewrite S_INR in Hn. assert (3<PI) by lra. assert (INR n*6<=INR n*(2*PI)) by (apply Rmult_le_compat_l; [apply pos_INR|lra]). pose proof (pos_INR N1). assert (INR n*(2*PI)-PI/6>=INR n) by (assert (INR n*5+PI/6<=INR n*(2*PI)) ; [|pose proof (pos_INR n); lra]; pose proof PI_4; assert (1<=INR n) by lra; lra). lra. }
+ set (c := INR n*(2*PI)) in *. set (T := T1+20*(c+PI)). pose proof T1_pos as TP. assert (HT: T1<T) by (unfold T; lra). pose proof (fun s => Inv_Dep _ _ (Bx s)) as Ix. set (ta := ta gr gp T). set (X := fun s => Dep (gr s) (gp s)).
+ pose proof (fun s => ta_sp gr gp Bx T HT s) as Sp. pose proof (fun s => ta_1 gr gp Bx T HT s) as Ta1. pose proof (fun s => ta_Ab gr gp Bx T HT s) as TaA. pose proof (fun s => ta_R gr gp Bx T HT s) as TaR. fold ta in Sp,Ta1,TaA,TaR.
+ pose proof (fun s => sortie _ _ (Bx s)) as So. pose proof (fun s => angle (cr (X s)) (cp_ (X s)) (cw (X s)) (cu (X s)) (ck (X s)) (cth (X s)) (Dcth _ (Ix s)) (Bn_ _ (Ix s)) T1 (ta s)) as An.
+ set (Th := fun s => cth (X s) (ta s)-cth (X s) T1). assert (CTh: ctn Th 0 1). { intros s _. apply (continuous_minus (fun s => cth (X s) (ta s)) (fun s => cth (X s) T1)). exact (obs_c gr gp Cr Cp Bx T HT 6 ltac:(lia) s). exact (obs1_c gr gp Cr Cp Bx T HT 6 ltac:(lia) s). }
+ assert (Th0: Th 0<=c-PI/6). { destruct (So 0) as [Z1 [W1 [H1 [Ge _]]]]. pose proof (revient _ _ _ _ _ _ (Dcz _ (Ix 0)) (Dcw _ (Ix 0)) (Iv_ _ (Ix 0)) (Bn_ _ (Ix 0)) T1 Z1 ltac:(lra) (3/1000000) (ta 0) ltac:(lra) H1 (Ge G0) (TaA 0)) as Q. fold Lc in Q. pose proof (Ta1 0). pose proof (An 0 ltac:(lra)) as Q2. change (Th 0<=20*(ta 0-T1)) with (cth (X 0) (ta 0)-cth (X 0) T1<=20*(ta 0-T1)) in *. unfold Th. lra. }
+ assert (Tm: forall s, ta s = T -> c+PI<=Th s). { intros s E. pose proof (Ta1 s). pose proof (An s ltac:(lra)) as [Q _]. unfold Th. rewrite E in *. unfold T in Q at 1. lra. }
+ assert (Th1: c+PI/6<=Th 1). { assert (E: ta 1 = T). { destruct (Sp 1) as [A1 [A2 A3]]. destruct (Rlt_dec (ta 1) T) as [L|L]; [|lra]. exfalso. destruct (So 1) as [Z1 [W1 [H1 [_ [Gp _]]]]]. pose proof (jamais_G _ _ _ _ _ _ (Dcz _ (Ix 1)) (Dcw _ (Ix 1)) (Iv_ _ (Ix 1)) T1 Z1 ltac:(lra) ltac:(pose proof (Gp G1'); lra) (ta 1) ltac:(lra)). specialize (A3 L). lra. } pose proof (Tm 1 E). lra. }
+ destruct (bande2 Th 0 1 (c-PI/6) (c+PI/6) ltac:(lra) ltac:(lra) CTh Th0 Th1) as [s1 [s2 [S0 [S1 [S2 [E1 [E2 Mi]]]]]]].
+ assert (Rt: forall s, s1<=s<=s2 -> ta s<T). { intros s Hs. destruct (Sp s) as [A1 _]. destruct (Req_dec (ta s) T) as [E|N]; [|lra]. pose proof (Tm s E). pose proof (Mi s Hs). lra. }
+ assert (Ret: forall s, s1<=s<=s2 -> cz (X s) (ta s) = 142 /\ cw (X s) (ta s)<0 /\ -492/10000000<=cw (X s) (ta s)^2/6-4/142<0 /\ exists A B, -0.908<=A<=-0.8235 /\ -0.068<=B<=0.0295 /\ cu (X s) (ta s)-1 = A*cos (Th s)+B*sin (Th s) /\ cp_ (X s) (ta s) = A*sin (Th s)-B*cos (Th s)).
+ { intros s Hs. pose proof (Rt s Hs) as L. destruct (So s) as [Z1 [W1 [H1 [_ [_ [U1 P1]]]]]]. pose proof (An s ltac:(pose proof (Ta1 s); lra)) as [_ Q]. fold (Th s) in Q. pose proof (Mi s Hs) as Q2. assert (L1: 18/cst_c 1100000<ta s-T1) by (fold Lg; lra).
+   destruct (loin_ret _ _ _ _ _ _ (Dcz _ (Ix s)) (Dcw _ (Ix s)) (Iv_ _ (Ix s)) (Bn_ _ (Ix s)) T1 Z1 ltac:(lra) 1100000 (ta s) ltac:(lra) H1 (TaR s L) L1) as [_ [Hh [Zb Wb]]]. unfold H in Hh. rewrite Zb in Hh. split; auto. split; auto. split; auto.
+   destruct (phase _ _ _ _ _ _ _ (Dcp _ (Ix s)) (Dcz _ (Ix s)) (Dcw _ (Ix s)) (Dcu _ (Ix s)) (Dcth _ (Ix s)) (Iv_ _ (Ix s)) T1 Z1 (ta s) (TaA s)) as [A [B [HA [HB [EU EP]]]]]. change (ph (cth (Dep (gr s) (gp s))) T1 (ta s)) with (Th s) in EU,EP. change (Dep (gr s) (gp s)) with (X s) in *. set (w := cw (X s) (ta s)) in *.
+   assert (Wl: -0.4112<=w) by (assert (w^2<=0.16902) by lra; nra). assert (Dl: 424/10000*(cw (X s) T1-w)<=0.0389351) by lra. exists A,B. apply Rabs_le_between in HA. apply Rabs_le_between in HB. repeat split; try lra; auto. }
+ set (P := fun s => cp_ (X s) (ta s)). assert (CP: ctn P s1 s2) by (intros s _; exact (obs_c gr gp Cr Cp Bx T HT 1 ltac:(lia) s)). destruct (tour_b n) as [T1b T2b]. fold c in T1b,T2b.
+ assert (Pa: p0+Pp<=P s1). { destruct (Ret s1 ltac:(lra)) as [_ [_ [_ [A [B [HA [HB [_ EP]]]]]]]]. unfold P. rewrite EP. destruct (tour n (Th s1) ltac:(rewrite E1; fold c; lra)) as [_ Co]. rewrite E1 in *. rewrite T1b. unfold p0,Pp. nra. }
+ assert (Pb: P s2<=p0-Pp). { destruct (Ret s2 ltac:(lra)) as [_ [_ [_ [A [B [HA [HB [_ EP]]]]]]]]. unfold P. rewrite EP. destruct (tour n (Th s2) ltac:(rewrite E2; fold c; lra)) as [_ Co]. rewrite E2 in *. rewrite T2b. unfold p0,Pp. nra. }
+ assert (Pp0: 0<Pp) by (unfold Pp; lra). destruct (bande P s1 s2 (p0-Pp) (p0+Pp) ltac:(lra) ltac:(lra) CP Pa Pb) as [t1 [t2 [K0 [K1 [K2 [F1 [F2 Mj]]]]]]].
+ set (sg := fun t => (t1-t2)*cl t+t2). assert (Sg: forall t, t1<=sg t<=t2) by (intro t; unfold sg; pose proof (cl_b t); nra). assert (Csg: forall t, continuous sg t) by (intro t; apply (cont_lin cl); apply cl_c).
+ exists sg,(fun t => cr (X (sg t)) (ta (sg t))),(fun t => P (sg t)). split. intro t. pose proof (Sg t). lra. split; auto. split.
+ - split. intro t. apply (continuous_comp sg (fun s => cr (X s) (ta s))); auto. exact (obs_c gr gp Cr Cp Bx T HT 0 ltac:(lia) (sg t)). split. intro t. apply (continuous_comp sg P); auto. exact (obs_c gr gp Cr Cp Bx T HT 1 ltac:(lia) (sg t)). split.
+   + intro t. pose proof (Sg t) as St. destruct (Ret (sg t) ltac:(lra)) as [Zb [Wb [Hh [A [B [HA [HB [EU _]]]]]]]]. apply (arr_box (mv (X (sg t)) (ta (sg t)))). apply mv_I,Ix. exact Zb. exact Hh. apply Rabs_le. pose proof (Mj (sg t) St) as Q. unfold P,cp_ in Q. lra.
+     pose proof (Mi (sg t) ltac:(lra)) as Q. destruct (tour n (Th (sg t)) Q) as [Si Co]. change (cu (X (sg t)) (ta (sg t))<1). nra.
+   + unfold sg. rewrite cl_0,cl_1. split. replace ((t1-t2)*0+t2) with t2 by ring. exact F2. replace ((t1-t2)*1+t2) with t1 by ring. exact F1.
+ - intro t. pose proof (Sg t) as St. destruct (Ret (sg t) ltac:(lra)) as [Zb [Wb _]]. exists (ta (sg t)). split. apply Ta1. split. exact (Mi (sg t) ltac:(lra)). split. apply TaR,Rt. lra. split; auto. Qed.

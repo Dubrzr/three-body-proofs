@@ -10,6 +10,8 @@ Three equal masses, zero angular momentum, energy −1. There is an integer M (3
 
 Unbounded sequences give *oscillatory* motions. All combinations of bounded, oscillatory, parabolic and hyperbolic behaviour in the past and in the future occur.
 
+Result [XX](../20-any-past-any-future) gives the same sixteen combinations in space, with a rotation, and it is checked by Coq.
+
 ## What was known
 
 Guardia, Martín, Paradela and Seara (2022) proved the existence of oscillatory motions for all masses except three equal ones. This is the missing case. For small nonzero angular momentum, Moeckel treated almost all masses in 2007, and noted that a useful condition had never been verified directly: the computation verifies it here. Tanikawa and Umehara announced such motions in 1998 from simulations.

@@ -1,0 +1,22 @@
+(* Ce que devient a l'infini un depart parabolique, et un depart hyperbolique. *)
+From Coq Require Import Reals ZArith Lra Lia Psatz List Classical. From Coquelicot Require Import Coquelicot.
+Require Import Outils Topo1 Phy Loin Orb. Open Scope R_scope.
+Section O.
+Variable x : vec. Hypothesis I : Inv x. Variable a0 : R.
+Notation z := (cz x). Notation w := (cw x).
+Lemma para : (forall t, a0<=t -> 0<=w t /\ 95.8<=z t /\ H z w t<=0) -> (forall M, exists t1, forall t, t1<=t -> M<=z t) /\ (forall e, 0<e -> exists t1, forall t, t1<=t -> Rabs (w t)<=e).
+Proof. intro L. assert (Mo: forall s t, a0<=s<=t -> z s<=z t) by (intros s t Hs; apply (z_cr _ _ _ _ _ _ (Dcz _ I) (Iv_ _ I)); [lra|]; intros q Hq; apply L; lra).
+ assert (Z: forall M, exists t1, a0<=t1 /\ forall t, t1<=t -> M<=z t).
+ { intro M. set (m := Rmax M 100). assert (m0: 100<=m) by apply Rmax_r. assert (m1: M<=m) by apply Rmax_l. pose proof (cst_c0 m ltac:(lra)) as C0. set (t1 := a0+18/cst_c m+1). assert (D0: 0<18/cst_c m) by (apply Rmult_lt_0_compat; [lra|now apply Rinv_0_lt_compat]). exists t1. split. unfold t1. lra. intros t Ht. apply Rle_trans with m; auto. apply Rnot_lt_le. intro N.
+   assert (t-a0<=18/cst_c m); [|unfold t1 in Ht; lra]. apply (duree_b _ _ _ _ _ _ (Dcz _ I) (Dcw _ I) (Iv_ _ I) (Bn_ _ I) a0). apply L. lra. split. unfold t1 in Ht. lra. intros s Hs. destruct (L s ltac:(lra)) as [W _]. unfold G. pose proof (Rmax_r (z s-142) (w s)). lra. intros s Hs. apply Rle_trans with (z t); [apply Mo; lra|lra]. }
+ split. intro M. destruct (Z M) as [t1 [_ Q]]. now exists t1. intros e e0. destruct (Z (24/(e*e))) as [t1 [T1 Q]]. exists t1. intros t Ht. destruct (L t ltac:(lra)) as [W [Zt Hh]]. specialize (Q t Ht). rewrite Rabs_right by lra. unfold H in Hh. assert (P: w t^2*z t<=24). { apply Rmult_le_compat_r with (r := z t) in Hh; [|lra]. replace ((w t^2/6-4/z t)*z t) with (w t^2*z t/6-4) in Hh by (field; lra). lra. }
+ assert (P2: 24<=e*e*z t). { apply Rmult_le_compat_l with (r := e*e) in Q; [|nra]. replace (e*e*(24/(e*e))) with 24 in Q by (field; lra). exact Q. } apply Rnot_lt_le. intro N. assert (e*e*z t<w t*w t*z t) by (apply Rmult_lt_compat_r; [lra|nra]). nra. Qed.
+Lemma hyper eta : 0<eta -> 95.8<=z a0 -> 0<w a0 -> eta<=H z w a0 -> (forall t, a0<=t -> 95.8<=z t) /\ (forall M, exists t1, forall t, t1<=t -> M<=z t) /\ exists v, 0<v /\ forall e, 0<e -> exists t1, forall t, t1<=t -> Rabs (w t-v)<=e.
+Proof. intros e0 Z0 W0 He. pose proof (jamais _ _ _ _ _ _ (Dcz _ I) (Dcw _ I) (Iv_ _ I) a0 Z0 W0 ltac:(lra)) as J. assert (Zp: forall t, a0<=t -> 95.8<=z t) by (intros t Ht; destruct (J t Ht) as [_ [Zt _]]; lra). split; auto.
+ set (v0 := sqrt (6*eta)). assert (V0: 0<v0) by (apply sqrt_lt_R0; lra). assert (VV: v0*v0 = 6*eta) by (apply sqrt_sqrt; lra). assert (Wl: forall t, a0<=t -> v0<=w t). { intros t Ht. destruct (J t Ht) as [Wt [Zt Hh]]. unfold H in Hh,He. pose proof (Zp t Ht). assert (0<4/z t) by (apply Rmult_lt_0_compat; [lra|apply Rinv_0_lt_compat; lra]). apply Rnot_lt_le. intro N. assert (w t^2<v0*v0) by nra. lra. }
+ split. { intro M. set (c := /5*v0). assert (C0: 0<c) by (unfold c; lra). exists (a0+Rabs M/c). intros t Ht. assert (D: 0<=Rabs M/c) by (apply Rmult_le_pos; [apply Rabs_pos|apply Rlt_le,Rinv_0_lt_compat; auto]). assert (Q: z a0-c*a0<=z t-c*t). { apply (croit (fun t => z t-c*t) (fun t => 2*cr x t*w t-c)). lra. intros s _. pose proof (Dcz x I s) as D1. dv. ring. intros s Hs. pose proof (Wl s ltac:(lra)). destruct (Bn_ x I s) as [_ [Rb _]]. unfold c. nra. }
+   assert (P: Rabs M<=c*(t-a0)). { replace (Rabs M) with (c*(Rabs M/c)) by (field; lra). apply Rmult_le_compat_l; lra. } pose proof (Rle_abs M). lra. }
+ assert (De: forall s t, a0<=s<=t -> w t<=w s). { intros s t Hs. apply (w_dec _ _ _ _ _ _ (Dcw _ I) (Iv_ _ I)). lra. intros q Hq. pose proof (Zp q ltac:(lra)). lra. }
+ set (E := fun y => exists t, a0<=t /\ y = -w t). destruct (completeness E) as [m [U L]]. exists (-v0). intros y [t [Ht ->]]. pose proof (Wl t Ht). lra. exists (-w a0),a0. split; auto. lra. exists (-m). split. assert (m<=-v0); [|lra]. apply L. intros y [t [Ht ->]]. pose proof (Wl t Ht). lra.
+ intros e e1. assert (Ex: exists t1, a0<=t1 /\ m-e < - w t1). { apply NNPP. intro N. assert (m<=m-e); [|lra]. apply L. intros y [t [Ht ->]]. apply Rnot_lt_le. intro G. apply N. exists t. split; auto. } destruct Ex as [t1 [T1 Q]]. exists t1. intros t Ht. pose proof (De t1 t ltac:(lra)). assert (-w t<=m) by (apply U; exists t; split; auto; lra). apply Rabs_le. lra. Qed.
+End O.
