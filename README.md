@@ -103,6 +103,7 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XVII](results/17-the-longest-wait) | 26 December 2026, 15:45:37 UTC | [`1c3341a`](https://github.com/Dubrzr/three-body-proofs/commit/1c3341a) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51969462805/job/160680796892) |
 | [XVIII](results/18-only-one-figure-eight) | 26 December 2026, 19:36:32 UTC | [`7179fa1`](https://github.com/Dubrzr/three-body-proofs/commit/7179fa1) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/51996468787/job/160766373042) |
 | [XIX](results/19-the-pythagorean-problem) | 26 December 2026, 21:36:52 UTC | [`92d08fe`](https://github.com/Dubrzr/three-body-proofs/commit/92d08fe) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52009077757/job/160806947046) |
+| [XX](results/20-any-past-any-future) | 26 December 2026, 23:11:37 UTC | [`5d1875f`](https://github.com/Dubrzr/three-body-proofs/commit/5d1875f) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52022366371/job/160849441845) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 
