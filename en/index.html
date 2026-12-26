@@ -628,14 +628,14 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
    </div></details>
    </div></details>
    </div></details>
-  <details class="resultat" id="r3"><summary><strong>A dance that was thought impossible</strong><span class="court">A specialist thought that this dance could not exist. Here it is.</span><span class="etat"><span class="neuf">New, it seems</span><span class="ctl">Proof checked</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span class="sr">Level 4 of 6</span><span class="num">result III</span><a class="depot" href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/03-a-refuted-conjecture" aria-label="The folder of result III on GitHub"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5h5l2 2h8v8.5h-15z"/></svg>GitHub</a></span></summary>
+  <details class="resultat" id="r3"><summary><strong>A dance that was thought impossible</strong><span class="court">A specialist thought that this dance could not exist. Here it is.</span><span class="etat"><span class="neuf">Also found by someone else</span><span class="ctl">Proof checked</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></span><span class="sr">Level 4 of 6</span><span class="num">result III</span><a class="depot" href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/03-a-refuted-conjecture" aria-label="The folder of result III on GitHub"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5h5l2 2h8v8.5h-15z"/></svg>GitHub</a></span></summary>
    <div class="corps">
 <div class="film" id="boucle">
   <div class="ecran"><canvas role="img" aria-label="Dance of three bodies of equal mass. All three graze each other in the centre, move apart, then come back. Alignments: 2, 3, 1, 1, 3, 1, 1, 3, and so on."></canvas><span class="zoom" aria-hidden="true"></span></div>
   <div class="lignes" aria-hidden="true"><span>Everything</span><div class="ruban brut"></div><span>Without doubles</span><div class="ruban net"></div></div>
   <button class="plaque">Pause</button>
  </div>
-<p><strong>Where it was hiding.</strong> Two stars brush past each other there, so close and so fast that computers easily lose track. So nobody was looking there.</p>
+<p><strong>Where it was hiding.</strong> Two stars brush past each other there, so close and so fast that computers easily lose track. So hardly anyone was looking there.</p>
 <p><strong>How to be sure.</strong> The dance was followed while counting every rounding error, and a program checked the whole argument. It really does repeat itself.</p>
    <details class="volet plus"><summary>Going further</summary><div>
 <p>When a body passes in the middle and passes there again right after, the motion can be deformed, without collision, until both passages are erased. So Montgomery removes these doubles two by two, and asks which sequences are left.</p>
@@ -649,6 +649,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <li><span><i class="k1">2</i><i class="k2">3</i></span>2, 3 is left</li>
  </ol>
   <p class="avant"><strong>What was known before.</strong> Montgomery <a href="https://peopleweb.prd.web.aws.ucsc.edu/~rmont/papers/Blowup13.pdf">conjectured</a> that no orbit of this family exists. Computer searches could hardly contradict him. The <a href="https://github.com/sjtu-liao/three-body">695 orbits of Li and Liao</a> all start from a symmetric position that excludes this family. Danya Rose, in 2015, stopped her computations near a triple collision. But this orbit comes close to one: at its tightest, it is a hundred times smaller than at its widest.</p>
+  <p>It is not the first one, though. Someone else had found a similar counterexample about a month earlier. I only learned it after publishing this one.</p>
    <details class="volet" id="effet-3"><summary>What it changes, and why level 4</summary><div>
     <p><strong>What it changes.</strong> Montgomery pointed to it as the one that does not exist. It is danced in eight alignments per turn. The recipe of result X would need 4,298.</p>
     <p><strong>What it may open.</strong> It shows where to look: very close to triple collisions, where the searches stopped. It is what made me look for a proof for all families, instead of an exception.</p>
@@ -991,6 +992,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <div id="frise" aria-hidden="true"><b class="k1">2</b><b>3</b><b class="k1">2</b><b>3</b><b class="k1">2</b><b>3</b><b class="k1">2</b><b>3</b><b class="k1">2</b><b class="k0">1</b></div>
   <p>So none of them follows <span class="u">2, 3, 2, 3…</span>, nor any sequence written with only two numbers. It is also true of a motion that does not repeat itself: as long as the three bodies stay together without colliding, each one comes back to the middle, again and again.</p>
   
+  <p>For specialists, <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/01-nobody-is-forgotten/paper/paper.pdf">the proof for the dances that repeat</a> takes three pages. Its only computation can be done again in less than a second with <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/01-nobody-is-forgotten/paper/check.py">this short program</a>.</p>
   <p class="avant"><strong>What was known before.</strong> Montgomery had <a href="https://arxiv.org/abs/math/0405014">proved it in 2005</a> for another law of attraction, in <span class="u">1/r³.</span> For Newton's law, he only saw <a href="https://www.scientificamerican.com/article/the-three-body-problem/">the evidence pile up</a>. And a tiny overall rotation is enough for <a href="https://arxiv.org/abs/1412.2263">the answer to be reversed</a>.</p>
   <details class="volet"><summary>Why, in three steps</summary><div>
   <ol class="raisons">
