@@ -121,7 +121,8 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XXIII](results/23-a-visitor-that-leaves-no-trace) | 27 December 2026, 05:37:37 UTC | [`c7a8c69`](https://github.com/Dubrzr/three-body-proofs/commit/c7a8c69) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52063334595/job/160981190019) |
 | [XXIV](results/24-a-group-must-breathe) | 27 December 2026, 05:41:55 UTC | [`1552efa`](https://github.com/Dubrzr/three-body-proofs/commit/1552efa) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52064145872/job/160983765742) |
 | [XXV](results/25-any-shape-in-any-shape-out) | 27 December 2026, 07:50:14 UTC | [`fadb260`](https://github.com/Dubrzr/three-body-proofs/commit/fadb260) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52076326365/job/161022472494) |
-| [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | 27 December 2026, 09:49:27 UTC | [`6c37914`](https://github.com/Dubrzr/three-body-proofs/commit/6c37914) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52089627090/job/161065097433) |
+| [XXVI, comparable masses](results/26-any-triangle-in-almost-any-triangle-out) | 27 December 2026, 09:49:27 UTC | [`6c37914`](https://github.com/Dubrzr/three-body-proofs/commit/6c37914) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52089627090/job/161065097433) |
+| [XXVI, any three masses](results/26-any-triangle-in-almost-any-triangle-out) | 27 December 2026, 12:57:08 UTC | [`d44b088`](https://github.com/Dubrzr/three-body-proofs/commit/d44b088) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52109542151/job/161129081803) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 
