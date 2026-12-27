@@ -64,6 +64,6 @@ python3 numerics/turn.py            # a few seconds, needs numpy and scipy
 ## Limits
 
 - "As closely as you like" is not "exactly". On the computer, the exact triangle and the exact angle seem to be reached. The theorem does not say it.
-- The triangle of departure is the triangle of arrival, turned. For two triangles which do not have the same shape, choosing the direction too is still an open question, as far as we know.
+- The triangle of departure is the triangle of arrival, turned. For two triangles which do not have the same shape, result [XXIX](../29-any-triangle-in-any-triangle-out) chooses the direction too, but only for three equal stars. For other masses, this is still an open question, as far as we know.
 - In our computations with the masses 3, 2 and 1, there is never a near-collision of two stars alone. When φ comes close to 180°, the triangle at the closest moment becomes small, and almost equilateral. We did not prove it.
 - The motions of the theorem may contain near-collisions as close as one likes, and in this case they need a very precise aim.

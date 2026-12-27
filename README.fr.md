@@ -1,15 +1,15 @@
-# Trois astres, une IA et vingt-sept résultats
+# Trois astres, une IA et vingt-huit résultats
 
 [English](README.md) | **Français**
 
 [![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
 
-**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient vingt-sept résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient vingt-huit résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
 
 | Vous êtes curieux | Vous êtes mathématicien |
 |---|---|
 | [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [Les vingt-sept résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
+| [Les vingt-huit résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
 | | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -25,6 +25,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [VII](results/07-ever-farther-and-back) | Un astre peut partir de plus en plus loin, et toujours revenir. | calcul certifié | 4 |
 | [XI](results/11-every-braid) | **Toutes les tresses existent.** Dans l'espace-temps, trois astres peuvent tracer n'importe quelle tresse à trois brins, et revenir exactement à leur place. | Coq | 4 |
 | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | **N'importe quel triangle en entrée, presque n'importe quel triangle en sortie.** Trois étoiles, de masses quelconques, arrivent de l'infini, dans un plan, en dessinant le triangle que l'on veut. Elles peuvent repartir en dessinant presque n'importe quel autre triangle : elles se frôlent, deux par deux. Deux rencontres suffisent quand les masses se ressemblent. Quand une étoile est légère, elle fait du ping-pong entre les deux autres. C'est la réponse à une question de 2020, et à l'essentiel d'une autre. | Coq | 5 |
+| [XXIX](results/29-any-triangle-in-any-triangle-out) | **Vous choisissez les deux triangles.** Trois étoiles égales arrivent de l'infini, dans un plan, en dessinant n'importe quel triangle. Choisissez-en un autre, de même énergie : la forme que vous voulez, la direction que vous voulez. Elles peuvent repartir en le dessinant, aussi précisément que l'on veut, si les deux triangles tournent dans le même sens. Et si rien ne distingue les trois étoiles, aucun triangle n'est hors d'atteinte. Jusqu'ici, on ne savait le faire qu'avec des forces plus violentes que celle de Newton. | Coq | 5 |
 | [XXVIII](results/28-the-same-triangle-turned-as-you-like) | **Le même triangle, tourné comme on veut.** Trois étoiles, de masses quelconques, arrivent de l'infini, dans un plan, en dessinant n'importe quel triangle. Choisissez un angle, n'importe lequel. Elles peuvent repartir en dessinant le même triangle, tourné de cet angle, aussi précisément que l'on veut. Jusqu'ici, pour un triangle quelconque, on ne savait le faire qu'avec des forces plus violentes que celle de Newton. | Coq | 4 |
 | [XXVII](results/27-three-stars-count-the-digits-of-pi) | **Trois étoiles comptent les décimales de π.** Une étoile légère fait la navette entre deux grosses. Le plus grand nombre de traversées pendant leur rencontre est 3, 31, 314, 3141... selon son poids. Derrière ce jeu, il y a une loi, pour n'importe quel nombre d'étoiles : pendant une rencontre, la forme du groupe change de moins d'un demi-tour. | Coq | 4 |
 | [XVIII](results/18-only-one-figure-eight) | **Une seule danse en huit.** La célèbre danse sur une courbe en forme de 8, dont l'existence est démontrée depuis 2000, est unique : pour chaque période, il y en a exactement une. | Coq | 4 |
@@ -69,7 +70,7 @@ S'approche-t-on de la réponse au problème des trois corps ? Aucun pourcentage 
 | Montgomery, 2024 | Toutes les tresses à trois brins existent-elles ? | Oui, pour trois masses égales : [XI](results/11-every-braid). |
 | Montgomery, 2024 | À énergie fixée, trois masses égales ont-elles une infinité de chorégraphies ? Suivent-elles une infinité de suites d'alignements différentes ? Même si la rotation est fixée aussi ? | Oui aux trois questions, quand l'ensemble ne tourne pas du tout : [XXII](results/22-sisters-of-the-figure-eight). |
 | Montgomery, 2024 | Sans rotation, y a-t-il un mouvement périodique dans la famille où tous les alignements s'annulent ? Et une famille qui ne peut pas se passer de doublons ? | Oui et oui, pour trois masses égales. Certains mouvements lâchés de l'arrêt reviennent sur leurs pas, donc tout s'annule ([IX](results/09-dropped-at-rest)). Et la famille 12 ne peut pas se passer d'un 3, qui doit alors être doublé ([I](results/01-nobody-is-forgotten)). Combien de doublons faut-il parfois ? La question reste ouverte. |
-| Duignan, Moeckel, Montgomery et Yu, 2020, puis Montgomery, 2024 | Trois astres arrivent de l'infini en dessinant un triangle, et y repartent en en dessinant un autre. Le premier étant choisi, [que peut être le second](https://arxiv.org/abs/1910.05871) ? | N'importe lequel, pour les triangles isocèles et les mouvements qui restent symétriques, quand le troisième astre n'est pas plus lourd que ses deux jumeaux : [XXV](results/25-any-shape-in-any-shape-out). Presque n'importe lequel (un ensemble ouvert et dense), pour trois masses quelconques, si l'on ne demande pas dans quelle direction pointe le dernier triangle : [XXVI](results/26-any-triangle-in-almost-any-triangle-out). Quand les deux triangles ont la même forme, on peut aussi choisir la direction, aussi précisément que l'on veut : [XXVIII](results/28-the-same-triangle-turned-as-you-like). Pour deux formes différentes, la direction reste une question ouverte. Moeckel a étudié le cas sans rotation [en février 2026](https://arxiv.org/abs/2602.17506). |
+| Duignan, Moeckel, Montgomery et Yu, 2020, puis Montgomery, 2024 | Trois astres arrivent de l'infini en dessinant un triangle, et y repartent en en dessinant un autre. Le premier étant choisi, [que peut être le second](https://arxiv.org/abs/1910.05871) ? | N'importe lequel, pour les triangles isocèles et les mouvements qui restent symétriques, quand le troisième astre n'est pas plus lourd que ses deux jumeaux : [XXV](results/25-any-shape-in-any-shape-out). Presque n'importe lequel (un ensemble ouvert et dense), pour trois masses quelconques, si l'on ne demande pas dans quelle direction pointe le dernier triangle : [XXVI](results/26-any-triangle-in-almost-any-triangle-out). Quand les deux triangles ont la même forme, on peut aussi choisir la direction, aussi précisément que l'on veut : [XXVIII](results/28-the-same-triangle-turned-as-you-like). Pour trois astres égaux, on peut choisir à la fois la forme et la direction, si les deux triangles tournent dans le même sens : [XXIX](results/29-any-triangle-in-any-triangle-out). Pour d'autres masses, la direction reste une question ouverte. Moeckel a étudié le cas sans rotation [en février 2026](https://arxiv.org/abs/2602.17506). |
 | Maderna et Venturelli, 2020 | Trois masses égales, dans un plan, peuvent-elles arriver en triangle équilatéral [et repartir en ligne droite](https://arxiv.org/abs/1908.09252) ? | Oui : [XXVI](results/26-any-triangle-in-almost-any-triangle-out). Dans l'espace aussi : [XXV](results/25-any-shape-in-any-shape-out). |
 | Montgomery, mars 2026 | Une troisième étoile traverse une paire qui tourne sur un cercle. [La paire peut-elle être sur le même cercle](https://arxiv.org/abs/2603.18434) longtemps avant et longtemps après ? | Oui, pour tous les rayons, si le visiteur passe deux fois et que sa masse est bien choisie. Jamais, s'il ne passe qu'une fois : [XXIII](results/23-a-visitor-that-leaves-no-trace). Il demande aussi si le potentiel peut rester tout le temps au-dessus d'une borne donnée : cette partie est ouverte. |
 | Montgomery, mars 2026 | Tout mouvement borné franchit-il [la frontière](https://arxiv.org/abs/2603.18434) où le potentiel vaut deux fois l'énergie, en valeur absolue ? | Oui, pour n'importe quel nombre d'astres, sauf s'il reste sur la frontière pour toujours : [XXIV](results/24-a-group-must-breathe). La preuve tient en trois lignes. |
@@ -80,7 +81,7 @@ La même liste, [dessinée comme une route](https://dubrzr.github.io/three-body-
 ## Ce qu'il faut savoir avant d'y croire
 
 - **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
-- **Vingt-quatre résultats sur vingt-sept sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Vingt-cinq résultats sur vingt-huit sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
 
@@ -131,6 +132,7 @@ flowchart TD
   r26["XXVI. Tout triangle, ou presque"]
   r27["XXVII. Compter les décimales de π"]
   r28["XXVIII. Le même triangle, tourné"]
+  r29["XXIX. Vous choisissez les deux triangles"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -158,6 +160,7 @@ flowchart TD
   r26 --> r27
   r24 --> r27
   r26 --> r28
+  r28 --> r29
 ```
 
 | Résultat | S'appuie sur | Ce qu'il y prend | Fichiers Coq |
@@ -189,6 +192,7 @@ flowchart TD
 | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | [XXIII](results/23-a-visitor-that-leaves-no-trace) et, à travers lui : XX, XIX, XV | des lemmes généraux seulement : existence des mouvements, traversées | 61, dont 52 nouveaux |
 | [XXVII](results/27-three-stars-count-the-digits-of-pi) | [XXVI](results/26-any-triangle-in-almost-any-triangle-out), [XXIV](results/24-a-group-must-breathe) et, à travers eux : XXIII, XX, XIX, XV | la chaîne de rencontres entre deux grosses étoiles et une légère (XXVI), les définitions pour un nombre quelconque d'astres et l'étude des courbes (XXIV) | 78, dont 14 nouveaux |
 | [XXVIII](results/28-the-same-triangle-turned-as-you-like) | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) et, à travers lui : XXIII, XX, XIX, XV | les définitions, et le théorème de visée : deux rencontres qui envoient les étoiles exactement où l'on veut | 74, dont 48 nouveaux |
+| [XXIX](results/29-any-triangle-in-any-triangle-out) | [XXVIII](results/28-the-same-triangle-turned-as-you-like) et, à travers lui : XXVI, XXIII, XX, XIX, XV | toute la méthode : le chemin le moins coûteux, ses frôlements, le mouvement pour tous les temps. Ce qui change, c'est la sorte de chemins parmi lesquels on cherche le moins coûteux | 132, dont 58 nouveaux |
 
 ## Quand chaque preuve a été vérifiée
 

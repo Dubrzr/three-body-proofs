@@ -1,0 +1,20 @@
+# Rebuilds the Coq proof of result XXIX on GitHub's machines, with the files of result XXVIII and the tools of results XX, XXIII and XXVI, and prints its axioms.
+name: Coq, result XXIX
+on:
+  push:
+    paths:
+      - 'results/29-any-triangle-in-any-triangle-out/coq/**'
+      - '!results/29-any-triangle-in-any-triangle-out/**/*.md'
+      - '.github/workflows/coq-xxix.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XXIX
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile the general tools, then the proof
+        run: bash results/29-any-triangle-in-any-triangle-out/coq/verify.sh
