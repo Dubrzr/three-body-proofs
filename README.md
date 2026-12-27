@@ -126,6 +126,7 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XXVI, comparable masses](results/26-any-triangle-in-almost-any-triangle-out) | 27 December 2026, 09:49:27 UTC | [`6c37914`](https://github.com/Dubrzr/three-body-proofs/commit/6c37914) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52089627090/job/161065097433) |
 | [XXVI, any three masses](results/26-any-triangle-in-almost-any-triangle-out) | 27 December 2026, 12:57:08 UTC | [`d44b088`](https://github.com/Dubrzr/three-body-proofs/commit/d44b088) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52109542151/job/161129081803) |
 | [XXVII](results/27-three-stars-count-the-digits-of-pi) | 27 December 2026, 14:14:48 UTC | [`84fc695`](https://github.com/Dubrzr/three-body-proofs/commit/84fc695) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52117444671/job/161154247205) |
+| [XXVIII](results/28-the-same-triangle-turned-as-you-like) | 27 December 2026, 18:03:34 UTC | [`771cb9d`](https://github.com/Dubrzr/three-body-proofs/commit/771cb9d) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52148036710/job/161252199604) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 
