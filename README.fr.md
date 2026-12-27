@@ -119,6 +119,7 @@ Les machines de GitHub ont reconstruit chaque preuve Coq ci-dessous à partir de
 | [XXII](results/22-sisters-of-the-figure-eight) | 27 décembre 2026, 6 h 37 min 16 s | [`6e28992`](https://github.com/Dubrzr/three-body-proofs/commit/6e28992) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52048323305/job/160933203574) |
 | [XXIII](results/23-a-visitor-that-leaves-no-trace) | 27 décembre 2026, 6 h 37 min 37 s | [`c7a8c69`](https://github.com/Dubrzr/three-body-proofs/commit/c7a8c69) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52063334595/job/160981190019) |
 | [XXIV](results/24-a-group-must-breathe) | 27 décembre 2026, 6 h 41 min 55 s | [`1552efa`](https://github.com/Dubrzr/three-body-proofs/commit/1552efa) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52064145872/job/160983765742) |
+| [XXV](results/25-any-shape-in-any-shape-out) | 27 décembre 2026, 8 h 50 min 14 s | [`fadb260`](https://github.com/Dubrzr/three-body-proofs/commit/fadb260) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52076326365/job/161022472494) |
 
 Les mêmes contrôles sont relancés chaque fois qu'une preuve change : voir l'onglet [Actions](https://github.com/Dubrzr/three-body-proofs/actions). Les résultats V, VII et VIII ne sont pas dans ce tableau, car ils reposent sur des calculs certifiés et non sur Coq.
 
