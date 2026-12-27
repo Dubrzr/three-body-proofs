@@ -1,15 +1,15 @@
-# Three bodies, one AI, twenty-six results
+# Three bodies, one AI, twenty-seven results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds twenty-six results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds twenty-seven results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The twenty-six results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The twenty-seven results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -25,6 +25,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [VII](results/07-ever-farther-and-back) | A body can leave farther and farther, and always come back. | validated numerics | 4 |
 | [XI](results/11-every-braid) | **Every braid exists.** In space-time, three bodies can draw any braid with three strands, and come back exactly. | Coq | 4 |
 | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | **Any triangle in, almost any triangle out.** Three stars, of any masses, come from infinity, in a plane, drawing any triangle. They can leave drawing almost any other triangle: they graze one another, two by two. Two encounters are enough when the masses are comparable. When one star is light, it plays ping-pong between the two others. It answers a question of 2020, and the main part of another one. | Coq | 5 |
+| [XXVIII](results/28-the-same-triangle-turned-as-you-like) | **The same triangle, turned as you like.** Three stars, of any masses, come from infinity, in a plane, drawing any triangle. Choose an angle, any angle. They can leave drawing the same triangle, turned by this angle, as closely as one likes. Until now, for any triangle, this was known only for forces stronger than Newton's. | Coq | 4 |
 | [XXVII](results/27-three-stars-count-the-digits-of-pi) | **Three stars count the digits of pi.** A light star goes back and forth between two big ones. The greatest number of crossings during their meeting is 3, 31, 314, 3141... according to its weight. Behind this game there is a law, for any number of stars: during a meeting, the shape of the group changes by less than half a turn. | Coq | 4 |
 | [XVIII](results/18-only-one-figure-eight) | **Only one figure eight.** The famous dance on a curve shaped like an 8, proved to exist in 2000, is unique: for each period, there is exactly one. | Coq | 4 |
 | [XXII](results/22-sisters-of-the-figure-eight) | **The figure eight has infinitely many sisters.** Three equal stars can follow one another for ever on one closed curve, while the trio as a whole does not spin at all. The figure eight is one of these dances. There are infinitely many others, with every list of alignments of odd length. | Coq | 4 |
@@ -68,7 +69,7 @@ Is the three-body problem getting closer to an answer? No percentage would make 
 | Montgomery, 2024 | Does every braid with three strands exist? | Yes, for three equal masses: [XI](results/11-every-braid). |
 | Montgomery, 2024 | At a fixed energy, do three equal masses have infinitely many choreographies? Do they follow infinitely many different sequences of alignments? Even if the spin is fixed too? | Yes to the three questions, when there is no spin at all: [XXII](results/22-sisters-of-the-figure-eight). |
 | Montgomery, 2024 | Without any spin, is there a periodic motion in the family where all the alignments cancel? And a family which cannot do without repeats? | Yes and yes, for three equal masses. Some motions released from rest go back the way they came, so everything cancels ([IX](results/09-dropped-at-rest)). And the family 12 cannot do without a 3, which must then be repeated ([I](results/01-nobody-is-forgotten)). How many repeats a family may need is open. |
-| Duignan, Moeckel, Montgomery and Yu, 2020, then Montgomery, 2024 | Three bodies come from infinity drawing a triangle, and go back to infinity drawing another one. Once the first is chosen, [which ones can the second be](https://arxiv.org/abs/1910.05871)? | All of them, for isosceles triangles and motions which stay symmetric, when the third body is not heavier than its two twins: [XXV](results/25-any-shape-in-any-shape-out). Almost all of them (an open and dense set), for any three masses, if one does not ask in which direction the last triangle points: [XXVI](results/26-any-triangle-in-almost-any-triangle-out). The direction is open. Moeckel studied the case without rotation [in February 2026](https://arxiv.org/abs/2602.17506). |
+| Duignan, Moeckel, Montgomery and Yu, 2020, then Montgomery, 2024 | Three bodies come from infinity drawing a triangle, and go back to infinity drawing another one. Once the first is chosen, [which ones can the second be](https://arxiv.org/abs/1910.05871)? | All of them, for isosceles triangles and motions which stay symmetric, when the third body is not heavier than its two twins: [XXV](results/25-any-shape-in-any-shape-out). Almost all of them (an open and dense set), for any three masses, if one does not ask in which direction the last triangle points: [XXVI](results/26-any-triangle-in-almost-any-triangle-out). When the two triangles have the same shape, the direction can be chosen too, as closely as one likes: [XXVIII](results/28-the-same-triangle-turned-as-you-like). For two different shapes, the direction is open. Moeckel studied the case without rotation [in February 2026](https://arxiv.org/abs/2602.17506). |
 | Maderna and Venturelli, 2020 | Can three equal masses, in a plane, come from an equilateral triangle [and leave on a straight line](https://arxiv.org/abs/1908.09252)? | Yes: [XXVI](results/26-any-triangle-in-almost-any-triangle-out). In space too: [XXV](results/25-any-shape-in-any-shape-out). |
 | Montgomery, March 2026 | A third star passes through a pair which turns on a circle. [Can the pair be on the same circle](https://arxiv.org/abs/2603.18434) long before and long after? | Yes, for every radius, if the visitor passes twice and has a well-chosen mass. Never, if it passes only once: [XXIII](results/23-a-visitor-that-leaves-no-trace). He also asks whether the potential can stay above a given bound all the time: this part is open. |
 | Montgomery, March 2026 | Does every bounded motion [cross the border](https://arxiv.org/abs/2603.18434) where the potential is twice the energy, in absolute value? | Yes, for any number of bodies, unless it stays on the border for ever: [XXIV](results/24-a-group-must-breathe). The proof takes three lines. |
@@ -79,7 +80,7 @@ The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
-- **Twenty-three results out of twenty-six are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Twenty-four results out of twenty-seven are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 

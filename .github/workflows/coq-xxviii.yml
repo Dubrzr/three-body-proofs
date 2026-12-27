@@ -1,0 +1,20 @@
+# Rebuilds the Coq proof of result XXVIII on GitHub's machines, with the tools of results XX, XXIII and XXVI, and prints its axioms.
+name: Coq, result XXVIII
+on:
+  push:
+    paths:
+      - 'results/28-the-same-triangle-turned-as-you-like/coq/**'
+      - '!results/28-the-same-triangle-turned-as-you-like/**/*.md'
+      - '.github/workflows/coq-xxviii.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XXVIII
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile the general tools, then the proof
+        run: bash results/28-the-same-triangle-turned-as-you-like/coq/verify.sh
