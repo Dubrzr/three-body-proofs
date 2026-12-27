@@ -111,6 +111,8 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XIX](results/19-the-pythagorean-problem) | 26 December 2026, 21:36:52 UTC | [`92d08fe`](https://github.com/Dubrzr/three-body-proofs/commit/92d08fe) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52009077757/job/160806947046) |
 | [XX](results/20-any-past-any-future) | 26 December 2026, 23:11:37 UTC | [`5d1875f`](https://github.com/Dubrzr/three-body-proofs/commit/5d1875f) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52022366371/job/160849441845) |
 | [XXI](results/21-even-laplaces-demon) | 27 December 2026, 00:59:50 UTC | [`dca069e`](https://github.com/Dubrzr/three-body-proofs/commit/dca069e) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52034186289/job/160887548875) |
+| [XXII](results/22-sisters-of-the-figure-eight) | 27 December 2026, 05:37:16 UTC | [`6e28992`](https://github.com/Dubrzr/three-body-proofs/commit/6e28992) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52048323305/job/160933203574) |
+| [XXIII](results/23-a-visitor-that-leaves-no-trace) | 27 December 2026, 05:37:37 UTC | [`c7a8c69`](https://github.com/Dubrzr/three-body-proofs/commit/c7a8c69) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52063334595/job/160981190019) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 
