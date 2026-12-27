@@ -124,6 +124,7 @@ Les machines de GitHub ont reconstruit chaque preuve Coq ci-dessous à partir de
 | [XXV](results/25-any-shape-in-any-shape-out) | 27 décembre 2026, 8 h 50 min 14 s | [`fadb260`](https://github.com/Dubrzr/three-body-proofs/commit/fadb260) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52076326365/job/161022472494) |
 | [XXVI, poids comparables](results/26-any-triangle-in-almost-any-triangle-out) | 27 décembre 2026, 10 h 49 min 27 s | [`6c37914`](https://github.com/Dubrzr/three-body-proofs/commit/6c37914) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52089627090/job/161065097433) |
 | [XXVI, trois poids quelconques](results/26-any-triangle-in-almost-any-triangle-out) | 27 décembre 2026, 13 h 57 min 08 s | [`d44b088`](https://github.com/Dubrzr/three-body-proofs/commit/d44b088) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52109542151/job/161129081803) |
+| [XXVII](results/27-three-stars-count-the-digits-of-pi) | 27 décembre 2026, 15 h 14 min 48 s | [`84fc695`](https://github.com/Dubrzr/three-body-proofs/commit/84fc695) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52117444671/job/161154247205) |
 
 Les mêmes contrôles sont relancés chaque fois qu'une preuve change : voir l'onglet [Actions](https://github.com/Dubrzr/three-body-proofs/actions). Les résultats V, VII et VIII ne sont pas dans ce tableau, car ils reposent sur des calculs certifiés et non sur Coq.
 
