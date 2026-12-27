@@ -39,9 +39,9 @@ abstract: >-
   in the future when a third body of well-chosen mass passes through it twice, but never when it passes only once; for any number of bodies, every
   bounded motion without collision of energy -h crosses the virial surface U = 2h, unless it stays on it; in the isosceles three-body problem in space,
   with a third body not heavier than the two equal ones, a positive energy and a small enough angular momentum, every shape at minus infinity is
-  scattered to every shape at plus infinity by some motion without collision; for three equal masses in a plane and any positive energy, the shapes at
-  plus infinity which can be reached from any given shape at minus infinity, by motions without collision, contain an open and dense set, and every
-  equilateral triangle is scattered to every straight line with a body in the middle.
+  scattered to every shape at plus infinity by some motion without collision; for three masses in a plane, none of them lighter than 42 % of another
+  one, and any positive energy, the shapes at plus infinity which can be reached from any given shape at minus infinity, by motions without collision,
+  contain an open and dense set; for three equal masses, every equilateral triangle is scattered to every straight line with a body in the middle.
   Twenty-two results are checked by
   Coq from Newton's equations, three by validated numerics. The mathematics, the programs, the Coq developments and the texts were produced by
   Claude (Claude Opus 5.6, Anthropic), at the request and under the direction of Julien Dubiel. Preliminary version, not peer reviewed.

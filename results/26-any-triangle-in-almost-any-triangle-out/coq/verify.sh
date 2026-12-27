@@ -11,6 +11,6 @@ ici() { one "$1" -R $XX "" -R $V "" -R . ""; }
 # general tools of result XX (exact computation, existence and continuity of motions) and one of result XXIII, compiled only if they are not there yet
 for m in Num Gen1 Gen2 Gen3 Gen4 Gen5 Local Flot Outils Topo1; do [ -f $XX/$m.vo ] || (cd $XX && one $m) || exit 1; done
 for m in ProgV Vis; do [ -f $V/$m.vo ] || (cd $V && one $m -R $XX "" -R . "") || exit 1; done
-for m in Miranda Outil26 Kep Passage26 Demi Prog26 Flot26 Fam26 Cote Cote2 Milieu Croix Croix2 Exact Echelle Carrefour Triangles Absolu Paire Couvre Dense Ouvert Fin26 Deux26; do (ici $m) || exit 1; done
-echo 'Require Import Fin26 Deux26. Print Assumptions any_triangle. Print Assumptions equilateral_to_line. Print Assumptions two_encounters.' > Axioms26.v
+for m in Miranda Outil26 Kep Passage26 Demi Prog26 Flot26 Fam26 Cote Cote2 Milieu Croix Croix2 Exact Echelle Carrefour Triangles Absolu Deux26 Paire Couvre Dense Ouvert Fin26; do (ici $m) || exit 1; done
+echo 'Require Import Fin26 Deux26. Print Assumptions any_triangle. Print Assumptions equilateral_to_line. Print Assumptions two_encounters. Print Assumptions comparable_42. Print Assumptions comparable_twins.' > Axioms26.v
 echo "Axioms:"; coqc -R $XX "" -R $V "" -R . "" Axioms26.v 2>/dev/null | grep -E '^[A-Za-z0-9_.]+( :|$)' | sed 's/ :.*//' | sort -u; rm -f Axioms26.* .Axioms26.aux; echo "ALL ACCEPTED"
