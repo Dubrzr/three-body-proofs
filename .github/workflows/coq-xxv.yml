@@ -1,0 +1,20 @@
+# Rebuilds the Coq proof of result XXV on GitHub's machines, with some general tools of results XX and XXIII, and prints its axioms.
+name: Coq, result XXV
+on:
+  push:
+    paths:
+      - 'results/25-any-shape-in-any-shape-out/coq/**'
+      - '!results/25-any-shape-in-any-shape-out/**/*.md'
+      - '.github/workflows/coq-xxv.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XXV
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile the general tools, then the proof
+        run: bash results/25-any-shape-in-any-shape-out/coq/verify.sh
