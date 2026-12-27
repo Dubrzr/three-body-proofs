@@ -2,6 +2,8 @@
 
 To test the proof, we changed it on purpose and compiled it again, with everything that depends on the change. Coq rejected the 27 versions below. The unchanged version, compiled in the same way, was accepted.
 
+These tests were made on the first version of this folder, which only dealt with comparable masses. The same tests are running for the new version.
+
 Changes in the statements and definitions (`Triangles.v`):
 
 | Change | Rejected in |

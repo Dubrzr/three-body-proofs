@@ -10,7 +10,7 @@ written as complex numbers, with sum of the m v equal to 0. For each example (tr
      towards the future, draws exactly A at one end and B, turned by some angle, at the other end.
 Needs numpy and scipy. Usage: python3 aim.py                 from an equilateral triangle to a straight line, then five pairs of triangles taken at random, for three equal masses
                                python3 aim.py 8 1 0.7 0.5     eight pairs taken at random, for the masses 1, 0.7 and 0.5
-The product of two masses must not be greater than the third one multiplied by the sum of the three; beyond this limit, some pairs of triangles have no triangle in the middle."""
+The product of two masses must not be greater than the third one multiplied by the sum of the three; beyond this limit, some pairs of triangles need more than two encounters: see pingpong.py."""
 import sys
 import numpy as np
 from scipy.integrate import solve_ivp

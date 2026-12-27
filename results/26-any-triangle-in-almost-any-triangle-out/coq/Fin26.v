@@ -1,4 +1,4 @@
-(* L'assemblage final. *)
+(* L'assemblage pour des masses comparables, et la ligne droite. *)
 From Coq Require Import Reals Lra Lia Psatz List. From Coquelicot Require Import Coquelicot. Require Import Outil26 Kep Milieu Triangles Absolu Paire Couvre Dense Ouvert. Open Scope R_scope.
 Lemma nul a b : a^2+b^2<=0 -> a = 0 /\ b = 0. Proof. intro H. split; nra. Qed.
 Lemma sqrt_p x : 0<sqrt x -> 0<x. Proof. intro H. destruct (Rle_or_lt x 0); auto. rewrite sqrt_neg_0 in H; lra. Qed.
@@ -65,7 +65,11 @@ Proof. intros M0 M1 M2 TA. destruct (faits m h A TA) as [A1 [A2 [A3 [A4 A5]]]]. 
  { intros mi mj mk a b c d e f H1 H2 H3. assert (E1: mk*(2*h-mi*(a^2+b^2)-mj*(c^2+d^2)) = (mi*a+mj*c)^2+(mi*b+mj*d)^2). { rewrite <- H3. replace (mi*a+mj*c) with (-(mk*e)) by lra. replace (mi*b+mj*d) with (-(mk*f)) by lra. ring. }
    unfold Dd. rewrite E1. replace (4*mi^2*mj^2*(c^2+d^2)*(a^2+b^2)-((mi*a+mj*c)^2+(mi*b+mj*d)^2-mi^2*(a^2+b^2)-mj^2*(c^2+d^2))^2) with ((2*mi*mj*(a*d-b*c))^2) by ring. apply pow2_ge_0. }
  split. auto. split. split; [|split]; apply Z; assumption. split. exact A2. split; [|split]. apply (G m0 m2 m1 x0 z0 x2 z2 x1 z1); lra. apply (G m0 m1 m2 x0 z0 x1 z1 x2 z2); lra. apply (G m1 m2 m0 x1 z1 x2 z2 x0 z0); lra. Qed.
-Theorem any_triangle : any_triangle_statement.
+(* Masses comparables : le produit de deux masses ne depasse jamais la troisieme multipliee par la somme des trois. C'est le cas des qu'aucun des trois astres n'est plus leger que 42 % d'un autre,
+   ou pour deux astres egaux et un troisieme aussi lourd que l'on veut. Alors deux rencontres suffisent. *)
+Definition comparable (m0 m1 m2:R) := m0*m1<=m2*(m0+m1+m2) /\ m0*m2<=m1*(m0+m1+m2) /\ m1*m2<=m0*(m0+m1+m2).
+Theorem comparable_triangle : forall m0 m1 m2 h, 0<m0 -> 0<m1 -> 0<m2 -> comparable m0 m1 m2 -> 0<h -> forall A B, triangle m0 m1 m2 h A -> triangle m0 m1 m2 h B -> forall eta, 0<eta ->
+ exists B' d, triangle m0 m1 m2 h B' /\ close eta B' B /\ 0<d /\ forall C, triangle m0 m1 m2 h C -> close d C B' -> joined m0 m1 m2 h A C.
 Proof. intros mm0 mm1 mm2 h M0 M1 M2 [K2 [K1 K0]] Hh A B TA TB. set (m := fun i:nat => match i with 0%nat => mm0 | 1%nat => mm1 | _ => mm2 end). change (But m h A B). change (tri m h A) in TA. change (tri m h B) in TB. pose proof (cotes_ m h A M0 M1 M2 TA) as CA. pose proof (cotes_ m h B M0 M1 M2 TB) as CB.
  set (pos_ := fun m:nat->R => 0<m 0%nat /\ 0<m 1%nat /\ 0<m 2%nat).
  assert (Pt: forall f m, (f = t01 \/ f = t12) -> pos_ m -> pos_ (fun i => m (f i))) by (intros f m' [->| ->] [p0 [p1 p2]]; unfold pos_; cbn; auto).
@@ -108,9 +112,9 @@ Theorem equilateral_to_line : equilateral_to_line_statement.
 Proof. intros M h HM Hh A B TA TB HA. assert (U: forall f, f = t01 \/ f = t12 -> middle (B (f 0%nat)) (B (f 1%nat)) (B (f 2%nat)) -> joined M M M h A B).
  { intros f Hf Mi. apply (joined_t f (fun _ => M) h A B Hf). apply (eq_li M h (fun i => A (f i)) (fun i => B (f i)) HM Hh); [now apply (tri_t f (fun _ => M))|now apply (tri_t f (fun _ => M))|now apply eq_t|exact Mi]. }
  intros [Mi|[Mi|Mi]]. exact (U t01 (or_introl eq_refl) Mi). exact (eq_li M h A B HM Hh TA TB HA Mi). exact (U t12 (or_intror eq_refl) Mi). Qed.
-Theorem comparable_42 : comparable_42_statement.
+Theorem comparable_42 : forall m0 m1 m2, 0<m0 -> 0<m1 -> 0<m2 -> 42/100*m1<=m0 -> 42/100*m2<=m0 -> 42/100*m0<=m1 -> 42/100*m2<=m1 -> 42/100*m0<=m2 -> 42/100*m1<=m2 -> comparable m0 m1 m2.
 Proof. intros m0 m1 m2 M0 M1 M2 H1 H2 H3 H4 H5 H6. assert (K: forall x y z, 0<x -> 0<y -> 0<z -> 42/100*x<=z -> 42/100*y<=z -> x*y<=z*(x+y+z)).
  { intros x y z Hx Hy Hz A B. assert (P: 0<=(z-42/100*x)*(z-42/100*y)) by (apply Rmult_le_pos; lra). destruct (Rle_or_lt x z); [nra|]. destruct (Rle_or_lt y z); [nra|]. assert (Q: 0<=(100/42*z-x)*(y-z)) by (apply Rmult_le_pos; lra). assert (Q': 0<=(100/42*z-y)*(x-z)) by (apply Rmult_le_pos; lra). nra. }
  unfold comparable. pose proof (K m0 m1 m2 M0 M1 M2 H5 H6). pose proof (K m0 m2 m1 M0 M2 M1 H3 H4). pose proof (K m1 m2 m0 M1 M2 M0 H1 H2). lra. Qed.
-Theorem comparable_twins : comparable_twins_statement.
+Theorem comparable_twins : forall m M, 0<m -> m<=M -> comparable M m m.
 Proof. intros m M Hm H. assert (0<=(M-m)*m) by (apply Rmult_le_pos; lra). assert (0<m*m) by now apply Rmult_lt_0_compat. unfold comparable. split; [|split]; nra. Qed.

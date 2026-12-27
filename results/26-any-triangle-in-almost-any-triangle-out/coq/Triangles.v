@@ -30,15 +30,10 @@ Definition joined (m0 m1 m2 h:R) (A B:nat->point) := exists (q:motion) (phi:R), 
  draws q (-1) A /\ draws q 1 (turned phi B).
 (* two triangles are d-close if each corner of the first one is close to the corner of the second one which has the same number *)
 Definition close (d:R) (A B:nat->point) := forall i j, (i<3)%nat -> (j<2)%nat -> Rabs (A i j-B i j)<=d.
-(* COMPARABLE MASSES: the product of two of the masses is never greater than the third mass multiplied by the sum of the three. This is true for three equal masses, and more generally
-   as soon as none of the three stars is lighter than 42 % of another one. It is also true for two equal stars and a third one which is as heavy as one likes. (The two statements below say so.) *)
-Definition comparable (m0 m1 m2:R) := m0*m1<=m2*(m0+m1+m2) /\ m0*m2<=m1*(m0+m1+m2) /\ m1*m2<=m0*(m0+m1+m2).
-Definition comparable_42_statement := forall m0 m1 m2, 0<m0 -> 0<m1 -> 0<m2 -> 42/100*m1<=m0 -> 42/100*m2<=m0 -> 42/100*m0<=m1 -> 42/100*m2<=m1 -> 42/100*m0<=m2 -> 42/100*m1<=m2 -> comparable m0 m1 m2.
-Definition comparable_twins_statement := forall m M, 0<m -> m<=M -> comparable M m m.
-(* FROM ANY TRIANGLE TO ALMOST ANY TRIANGLE, for three stars of comparable masses in a plane. Take any triangle A for the arrival, any triangle B for the departure, and any tolerance eta.
+(* FROM ANY TRIANGLE TO ALMOST ANY TRIANGLE, for any three masses, in a plane. Take any triangle A for the arrival, any triangle B for the departure, and any tolerance eta.
    Then there is a triangle B' which looks like B within eta, and a whole neighbourhood of B' such that the three stars can come from A exactly and leave exactly with any triangle C of
    this neighbourhood. In other words: the set of the triangles that can be reached from A contains an open and dense set. *)
-Definition any_triangle_statement := forall m0 m1 m2 h, 0<m0 -> 0<m1 -> 0<m2 -> comparable m0 m1 m2 -> 0<h ->
+Definition any_triangle_statement := forall m0 m1 m2 h, 0<m0 -> 0<m1 -> 0<m2 -> 0<h ->
  forall A B, triangle m0 m1 m2 h A -> triangle m0 m1 m2 h B -> forall eta, 0<eta ->
  exists B' d, triangle m0 m1 m2 h B' /\ close eta B' B /\ 0<d /\ forall C, triangle m0 m1 m2 h C -> close d C B' -> joined m0 m1 m2 h A C.
 (* FROM EVERY EQUILATERAL TRIANGLE TO EVERY STRAIGHT LINE WITH A STAR IN THE MIDDLE, exactly, for three equal stars in a plane. *)
