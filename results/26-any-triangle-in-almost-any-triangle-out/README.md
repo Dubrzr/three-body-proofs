@@ -77,7 +77,7 @@ Since the energy is the same, Σ(t_i − s_i)/m_i = 0, so two of the three diffe
 
 | | |
 |---|---|
-| Checked by Coq | yes, in full, from Newton's equations: the three statements and all the definitions are in [`coq/Triangles.v`](coq/Triangles.v). 27 [altered versions](coq/TAMPERING.md) of the part about two encounters were rejected, as they should be; the same test is running for the ping-pong part |
+| Checked by Coq | yes, in full, from Newton's equations: the three statements and all the definitions are in [`coq/Triangles.v`](coq/Triangles.v). 33 [altered versions](coq/TAMPERING.md) were rejected, as they should be |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 
