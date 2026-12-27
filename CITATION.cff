@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Three bodies, one AI, twenty-two results: computer-assisted proofs on the three-body problem"
+title: "Three bodies, one AI, twenty-three results: computer-assisted proofs on the three-body problem"
 message: "If you use this work, please cite it as below."
 type: software
 authors:
@@ -23,7 +23,7 @@ keywords:
   - Coq
   - Rocq
 abstract: >-
-  Twenty-two results on the three-body problem, most of them in the plane, for three equal masses and zero angular momentum, with their proofs. The main one:
+  Twenty-three results on the three-body problem, most of them in the plane, for three equal masses and zero angular momentum, with their proofs. The main one:
   every free homotopy class of loops in the shape sphere minus the three binary collisions is realized by a collision-free solution that is
   periodic up to a rotation. For equal masses, this answers the case left open by Moeckel and Montgomery (2015). Others: every braid on three strands is drawn by a truly periodic solution with equal masses; every syzygy word is written by a motion between two
   instants of rest; some starts at rest have, arbitrarily close to them, starts from which each of the three bodies is the one expelled; for the masses
@@ -36,8 +36,9 @@ abstract: >-
   and Smale), even with analytic functions and an exact oracle for the motion, decides whether a body escapes; three equal masses have infinitely many
   simple choreographies with zero angular momentum and a given energy, in infinitely many classes, every word of odd length being the syzygy word of a
   sixth of the period of one of them; in the isosceles three-body problem in space, a pair can be asymptotic to the same circular motion in the past and
-  in the future when a third body of well-chosen mass passes through it twice, but never when it passes only once.
-  Nineteen results are checked by
+  in the future when a third body of well-chosen mass passes through it twice, but never when it passes only once; for any number of bodies, every
+  bounded motion without collision of energy -h crosses the virial surface U = 2h, unless it stays on it.
+  Twenty results are checked by
   Coq from Newton's equations, three by validated numerics. The mathematics, the programs, the Coq developments and the texts were produced by
   Claude (Claude Opus 5.6, Anthropic), at the request and under the direction of Julien Dubiel. Preliminary version, not peer reviewed.
 preferred-citation:

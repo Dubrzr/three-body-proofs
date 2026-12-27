@@ -1,15 +1,15 @@
-# Three bodies, one AI, twenty-two results
+# Three bodies, one AI, twenty-three results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds twenty-two results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds twenty-three results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The twenty-two results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The twenty-three results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -37,6 +37,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [IX](results/09-dropped-at-rest) | Dropped at rest, they can dance, stop together and start again, in infinitely many ways. | Coq | 3 |
 | [XII](results/12-from-rest-to-rest) | Dropped at rest, they can dance any family that one chooses, then stop together. | Coq | 3 |
 | [II](results/02-nobody-keeps-the-middle) | None can keep the middle for itself, except perhaps the lightest. | Coq | 2 |
+| [XXIV](results/24-a-group-must-breathe) | **A group which stays together must breathe.** Any number of stars which stay together for ever cannot always be close to one another, nor always far apart: they must cross an exact border between the two. It answers another question of March 2026, in three lines. | Coq | 2 |
 | [XIX](results/19-the-pythagorean-problem) | **The Pythagorean problem.** Three bodies of masses 3, 4 and 5 are dropped from the corners of a right triangle, a challenge that dates from 1893. The lightest one leaves for ever, and no two bodies ever touch. Three other people proved it a little earlier, in December 2026. Here it is checked by a proof assistant. | Coq | 2 |
 | [V](results/05-nine-more-families) | Nine short dances whose existence is now certain. | validated numerics | 2 |
 | [VIII](results/08-2375-catalogue-orbits) | 2,375 dances found by computers do exist. | validated numerics | 2 |
@@ -65,6 +66,7 @@ Is the three-body problem getting closer to an answer? No percentage would make 
 | Montgomery, 2024 | At a fixed energy, do three equal masses have infinitely many choreographies? Do they follow infinitely many different sequences of alignments? Even if the spin is fixed too? | Yes to the three questions, when there is no spin at all: [XXII](results/22-sisters-of-the-figure-eight). |
 | Montgomery, 2024 | Without any spin, is there a periodic motion in the family where all the alignments cancel? And a family which cannot do without repeats? | Yes and yes, for three equal masses. Some motions released from rest go back the way they came, so everything cancels ([IX](results/09-dropped-at-rest)). And the family 12 cannot do without a 3, which must then be repeated ([I](results/01-nobody-is-forgotten)). How many repeats a family may need is open. |
 | Montgomery, March 2026 | A third star passes through a pair which turns on a circle. [Can the pair be on the same circle](https://arxiv.org/abs/2603.18434) long before and long after? | Yes, for every radius, if the visitor passes twice and has a well-chosen mass. Never, if it passes only once: [XXIII](results/23-a-visitor-that-leaves-no-trace). He also asks whether the potential can stay above a given bound all the time: this part is open. |
+| Montgomery, March 2026 | Does every bounded motion [cross the border](https://arxiv.org/abs/2603.18434) where the potential is twice the energy, in absolute value? | Yes, for any number of bodies, unless it stays on the border for ever: [XXIV](results/24-a-group-must-breathe). The proof takes three lines. |
 | Hristov, Hristova, Montgomery and Trettel, 2026 | [Seven questions](results/15-seven-questions) about motions released from rest | Four have an answer here, for the masses given ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision)). The three others are open. |
 
 The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#chemin).
@@ -72,7 +74,7 @@ The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
-- **Nineteen results out of twenty-two are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Twenty results out of twenty-three are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 

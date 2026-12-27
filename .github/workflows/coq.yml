@@ -16,6 +16,7 @@ on:
       - '!results/20-any-past-any-future/**'
       - '!results/21-even-laplaces-demon/**'
       - '!results/23-a-visitor-that-leaves-no-trace/**'
+      - '!results/24-a-group-must-breathe/**'
   workflow_dispatch:
 concurrency:            # one run at a time: the longest job takes about four hours
   group: proofs

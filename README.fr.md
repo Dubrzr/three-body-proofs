@@ -1,15 +1,15 @@
-# Trois astres, une IA et vingt-deux résultats
+# Trois astres, une IA et vingt-trois résultats
 
 [English](README.md) | **Français**
 
 [![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
 
-**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient vingt-deux résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient vingt-trois résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
 
 | Vous êtes curieux | Vous êtes mathématicien |
 |---|---|
 | [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [Les vingt-deux résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
+| [Les vingt-trois résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
 | | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -37,6 +37,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [IX](results/09-dropped-at-rest) | Lâchés sans élan, ils peuvent danser, s'arrêter ensemble et recommencer, d'une infinité de façons. | Coq | 3 |
 | [XII](results/12-from-rest-to-rest) | Lâchés sans élan, ils peuvent danser la famille que l'on veut, puis s'arrêter tous ensemble. | Coq | 3 |
 | [II](results/02-nobody-keeps-the-middle) | Aucun ne peut garder le milieu pour lui seul, sauf peut-être le plus léger. | Coq | 2 |
+| [XXIV](results/24-a-group-must-breathe) | **Rester ensemble, c'est respirer.** Des astres, aussi nombreux qu'on veut, qui restent ensemble pour toujours ne peuvent pas rester toujours serrés, ni toujours écartés : ils doivent franchir une frontière exacte entre les deux. C'est la réponse, en trois lignes, à une autre question de mars 2026. | Coq | 2 |
 | [XIX](results/19-the-pythagorean-problem) | **Le problème pythagoricien.** Trois astres de masses 3, 4 et 5 sont lâchés des coins d'un triangle rectangle, un défi qui date de 1893. Le plus léger s'en va pour toujours, et aucun ne touche jamais un autre. Trois autres personnes l'ont démontré un peu plus tôt, en décembre 2026. Ici, c'est vérifié par un assistant de preuve. | Coq | 2 |
 | [V](results/05-nine-more-families) | Neuf danses courtes, dont l'existence est maintenant sûre. | calcul certifié | 2 |
 | [VIII](results/08-2375-catalogue-orbits) | 2 375 danses trouvées par ordinateur existent bel et bien. | calcul certifié | 2 |
@@ -65,6 +66,7 @@ S'approche-t-on de la réponse au problème des trois corps ? Aucun pourcentage 
 | Montgomery, 2024 | À énergie fixée, trois masses égales ont-elles une infinité de chorégraphies ? Suivent-elles une infinité de suites d'alignements différentes ? Même si la rotation est fixée aussi ? | Oui aux trois questions, quand l'ensemble ne tourne pas du tout : [XXII](results/22-sisters-of-the-figure-eight). |
 | Montgomery, 2024 | Sans rotation, y a-t-il un mouvement périodique dans la famille où tous les alignements s'annulent ? Et une famille qui ne peut pas se passer de doublons ? | Oui et oui, pour trois masses égales. Certains mouvements lâchés de l'arrêt reviennent sur leurs pas, donc tout s'annule ([IX](results/09-dropped-at-rest)). Et la famille 12 ne peut pas se passer d'un 3, qui doit alors être doublé ([I](results/01-nobody-is-forgotten)). Combien de doublons faut-il parfois ? La question reste ouverte. |
 | Montgomery, mars 2026 | Une troisième étoile traverse une paire qui tourne sur un cercle. [La paire peut-elle être sur le même cercle](https://arxiv.org/abs/2603.18434) longtemps avant et longtemps après ? | Oui, pour tous les rayons, si le visiteur passe deux fois et que sa masse est bien choisie. Jamais, s'il ne passe qu'une fois : [XXIII](results/23-a-visitor-that-leaves-no-trace). Il demande aussi si le potentiel peut rester tout le temps au-dessus d'une borne donnée : cette partie est ouverte. |
+| Montgomery, mars 2026 | Tout mouvement borné franchit-il [la frontière](https://arxiv.org/abs/2603.18434) où le potentiel vaut deux fois l'énergie, en valeur absolue ? | Oui, pour n'importe quel nombre d'astres, sauf s'il reste sur la frontière pour toujours : [XXIV](results/24-a-group-must-breathe). La preuve tient en trois lignes. |
 | Hristov, Hristova, Montgomery et Trettel, 2026 | [Sept questions](results/15-seven-questions) sur les mouvements lâchés de l'arrêt | Quatre ont leur réponse ici, pour les masses indiquées ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision)). Les trois autres sont ouvertes. |
 
 La même liste, [dessinée comme une route](https://dubrzr.github.io/three-body-proofs/#chemin).
@@ -72,7 +74,7 @@ La même liste, [dessinée comme une route](https://dubrzr.github.io/three-body-
 ## Ce qu'il faut savoir avant d'y croire
 
 - **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
-- **Dix-neuf résultats sur vingt-deux sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Vingt résultats sur vingt-trois sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
 
