@@ -20,6 +20,7 @@ Moeckel and Montgomery (2015) realized all classes for small *nonzero* angular m
 | | |
 |---|---|
 | Checked by Coq | yes, for n ≥ 4 (at least ten turns between two figures) |
+| Rests on | [III](../03-a-refuted-conjecture): the definitions, and the program which follows a motion with error bars ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Checked by validated numerics | all n ≥ 0, by two independent programs |
 | Reviewed by a specialist | no |
 | New | as far as we know |

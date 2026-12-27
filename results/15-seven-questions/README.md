@@ -42,6 +42,7 @@ On 18 December 2026, Hristov, Hristova, Montgomery and Trettel asked seven quest
 | | |
 |---|---|
 | Checked by Coq | yes: `question_2` in [`coq/Question2.v`](coq/Question2.v). Eight [altered inputs](coq/TAMPERING.md) were rejected, as they should be |
+| Rests on | [III](../03-a-refuted-conjecture): whole numbers which carry an error bar ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | the proof, as far as we know |
 

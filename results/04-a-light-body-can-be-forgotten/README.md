@@ -19,6 +19,7 @@ Connor Jackman proved it in 2018 for a very light and very distant third body. W
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations |
+| Rests on | [III](../03-a-refuted-conjecture): the definitions, and the program which follows a motion with error bars ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Second check | two independent interval programs (Arb, CAPD) |
 | Reviewed by a specialist | no |
 | New | partly known |

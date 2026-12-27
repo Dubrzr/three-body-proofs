@@ -17,6 +17,7 @@ The figure eight has been proved since 2000 (Chenciner and Montgomery). In Decem
 | | |
 |---|---|
 | Checked by Coq | no |
+| Rests on | no other result of this repository ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Checked by | interval Newton method (Krawczyk test) on regularized equations |
 | Second check | another program proved 319 of them independently, with the same periods |
 | Reviewed by a specialist | no |

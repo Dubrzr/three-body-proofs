@@ -31,6 +31,7 @@ When the exchange is a cycle of length 3, the three bodies follow one and the sa
 | | |
 |---|---|
 | Checked by Coq | yes: `all_braid_types` in `coq/AllBraids.v` and `all_braids` in `coq/EveryBraid.v`, from Newton's equations and without any admitted step. Twelve [altered versions](coq/TAMPERING.md) were rejected, as they should be |
+| Rests on | [X](../10-every-family): the whole proof of X, to which exchanges of places are added ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Done by hand | the dictionary between braids and syzygy words, written at the top of `coq/EveryBraid.v`; another instance of Claude tested it on 60,000 random loops |
 | Reviewed by another instance of Claude | yes, on 25 December 2026: the statement is right; its remarks on the text were taken into account |
 | Reviewed by a specialist | no |

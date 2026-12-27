@@ -96,6 +96,100 @@ python3 numerics/replay.py orbit.csv
 
 La preuve Coq complète est recompilée par les machines de GitHub : voir l'onglet [Actions](https://github.com/Dubrzr/three-body-proofs/actions).
 
+## Ce que chaque preuve emprunte aux autres
+
+Un programme l'a lu dans les fichiers Coq eux-mêmes : pour chaque théorème final, tous les fichiers dont il a besoin, et le résultat pour lequel chacun d'eux a été écrit. Les nombres viennent de là. Le genre des flèches et la troisième colonne sont un résumé écrit par Claude.
+
+Une flèche pleine : la preuve utilise les définitions ou les théorèmes d'un autre résultat. Une flèche en pointillé : elle ne lui emprunte que des outils, un calculateur ou des lemmes généraux.
+
+```mermaid
+flowchart TD
+  r01["I. Personne n'est oublié"]
+  r02["II. Personne ne garde le milieu"]
+  r03["III. Une conjecture réfutée"]
+  r04["IV. Un astre léger peut être oublié"]
+  r05["V. Neuf familles de plus"]
+  r06["VI. N'importe quelle liste"]
+  r07["VII. Toujours plus loin, et retour"]
+  r08["VIII. 2 375 danses du catalogue"]
+  r09["IX. Lâchés de l'arrêt"]
+  r10["X. Toutes les familles"]
+  r11["XI. Toutes les tresses"]
+  r12["XII. D'un arrêt à l'autre"]
+  r13["XIII. La fin imprévisible"]
+  r15["XV. Stable, depuis l'arrêt"]
+  r16["XVI. À côté d'un choc à trois"]
+  r17["XVII. La plus longue attente"]
+  r18["XVIII. Un seul huit"]
+  r19["XIX. Le problème pythagoricien"]
+  r20["XX. Tout passé, tout avenir"]
+  r21["XXI. Même le démon de Laplace"]
+  r22["XXII. Les sœurs du huit"]
+  r23["XXIII. Le visiteur sans trace"]
+  r24["XXIV. Un groupe respire"]
+  r25["XXV. Tout triangle isocèle"]
+  r26["XXVI. Tout triangle, ou presque"]
+  r27["XXVII. Compter les décimales de π"]
+  r28["XXVIII. Le même triangle, tourné"]
+  r01 -.-> r02
+  r01 --> r03
+  r03 --> r04
+  r03 -.-> r05
+  r08 -.-> r05
+  r03 --> r06
+  r06 --> r09
+  r09 --> r10
+  r10 --> r11
+  r10 --> r12
+  r11 --> r13
+  r12 --> r13
+  r03 -.-> r15
+  r15 -.-> r16
+  r16 --> r17
+  r16 --> r18
+  r17 --> r18
+  r15 -.-> r19
+  r19 -.-> r20
+  r20 --> r21
+  r11 --> r22
+  r20 -.-> r23
+  r23 --> r25
+  r23 -.-> r26
+  r26 --> r27
+  r24 --> r27
+  r26 --> r28
+```
+
+| Résultat | S'appuie sur | Ce qu'il y prend | Fichiers Coq |
+|---|---|---|---|
+| [I](results/01-nobody-is-forgotten) | aucun autre résultat |  | 22 |
+| [II](results/02-nobody-keeps-the-middle) | [I](results/01-nobody-is-forgotten) | le calcul des dérivées à partir des équations de Newton | 18, dont 16 nouveaux |
+| [III](results/03-a-refuted-conjecture) | [I](results/01-nobody-is-forgotten) | les définitions : un mouvement de trois astres, ses alignements, sa suite | 89, dont 67 nouveaux |
+| [IV](results/04-a-light-body-can-be-forgotten) | [III](results/03-a-refuted-conjecture) et, à travers lui : I | les définitions, et le programme qui suit un mouvement avec ses marges d'erreur | 57, dans le dossier du III |
+| [V](results/05-nine-more-families) | [III](results/03-a-refuted-conjecture), [VIII](results/08-2375-catalogue-orbits) | leurs deux programmes de calcul certifié | aucun, calcul certifié |
+| [VI](results/06-any-list-of-numbers) | [III](results/03-a-refuted-conjecture) et, à travers lui : I | les définitions, et le programme qui suit un mouvement avec ses marges d'erreur | 169, dont 127 nouveaux |
+| [VII](results/07-ever-farther-and-back) | aucun autre résultat |  | aucun, calcul certifié |
+| [VIII](results/08-2375-catalogue-orbits) | aucun autre résultat |  | aucun, calcul certifié |
+| [IX](results/09-dropped-at-rest) | [VI](results/06-any-list-of-numbers) et, à travers lui : III, I | le théorème qui met des passages bout à bout, comme des rails | 218, dont 169 nouveaux |
+| [X](results/10-every-family) | [IX](results/09-dropped-at-rest) et, à travers lui : VI, III, I | les passages par l'arrêt : un mouvement qui s'arrête revient sur ses pas, donc on sait défaire un trajet | 488, dont 285 nouveaux |
+| [XI](results/11-every-braid) | [X](results/10-every-family) et, à travers lui : IX, VI, III, I | toute la preuve du X, à laquelle s'ajoutent des échanges de places | 1231, dont 743 nouveaux |
+| [XII](results/12-from-rest-to-rest) | [X](results/10-every-family) et, à travers lui : IX, VI, III, I | toute la preuve du X, avec un arrêt à chaque bout | 495, dont 7 nouveaux |
+| [XIII](results/13-the-ending) | [XI](results/11-every-braid), [XII](results/12-from-rest-to-rest) et, à travers eux : X, IX, VI, III, I | les danses du X, les échanges de places du XI, les arrêts du XII, auxquels s'ajoute une sortie | 809, dont 157 nouveaux |
+| [XV](results/15-seven-questions) | [III](results/03-a-refuted-conjecture) | des nombres entiers accompagnés d'une marge d'erreur | 43, dont 42 nouveaux |
+| [XVI](results/16-next-to-a-triple-collision) | [XV](results/15-seven-questions) et, à travers lui : III | le moteur qui résout les équations avec leurs marges d'erreur | 117, dont 110 nouveaux |
+| [XVII](results/17-the-longest-wait) | [XVI](results/16-next-to-a-triple-collision) et, à travers lui : XV, III | l'équation de l'aire du triangle, et ce qui se passe à côté du triangle équilatéral | 84, dont 33 nouveaux |
+| [XVIII](results/18-only-one-figure-eight) | [XVI](results/16-next-to-a-triple-collision), [XVII](results/17-the-longest-wait) et, à travers eux : XV, III | l'équation de l'aire du triangle, et le programme qui suit d'un coup tout un carré de départs (XVI), des faits généraux sur un mouvement de trois astres égaux (XVII) | 110, dont 69 nouveaux |
+| [XIX](results/19-the-pythagorean-problem) | [XV](results/15-seven-questions) et, à travers lui : III | le moteur qui résout les équations avec leurs marges d'erreur | 40, dont 26 nouveaux |
+| [XX](results/20-any-past-any-future) | [XIX](results/19-the-pythagorean-problem) et, à travers lui : XV, III | le même moteur, et des lemmes généraux sur les équations différentielles | 40, dont 32 nouveaux |
+| [XXI](results/21-even-laplaces-demon) | [XX](results/20-any-past-any-future) et, à travers lui : XIX, XV, III | l'arbre des départs : une étoile s'en va et revient, et l'on choisit à chaque fois pour combien de temps | 51, dont 12 nouveaux |
+| [XXII](results/22-sisters-of-the-figure-eight) | [XI](results/11-every-braid) et, à travers lui : X, IX, VI, III, I | les passages certifiés, mis bout à bout autrement, jusqu'à leur propre reflet | 1236, dont 5 nouveaux |
+| [XXIII](results/23-a-visitor-that-leaves-no-trace) | [XX](results/20-any-past-any-future) et, à travers lui : XIX, XV, III | des lemmes généraux, et des polynômes accompagnés d'une marge d'erreur | 41, dont 29 nouveaux |
+| [XXIV](results/24-a-group-must-breathe) | aucun autre résultat |  | 4 |
+| [XXV](results/25-any-shape-in-any-shape-out) | [XXIII](results/23-a-visitor-that-leaves-no-trace) et, à travers lui : XX, XIX, XV, III | les équations du problème isocèle dans l'espace, et des polynômes accompagnés d'une marge d'erreur | 46, dont 29 nouveaux |
+| [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | [XXIII](results/23-a-visitor-that-leaves-no-trace) et, à travers lui : XX, XIX, XV | des lemmes généraux seulement : existence des mouvements, traversées | 61, dont 52 nouveaux |
+| [XXVII](results/27-three-stars-count-the-digits-of-pi) | [XXVI](results/26-any-triangle-in-almost-any-triangle-out), [XXIV](results/24-a-group-must-breathe) et, à travers eux : XXIII, XX, XIX, XV | la chaîne de rencontres entre deux grosses étoiles et une légère (XXVI), les définitions pour un nombre quelconque d'astres et l'étude des courbes (XXIV) | 78, dont 14 nouveaux |
+| [XXVIII](results/28-the-same-triangle-turned-as-you-like) | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) et, à travers lui : XXIII, XX, XIX, XV | les définitions, et le théorème de visée : deux rencontres qui envoient les étoiles exactement où l'on veut | 74, dont 48 nouveaux |
+
 ## Quand chaque preuve a été vérifiée
 
 Les machines de GitHub ont reconstruit chaque preuve Coq ci-dessous à partir des fichiers publiés. Les heures sont celles de GitHub (données ici à l'heure de Paris) : elles viennent de ses serveurs, pas de l'ordinateur de l'auteur. Chaque lien ouvre la trace publique du contrôle, avec la version exacte des fichiers contrôlés.

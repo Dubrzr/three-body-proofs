@@ -78,6 +78,7 @@ Since the energy is the same, Σ(t_i − s_i)/m_i = 0, so two of the three diffe
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: the three statements and all the definitions are in [`coq/Triangles.v`](coq/Triangles.v). 33 [altered versions](coq/TAMPERING.md) were rejected, as they should be |
+| Rests on | [XXIII](../23-a-visitor-that-leaves-no-trace): general lemmas only: existence of motions, crossings ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

@@ -23,6 +23,7 @@ For 1213, Montgomery had tried, and Guowei Yu (2017) had treated the potentials 
 | | |
 |---|---|
 | Checked by Coq | no |
+| Rests on | [III](../03-a-refuted-conjecture), [VIII](../08-2375-catalogue-orbits): their two interval programs ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Checked by | validated numerics: every rounding error is bounded |
 | Reviewed by a specialist | no |
 | New | as far as we know |

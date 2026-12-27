@@ -22,6 +22,8 @@ For equal masses, this answers Open Problem 1 of Moeckel and Montgomery, *Realiz
 
 **Going further.** Result [XI](../11-every-braid) treats every braid: the bodies may exchange their places, and nothing is left to rotate. Result [XII](../12-from-rest-to-rest) prescribes the word between two instants of rest. Result [XIII](../13-the-ending) prescribes the word, then the body that leaves for ever.
 
+**Rests on** [IX](../09-dropped-at-rest): the passages through rest: a motion which stops goes back the way it came, so a path can be undone ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)).
+
 **Read the paper: [paper/paper.pdf](paper/paper.pdf)** (6 pages).
 
 **Play with it: [every dance exists](https://dubrzr.github.io/three-body-proofs/en/)**, an interactive page for everyone (also

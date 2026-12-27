@@ -21,6 +21,7 @@ Guardia, Martín, Paradela and Seara (2022) proved the existence of oscillatory 
 | | |
 |---|---|
 | Checked by Coq | **no** |
+| Rests on | no other result of this repository ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Checked by | validated numerics and a proof of a few pages |
 | Second check | another program, from Newton's equations in Cartesian coordinates |
 | Reviewed by a specialist | no |

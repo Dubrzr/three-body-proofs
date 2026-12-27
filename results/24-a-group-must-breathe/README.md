@@ -36,6 +36,7 @@ The other side is the same with a curve which never bends upwards: either it is 
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations, for any number of bodies: the statements and all the definitions are in [`coq/Bodies.v`](coq/Bodies.v). Nine [altered versions](coq/TAMPERING.md) were rejected, as they should be |
+| Rests on | no other result of this repository ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

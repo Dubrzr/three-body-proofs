@@ -96,6 +96,100 @@ python3 numerics/replay.py orbit.csv
 
 GitHub's own machines rebuild the whole Coq proof: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab.
 
+## How the proofs rest on one another
+
+A program read this in the Coq files themselves: for each final theorem, all the files which it needs, and the result for which each of them was written. The numbers come from there. The kind of each arrow and the third column are a summary written by Claude.
+
+A full arrow means that a proof uses the definitions or the theorems of another result. A dotted arrow means that it only borrows tools from it: a calculator, general lemmas.
+
+```mermaid
+flowchart TD
+  r01["I. Nobody is forgotten"]
+  r02["II. Nobody keeps the middle"]
+  r03["III. A refuted conjecture"]
+  r04["IV. A light body can be forgotten"]
+  r05["V. Nine more families"]
+  r06["VI. Any list of numbers"]
+  r07["VII. Ever farther, and back"]
+  r08["VIII. 2,375 catalogue orbits"]
+  r09["IX. Dropped at rest"]
+  r10["X. Every family"]
+  r11["XI. Every braid"]
+  r12["XII. From rest to rest"]
+  r13["XIII. The ending"]
+  r15["XV. Stable, from rest"]
+  r16["XVI. Next to a triple collision"]
+  r17["XVII. The longest wait"]
+  r18["XVIII. Only one figure eight"]
+  r19["XIX. The Pythagorean problem"]
+  r20["XX. Any past, any future"]
+  r21["XXI. Even Laplace's demon"]
+  r22["XXII. Sisters of the eight"]
+  r23["XXIII. A visitor without a trace"]
+  r24["XXIV. A group must breathe"]
+  r25["XXV. Any isosceles shape"]
+  r26["XXVI. Any triangle in, almost any out"]
+  r27["XXVII. Counting the digits of pi"]
+  r28["XXVIII. The same triangle, turned"]
+  r01 -.-> r02
+  r01 --> r03
+  r03 --> r04
+  r03 -.-> r05
+  r08 -.-> r05
+  r03 --> r06
+  r06 --> r09
+  r09 --> r10
+  r10 --> r11
+  r10 --> r12
+  r11 --> r13
+  r12 --> r13
+  r03 -.-> r15
+  r15 -.-> r16
+  r16 --> r17
+  r16 --> r18
+  r17 --> r18
+  r15 -.-> r19
+  r19 -.-> r20
+  r20 --> r21
+  r11 --> r22
+  r20 -.-> r23
+  r23 --> r25
+  r23 -.-> r26
+  r26 --> r27
+  r24 --> r27
+  r26 --> r28
+```
+
+| Result | Rests on | What it takes from there | Coq files |
+|---|---|---|---|
+| [I](results/01-nobody-is-forgotten) | no other result |  | 22 |
+| [II](results/02-nobody-keeps-the-middle) | [I](results/01-nobody-is-forgotten) | the calculation of derivatives from Newton's equations | 18, of which 16 are new |
+| [III](results/03-a-refuted-conjecture) | [I](results/01-nobody-is-forgotten) | the definitions: a motion of three bodies, its alignments, its sequence | 89, of which 67 are new |
+| [IV](results/04-a-light-body-can-be-forgotten) | [III](results/03-a-refuted-conjecture) and, through it: I | the definitions, and the program which follows a motion with error bars | 57, in the folder of III |
+| [V](results/05-nine-more-families) | [III](results/03-a-refuted-conjecture), [VIII](results/08-2375-catalogue-orbits) | their two interval programs | none, validated numerics |
+| [VI](results/06-any-list-of-numbers) | [III](results/03-a-refuted-conjecture) and, through it: I | the definitions, and the program which follows a motion with error bars | 169, of which 127 are new |
+| [VII](results/07-ever-farther-and-back) | no other result |  | none, validated numerics |
+| [VIII](results/08-2375-catalogue-orbits) | no other result |  | none, validated numerics |
+| [IX](results/09-dropped-at-rest) | [VI](results/06-any-list-of-numbers) and, through it: III, I | the theorem which puts passages end to end, like pieces of a railway | 218, of which 169 are new |
+| [X](results/10-every-family) | [IX](results/09-dropped-at-rest) and, through it: VI, III, I | the passages through rest: a motion which stops goes back the way it came, so a path can be undone | 488, of which 285 are new |
+| [XI](results/11-every-braid) | [X](results/10-every-family) and, through it: IX, VI, III, I | the whole proof of X, to which exchanges of places are added | 1231, of which 743 are new |
+| [XII](results/12-from-rest-to-rest) | [X](results/10-every-family) and, through it: IX, VI, III, I | the whole proof of X, with a stop at both ends | 495, of which 7 are new |
+| [XIII](results/13-the-ending) | [XI](results/11-every-braid), [XII](results/12-from-rest-to-rest) and, through them: X, IX, VI, III, I | the dances of X, the exchanges of places of XI, the stops of XII, to which a way out is added | 809, of which 157 are new |
+| [XV](results/15-seven-questions) | [III](results/03-a-refuted-conjecture) | whole numbers which carry an error bar | 43, of which 42 are new |
+| [XVI](results/16-next-to-a-triple-collision) | [XV](results/15-seven-questions) and, through it: III | the engine which solves the equations with error bars | 117, of which 110 are new |
+| [XVII](results/17-the-longest-wait) | [XVI](results/16-next-to-a-triple-collision) and, through it: XV, III | the equation of the area of the triangle, and what happens next to the equilateral triangle | 84, of which 33 are new |
+| [XVIII](results/18-only-one-figure-eight) | [XVI](results/16-next-to-a-triple-collision), [XVII](results/17-the-longest-wait) and, through them: XV, III | the equation of the area of the triangle, and the program which follows a whole tile of starts at once (XVI), general facts on a motion of three equal bodies (XVII) | 110, of which 69 are new |
+| [XIX](results/19-the-pythagorean-problem) | [XV](results/15-seven-questions) and, through it: III | the engine which solves the equations with error bars | 40, of which 26 are new |
+| [XX](results/20-any-past-any-future) | [XIX](results/19-the-pythagorean-problem) and, through it: XV, III | the same engine, and general lemmas on differential equations | 40, of which 32 are new |
+| [XXI](results/21-even-laplaces-demon) | [XX](results/20-any-past-any-future) and, through it: XIX, XV, III | the tree of starts: a star goes away and comes back, and one chooses how long each time | 51, of which 12 are new |
+| [XXII](results/22-sisters-of-the-figure-eight) | [XI](results/11-every-braid) and, through it: X, IX, VI, III, I | the certified passages, put end to end in another way, up to their own reflection | 1236, of which 5 are new |
+| [XXIII](results/23-a-visitor-that-leaves-no-trace) | [XX](results/20-any-past-any-future) and, through it: XIX, XV, III | general lemmas, and polynomials which carry an error bar | 41, of which 29 are new |
+| [XXIV](results/24-a-group-must-breathe) | no other result |  | 4 |
+| [XXV](results/25-any-shape-in-any-shape-out) | [XXIII](results/23-a-visitor-that-leaves-no-trace) and, through it: XX, XIX, XV, III | the equations of the isosceles problem in space, and polynomials which carry an error bar | 46, of which 29 are new |
+| [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | [XXIII](results/23-a-visitor-that-leaves-no-trace) and, through it: XX, XIX, XV | general lemmas only: existence of motions, crossings | 61, of which 52 are new |
+| [XXVII](results/27-three-stars-count-the-digits-of-pi) | [XXVI](results/26-any-triangle-in-almost-any-triangle-out), [XXIV](results/24-a-group-must-breathe) and, through them: XXIII, XX, XIX, XV | the chain of encounters between two big stars and a light one (XXVI), the definitions for any number of bodies and the study of curves (XXIV) | 78, of which 14 are new |
+| [XXVIII](results/28-the-same-triangle-turned-as-you-like) | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) and, through it: XXIII, XX, XIX, XV | the definitions, and the aiming theorem: two encounters which send the stars exactly where one wants | 74, of which 48 are new |
+
 ## When each proof was checked
 
 GitHub's machines rebuilt every Coq proof below from the published files. The times are GitHub's own (UTC): they come from its servers, not from the author's computer. Each link opens the public record of the check, with the exact version of the files that were checked.

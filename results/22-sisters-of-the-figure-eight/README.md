@@ -60,6 +60,7 @@ The words are told apart by the trace of a product of integer matrices: one invo
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: [`coq/Sisters.v`](coq/Sisters.v). Fourteen [altered versions](coq/TAMPERING.md) were rejected, as they should be |
+| Rests on | [XI](../11-every-braid): the certified passages, put end to end in another way, up to their own reflection ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

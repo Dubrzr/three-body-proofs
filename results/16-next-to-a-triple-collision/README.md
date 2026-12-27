@@ -34,6 +34,7 @@ The answer is **yes, for three equal masses**. The table of the seven questions 
 | | |
 |---|---|
 | Checked by Coq | yes: `question_7` in [`coq/Question7.v`](coq/Question7.v). Some [altered inputs](coq/TAMPERING.md) were rejected, as they should be |
+| Rests on | [XV](../15-seven-questions): the engine which solves the equations with error bars ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

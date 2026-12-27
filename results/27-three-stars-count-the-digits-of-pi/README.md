@@ -61,6 +61,7 @@ The rest is geometry. The shapes in which the stars 0 and 1 are at the same plac
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: the statements and all the definitions are in [`coq/Meeting.v`](coq/Meeting.v). 29 [altered versions](coq/TAMPERING.md) were rejected, as they should be |
+| Rests on | [XXVI](../26-any-triangle-in-almost-any-triangle-out), [XXIV](../24-a-group-must-breathe): the chain of encounters between two big stars and a light one (XXVI), the definitions for any number of bodies and the study of curves (XXIV) ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

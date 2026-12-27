@@ -21,6 +21,7 @@ Montgomery conjectured that no such solution exists (Conjecture 1 of *Blow-up, h
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations |
+| Rests on | [I](../01-nobody-is-forgotten): the definitions: a motion of three bodies, its alignments, its sequence ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Second check | two independent interval programs (Arb, CAPD) |
 | Reviewed by a specialist | no |
 | New | no: someone else had found a similar counterexample about a month earlier. We learned it after publishing. The reference will be added here as soon as we have it. The proof in Coq is independent |

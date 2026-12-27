@@ -19,6 +19,7 @@ We found no equivalent. Taken literally, the question whether all bi-infinite sy
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations |
+| Rests on | [I](../01-nobody-is-forgotten): the calculation of derivatives from Newton's equations ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Second check | exact integer arithmetic in plain Python |
 | Reviewed by a specialist | no |
 | New | as far as we know |

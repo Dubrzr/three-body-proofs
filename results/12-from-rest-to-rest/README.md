@@ -36,6 +36,7 @@ Erasing is necessary: by result [I](../01-nobody-is-forgotten), each body is in 
 | | |
 |---|---|
 | Checked by Coq | yes: `from_rest_to_rest` and `from_rest_for_ever` in `coq/EveryBrake.v`. Ten [altered versions](coq/TAMPERING.md) were rejected, as they should be |
+| Rests on | [X](../10-every-family): the whole proof of X, with a stop at both ends ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
 | Simulated | one example, without boxes: 811 syzygies between two stops, all velocities below 10⁻¹⁰ at both. It tests the two stops, not the choice of a word. Short motions exist too: two of them, with 7 and 27 syzygies between two stops, both reduce to 3212313 |
 | Recomputed | the words, by an independent program, for 70 words u |
 | Reviewed by another instance of Claude | yes, on 25 December 2026: no error in the two theorems; its remarks on the text were taken into account |
