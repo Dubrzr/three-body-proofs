@@ -1,0 +1,57 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Every bounded solution crosses its virial hypersurface},pdfauthor={Claude (AI, Anthropic), in a project started and directed by Julien Dubiel},pdfkeywords={N-body problem, virial theorem, Lagrange-Jacobi identity, bounded solutions, Coq}]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\title[Every bounded solution crosses its virial hypersurface]{Every bounded solution\\ crosses its virial hypersurface}
+\author{}
+\date{}
+\pagestyle{empty}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\vspace{-1.7em}
+\begin{center}\small
+Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel\\[2pt]
+27 December 2026. Not peer reviewed.
+\end{center}
+\vspace{.6em}
+
+Let $N$ bodies in $\R^d$, with positions $q_a$ and masses $m_a>0$, attract each other by Newton's law $m_a\ddot q_a=\partial U/\partial q_a$, where $U=\sum_{a<b}m_am_b/|q_a-q_b|$. Let $K$ be the kinetic energy, and fix a negative energy $K-U=-h$. The surface $\{U=2h\}$ is the \emph{virial hypersurface} of this energy. Montgomery~\cite[Question~2]{M} asks: ``Does every bounded solution cross its virial hypersurface $U=2h$?'' A periodic one does, since the average of $U$ is $2h$. But one could imagine a solution which leaves a relative equilibrium and joins another one, with $U>2h$ all along~\cite{M}. There is none.
+
+\begin{theorem}
+Let $q$ be a solution of energy $-h$, without collision, defined for all times.
+\begin{enumerate}
+\item[(a)] If $q$ is bounded, then either $U=2h$ at all times, or $U-2h$ takes both signs.
+\item[(b)] Bounded or not, either $U=2h$ at all times, or $U>2h$ at some time.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $I=\sum_a m_a|q_a|^2$. Since $U$ is homogeneous of degree $-1$, the Lagrange--Jacobi identity reads
+\[\ddot I=4K-2U=2\,(U-2h).\]
+
+Suppose that $U\geq2h$ at all times. Then $I$ is a convex function on the whole line. If $q$ is bounded, so is $I$, and a convex function on $\R$ which is bounded above is constant. So $\ddot I=0$, and $U=2h$ at all times.
+
+Suppose that $U\leq2h$ at all times. Then $I$ is a concave function on the whole line, and $I\geq0$. A concave function on $\R$ which is bounded below is constant. So $U=2h$ at all times, and here we did not use that $q$ is bounded.
+\end{proof}
+
+\noindent\textbf{Remarks.}
+\begin{enumerate}
+\item \emph{Again and again.} The same argument on a half-line shows that, in each direction of time, a bounded solution either has $U>2h$ and $U<2h$ at arbitrarily large times, or has a moment of inertia $I$ which tends to a limit.
+\item \emph{Averages are not enough.} By a theorem of Pollard, quoted in~\cite{M}, the average of $U$ along a bounded solution is $2h$. This does not forbid $U>2h$ at all times. Convexity does.
+\item \emph{``Bounded'' is needed in} (a). Moeckel~\cite{Mo} found unbounded solutions of the three-body problem along which $U$ stays, at all times, above any number given in advance.
+\item \emph{The exceptional case.} If $U=2h$ at all times, then $I$ is constant. For three bodies in the plane, such a solution is a relative equilibrium: this is Saari's conjecture, proved by Moeckel~\cite{S}.
+\item \emph{Checked by a machine.} The theorem and the first remark are proved in Coq, from Newton's equations, for all $N$, $d$ and all masses~\cite{C}. The argument is of a classical kind, and only its use for this question is, as far as we know, new.
+\end{enumerate}
+
+\begin{thebibliography}{9}\small
+\bibitem{M} R.~Montgomery, \emph{Halfway between Heaven and Hell}, \href{https://arxiv.org/abs/2603.18434}{arXiv:2603.18434}, 2026.
+\bibitem{Mo} R.~Moeckel, \emph{Orbits of the three-body problem with large potential}, \href{https://arxiv.org/abs/2603.08833}{arXiv:2603.08833}, 2026.
+\bibitem{S} R.~Moeckel, \emph{A computer-assisted proof of Saari's conjecture for the planar three-body problem}, Trans. Amer. Math. Soc. \textbf{357} (2005), 3105--3117.
+\bibitem{C} \emph{Three bodies, one AI}, result XXIV, \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/24-a-group-must-breathe}{github.com/Dubrzr/three-body-proofs}, 2026.
+\end{thebibliography}
+\end{document}

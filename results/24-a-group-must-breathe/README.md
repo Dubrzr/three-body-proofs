@@ -4,6 +4,8 @@
 
 **Stars which stay together for ever cannot always be close to one another. They cannot always be far apart either. There is an exact border between "too close" and "too far apart", and they have to cross it.**
 
+**Read the note: [paper/crossing.pdf](paper/crossing.pdf)** (1 page).
+
 ## Statement
 
 Take any number N of bodies, with any masses, in a space of any dimension. They attract one another as Newton says, they never collide, and their total energy is −h. Let U be the potential, that is, the sum of m<sub>i</sub>m<sub>k</sub>/r<sub>ik</sub> over the pairs. It is large when the bodies are close to one another. The border is the surface **U = 2h**.
@@ -42,6 +44,7 @@ The other side is the same with a curve which never bends upwards: either it is 
 
 ## Files
 
+- [`paper/crossing.pdf`](paper/crossing.pdf): the statement, the proof and five remarks, on one page.
 - [`coq/Bodies.v`](coq/Bodies.v): the definitions and the three statements. [`coq/Crossing.v`](coq/Crossing.v): the identity of Lagrange and Jacobi, then the theorems `every_bounded_motion_crosses`, `no_motion_stays_below` and `again_and_again`. [`coq/Bend.v`](coq/Bend.v) and [`coq/Settle.v`](coq/Settle.v): the curves which always bend the same way.
 
 ```
