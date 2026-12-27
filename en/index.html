@@ -570,6 +570,23 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
 #tourner .poids{display:flex;gap:14px;justify-content:center;align-items:center;margin:0;color:#cfc8b8;font-variant-numeric:lining-nums}
 #tourner .poids span{display:inline-flex;gap:6px;align-items:center;color:#fff}
 #tourner .poids i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #fff}
+/* peindre */
+#lire{margin-top:46px}
+#peindre .ecran{width:min(100%,58svh,480px);aspect-ratio:34/39;user-select:none;-webkit-user-select:none}
+#peindre canvas{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#peindre .zoom{right:auto;left:8px;top:4px;font-size:18px;text-shadow:0 0 6px #000,0 0 3px #000}
+#peindre.pause .ecran::after{content:'';position:absolute;left:50%;top:50%;width:0;height:0;margin:-23px 0 0 -14px;border:23px solid transparent;border-left:38px solid #fff;border-right:0;filter:drop-shadow(0 0 8px #000);pointer-events:none}
+#peindre .pas{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:min(100%,58svh,480px)}
+#peindre .pas button{height:26px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#peindre .pas i{display:block;height:4px;border-radius:2px;background:linear-gradient(90deg,#fff calc(100%*var(--fait,0)),#4a463e 0)}
+#peindre .pas button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+#peindre .dit{font:400 clamp(21px,5.6vw,25px)/1.28 "Old Standard TT","Times New Roman",serif;min-height:3.84em;margin:6px 0 4px;max-width:27ch;color:#fff;text-align:center;text-wrap:balance}
+#peindre .dit b{font-weight:700}
+#peindre .ro{color:#ff6b80}#peindre .bl{color:#82a8ff}#peindre .do{color:#ffc446}
+#peindre .deux{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;width:min(100%,480px);padding:0 2px}
+#peindre .deux .plaque{margin-top:4px;min-width:0}
+#peindre .deux .plaque:disabled{opacity:.45}
+#peindre+.volets{margin-top:34px}
 /* l'auteur, et le lien vers chaque dossier */
 #titre .par{margin-top:7px;font-size:17px;color:#a49b8a}
 #titre .par a{color:#fff}
@@ -616,6 +633,15 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
  </div>
  <p>The colour tells which of the three ends up driven away by the two others. In black, they are still dancing at the end of the film. Where the colours crumble into dust, nobody can guess.</p>
  <p>Under each white ring hides a perfect start: from there, the three stars repeat the same dance for ever. One thousandth to the side, and it is all lost.</p>
+ 
+ <h3 id="lire">Reading the future on the map</h3>
+ <p>Where does this map come from, and how does it help to guess? Six short scenes show it.</p>
+ <div class="film" id="peindre">
+  <div class="ecran"><canvas role="img" aria-label="Three stars fall towards one another. At the place of the start remains a dot with the colour of the one which is driven away. Thousands of dots draw the map. Then twenty almost identical trios leave from a blue ribbon, and end together. Twenty others leave from the dust, and scatter."></canvas><span class="zoom"></span></div>
+  <div class="pas"><button type="button" aria-label="Scene 1: One try"><i></i></button><button type="button" aria-label="Scene 2: Other tries"><i></i></button><button type="button" aria-label="Scene 3: The map"><i></i></button><button type="button" aria-label="Scene 4: On a ribbon"><i></i></button><button type="button" aria-label="Scene 5: In the dust"><i></i></button><button type="button" aria-label="Scene 6: The complete map"><i></i></button></div>
+  <p class="dit" aria-live="polite"></p>
+  <div class="deux"><button class="plaque" type="button">Back</button><button class="plaque fort" type="button">Next</button></div>
+ </div>
  
  <div class="volets">
 <details class="volet"><summary>What is it for?</summary><div>
@@ -1708,7 +1734,7 @@ Theorem conjecture_1_fausse :
   <p>Statements I to IV, statement VI for n ≥ 4, and the existence in IX of a periodic brake orbit with exactly 265 + 16n syzygies between consecutive brakes, for every n ≥ 0, as well as statements X to XIII and XV to XXVIII in full, are formalized and checked in Coq, starting from Newton's equations; for XI, the classical dictionary between braids and syzygies is done by hand. So are 2<sup>m</sup> distinct such orbits with exactly 265 + 578m syzygies, for every m ≥ 0: the number of periodic brake orbits with k syzygies per half period grows at least exponentially along this progression. So is the following: for every infinite sequence e<sub>0</sub>, e<sub>1</sub>, … of nonnegative integers, there is a collision-free solution starting at rest whose later syzygies group into blocks of 265 + 16e<sub>j</sub>, and if the sequence is not periodic, the three bodies are never all at rest again. All these motions stay in one bounded region, the same for every sequence. This answers a second question of the same authors: are there bounded aperiodic brake orbits? There are uncountably many of them, even up to similarity of the initial triangle, and some start arbitrarily close to each of the periodic orbits with 265 + 16n syzygies; more generally, arbitrarily close to the start of every motion prescribed by a sequence e<sub>j</sub> there are both a periodic brake orbit and a bounded one that is never periodic; and a single bounded brake orbit shadows each of the periodic orbits with 265 + 16n syzygies, as closely and for as long as desired, at arbitrarily late times, up to rotation and relabeling. All this is checked in Coq. The periodic brake orbits of this family are all hyperbolic, hence linearly unstable: this follows, by a short argument on paper, from the contraction constant 63/64 verified in Coq. Statements V, VII and VIII, the full statement IX, and the cases n ≤ 3 of VI rely on validated numerics.</p>
  </div></details>
 <details class="volet"><summary>How the films are computed</summary><div>
-<p>The animation of the three clocks, in result I, is computed by your device, with three equal masses. The films and the drawings were computed in advance. The one of result VI uses only two pieces, a turn and a figure, put end to end: at this scale, the difference with a true motion cannot be seen. The one of result X is made in the same way, with four pieces. The one of result XXVII shows the ideal path: between two grazes, the stars go straight ahead. The real ones stay as close to this path as you like. The one of result XXVIII looks for a new motion at each move. It stops just before 0° and 180°, where the computation becomes too delicate. Those of results VII and IX are computed live. When bodies graze each other, time slows down.</p><p>The map of starts contains 443,700 starts computed in advance, one per point, and their mirror image for the other half. The two magnified views contain 90,000 each. The films that it plays are computed by your device. In the dust, the film and the colour may contradict each other: a difference much smaller than a point is enough to change everything. The idea of such a map is not new: <a href="https://arxiv.org/abs/0805.2844">an article of 2008</a> shows some, with the same fractal look.</p>
+<p>The animation of the three clocks, in result I, is computed by your device, with three equal masses. The films and the drawings were computed in advance. The one of result VI uses only two pieces, a turn and a figure, put end to end: at this scale, the difference with a true motion cannot be seen. The one of result X is made in the same way, with four pieces. The one of result XXVII shows the ideal path: between two grazes, the stars go straight ahead. The real ones stay as close to this path as you like. The one of result XXVIII looks for a new motion at each move. It stops just before 0° and 180°, where the computation becomes too delicate. In “Reading the future on the map”, the dances are computed before your eyes. The maps come from a computation, not from a proof. Those of results VII and IX are computed live. When bodies graze each other, time slows down.</p><p>The map of starts contains 443,700 starts computed in advance, one per point, and their mirror image for the other half. The two magnified views contain 90,000 each. The films that it plays are computed by your device. In the dust, the film and the colour may contradict each other: a difference much smaller than a point is enough to change everything. The idea of such a map is not new: <a href="https://arxiv.org/abs/0805.2844">an article of 2008</a> shows some, with the same fractal look.</p>
 </div></details>
  </div>
  <p class="fin">Proofs, checks and drawings: Claude Opus 5.6, from 22 to 27 December 2026. The questions, the prompts and the publication are by Julien Dubiel. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue in the repository</a>.</p>
@@ -2432,6 +2458,130 @@ function carte(){
   parle('Tap a point of the picture.');
   return{image,lance,quitte,taille,get film(){return film},get f(){return f},va(s){for(let i=0;i<s*60;i++)image(1/60)}}}
 films.push(carte());
+
+/* ---------- lire l'avenir : comment naît la carte, puis comment elle sert à deviner. Six scènes courtes. Toutes les danses sont calculées ici, avec la vraie loi de la gravité ---------- */
+function peindre(M){
+  const F=$('#peindre'),cv=F.querySelector('canvas'),g=cv.getContext('2d'),dit=F.querySelector('.dit'),coin=F.querySelector('.zoom'),barres=[...F.querySelectorAll('.pas button')],[avant,suite]=F.querySelectorAll('.deux button');
+  const DEMI=1.7,HAUT=2.9,HT=3.9,IPS=60,NB=20,POINTS=887400,im=new Image(),at=new Image();
+  // les départs montrés : la dorée est posée là, la rouge en (-1,0), la bleue en (1,0)
+  const LIEUX=[[.7,1.9],[-.6,2.045],[-.75,.8],[-.5,1.86,.03],[-.2712,.4817,.002]],D=[];
+  const LENT=[.85,.85,.85,1,1.5]; // secondes de film par unité de temps, une fois l'étoile chassée
+  let W=0,H=0,k=1,d=1,vu=false,pret=false,pretA=false,sc=0,t=0,marche=!CALME,sale=true,lus=[];
+  const X=x=>W/2+k*x,Y=y=>(HAUT-y)*k,borne=(x,a,b)=>x<a?a:x>b?b:x,doux=x=>{x=borne(x,0,1);return x*x*(3-2*x)},vers=(t,a,b)=>doux((t-a)/(b-a));
+  const isole=f=>{const a=[...q],b=[...v],r=f();q.set(a);v.set(b);return r}; // q et v servent aussi aux autres films
+
+  /* ---- les danses ---- */
+  function*suit(x,y,tm,queue){ // un départ suivi jusqu'au bout, par petites tranches : les instants, les positions, la plus grande vitesse
+    const S=repos([-1,0,1,0,x,y]),c=[x/3,y/3],T=[],P=[],V=[];let qui=-1,fin=tm;
+    const note=(S,h)=>{const u=S.t+h;if(T.length&&u<=T[T.length-1]+1e-12)return;T.push(u);for(let j=0;j<6;j++)P.push(q[j]+c[j%2]);V.push(Math.max(Math.hypot(v[0],v[1]),Math.hypot(v[2],v[3]),Math.hypot(v[4],v[5])))};
+    pose(S);note(S,0);let quand=1e9;while(S.t<fin-1e-9){avance(S,Math.min(.06,fin-S.t)+1e-9,false,note);if(qui<0){qui=parti(S);if(qui>=0){quand=S.t;if(queue)fin=Math.min(tm,S.t+queue)}}yield}
+    return{qui,quand,T,P,V}}
+  function horloge(A,fin,lent){ // l'horloge du film : ni trop lente dans le vide, ni trop rapide quand deux étoiles se frôlent, et sans à-coup
+    const n=A.T.length,r=i=>A.T[i]>A.quand-.3?lent:Math.hypot(.72,.4*A.V[i]),G=[];let s=0,j=0;
+    for(let i=1;i<n;i++){const p=r(i),e=s+(A.T[i]-A.T[i-1])*p;while(j/IPS<=e){G.push(Math.log(p));j++}s=e}
+    for(let z=0;z<3;z++){const w=16,c=[0];for(const x of G)c.push(c[c.length-1]+x);for(let i=0;i<G.length;i++){const a=Math.max(0,i-w),b=Math.min(G.length,i+w+1);G[i]=(c[b]-c[a])/(b-a)}}
+    const o=[0];let u=0;for(let i=0;u<fin;i++){u+=1/IPS/Math.exp(G[Math.min(i,G.length-1)]);o.push(Math.min(u,fin))}return o}
+  function images(A,o){const f=new Float32Array(6*o.length),n=A.T.length;let i=0;for(let j=0;j<o.length;j++){while(i<n-2&&A.T[i+1]<o[j])i++;const e=borne((o[j]-A.T[i])/(A.T[i+1]-A.T[i]),0,1);for(let l=0;l<6;l++)f[6*j+l]=A.P[6*i+l]*(1-e)+A.P[6*i+6+l]*e}return f}
+  function tache(i){ // le prochain calcul à faire pour le départ i : d'abord le trio de référence, puis ses copies
+    const[x,y,e]=LIEUX[i],n=e?NB:1,z=D[i];
+    if(!z)return{c:suit(x,y,40,i===4?1.5:1.15),f:A=>{const o=horloge(A,A.T[A.T.length-1],LENT[i]);D[i]={o,fin:A.T[A.T.length-1],trios:[images(A,o)],qui:[A.qui],sort:o.findIndex(u=>u>=A.quand),sep:o.length}}};
+    const m=z.trios.length;if(m>=n)return null;const a=TAU*m*.6180339,r=e*Math.sqrt(m/n);
+    return{c:suit(x+r*Math.cos(a),y+r*Math.sin(a),z.fin,0),f:A=>{const p=z.trios[0],b=images(A,z.o);z.trios.push(b);z.qui.push(A.qui);
+      for(let j=0;j<z.sep;j++){let u=0;for(let l=0;l<6;l+=2)u=Math.max(u,Math.hypot(p[6*j+l]-b[6*j+l],p[6*j+l+1]-b[6*j+l+1]));if(u>.12){z.sep=j;break}}}}}
+  let encours=null;
+  function prepare(ms,i=-1){ // quelques millisecondes par image, pour ne jamais bloquer le téléphone ; vrai quand un calcul vient de finir
+    const t0=performance.now();let neuf=false;do{if(!encours){if(i>=0)encours=tache(i);for(let n=0;!encours&&n<LIEUX.length;n++)encours=tache(n);if(!encours)return neuf}
+      const r=encours.c.next();if(r.done){encours.f(r.value);encours=null;neuf=true}}while(performance.now()-t0<ms);return neuf}
+  const tout=n=>{while(!D[n])prepare(9,n)};
+
+  /* ---- les pinceaux ---- */
+  const pion=(b,x,y,w,a)=>{if(a<=0)return;g.globalAlpha=a;g.drawImage(sprites[b],X(x)-w/2,Y(y)-w/2,w,w);g.globalAlpha=1};
+  let plan=null,peint=null,pe=null,np=0;
+  function dessineCarte(c,w,h){const l=w/(2*DEMI),b=HAUT*l;c.drawImage(im,0,0,w,b);c.save();c.beginPath();c.rect(0,b,w,h-b);c.clip();c.translate(0,2*b);c.scale(1,-1);c.drawImage(im,0,0,w,b);c.restore()} // sous la ligne rouge-bleu, tout est symétrique
+  function carteEntiere(){if(!pret||!W)return;if(!plan||plan.width!==W||plan.height!==H){plan=document.createElement('canvas');plan.width=W;plan.height=H;dessineCarte(plan.getContext('2d'),W,H);peint=null}
+    if(!lus.length){const c=document.createElement('canvas');c.width=340;c.height=390;const p=c.getContext('2d',{willReadFrequently:true});dessineCarte(p,340,390);try{const o=p.getImageData(0,0,340,390).data;let s=7;const alea=()=>(s=(s*16807)%2147483647)/2147483647;
+        while(lus.length<340){const x=alea(),y=alea(),i=4*((y*390|0)*340+(x*340|0));if(o[i]+o[i+1]+o[i+2]>210)lus.push([x,y,`rgb(${o[i]},${o[i+1]},${o[i+2]})`])}}catch{lus=[[.5,.5,'#000']]}}}
+  const carteA=a=>{if(plan&&a>0){g.globalAlpha=a;g.drawImage(plan,0,0);g.globalAlpha=1}};
+  function point(i,u){ // un départ joué : un point de la couleur de celle qui est partie ; u : secondes depuis qu'il est posé
+    if(u<=0)return;const[x,y]=LIEUX[i],c=LUEUR[D[i].qui[0]],r=(u<.35?6.2*doux(u/.35)*(1.5-.5*u/.35):6.2)*d;
+    if(u<1.1){g.beginPath();g.arc(X(x),Y(y),(6+30*Math.sqrt(u/1.1))*d,0,TAU);g.strokeStyle=`rgba(${c},${.8*(1-u/1.1)})`;g.lineWidth=2*d;g.stroke()}
+    g.beginPath();g.arc(X(x),Y(y),r,0,TAU);g.fillStyle=`rgb(${c})`;g.fill()}
+  function marque(x,y,a,r=13){if(a<=0)return;g.globalAlpha=a;g.beginPath();g.arc(X(x),Y(y),r*d,0,TAU);g.strokeStyle='#000';g.lineWidth=4.5*d;g.stroke();g.strokeStyle='#fff';g.lineWidth=1.8*d;g.stroke();g.globalAlpha=1}
+  function trace(P,c,a,b,al,l){ // le chemin de l'étoile c entre deux images
+    if(b-a<2||al<=0)return;g.beginPath();g.moveTo(X(P[6*a+2*c]),Y(P[6*a+2*c+1]));for(let j=a+1;j<=b;j++)g.lineTo(X(P[6*j+2*c]),Y(P[6*j+2*c+1]));g.strokeStyle=`rgba(${LUEUR[c]},${al})`;g.lineWidth=l*d;g.stroke()}
+  function danse(i,s,a){ // la danse i, s secondes après le lâcher ; a : opacité
+    const z=D[i];if(!z||a<=0)return;const n=z.o.length,j=borne(Math.floor(s*IPS),0,n-1),N=z.trios.length,essaim=N>1,apart=j>z.sep,e=essaim?a*(1-vers(s,n/IPS-.8,n/IPS)):a;
+    if(!essaim)g.globalCompositeOperation='lighter';g.lineJoin='round';g.lineCap='butt';
+    if(essaim)for(let m=0;m<N;m++){const c=z.qui[m];if(c<0)continue;const de=i===3?0:z.sep;if(j>de)trace(z.trios[m],c,de,j,a*(i===3?.5:.8),1.4)} // le chemin de celles qui partent reste dessiné
+    const Q=54;for(let m=0;m<(apart?N:1);m++){const P=z.trios[m],B=apart?4:9,f=apart?.55:.95;for(let c=0;c<3;c++)for(let b=0;b<B;b++){const u=Math.max(0,j-Q+Math.floor(Q*b/B)),x=Math.max(0,j-Q+Math.floor(Q*(b+1)/B)),w=(b+1)/B;trace(P,c,u,x,e*f*w*w,apart?1+1.1*w:.9+2.7*w)}}
+    g.globalCompositeOperation='source-over';
+    const w=(essaim?48-20*vers(s,-1.3,-.2):48)*d;for(let m=N-1;m>=0;m--)for(let b=0;b<3;b++){if(m&&!apart)continue;const P=z.trios[m];pion(b,P[6*j+2*b],P[6*j+2*b+1],w,e)}
+    if(i===3&&!apart)for(let m=1;m<N;m++){const P=z.trios[m];g.beginPath();g.arc(X(P[6*j+4]),Y(P[6*j+5]),1.3*d,0,TAU);g.fillStyle=`rgba(255,255,255,${.9*vers(s,-1.3,-.7)})`;g.fill()}}
+  const attend=(x,y,a,b)=>{pion(0,-1,0,48*d,a);pion(1,1,0,48*d,a);pion(2,x,y,48*d,b)};
+
+  /* ---- les six scènes : durée, paroles, image ---- */
+  const S=[];
+  function ecris(){ // les paroles tombent juste avec les danses
+    if(!D[2])return;const f=i=>D[i].sort/IPS,n=M.mots,a=2.7,A=S[0]={la:a,sort:a+f(0)};A.mots=[[0,n[0][0]],[a+1,n[0][1]],[A.sort+.2,n[0][2]]];A.d=A.sort+5;
+    const B=S[1]={l1:2.3};B.s1=B.l1+f(1);B.g2=B.s1+3.3;B.l2=B.g2+2.1;B.s2=B.l2+f(2);B.mots=[[0,n[1][0]],[B.s1+.2,n[1][1]],[B.g2,n[1][2]],[B.s2+.2,n[1][3]]];B.d=B.s2+4;
+    S[2]={mots:[[0,n[2][0]],[6.6,n[2][1]],[10.8,n[2][2]]],d:16};
+    const C=S[3]={la:10};C.sort=C.la+(D[3]?f(3):4);C.mots=[[0,n[3][0]],[4,n[3][1]],[7,n[3][2]],[C.sort-.3,n[3][3]],[C.sort+4,n[3][4]]];C.d=C.sort+8;
+    const E=S[4]={la:6.4};E.sep=E.la+(D[4]?D[4].sep/IPS:8);E.fin=E.la+(D[4]?D[4].o.length/IPS:12);E.mots=[[0,n[4][0]],[3.8,n[4][1]],[E.la+2.6,n[4][2]],[E.sep-.1,n[4][3]],[E.sep+3.4,n[4][4]]];E.d=Math.max(E.fin+1.5,E.sep+7.6);
+    S[5]={mots:[[0,n[5][0]],[4.4,n[5][1]],[9.6,n[5][2]],[16,n[5][3]]],d:22}}
+  const scenes=[
+    t=>{const z=S[0],[x,y]=LIEUX[0],s=t-z.la,a=1-vers(t,z.sort+.7,z.sort+1.6);
+      if(s<0)attend(x,y,vers(t,.1,.7),vers(t,.7,1.3));else danse(0,s,a);
+      marque(x,y,vers(t,1.3,1.9)*(1-vers(t,z.sort+1,z.sort+1.3)));point(0,t-z.sort-1)},
+    t=>{const z=S[1],p=LIEUX[0],a=LIEUX[1],b=LIEUX[2],e=vers(t,.5,1.6),f=vers(t,z.g2+.4,z.g2+1.5);point(0,9);
+      if(t<z.l1){attend(p[0]+(a[0]-p[0])*e,p[1]+(a[1]-p[1])*e,vers(t,0,.5),vers(t,0,.5));marque(a[0],a[1],vers(t,1.5,1.9))}
+      else if(t<z.g2){danse(1,t-z.l1,1-vers(t,z.s1+.7,z.s1+1.5));marque(a[0],a[1],1-vers(t,z.s1+.8,z.s1+1.1));point(1,t-z.s1-.8)}
+      else{point(1,9);if(t<z.l2){const u=vers(t,z.g2-.05,z.g2+.35);attend(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,u,u);marque(b[0],b[1],vers(t,z.g2+1.4,z.g2+1.8))}
+        else{danse(2,t-z.l2,1-vers(t,z.s2+.7,z.s2+1.5));marque(b[0],b[1],1-vers(t,z.s2+.8,z.s2+1.1));point(2,t-z.s2-.8)}}},
+    t=>{ // de trois points à la carte entière
+      carteEntiere();if(plan){const n=Math.floor(t<4?3+317*Math.pow(t/4,2.2):320*Math.pow(75,borne((t-4)/3,0,1))),V=22000;
+        if(!peint||np>n){if(!peint){peint=document.createElement('canvas');peint.width=W;peint.height=H;pe=peint.getContext('2d')}pe.clearRect(0,0,W,H);np=0}
+        let s=13+np;const alea=i=>{const z=Math.sin(i*12.9898)*43758.5453;return z-Math.floor(z)};
+        for(;np<Math.min(n,V);np++){if(np<lus.length){const[x,y,c]=lus[np];pe.beginPath();pe.arc(x*W,y*H,(np<120?5:4)*d,0,TAU);pe.fillStyle=c;pe.fill()}
+          else{const l=Math.max(2,Math.round(d*(np<3000?6:np<9000?4.2:3))),x=Math.floor(alea(np+1)*(W-l)),y=Math.floor(alea(np+.37)*(H-l));pe.drawImage(plan,x,y,l,l,x,y,l,l)}}
+        g.drawImage(peint,0,0);carteA(vers(t,5.4,7.6))}
+      const a=1-vers(t,.8,1.6);for(let i=0;i<3;i++)if(a>0){g.globalAlpha=a;point(i,9);g.globalAlpha=1}
+      compte=t<.6?3:Math.round(Math.min(POINTS,3*Math.pow(POINTS/3,vers(t,.6,7.6)*.35+.65*borne((t-.6)/7,0,1))))},
+    t=>essaim(3,t),t=>essaim(4,t),
+    t=>{ // une carte par élan
+      const e=vers(t,3.4,6.4),l=vers(t,9,21),z=Math.exp(Math.log(1/3.12)*e+Math.log(.66)*l),o=.055*W;carteEntiere();
+      for(let r=2;r>=0;r--)for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;const w=W*z,h=H*z,x=W/2+i*(W+o)*z-w/2,y=H/2-j*(H+o)*z-h/2;if(x>W||y>H||x+w<0||y+h<0)continue;
+        const n=r?(i+2)+5*(2-j):0,a=r===0?1:r===1?vers(t,4.9+.28*tour(i,j),5.7+.28*tour(i,j)):vers(t,10+.17*tour(i,j),11+.17*tour(i,j));
+        if(r===0){if(plan)g.drawImage(plan,x,y,w,h)}else if(a>0&&pretA){const c=at.naturalWidth/5,b=at.naturalHeight/5;g.globalAlpha=a*(r===2?.8:1);g.drawImage(at,(n%5)*c,Math.floor(n/5)*b,c,b,x,y,w,h);g.globalAlpha=1}
+        if(r)fleche(x+w/2,y+h/2,i,-j,a*.85,z*(1+.4*l))}}];
+  const tour=(i,j)=>{const a=Math.atan2(j,i);return((a<0?a+TAU:a)/TAU)*(Math.max(Math.abs(i),Math.abs(j))===1?8:16)};
+  function fleche(x,y,i,j,a,z){if(a<=0)return;const n=Math.hypot(i,j),u=i/n,w=j/n,l=Math.pow(n,.7)*64*d*z,p=8*d*Math.sqrt(3*z);g.globalAlpha=a;for(const[c,e]of[['#000',6],[PLEIN[2],2.4]]){g.strokeStyle=g.fillStyle=c;g.lineWidth=e*d*Math.sqrt(2.6*z);g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x-u*l/2,y-w*l/2);g.lineTo(x+u*l/2,y+w*l/2);g.moveTo(x+u*l/2-p*(u+w*.8),y+w*l/2-p*(w-u*.8));g.lineTo(x+u*l/2,y+w*l/2);g.lineTo(x+u*l/2-p*(u-w*.8),y+w*l/2-p*(w+u*.8));g.stroke()}g.globalAlpha=1}
+  function essaim(i,t){const z=S[i],[x,y]=LIEUX[i],s=t-z.la;carteEntiere();carteA(1-.84*vers(t,z.la-2.9,z.la-1.9));
+    if(i===3&&t>4&&t<7){const u=(t-4)%1.5/1.5;g.beginPath();g.arc(X(1),Y(0),(15+22*u)*d,0,TAU);g.strokeStyle=`rgba(${LUEUR[1]},${1-u})`;g.lineWidth=3*d;g.stroke()}
+    if(s<-1.2)attend(x,y,vers(t,.2,.8),vers(t,.5,1.1));else danse(i,Math.max(s,-1.3),1);marque(x,y,vers(t,1,1.5)*(1-.45*vers(t,z.la,z.la+1)),13+5*Math.max(0,Math.sin(t*4.2))*(1-vers(t,z.la-2.4,z.la-1.6)))}
+
+  /* ---- la marche du film ---- */
+  let compte=0;
+  function parle(){const m=S[sc].mots;let x=m[0][1];if(CALME&&!marche)x=m.map(p=>p[1]).join(' ');else for(const p of m)if(t>=p[0])x=p[1];if(dit.dataset.t!==x){dit.dataset.t=x;dit.innerHTML=x}}
+  function dessine(){if(!W||!S.length)return;d=ppp();g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,H);compte=0;scenes[sc](t);
+    {const z=S[sc].d,n=Math.max(sc>3?1-vers(t,0,.45):0,sc===3||sc===4?vers(t,z-.4,z-.02):0);if(n>0){g.globalAlpha=n;g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalAlpha=1}}
+    const c=compte?M.points(fr(compte),compte):'';if(coin.textContent!==c)coin.textContent=c;
+    barres.forEach((b,i)=>{b.style.setProperty('--fait',i<sc?1:i>sc?0:borne(t/S[sc].d,0,1).toFixed(3));const c=i===sc?'step':null;if(b.getAttribute('aria-current')!==c)c?b.setAttribute('aria-current',c):b.removeAttribute('aria-current')});
+    const fini=sc===S.length-1&&t>=S[sc].d-.01,x=fini?M.revoir:M.suite;if(suite.textContent!==x)suite.textContent=x;avant.disabled=sc===0&&t<.5;parle()}
+  const besoin=[2,2,2,3,4,4];
+  function va(i,u=0){F.classList.remove('pause');sc=borne(i,0,5);isole(()=>{for(let n=0;n<=besoin[sc];n++)tout(n)});ecris();t=CALME&&!marche?S[sc].d*(sc===5?1:sc===2?.99:sc<2?.985:.97):u;sale=true;if(vu)dessine()}
+  function image(dt){if(!vu||!W)return;if(isole(()=>prepare(sc<3?3:7,sc>2&&sc<5?sc:-1)))ecris();
+    if(marche&&S.length){const b=S[sc];t+=dt;sale=true;if(t>=b.d){if(sc<5)va(sc+1);else{t=b.d;marche=false}}}
+    if(sale){sale=false;dessine()}}
+    avant.onclick=()=>{marche=!CALME;va(!CALME&&t>2.5?sc:sc-1)};
+  suite.onclick=()=>{const f=sc===5&&t>=S[5].d-.01;marche=!CALME;va(f?0:sc+1)};
+  barres.forEach((b,i)=>b.onclick=()=>{marche=!CALME;va(i)});
+  cv.addEventListener('click',()=>{if(CALME)return;if(sc===5&&t>=S[5].d-.01){marche=true;va(0);return}marche=!marche;F.classList.toggle('pause',!marche)});
+  function taille(){d=ppp();const a=Math.round(cv.clientWidth*d),b=Math.round(cv.clientHeight*d);if(!a)return;if(cv.width!==a||cv.height!==b){cv.width=W=a;cv.height=H=b;plan=peint=null}k=W/(2*DEMI);sale=true;if(vu)dessine()}
+  im.onload=()=>{pret=sale=true};at.onload=()=>{pretA=sale=true};
+  new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();im.src='../carte.webp';at.src='../atlas.webp';va(0)}},{rootMargin:'700px'}).observe(cv);
+  new IntersectionObserver(e=>{vu=e[e.length-1].intersectionRatio>.25;if(vu)taille()},{threshold:[0,.25,.3]}).observe(cv);addEventListener('resize',()=>setTimeout(taille,140));document.fonts.ready.then(()=>setTimeout(()=>{sale=true},60));
+  return{image,taille,va,saute(i,u){marche=false;va(i,u);t=u;vu=true;taille();dessine()},get S(){return S},get D(){return D},get t(){return t},get sc(){return sc}}}
+films.push(peindre({"mots": [["We place three stars, without any push. Then we let them go.", "They fall, they cross, and one of them is driven away.", "It is the red one. We put a <b class=\"ro\">red dot</b> where the golden one was."], ["We start again, with the golden star placed elsewhere.", "This time, the golden one leaves. A <b class=\"do\">golden dot</b>.", "Elsewhere again…", "The blue one leaves. A <b class=\"bl\">blue dot</b>."], ["We start again. And again. And again.", "Little by little, a map appears.", "Each dot is a start. Its colour tells which star will leave."], ["Now, let us guess. We place the golden star on a <b class=\"bl\">blue ribbon</b>.", "The map says: the <b class=\"bl\">blue</b> one will leave.", "Let us check with twenty trios, let go almost from the same place.", "Twenty times, the blue one leaves, and by the same path.", "On a ribbon, we know the end in advance."], ["And here, in the dust of colours?", "Twenty trios again, shifted by less than a hair.", "At first, they look like only one.", "And suddenly, they separate.", "In the dust, nobody can guess."], ["This map is the one of the stars let go without any push.", "Another push, another map. There are infinitely many of them.", "The complete map would be to know them all, and to be sure.", "Nobody has it. It is the one we are looking for, piece by piece."]], "suite": "Next", "revoir": "Watch again","points":(x,n)=>x+(n>1?' dots':' dot')}));
 
 /* ---------- la danse en huit est unique : on choisit un départ sur la carte des 729 carreaux de la preuve, et la danse part ---------- */
 function unique(M,A){
