@@ -1,15 +1,15 @@
-# Three bodies, one AI, twenty-one results
+# Three bodies, one AI, twenty-two results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds twenty-one results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds twenty-two results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The twenty-one results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The twenty-two results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -27,6 +27,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [XVIII](results/18-only-one-figure-eight) | **Only one figure eight.** The famous dance on a curve shaped like an 8, proved to exist in 2000, is unique: for each period, there is exactly one. | Coq | 4 |
 | [XXII](results/22-sisters-of-the-figure-eight) | **The figure eight has infinitely many sisters.** Three equal stars can follow one another for ever on one closed curve, while the trio as a whole does not spin at all. The figure eight is one of these dances. There are infinitely many others, with every list of alignments of odd length. | Coq | 4 |
 | [XIII](results/13-the-ending) | **For some starts, the ending cannot be foretold.** However close one looks, each of the three bodies can be the one that is expelled. | Coq | 4 |
+| [XXIII](results/23-a-visitor-that-leaves-no-trace) | **A visitor that leaves no trace.** Two twin stars turn on a perfect circle, and a third one dives through the middle. Can it go away and leave them on exactly the same circle? If it passes twice, yes, for well-chosen masses. If it passes only once, never. It answers a question asked in March 2026. | Coq | 3 |
 | [XXI](results/21-even-laplaces-demon) | **Even Laplace's demon cannot tell.** Will one of three equal stars leave for ever? No method can answer in every case, not even a machine which computes with all the digits and can watch the exact motion at any time. | Coq | 3 |
 | [XX](results/20-any-past-any-future) | **Any past, any future.** When three equal stars cannot all fly apart, four fates are possible, and the same four pasts. In space, all the sixteen histories exist. | Coq | 3 |
 | [XV](results/15-seven-questions) | **Released from rest, and stable.** Three stars of masses 8, 12 and 15, dropped without velocity, come back to rest for ever, without collision, and to first order no small disturbance grows exponentially. It answers one of seven questions asked on 18 December 2026. | Coq | 3 |
@@ -63,6 +64,7 @@ Is the three-body problem getting closer to an answer? No percentage would make 
 | Montgomery, 2024 | Does every braid with three strands exist? | Yes, for three equal masses: [XI](results/11-every-braid). |
 | Montgomery, 2024 | At a fixed energy, do three equal masses have infinitely many choreographies? Do they follow infinitely many different sequences of alignments? Even if the spin is fixed too? | Yes to the three questions, when there is no spin at all: [XXII](results/22-sisters-of-the-figure-eight). |
 | Montgomery, 2024 | Without any spin, is there a periodic motion in the family where all the alignments cancel? And a family which cannot do without repeats? | Yes and yes, for three equal masses. Some motions released from rest go back the way they came, so everything cancels ([IX](results/09-dropped-at-rest)). And the family 12 cannot do without a 3, which must then be repeated ([I](results/01-nobody-is-forgotten)). How many repeats a family may need is open. |
+| Montgomery, March 2026 | A third star passes through a pair which turns on a circle. [Can the pair be on the same circle](https://arxiv.org/abs/2603.18434) long before and long after? | Yes, for every radius, if the visitor passes twice and has a well-chosen mass. Never, if it passes only once: [XXIII](results/23-a-visitor-that-leaves-no-trace). He also asks whether the potential can stay above a given bound all the time: this part is open. |
 | Hristov, Hristova, Montgomery and Trettel, 2026 | [Seven questions](results/15-seven-questions) about motions released from rest | Four have an answer here, for the masses given ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision)). The three others are open. |
 
 The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#chemin).
@@ -70,7 +72,7 @@ The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
-- **Eighteen results out of twenty-one are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Nineteen results out of twenty-two are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 

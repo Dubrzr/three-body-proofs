@@ -15,10 +15,11 @@ on:
       - '!results/19-the-pythagorean-problem/**'
       - '!results/20-any-past-any-future/**'
       - '!results/21-even-laplaces-demon/**'
+      - '!results/23-a-visitor-that-leaves-no-trace/**'
   workflow_dispatch:
-concurrency:            # a new push replaces the run of the previous one
+concurrency:            # one run at a time: the longest job takes about four hours
   group: proofs
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   coq:
     name: ${{ matrix.result }}
