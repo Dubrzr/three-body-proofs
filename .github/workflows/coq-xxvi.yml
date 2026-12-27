@@ -1,0 +1,20 @@
+# Rebuilds the Coq proof of result XXVI on GitHub's machines, with some general tools of results XX and XXIII, and prints its axioms.
+name: Coq, result XXVI
+on:
+  push:
+    paths:
+      - 'results/26-any-triangle-in-almost-any-triangle-out/coq/**'
+      - '!results/26-any-triangle-in-almost-any-triangle-out/**/*.md'
+      - '.github/workflows/coq-xxvi.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XXVI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile the general tools, then the proof
+        run: bash results/26-any-triangle-in-almost-any-triangle-out/coq/verify.sh

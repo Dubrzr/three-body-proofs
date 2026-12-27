@@ -22,7 +22,7 @@ This is the problem of *scattering*: throw three bodies at one another from very
 - Maderna and Venturelli ([Annals of Mathematics, 2020](https://arxiv.org/abs/1908.09252)) ask how big the set of all pairs (shape in the past, shape in the future) is (their Question 2). They also ask whether three equal masses, in a plane, can come from an equilateral triangle and leave on a straight line (their Question 3).
 - Montgomery made it a chapter of his book *Four open questions for the N-body problem*: once the shape of arrival is chosen, are the possible shapes of departure dense, that is, can one get as close as one likes to any of them? (Open Question 4.1 in the [public draft](https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf)).
 
-For the motions which stay isosceles, the answer given here could not be better: one does not only get as close as one likes to any isosceles triangle, one reaches it exactly. For motions which are not symmetric, the question remains open.
+For the motions which stay isosceles, the answer given here could not be better: one does not only get as close as one likes to any isosceles triangle, one reaches it exactly. For motions which are not symmetric, three equal stars in a plane reach almost every triangle: this is result [XXVI](../26-any-triangle-in-almost-any-triangle-out).
 
 ## What was known
 
@@ -79,8 +79,8 @@ python3 numerics/square.py      # the picture of the square, half a minute, need
 
 ## Limits
 
-- Only isosceles triangles, and motions which stay symmetric at all times. The question for all triangles is open.
+- Only isosceles triangles, and motions which stay symmetric at all times. For all triangles, see result [XXVI](../26-any-triangle-in-almost-any-triangle-out).
 - The direction of the base of the first triangle can be chosen, but the theorem does not say in which horizontal direction the twins leave.
 - The third star is not heavier than the twins, and the angular momentum is small. The number 512 is not the best possible one.
-- Question 3 of Maderna and Venturelli is about motions in a plane, and it remains open. The motions found here live in space.
+- Question 3 of Maderna and Venturelli is about motions in a plane. The motions found here live in space: the answer in a plane is in result [XXVI](../26-any-triangle-in-almost-any-triangle-out).
 - These motions are very sensitive to the launch: in the examples of the program, an error of one millionth on the launch can change the final triangle by up to half a per cent.

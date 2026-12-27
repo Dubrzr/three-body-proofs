@@ -1,15 +1,15 @@
-# Trois astres, une IA et vingt-quatre résultats
+# Trois astres, une IA et vingt-cinq résultats
 
 [English](README.md) | **Français**
 
 [![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
 
-**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient vingt-quatre résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient vingt-cinq résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
 
 | Vous êtes curieux | Vous êtes mathématicien |
 |---|---|
 | [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [Les vingt-quatre résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
+| [Les vingt-cinq résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
 | | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -24,6 +24,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [VI](results/06-any-list-of-numbers) | Dictez n'importe quelle liste de nombres, un mouvement la récite. | Coq | 4 |
 | [VII](results/07-ever-farther-and-back) | Un astre peut partir de plus en plus loin, et toujours revenir. | calcul certifié | 4 |
 | [XI](results/11-every-braid) | **Toutes les tresses existent.** Dans l'espace-temps, trois astres peuvent tracer n'importe quelle tresse à trois brins, et revenir exactement à leur place. | Coq | 4 |
+| [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | **N'importe quel triangle en entrée, presque n'importe quel triangle en sortie.** Trois étoiles égales arrivent de l'infini, dans un plan, en dessinant le triangle que l'on veut. Elles peuvent repartir en dessinant presque n'importe quel autre : deux étoiles se frôlent, puis l'une d'elles frôle la troisième, et cela suffit. C'est la réponse à une question de 2020, et à l'essentiel d'une autre. | Coq | 5 |
 | [XVIII](results/18-only-one-figure-eight) | **Une seule danse en huit.** La célèbre danse sur une courbe en forme de 8, dont l'existence est démontrée depuis 2000, est unique : pour chaque période, il y en a exactement une. | Coq | 4 |
 | [XXII](results/22-sisters-of-the-figure-eight) | **Le huit a une infinité de sœurs.** Trois astres de même masse peuvent se suivre sans fin sur une seule courbe fermée, sans que l'ensemble tourne sur lui-même. Le huit est l'une de ces danses. Il y en a une infinité d'autres, avec toutes les listes d'alignements de longueur impaire. | Coq | 4 |
 | [XIII](results/13-the-ending) | **Pour certains départs, la fin est imprévisible.** Aussi près qu'on regarde, chacun des trois astres peut être celui qui est chassé. | Coq | 4 |
@@ -66,8 +67,8 @@ S'approche-t-on de la réponse au problème des trois corps ? Aucun pourcentage 
 | Montgomery, 2024 | Toutes les tresses à trois brins existent-elles ? | Oui, pour trois masses égales : [XI](results/11-every-braid). |
 | Montgomery, 2024 | À énergie fixée, trois masses égales ont-elles une infinité de chorégraphies ? Suivent-elles une infinité de suites d'alignements différentes ? Même si la rotation est fixée aussi ? | Oui aux trois questions, quand l'ensemble ne tourne pas du tout : [XXII](results/22-sisters-of-the-figure-eight). |
 | Montgomery, 2024 | Sans rotation, y a-t-il un mouvement périodique dans la famille où tous les alignements s'annulent ? Et une famille qui ne peut pas se passer de doublons ? | Oui et oui, pour trois masses égales. Certains mouvements lâchés de l'arrêt reviennent sur leurs pas, donc tout s'annule ([IX](results/09-dropped-at-rest)). Et la famille 12 ne peut pas se passer d'un 3, qui doit alors être doublé ([I](results/01-nobody-is-forgotten)). Combien de doublons faut-il parfois ? La question reste ouverte. |
-| Duignan, Moeckel, Montgomery et Yu, 2020, puis Montgomery, 2024 | Trois astres arrivent de l'infini en dessinant un triangle, et y repartent en en dessinant un autre. Le premier étant choisi, [que peut être le second](https://arxiv.org/abs/1910.05871) ? | N'importe lequel, pour les triangles isocèles et les mouvements qui restent symétriques, quand le troisième astre n'est pas plus lourd que ses deux jumeaux : [XXV](results/25-any-shape-in-any-shape-out). Ouvert pour les autres. Moeckel a étudié le cas sans rotation [en février 2026](https://arxiv.org/abs/2602.17506). |
-| Maderna et Venturelli, 2020 | Trois masses égales, dans un plan, peuvent-elles arriver en triangle équilatéral [et repartir en ligne droite](https://arxiv.org/abs/1908.09252) ? | Dans l'espace, oui : [XXV](results/25-any-shape-in-any-shape-out). Dans un plan, c'est ouvert. |
+| Duignan, Moeckel, Montgomery et Yu, 2020, puis Montgomery, 2024 | Trois astres arrivent de l'infini en dessinant un triangle, et y repartent en en dessinant un autre. Le premier étant choisi, [que peut être le second](https://arxiv.org/abs/1910.05871) ? | N'importe lequel, pour les triangles isocèles et les mouvements qui restent symétriques, quand le troisième astre n'est pas plus lourd que ses deux jumeaux : [XXV](results/25-any-shape-in-any-shape-out). Presque n'importe lequel (un ensemble ouvert et dense), pour trois masses égales dans un plan, si l'on ne demande pas dans quelle direction pointe le dernier triangle : [XXVI](results/26-any-triangle-in-almost-any-triangle-out). Le reste est ouvert. Moeckel a étudié le cas sans rotation [en février 2026](https://arxiv.org/abs/2602.17506). |
+| Maderna et Venturelli, 2020 | Trois masses égales, dans un plan, peuvent-elles arriver en triangle équilatéral [et repartir en ligne droite](https://arxiv.org/abs/1908.09252) ? | Oui : [XXVI](results/26-any-triangle-in-almost-any-triangle-out). Dans l'espace aussi : [XXV](results/25-any-shape-in-any-shape-out). |
 | Montgomery, mars 2026 | Une troisième étoile traverse une paire qui tourne sur un cercle. [La paire peut-elle être sur le même cercle](https://arxiv.org/abs/2603.18434) longtemps avant et longtemps après ? | Oui, pour tous les rayons, si le visiteur passe deux fois et que sa masse est bien choisie. Jamais, s'il ne passe qu'une fois : [XXIII](results/23-a-visitor-that-leaves-no-trace). Il demande aussi si le potentiel peut rester tout le temps au-dessus d'une borne donnée : cette partie est ouverte. |
 | Montgomery, mars 2026 | Tout mouvement borné franchit-il [la frontière](https://arxiv.org/abs/2603.18434) où le potentiel vaut deux fois l'énergie, en valeur absolue ? | Oui, pour n'importe quel nombre d'astres, sauf s'il reste sur la frontière pour toujours : [XXIV](results/24-a-group-must-breathe). La preuve tient en trois lignes. |
 | Hristov, Hristova, Montgomery et Trettel, 2026 | [Sept questions](results/15-seven-questions) sur les mouvements lâchés de l'arrêt | Quatre ont leur réponse ici, pour les masses indiquées ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision)). Les trois autres sont ouvertes. |
@@ -77,7 +78,7 @@ La même liste, [dessinée comme une route](https://dubrzr.github.io/three-body-
 ## Ce qu'il faut savoir avant d'y croire
 
 - **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
-- **Vingt-et-un résultats sur vingt-quatre sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Vingt-deux résultats sur vingt-cinq sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
 

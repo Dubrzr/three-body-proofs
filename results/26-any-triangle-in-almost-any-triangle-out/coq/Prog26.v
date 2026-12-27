@@ -1,0 +1,4 @@
+(* Programme engendre par genprog.py : trois corps dans le plan. Variables : a = q1-q2, b = q3-q2, leurs vitesses w et u, les inverses des trois distances, les trois masses (multipliees par eps). *)
+From Coq Require Import List ZArith. Require Import Gen1. Import ListNotations. Open Scope Z_scope.
+Definition p_pl : list op := [Su 0 2; Su 2 4; Su 6 8; Su 8 10; Mu 12 12; Mu 13 0; Mu 15 15; Mu 16 0; Mu 18 18; Mu 19 0; Mu 10 4; Mu 13 3; Mu 11 2; Mu 14 7; Mu 17 6; Mu 13 5; Ad 27 28; Ad 29 30; Mu 1 7; Mu 32 6; Mu 33 8; Ad 2 1; Ad 0 1; Fa (-1) 0; Mu 6 12; Mu 36 12; Mu 37 15; Su 1 2; Su 0 1; Mu 12 15; Mu 43 14; Mu 44 16; Ad 2 1; Ad 0 1; Fa (-1) 0; Mu 17 20; Mu 47 20; Mu 48 23; Su 1 2; Su 0 1; Mu 40 44; Mu 42 46; Ad 1 0; Mu 0 37; Fa (-1) 0; Mu 47 51; Mu 49 53; Ad 1 0; Mu 0 40; Fa (-1) 0; Mu 49 47; Mu 49 47; Ad 1 0; Mu 0 43; Fa (-1) 0; Su 66 66; Fa (1) 60; Fa (1) 62; Fa (1) 64; Fa (1) 66].
+Definition o_pl : list nat := [3; 2; 1; 0; 36; 25; 31; 20; 15; 10; 5; 4; 4; 4]%nat.
