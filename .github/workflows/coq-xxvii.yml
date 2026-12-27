@@ -1,0 +1,20 @@
+# Rebuilds the Coq proof of result XXVII on GitHub's machines, with the tools of results XX, XXIII, XXIV and XXVI, and prints its axioms.
+name: Coq, result XXVII
+on:
+  push:
+    paths:
+      - 'results/27-three-stars-count-the-digits-of-pi/coq/**'
+      - '!results/27-three-stars-count-the-digits-of-pi/**/*.md'
+      - '.github/workflows/coq-xxvii.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XXVII
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile the general tools, then the proof
+        run: bash results/27-three-stars-count-the-digits-of-pi/coq/verify.sh
