@@ -1,15 +1,15 @@
-# Trois astres, une IA et dix-neuf résultats
+# Trois astres, une IA et vingt résultats
 
 [English](README.md) | **Français**
 
 [![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
 
-**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient dix-neuf résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient vingt résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
 
 | Vous êtes curieux | Vous êtes mathématicien |
 |---|---|
 | [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [Les dix-neuf résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
+| [Les vingt résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
 | | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -26,6 +26,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [XI](results/11-every-braid) | **Toutes les tresses existent.** Dans l'espace-temps, trois astres peuvent tracer n'importe quelle tresse à trois brins, et revenir exactement à leur place. | Coq | 4 |
 | [XVIII](results/18-only-one-figure-eight) | **Une seule danse en huit.** La célèbre danse sur une courbe en forme de 8, dont l'existence est démontrée depuis 2000, est unique : pour chaque période, il y en a exactement une. | Coq | 4 |
 | [XIII](results/13-the-ending) | **Pour certains départs, la fin est imprévisible.** Aussi près qu'on regarde, chacun des trois astres peut être celui qui est chassé. | Coq | 4 |
+| [XXI](results/21-even-laplaces-demon) | **Même le démon de Laplace ne saurait pas.** L'un des trois astres partira-t-il pour toujours ? Aucune méthode ne peut répondre à tous les coups, pas même une machine qui calcule avec tous les chiffres et peut regarder le mouvement exact à n'importe quelle date. | Coq | 3 |
 | [XX](results/20-any-past-any-future) | **N'importe quel passé, n'importe quel avenir.** Quand trois astres égaux ne peuvent pas tous se séparer, il y a quatre destins possibles, et les quatre mêmes passés. Dans l'espace, les seize histoires existent toutes. | Coq | 3 |
 | [XV](results/15-seven-questions) | **Lâchés sans élan, et stables.** Trois astres de masses 8, 12 et 15, lâchés de l'arrêt, reviennent s'arrêter sans fin, sans se toucher, et au premier ordre aucune petite perturbation ne grandit de façon exponentielle. C'est la réponse à l'une des sept questions posées le 18 décembre 2026. | Coq | 3 |
 | [XVI](results/16-next-to-a-triple-collision) | **À côté d'une collision à trois.** Certains départs à l'arrêt font tomber trois astres égaux ensemble sur le même point. Partez juste à côté : à l'alignement suivant, puis à tous les autres, le triangle est aussi petit qu'on veut. C'est la réponse à une autre des sept questions. | Coq | 3 |
@@ -47,7 +48,7 @@ S'approche-t-on de la réponse au problème des trois corps ? Aucun pourcentage 
 
 | Posée par | Question | Où elle en est |
 |---|---|---|
-| Poincaré, 1890 | Une formule peut-elle tout prévoir ? | Pas par la voie habituelle. La série de Sundman (1912) est exacte, mais inutilisable en pratique. |
+| Poincaré, 1890 | Une formule peut-elle tout prévoir ? | Pas par la voie habituelle. La série de Sundman (1912) est exacte, mais inutilisable en pratique. Elle donne la position à une date, pas le destin final : aucune méthode ne peut toujours dire si un astre partira pour toujours ([XXI](results/21-even-laplaces-demon)). |
 | Poincaré, 1892 | Aussi près qu'on veut de n'importe quel mouvement, y en a-t-il un qui se répète ? | Ouverte. Le [IX](results/09-dropped-at-rest) dit oui autour d'une infinité de départs, tous très particuliers. |
 | Meissel, 1893, puis Burrau, 1913 | Trois astres de masses 3, 4 et 5 lâchés d'un triangle rectangle : que se passe-t-il ? | Le plus léger s'en va pour toujours. C'était connu par simulation depuis [1967](https://ui.adsabs.harvard.edu/abs/1967AJ.....72..876S), et démontré en décembre 2026 par [Sousa](https://github.com/pablosousa7/burrau-three-body-escape), [Alsahali](https://github.com/Az1z-TheCoder/pythagorean-three-body-proof) et [Patel](https://github.com/ronak14p/burrau-pythagorean-three-body-escape). Le [XIX](results/19-the-pythagorean-problem) le fait vérifier par Coq. |
 | Chazy, 1922 | Un astre peut-il partir toujours plus loin, et toujours revenir ? Et le passé d'un mouvement est-il forcément du même genre que son avenir ? | Oui à la première, non à la seconde. On le savait dans des cas particuliers depuis les années 1960, et dans le plan pour toutes les masses sauf trois masses égales [en 2022](https://arxiv.org/abs/2207.14351). Pour trois masses égales, le [VII](results/07-ever-farther-and-back) règle le cas du plan, par un calcul certifié, et le [XX](results/20-any-past-any-future) celui de l'espace, vérifié par Coq. |
@@ -66,7 +67,7 @@ La même liste, [dessinée comme une route](https://dubrzr.github.io/three-body-
 ## Ce qu'il faut savoir avant d'y croire
 
 - **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
-- **Seize résultats sur dix-neuf sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Dix-sept résultats sur vingt sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
 

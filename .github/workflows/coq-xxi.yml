@@ -1,0 +1,20 @@
+# Rebuilds the Coq proof of result XXI on GitHub's machines, with the one of result XX on which it stands, and prints its axioms.
+name: Coq, result XXI
+on:
+  push:
+    paths:
+      - 'results/21-even-laplaces-demon/coq/**'
+      - '!results/21-even-laplaces-demon/**/*.md'
+      - '.github/workflows/coq-xxi.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XXI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile result XX, then the proof
+        run: bash results/20-any-past-any-future/coq/verify.sh && bash results/21-even-laplaces-demon/coq/verify.sh

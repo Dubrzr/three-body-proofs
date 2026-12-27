@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Three bodies, one AI, nineteen results: computer-assisted proofs on the three-body problem"
+title: "Three bodies, one AI, twenty results: computer-assisted proofs on the three-body problem"
 message: "If you use this work, please cite it as below."
 type: software
 authors:
@@ -23,7 +23,7 @@ keywords:
   - Coq
   - Rocq
 abstract: >-
-  Nineteen results on the three-body problem, most of them in the plane, for three equal masses and zero angular momentum, with their proofs. The main one:
+  Twenty results on the three-body problem, most of them in the plane, for three equal masses and zero angular momentum, with their proofs. The main one:
   every free homotopy class of loops in the shape sphere minus the three binary collisions is realized by a collision-free solution that is
   periodic up to a rotation. For equal masses, this answers the case left open by Moeckel and Montgomery (2015). Others: every braid on three strands is drawn by a truly periodic solution with equal masses; every syzygy word is written by a motion between two
   instants of rest; some starts at rest have, arbitrarily close to them, starts from which each of the three bodies is the one expelled; for the masses
@@ -32,8 +32,9 @@ abstract: >-
   long as the homothetic equilateral solution of the same energy, and this bound is the best possible; for each period there is exactly one figure-eight
   choreography with equal masses; the Pythagorean three-body problem of Meissel and Burrau (masses 3, 4, 5), proved by others in December 2026, is
   checked in full by a proof assistant; three equal masses in space realize every combination of a past and a future final motion of negative energy, in
-  the sense of Chazy (bounded, parabolic, hyperbolic, oscillating).
-  Sixteen results are checked by
+  the sense of Chazy (bounded, parabolic, hyperbolic, oscillating); for three equal masses in space no machine computing with real numbers (Blum, Shub
+  and Smale), even with analytic functions and an exact oracle for the motion, decides whether a body escapes.
+  Seventeen results are checked by
   Coq from Newton's equations, three by validated numerics. The mathematics, the programs, the Coq developments and the texts were produced by
   Claude (Claude Opus 5.6, Anthropic), at the request and under the direction of Julien Dubiel. Preliminary version, not peer reviewed.
 preferred-citation:
