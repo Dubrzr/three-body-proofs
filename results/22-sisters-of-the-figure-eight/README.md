@@ -4,6 +4,8 @@
 
 **Three equal stars can chase one another for ever on a curve shaped like an 8. This dance has a rare quality: the trio as a whole does not spin, and yet it comes back exactly to its place. Does it have sisters, with the same quality, on other curves? Yes: infinitely many.**
 
+**Read the paper: [The figure eight has infinitely many sisters](paper/sisters-of-the-figure-eight.pdf)** (3 pages).
+
 ## Statement
 
 The three masses are equal, the motion takes place in the plane, the angular momentum (the total spin) is exactly zero, and the energy is −1. A **sister of the figure eight** is a motion with two properties of the famous one.

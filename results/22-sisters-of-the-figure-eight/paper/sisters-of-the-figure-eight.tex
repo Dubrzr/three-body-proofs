@@ -1,0 +1,102 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor,graphicx}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={The figure eight has infinitely many sisters},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, choreographies, figure eight, zero angular momentum, syzygies, computer-assisted proof, Coq}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcounter{head}
+\newcommand{\head}[1]{\par\medskip\refstepcounter{head}\noindent\textbf{\thehead. #1.}\enspace}
+\newcommand{\repo}{https://github.com/Dubrzr/three-body-proofs/tree/main/results}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\m}[4]{\bigl(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\bigr)}
+\title{The figure eight has infinitely many sisters}
+\author{}
+\date{}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\vspace{-1.7em}
+\begin{center}\small
+Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt]
+28 December 2026. Not peer reviewed.
+\end{center}
+\vspace{.6em}
+
+Three bodies of mass $1$ move in the plane under Newton's law. In a \emph{choreography} they follow one another on one closed curve, a third of the period apart. The most famous one is the figure eight of Moore~\cite{Mo}, Chenciner and Montgomery~\cite{CM}. Its angular momentum is zero. In his book, Montgomery asks whether three equal masses have infinitely many choreographies of a given energy, whether they give infinitely many syzygy sequences, and whether this is still true when the angular momentum is given too~\cite[end of Chapter~3]{MB}. When the angular momentum is zero, the answer is yes to the three questions.
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{sisters-fig.pdf}
+\caption{The figure eight and five short sisters, found by an ordinary computation, without a proof. Below each curve: the bodies which are in the middle at the alignments, during one sixth of the period.}\label{fig}
+\end{figure}
+
+A \emph{syzygy} is a time when the three bodies are on a line. We write down the number, $1$, $2$ or $3$, of the body which is in the middle, and we get a word. In such a word, two equal neighbours can be erased: the two passages cancel each other after a deformation without collision. Let $\sigma$ be the cycle $1\to3\to2\to1$.
+
+\begin{theorem}\label{main}
+Let $u$ be a word of odd length in the letters $1,2,3$, and let $T_0>0$. There is a choreography of three bodies of mass $1$, without collision, with zero angular momentum and energy $-1$, whose smallest period $T$ is larger than $T_0$, such that:
+\begin{enumerate}
+\item[(a)] at time $t+T/6$, body $\sigma(i)$ is at the mirror image of the place where body $i$ was at time $t$. The mirror is a fixed line through the centre of mass, and the curve is symmetric with respect to it;
+\item[(b)] from a suitable start, the word of the syzygies during a time $T/6$ becomes $u$ when equal neighbours are erased.
+\end{enumerate}
+\end{theorem}
+
+We call this motion a \emph{sister} of the figure eight, of \emph{type} $u$. The figure eight itself satisfies (a) and (b), with a word of one letter. By (a), the letters which come after a sixth of the period are the images of the first ones by $\sigma$. So one can also start to read elsewhere: this replaces a word $xy$ by $y\,\sigma(x)$, and it does not change the type.
+
+\begin{theorem}\label{types}
+The words $1$, $121$, $12121$, $1212121$, $\ldots$ are different types.
+\end{theorem}
+
+So there are infinitely many types, and infinitely many sisters of each type, that of the figure eight included. On the other hand, there is only one figure eight: no other motion has all its symmetries and no other alignment~\cite{E}. Coq, a proof assistant, checks both theorems from Newton's equations.
+
+\smallskip
+\noindent\textbf{What was known.} With a rotation, infinitely many choreographies of three bodies were known: Chenciner and F\'ejoz~\cite{CF} obtained them from motions in space seen in a rotating frame. Without rotation, hundreds were computed~\cite{Su,SS,H}, without a proof. Kapela and Sim\'o~\cite{KS} proved that the figure eight is stable in the sense of KAM theory. One could probably deduce from this, by classical theorems, infinitely many choreographies close to the figure eight, whose words repeat its own. We have not seen this written, nor any proof that there are infinitely many types.
+
+\head{What we use}
+In~\cite{X} and~\cite{B}, Coq certifies $555$ \emph{flights}. Each one is a piece of motion from a syzygy to the next one, with zero angular momentum and energy $-1$. They can be put end to end like the pieces of a railway. Everything starts from the same station: a state $p$ at a syzygy, on an unstable periodic orbit. Let $\delta$ be the operation which reflects the plane in a line and exchanges the names $1$ and $2$. We use three facts.
+
+\begin{enumerate}
+\item[(i)] Any infinite chain of flights is followed by one motion and only one, up to a rotation. This motion is defined for all times and has no collision~\cite[Lemma~6]{X}.
+\item[(ii)] The image of a flight by $\delta$ is a flight.
+\item[(iii)] For every word $u$ and every permutation $s$ of the names, there is a chain which leaves $p$, after which the names are changed by $s$, and whose word becomes $u$ when equal neighbours are erased and when one starts to read elsewhere. It ends at $p$ if the length of $u$ and $s$ have the same parity, and at $\delta(p)$ if not~\cite[Section~2]{B}.
+\end{enumerate}
+
+The parities in (iii) have a simple reason. Each syzygy reverses the orientation of the triangle, an odd permutation of the names reverses it, and a mirror reverses it too.
+
+\head{Proof of Theorem~\ref{main}}
+A motion with zero angular momentum can come back to the same triangle and have turned in the meantime, like a cat which falls on its feet. The solutions of~\cite{X} close up only after a rotation of the plane, by an angle which is not known. The mirror removes this difficulty.
+
+Let $u$ be a word of odd length. The cycle $\sigma$ is an even permutation. So (iii), with $s=\sigma$, gives a chain $L$ from $p$ to $\delta(p)$. By (ii), it can be followed by $\delta(L)$, which goes from $\delta(p)$ to $\delta(\delta(p))=p$. Repeat $L\,\delta(L)$ for ever, in the future and in the past, and let $q$ be the motion of (i). Let $P$ be the time which it spends on $L$. After this time, $q$ follows the chain $\delta(L)\,L\,\delta(L)\cdots$, which is the image by $\delta$ of the chain that it follows from the start. By (i) there is only one motion for each chain. So, up to a rotation, $q(t+P)$ is the image of $q(t)$ by $\delta$. With the true names of the bodies, this reads
+\[q_{\sigma(i)}(t+P)=A\,q_i(t)\qquad\text{for all $t$ and all $i$,}\]
+where $A$ is an isometry which fixes the centre of mass and reverses the orientation of the plane. So $A$ is the reflection in a line, and $A^2=1$: what the first half has turned in one sense, the second half turns in the other. Hence $q_{\sigma^2(i)}(t+2P)=q_i(t)$. Since $\sigma^2$ is a cycle of length $3$, the three bodies follow one another on one closed curve, a time $2P$ apart. This is a choreography, of period $T=6P$, and it satisfies (a) and (b).
+
+It remains to see that the period can be as large as one likes. Replace $u$ by $u\,33\,33\cdots33$, with $m$ pairs of letters. The type is the same. In the chain, each letter $3$ is danced by the same piece, which has $537$ syzygies. So, on a long interval, the list of the syzygies repeats itself every $537$ letters, and Coq checks that this repetition stops after the interval. If the whole list had a period shorter than the interval, the repetition would never stop. So the smallest period tends to infinity with $m$.\hfill$\square$
+
+\head{Proof of Theorem~\ref{types}}
+Put
+\[M_1=\m{-1}{0}{0}{1},\quad M_2=\m{-1}{2}{0}{1},\quad M_3=\m{1}{0}{2}{-1},\quad C=\m{0}{1}{-1}{1}.\]
+Then $M_a^2=1$, and $CM_aC^{-1}=\pm M_{\sigma(a)}$. To a word $u=u_1\cdots u_n$ we attach the matrix $M_{u_1}\cdots M_{u_n}C$, up to its sign. It does not change when two equal neighbours are erased. When $xy$ is replaced by $y\,\sigma(x)$, it is conjugated by the matrix of $x$. So the absolute value of its trace depends only on the type. For the word $1212\cdots1$, with $k$ times the letter $2$, the matrix is $\m{2k}{-2k-1}{-1}{1}$ and its trace is $2k+1$.\hfill$\square$
+
+\smallskip
+For the figure eight, this number is $1$, and the largest eigenvalue of the matrix is the golden mean. For the other curves of Figure~\ref{fig}, the number is $11$, $11$, $21$, $199$ and $119$. The second, third and fifth curves are \emph{satellites} of the figure eight: they have the same endless list, $312312\ldots$ up to the names, with more syzygies in a sixth of the period. The fourth and the sixth ones have other lists.
+
+\head{How to check this note}
+The definitions and the statements are in one file, \href{\repo/22-sisters-of-the-figure-eight/coq/Sisters.v}{\texttt{Sisters.v}}: read its first fifty lines, up to the word ``proof''. The theorems are called \texttt{sisters} and \texttt{types}. (Coq tells the words apart with matrices of size $3$, whose trace is the square of the number above, plus $1$.) The check takes one minute, but it rests on the $555$ flights of~\cite{X,B}, which take several hours. One has to trust Coq and its usual axioms: real numbers, classical logic, machine integers. The short sisters of Figure~\ref{fig} play no part in the proof. Their starting points are in the file \href{\repo/22-sisters-of-the-figure-eight/numerics/short_sisters.csv}{\texttt{short\_sisters.csv}}, and any integrator can draw them.
+
+\smallskip
+\noindent\textbf{Limits.} The sisters of the theorem are extremely long and unstable, with more than twenty thousand syzygies in a sixth of the period. Nothing is said about short sisters of a given type, about choreographies without a mirror, or about other values of the angular momentum. No specialist has read this note yet.
+
+\begin{thebibliography}{99}\small
+\bibitem{CF} A.~Chenciner, J.~F\'ejoz, \emph{Unchained polygons and the $N$-body problem}, Regul. Chaotic Dyn. \textbf{14} (2009), 64--115.
+\bibitem{CM} A.~Chenciner, R.~Montgomery, \emph{A remarkable periodic solution of the three-body problem in the case of equal masses}, Ann. of Math. \textbf{152} (2000), 881--901.
+\bibitem{H} I.~Hristov, R.~Hristova, I.~Puzynin, T.~Puzynina, Z.~Sharipov, Z.~Tukhliev, \emph{A database of high precision trivial choreographies for the planar three-body problem}, 2022, \href{https://arxiv.org/abs/2210.00594}{arXiv:2210.00594}.
+\bibitem{KS} T.~Kapela, C.~Sim\'o, \emph{Rigorous KAM results around arbitrary periodic orbits for Hamiltonian systems}, 2011, \href{https://arxiv.org/abs/1105.3235}{arXiv:1105.3235}.
+\bibitem{MB} R.~Montgomery, \emph{Four open questions for the $N$-body problem}, Cambridge University Press, 2025; \href{https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf}{public draft}.
+\bibitem{Mo} C.~Moore, \emph{Braids in classical dynamics}, Phys. Rev. Lett. \textbf{70} (1993), 3675--3679.
+\bibitem{Su} M.~\v Suvakov, \emph{Numerical search for periodic solutions in the vicinity of the figure-eight orbit}, Celest. Mech. Dyn. Astron. \textbf{119} (2014), 369--377; \href{https://arxiv.org/abs/1312.7002}{arXiv:1312.7002}.
+\bibitem{SS} M.~\v Suvakov, M.~Shibayama, \emph{Three topologically nontrivial choreographic motions of three bodies}, Celest. Mech. Dyn. Astron. \textbf{124} (2016), 155--162.
+\bibitem{X} \emph{Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum}, same project, 2026, \href{\repo/10-every-family/paper/paper.pdf}{result X}.
+\bibitem{B} \emph{Every braid on three strands is drawn by a solution of the three-body problem}, same project, 2026, \href{\repo/11-every-braid/paper/braids.pdf}{result XI}.
+\bibitem{E} \emph{There is only one figure eight}, same project, 2026, \href{\repo/18-only-one-figure-eight/paper/only-one-figure-eight.pdf}{result XVIII}.
+\end{thebibliography}
+\end{document}

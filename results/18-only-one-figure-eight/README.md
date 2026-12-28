@@ -4,6 +4,8 @@
 
 **Three equal stars can chase one another for ever on a curve shaped like an 8. It is the most famous dance of the three-body problem. Is there a second one, hidden somewhere? No: for each period, there is exactly one.**
 
+**Read the paper: [There is only one figure eight](paper/only-one-figure-eight.pdf)** (5 pages).
+
 ## Statement
 
 The three masses are equal (G = 1, masses 1) and the motion takes place in the plane. A **figure eight** of period P is a motion with exactly the properties (i), (ii) and (iii) of the theorem of Chenciner and Montgomery, and one more.

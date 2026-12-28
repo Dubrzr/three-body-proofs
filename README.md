@@ -11,7 +11,23 @@
 | [Films without formulas](https://dubrzr.github.io/three-body-proofs/en/), and [a simulation to touch](https://dubrzr.github.io/three-body-proofs/three-body-problem-simulation/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
 | [The thirty-six results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
-| | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
+| [Is the three-body problem solved?](https://dubrzr.github.io/three-body-proofs/is-the-three-body-problem-solved/) | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
+
+## Short papers, made to be read
+
+Each of these papers can be read without opening the code. It says what is proved, what was known before and from whom, how the proof works, what the proof assistant checks, and what is not proved. When there is a computation, it gives the numbers which a specialist can compute again. No specialist has reviewed these papers yet.
+
+| Paper | Pages | In one sentence |
+|---|---|---|
+| [Every free homotopy class is realized at zero angular momentum](results/10-every-family/paper/paper.pdf) | 6 | For three equal masses, every dance exists. |
+| [Five of the seven questions on brake orbits](results/15-seven-questions/paper/five-questions.pdf) | 5 | Five answers to the seven questions of Hristov, Hristova, Montgomery and Trettel (December 2026). |
+| [There is only one figure eight](results/18-only-one-figure-eight/paper/only-one-figure-eight.pdf) | 5 | For each period, exactly one, with its symmetries and no extra alignment. |
+| [The figure eight has infinitely many sisters](results/22-sisters-of-the-figure-eight/paper/sisters-of-the-figure-eight.pdf) | 3 | Infinitely many choreographies without any rotation, of infinitely many types. |
+| [Every braid on three strands](results/11-every-braid/paper/braids.pdf) | 4 | Three equal stars can draw any braid, and come back exactly. |
+| [Brake orbits realizing every reduced word](results/12-from-rest-to-rest/paper/brake.pdf) | 4 | From one rest to the next, every dance exists too. |
+| [No letter can be omitted](results/01-nobody-is-forgotten/paper/paper.pdf) | 3 | Each of three equal stars passes between the two others again and again. |
+| [Three bodies which chase one another have equal masses](results/34-only-equals-can-follow-one-another/paper/follow.pdf) | 2 | Whatever the road, and whatever the delays. |
+| [Every bounded solution crosses its virial hypersurface](results/24-a-group-must-breathe/paper/crossing.pdf) | 1 | A proof in three lines, for any number of bodies. |
 
 [Every result on its own page](https://dubrzr.github.io/three-body-proofs/results/)
 

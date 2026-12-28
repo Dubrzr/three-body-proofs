@@ -13,6 +13,22 @@
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
 | | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
+## Des papiers courts, faits pour être lus
+
+Chacun de ces papiers (en anglais) se lit sans ouvrir le code. Il dit ce qui est prouvé, ce qui était connu avant et de qui, comment marche la preuve, ce que l'assistant de preuve contrôle, et ce qui n'est pas prouvé. Quand il y a un calcul, il donne les nombres qu'un spécialiste peut recalculer. Aucun spécialiste n'a encore relu ces papiers.
+
+| Papier | Pages | En une phrase |
+|---|---|---|
+| [Every free homotopy class is realized at zero angular momentum](results/10-every-family/paper/paper.pdf) | 6 | Pour trois masses égales, toutes les danses existent. |
+| [Five of the seven questions on brake orbits](results/15-seven-questions/paper/five-questions.pdf) | 5 | Cinq réponses aux sept questions de Hristov, Hristova, Montgomery et Trettel (décembre 2026). |
+| [There is only one figure eight](results/18-only-one-figure-eight/paper/only-one-figure-eight.pdf) | 5 | Pour chaque période, il y en a exactement une, avec ses symétries et sans alignement de plus. |
+| [The figure eight has infinitely many sisters](results/22-sisters-of-the-figure-eight/paper/sisters-of-the-figure-eight.pdf) | 3 | Une infinité de chorégraphies sans rotation d'ensemble, d'une infinité de types. |
+| [Every braid on three strands](results/11-every-braid/paper/braids.pdf) | 4 | Trois étoiles égales peuvent dessiner n'importe quelle tresse, et revenir exactement. |
+| [Brake orbits realizing every reduced word](results/12-from-rest-to-rest/paper/brake.pdf) | 4 | D'un arrêt au suivant aussi, toutes les danses existent. |
+| [No letter can be omitted](results/01-nobody-is-forgotten/paper/paper.pdf) | 3 | Chacune de trois étoiles égales repasse sans fin entre les deux autres. |
+| [Three bodies which chase one another have equal masses](results/34-only-equals-can-follow-one-another/paper/follow.pdf) | 2 | Quels que soient la route et les retards. |
+| [Every bounded solution crosses its virial hypersurface](results/24-a-group-must-breathe/paper/crossing.pdf) | 1 | Une preuve en trois lignes, pour un nombre quelconque d'étoiles. |
+
 ## Les résultats
 
 Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro à chaque fois, on obtient une suite : 3, 1, 2, 3, 2… Presque tout ce qui suit parle de ces suites, pour trois masses égales et sans rotation d'ensemble.

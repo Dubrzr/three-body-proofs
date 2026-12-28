@@ -4,6 +4,8 @@
 
 **Three bodies are released without velocity. They fly around each other, stop all together, go back, and start again for ever. And this motion is stable: to first order, no small disturbance grows exponentially.**
 
+**Read the paper: [Five of the seven questions on brake orbits](paper/five-questions.pdf)** (5 pages). It covers this result and the results [IX](../09-dropped-at-rest), [XVI](../16-next-to-a-triple-collision) and [XXXVII](../37-a-trio-that-never-separates). The program [`paper/check.py`](paper/check.py) recomputes the orbit in one minute.
+
 ## Statement
 
 For the masses 8, 12 and 15 there is a motion of the three bodies in the plane, under Newton's law, without collision, which

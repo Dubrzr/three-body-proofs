@@ -1,0 +1,230 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor,tikz}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={There is only one figure eight},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, figure eight, choreographies, uniqueness, computer-assisted proof, Coq}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcounter{head}
+\newcommand{\head}[1]{\par\medskip\refstepcounter{head}\noindent\textbf{\thehead. #1.}\enspace}
+\title[There is only one figure eight]{There is only one figure eight}
+\author{}
+\date{}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\vspace{-1.7em}
+\begin{center}\small
+Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt]
+28 December 2026. Not peer reviewed.
+\end{center}
+\vspace{.6em}
+
+Three bodies of mass $1$ move in the plane and attract one another by Newton's law, $\ddot q_i=\sum_{j\neq i}(q_j-q_i)/|q_j-q_i|^3$. An \emph{eight} of period $P>0$ is a curve $q=(x,y)$ in the plane, defined for all times, such that
+\begin{enumerate}
+\item[(1)] three bodies placed at $q(t+2P/3)$, $q(t+P/3)$ and $q(t)$ obey Newton's law and never collide;
+\item[(2)] $q(t+P/2)=(-x(t),y(t))$ and $q(P/2-t)=(x(t),-y(t))$ for all $t$;
+\item[(3)] the three bodies are not aligned for $0<t<P/6$.
+\end{enumerate}
+By (2), the bodies are aligned at each multiple of $P/6$. Condition (3) says that this never happens in between. Moore~\cite{Mo} discovered such a motion with a computer. Chenciner and Montgomery~\cite{CM} proved that there is one, by minimising the action among the curves which have these symmetries.
+
+\begin{theorem}\label{eight}
+For each $P>0$ there is an eight of period $P$. It is unique, up to the reflections in the two axes.
+\end{theorem}
+
+These reflections do not change the curve: by (2), they only change the origin and the direction of time. So there is only one curve for each period. Another period gives the same curve on another scale, since $c^2q(t/c^3)$ is a solution when $q$ is.
+
+The proof is a search. One twelfth of an eight depends on two numbers, which lie in a compact set. A rigorous computation excludes all of this set except a small square, where the solution is unique. The whole proof is checked by the proof assistant Coq~\cite{R}.
+
+\smallskip
+\noindent\textbf{What was known.} Kapela and Zgliczy\'nski~\cite{KZ} proved the existence again with interval arithmetic. They showed that the eight is \emph{locally} unique, since its initial velocity is the only one in a square of side $2\cdot10^{-6}$, and that its lobes are convex. Fujiwara and Montgomery~\cite{FM} proved the convexity without a computer, Moeckel~\cite{Moe} the existence by a topological shooting argument, and Kapela and Sim\'o~\cite{KS} the linear stability. When the attraction is $1/r^3$, Montgomery~\cite{M} proved that there is only one eight. For Newton's attraction, this was an open problem~\cite[\S8]{KZ}, \cite[\S6]{FM}. In a preprint of this month, Stavriianov~\cite{S} proves that the \emph{minimiser} of the action is unique. But is there another eight, which does not minimise the action and is not close to the known one? Theorem~\ref{eight} says that there is none. In particular, there is only one ``eight solution'' in the sense of~\cite[\S5]{FM}, where the triangle is, moreover, never isosceles for $0<t<P/12$. As far as we know, this is new.
+
+\head{One twelfth of an eight}\label{twelfth}
+As in~\cite{CM} and~\cite{KZ}, one twelfth of the period is enough. Let $q$ be an eight. Put $q_1(t)=q(t+2P/3)$, $q_2(t)=q(t+P/3)$, $q_3(t)=q(t)$, and let $S$ be the reflection $(x,y)\mapsto(x,-y)$. By (2), $q(-t)=-q(t)$, and it follows that
+\begin{align}
+(q_1,q_2,q_3)(-t)&=-(q_2,q_1,q_3)(t),\tag{4}\label{four}\\
+(q_1,q_2,q_3)(P/6-t)&=S(q_1,q_3,q_2)(t).\tag{5}\label{five}
+\end{align}
+The centre of mass moves uniformly and periodically, so it is at rest, and by~\eqref{four} it is at the origin.
+
+At time $0$, \eqref{four} says that body $3$ is at the origin, and that bodies $1$ and $2$ have opposite positions and the same velocity. At time $P/12$, \eqref{five} says that the triangle is isosceles, and that neither its base $|q_2-q_3|$ nor the distance $|q_1|$ from its apex to the origin is changing. This leads to two definitions, for three bodies whose centre of mass is at rest at the origin. They form a \emph{crossing} when body $3$ is at the origin and bodies $1$ and $2$ have the same velocity. They form a \emph{mirror triangle} with apex $i$ when
+\[|q_i-q_j|=|q_i-q_k|\quad\text{and}\quad\tfrac{d}{dt}|q_i|=\tfrac{d}{dt}|q_j-q_k|=0,\]
+where $j$ and $k$ are the two other bodies. An \emph{arc} is a motion on an interval $[0,T]$, with $T>0$, which starts with a crossing at time $0$, ends with a mirror triangle at time $T$, and in which the bodies are not aligned for $0<t\leq T$ (Figure~\ref{figeight}). Nothing is assumed about what happens before or after.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=3.2cm,y=3.2cm,>=stealth]
+\draw[black!45] plot[smooth cycle,tension=.6] coordinates {
+ (0,0)(-0.1241,-0.1124)(-0.2548,-0.2148)(-0.3951,-0.2961)(-0.5405,-0.3453)(-0.6797,-0.3576)(-0.8007,-0.3379)(-0.8974,-0.2965)(-0.97,-0.2431)(-1.0215,-0.1841)(-1.0555,-0.1231)(-1.0748,-0.0616)(-1.081,0)(-1.0748,0.0616)(-1.0555,0.1231)(-1.0215,0.1841)(-0.97,0.2431)(-0.8974,0.2965)(-0.8007,0.3379)(-0.6797,0.3576)(-0.5405,0.3453)(-0.3951,0.2961)(-0.2548,0.2148)(-0.1241,0.1124)
+ (-0,0)(0.1241,-0.1124)(0.2548,-0.2148)(0.3951,-0.2961)(0.5405,-0.3453)(0.6797,-0.3576)(0.8007,-0.3379)(0.8974,-0.2965)(0.97,-0.2431)(1.0215,-0.1841)(1.0555,-0.1231)(1.0748,-0.0616)(1.081,0)(1.0748,0.0616)(1.0555,0.1231)(1.0215,0.1841)(0.97,0.2431)(0.8974,0.2965)(0.8007,0.3379)(0.6797,0.3576)(0.5405,0.3453)(0.3951,0.2961)(0.2548,0.2148)(0.1241,0.1124)};
+\draw[black!55,dashed] (.97,-.2431)--(-.97,.2431);
+\draw[black!55] (1.081,0)--(-.5405,.3453)--(-.5405,-.3453)--cycle;
+\draw[blue!45!black,line width=1.5pt] plot[smooth,tension=.6] coordinates {(0.97,-0.2431)(1.0065,-0.2041)(1.0347,-0.1639)(1.0555,-0.1231)(1.0699,-0.0821)(1.0783,-0.0411)(1.081,0)};
+\draw[blue!45!black,line width=1.5pt] plot[smooth,tension=.6] coordinates {(-0.97,0.2431)(-0.9242,0.2796)(-0.868,0.3121)(-0.8007,0.3379)(-0.7225,0.3542)(-0.6348,0.3575)(-0.5405,0.3453)};
+\draw[blue!45!black,line width=1.5pt] plot[smooth,tension=.6] coordinates {(0,0)(-0.0823,-0.0755)(-0.1667,-0.1482)(-0.2548,-0.2148)(-0.3473,-0.2721)(-0.4434,-0.3164)(-0.5405,-0.3453)};
+\foreach\x/\y in {.97/-.2431,-.97/.2431,0/0} \filldraw[fill=white,draw=blue!45!black] (\x,\y) circle (1.8pt);
+\foreach\x/\y in {1.081/0,-.5405/.3453,-.5405/-.3453} \filldraw[blue!45!black] (\x,\y) circle (1.8pt);
+\small\node[right] at (.99,-.27) {$q_1(0)$};\node[left] at (-.98,.27) {$q_2(0)$};\node[above=7pt] at (0,0) {$q_3(0)$};
+\node[right] at (1.09,.03) {$q_1(T)$};\node[above] at (-.5405,.355) {$q_2(T)$};\node[below] at (-.5405,-.355) {$q_3(T)$};
+\end{tikzpicture}
+\caption{One twelfth of the eight, from a crossing (white) to a mirror triangle (black). Here $T=P/12$.}\label{figeight}
+\end{figure}
+
+\begin{theorem}\label{arc}
+There is an arc. It is unique, up to similarity and up to the exchange of bodies $1$ and $2$. Its last triangle is not equilateral, and the apex is body $1$ or body $2$.
+\end{theorem}
+
+Here a similarity replaces $q(t)$ by $c^2Aq(t/c^3)$, where $c>0$ and $A$ is a linear isometry of the plane.
+
+\begin{proof}[Theorem~\ref{arc} implies Theorem~\ref{eight}]
+Every motion with a crossing at time $0$ satisfies~\eqref{four}, because the two sides solve Newton's equations with the same positions and velocities at this time. In the same way, every motion with a mirror triangle at time $T$, whose apex is body $1$ and is on the $x$-axis, satisfies~\eqref{five} with $2T$ in place of $P/6$. Indeed, at time $T$, $\dot q_1$ is orthogonal to the axis, $\dot q_2-\dot q_3$ is parallel to it and $\dot q_2+\dot q_3=-\dot q_1$, so that $\dot q_1=-S\dot q_1$ and $\dot q_2=-S\dot q_3$.
+
+So an eight of period $P$ gives an arc of duration $P/12$, whose apex is body $1$ and is on the $x$-axis. Conversely, let such an arc be given, and let $P=12T$. By~\eqref{four} and~\eqref{five} it extends to all times, and
+\begin{equation}
+(q_1,q_2,q_3)(t+P/6)=-S(q_2,q_3,q_1)(t).\tag{6}\label{six}
+\end{equation}
+Used twice, \eqref{six} gives $q_2(t)=q_3(t+P/3)$ and $q_1(t)=q_3(t+2P/3)$. Used three times, it gives $q_3(t+P/2)=-Sq_3(t)$, and then $q_3(P/2-t)=Sq_3(t)$ by~\eqref{four}. By~\eqref{five}, the bodies are not aligned for $0<t<P/6$. So $q_3$ is an eight.
+
+Hence the arc of Theorem~\ref{arc} gives an eight of period $P$, after an exchange of bodies $1$ and $2$ if its apex is body $2$, and after a similarity. Now let two eights have the same period. Their arcs have the same duration, so one is the image of the other by an isometry $A$. Bodies $1$ and $2$ are not exchanged, since both apexes are body $1$ and the triangles are not equilateral. In both arcs, the last position of body $1$ is on the $x$-axis and is not the origin, otherwise the bodies would be aligned. So $A$ preserves the $x$-axis: it is one of the maps $(x,y)\mapsto(\pm x,\pm y)$.
+\end{proof}
+
+\head{Two numbers and one instant}\label{two}
+Let an arc be given. After a similarity, bodies $1$, $2$, $3$ are at $(-1,0)$, $(1,0)$, $(0,0)$ at time $0$, with velocities $(u,v)$, $(u,v)$, $(-2u,-2v)$. The exchange of bodies $1$ and $2$, followed by a half-turn, changes the signs of $u$ and $v$, and $S$ changes the sign of $v$. So we may suppose that $u\geq0$ and $v\geq0$.
+
+Let $I=\sum|q_i|^2$ be the moment of inertia, and let $D=(q_2-q_1)\wedge(q_3-q_1)$ be twice the signed area. Choose one body $i$, and call $j$ and $k$ the two others. Let $b=|q_j-q_k|$ and $h=\frac32|q_i|$ be the lengths of the base and of the median from $q_i$, and let $\theta$ be the angle between them. Then
+\begin{equation}
+I=\tfrac12b^2+\tfrac23h^2\quad\text{and}\quad|D|=bh\sin\theta.\tag{7}\label{seven}
+\end{equation}
+At a mirror triangle with apex $i$, we have $\theta=\pi/2$ and $\dot b=\dot h=0$. So $\dot I=0$ and $\dot D=0$.
+
+\smallskip\emph{The start is bounded.} Let $H=3(u^2+v^2)-\frac52$ be the energy. We have $\dot I=0$ at time $T$, and also at the crossing. But $\ddot I=4H+2\sum_{i<j}|q_i-q_j|^{-1}$, by the Lagrange--Jacobi identity. So $H<0$, that is $u^2+v^2<\frac56$. Moreover $v\neq0$, otherwise the bodies would always be aligned.
+
+\smallskip\emph{The end is determined by the start.} This comes from the following lemma, which is close to a property used in~\cite{M2} for the quotient $D/I$.
+
+\begin{lemma}\label{area}
+Suppose that the angular momentum is zero. If $D\neq0$ and $\dot D=0$ at some instant, then $\ddot D$ and $D$ have opposite signs at this instant.
+\end{lemma}
+
+\begin{proof}
+Identify the plane with $\mathbb C$, and let $\omega=e^{2i\pi/3}$, $z=q_1+\omega q_2+\omega^2q_3$ and $w=q_1+\omega^2q_2+\omega q_3$. Then $|w|^2-|z|^2=2\sqrt3\,D$, and the angular momentum is $\frac13\operatorname{Im}(\bar z\dot z+\bar w\dot w)$. If it is zero and $\dot D=0$, then $\bar w\dot w$ is the conjugate of $\bar z\dot z$, and $|w||\dot w|=|z||\dot z|$. So $|\dot w|^2-|\dot z|^2$ is zero, or its sign is opposite to that of $|w|^2-|z|^2$. On the other hand, Newton's equations give
+\[\ddot D=\tfrac1{\sqrt3}\bigl(|\dot w|^2-|\dot z|^2\bigr)-2\Bigl(\sum_{i<j}|q_i-q_j|^{-3}\Bigr)D.\qedhere\]
+\end{proof}
+
+The angular momentum of an arc is zero, because it is zero at a crossing. We know that $\dot D=0$ at time $T$. If $\dot D$ also vanished at some time between $0$ and $T$, then $|D|$ would have two strict local maxima, by the lemma, and a minimum in between, where the lemma fails. \emph{So $T$ is the first instant when the area stops growing.} It is determined by $u$ and $v$.
+
+\begin{lemma}\label{mirror}
+Suppose that $D\neq0$, $\dot D=0$ and $|q_i-q_j|=|q_i-q_k|$ at some instant. This is a mirror triangle with apex $i$ if and only if $\frac d{dt}|q_j-q_k|=0$. If the triangle is not equilateral, this is equivalent to $\dot I=0$.
+\end{lemma}
+
+\begin{proof}
+Here $\theta=\pi/2$, so~\eqref{seven} gives $b\dot h+h\dot b=0$, and the first claim follows. It also gives $\dot I=b\dot b+\frac43h\dot h=(b^2-\frac43h^2)\,\dot b/b$, and $b^2=\frac43h^2$ means that the triangle is equilateral.
+\end{proof}
+
+So an arc is a solution $(u,v)$ of two equations with two unknowns: at the first instant when the area stops growing, two sides must be equal, and the third one must not be changing.
+
+\head{The map of starts}\label{map}
+When $v$ tends to $0$ the triangles become flat, but nothing singular happens. Put $\lambda=v^2$ and $q_i=(x_i,vy_i)$. Newton's equations become
+\[\ddot x_i=\sum_{j\neq i}\frac{x_j-x_i}{r_{ij}^3},\qquad\ddot y_i=\sum_{j\neq i}\frac{y_j-y_i}{r_{ij}^3},\qquad r_{ij}^2=(x_i-x_j)^2+\lambda(y_i-y_j)^2,\]
+and at time $0$ we have $x=(-1,1,0)$, $y=(0,0,0)$, $\dot x=(u,u,-2u)$, $\dot y=(1,1,-2)$. Only $u$ and $\lambda$ are left, and $\lambda=0$ is allowed. The function $\delta=-D/v$ is regular too, with $\delta=0$ and $\dot\delta=6$ at time $0$. So all the starts are in the compact set
+\[K=\{(u,\lambda):u\geq0,\ \lambda\geq0,\ u^2+\lambda\leq\tfrac56\},\]
+and $T$ is the first zero of $\dot\delta$.
+
+\begin{proposition}\label{tiles}
+All the arcs, normalised as above, start in $B=[\frac{355}{1024},\frac{356}{1024}]\times[\frac{290}{1024},\frac{291}{1024}]$.
+\end{proposition}
+
+This is a computation, made inside Coq. The square $[0,1]^2$ is cut in two again and again. In the end there remain the small square $B$, $60$ rectangles where $u^2+\lambda\geq\frac56$, and $729$ other rectangles (Figure~\ref{figmap}). Of these, $471$ are squares of side $1/32$, and the smallest have sides $1/2048$. For each one, called $R$, a certificate gives a polynomial $\tau(u,\lambda)$ which is close to $T$, and a number $\varepsilon\leq1/128$. All the motions which start in $R$ are followed at once, in $3$ to $6$ steps of time. If the numbers $1/r_{ij}$ are taken as additional unknowns, the equations are polynomial. A Taylor method of order $16$ or $20$ then encloses all the coordinates by polynomials in $u$, $\lambda$ and $t$, with a bound for the error. The remainder of each Taylor series is bounded by a fixed point inequality, which also proves that the motion exists, without collision. The arithmetic is made with integers, and the roundings are part of the bound. Two tests must succeed.
+\begin{itemize}
+\item For all $(u,\lambda)$ in $R$, $\dot\delta>0$ for $0\leq t\leq\tau-\varepsilon$, and $\dot\delta<0$ at $t=\tau+\varepsilon$. So an arc which starts in $R$ would end with $|T-\tau|<\varepsilon$.
+\item For all $(u,\lambda)$ in $R$ and $|t-\tau|\leq\varepsilon$, either $\dot I\neq0$, or, for each of the three possible apexes $i$, $r_{ij}\neq r_{ik}$ or $\dot r_{jk}\neq0$. So there is no mirror triangle.
+\end{itemize}
+Figure~\ref{figmap} shows why this works. According to an ordinary computation, $\dot I\neq0$ is enough for about $680$ rectangles. About $35$ others, along the curve $\dot I=0$, are excluded by $r_{ij}\neq r_{ik}$. The last ones surround the point $E$, where the last triangle is equilateral. There $\dot I=0$ comes for free, by the proof of Lemma~\ref{mirror}, and $\dot r_{jk}\neq0$ must be used.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.0038cm,y=.0038cm]
+\draw[black!38,line width=.2pt] (0,0)--(0,1728)(32,1664)--(32,1728)(64,0)--(64,1728)(96,1664)--(96,1728)(128,0)--(128,1728)(192,0)--(192,1728)(256,0)--(256,1728)(320,0)--(320,1728)
+ (384,0)--(384,1664)(448,0)--(448,1664)(480,1600)--(480,1664)(512,0)--(512,1600)(576,0)--(576,1600)(608,1472)--(608,1600)(640,0)--(640,1536)
+ (672,0)--(672,64)(672,576)--(672,640)(672,1472)--(672,1536)(688,576)--(688,608)(696,576)--(696,592)(704,0)--(704,1536)(708,576)--(708,584)
+ (710,580)--(710,584)(712,576)--(712,592)(713,580)--(713,582)(714,580)--(714,584)(716,576)--(716,584)(720,544)--(720,608)(736,0)--(736,64)
+ (736,512)--(736,640)(752,544)--(752,576)(768,0)--(768,1472)(800,64)--(800,128)(800,256)--(800,320)(800,512)--(800,576)(832,0)--(832,1472)
+ (864,128)--(864,192)(896,0)--(896,1408)(928,128)--(928,192)(960,0)--(960,1344)(992,192)--(992,256)(1024,0)--(1024,1280)(1056,0)--(1056,64)
+ (1056,192)--(1056,320)(1088,0)--(1088,1216)(1120,0)--(1120,64)(1120,256)--(1120,320)(1152,0)--(1152,1152)(1184,0)--(1184,192)(1184,320)--(1184,384)
+ (1216,0)--(1216,1088)(1248,0)--(1248,192)(1248,320)--(1248,384)(1280,0)--(1280,1024)(1312,0)--(1312,192)(1312,384)--(1312,448)(1344,0)--(1344,960)
+ (1376,0)--(1376,256)(1376,384)--(1376,448)(1408,0)--(1408,832)(1440,0)--(1440,256)(1440,448)--(1440,512)(1440,576)--(1440,640)(1472,0)--(1472,768)
+ (1504,0)--(1504,320)(1504,448)--(1504,512)(1536,0)--(1536,704)(1552,0)--(1552,32)(1568,0)--(1568,320)(1584,0)--(1584,64)(1600,0)--(1600,576)
+ (1616,32)--(1616,64)(1632,0)--(1632,448)(1648,32)--(1648,96)(1664,0)--(1664,416)(1664,448)--(1664,512)(1680,64)--(1680,128)(1696,0)--(1696,384)
+ (1712,64)--(1712,128)(1728,0)--(1728,320)(1744,0)--(1744,32)(1744,96)--(1744,160)(1760,0)--(1760,256)(1776,0)--(1776,32)(1776,128)--(1776,160)
+ (1792,0)--(1792,256)(1808,0)--(1808,64)(1808,128)--(1808,160)(1816,0)--(1816,16)(1824,0)--(1824,128)(1828,0)--(1828,8)(1832,0)--(1832,16)
+ (1836,0)--(1836,8)(1840,0)--(1840,64)(1844,0)--(1844,8)(1848,0)--(1848,32)(1852,8)--(1852,16)(1856,0)--(1856,96)(1860,8)--(1860,24)(1864,0)--(1864,32)
+ (1872,0)--(1872,16)(0,0)--(1872,0)(1836,4)--(1844,4)(1816,8)--(1864,8)(1848,12)--(1860,12)(1760,16)--(1872,16)(1848,24)--(1864,24)(1504,32)--(1864,32)
+ (1792,48)--(1856,48)(0,64)--(1856,64)(1600,96)--(1856,96)(0,128)--(1824,128)(1696,160)--(1808,160)(0,192)--(1792,192)(0,256)--(1792,256)
+ (0,320)--(1728,320)(0,384)--(1696,384)(1600,416)--(1664,416)(0,448)--(1664,448)(1440,480)--(1472,480)(0,512)--(1664,512)(704,544)--(800,544)
+ (704,560)--(752,560)(0,576)--(1600,576)(708,580)--(720,580)(712,581)--(713,581)(708,582)--(714,582)(696,584)--(720,584)(672,592)--(720,592)
+ (640,608)--(736,608)(0,640)--(1536,640)(0,704)--(1536,704)(0,768)--(1472,768)(0,832)--(1408,832)(0,896)--(1344,896)(0,960)--(1344,960)
+ (0,1024)--(1280,1024)(0,1088)--(1216,1088)(0,1152)--(1152,1152)(0,1216)--(1088,1216)(0,1280)--(1024,1280)(0,1344)--(960,1344)(0,1408)--(896,1408)
+ (0,1472)--(832,1472)(0,1536)--(704,1536)(0,1600)--(608,1600)(0,1664)--(480,1664)(0,1728)--(320,1728);
+\draw[line width=.7pt] plot[smooth] coordinates {(0,1707)(78,1704)(156,1695)(234,1680)(312,1659)(389,1633)(467,1600)(545,1561)(623,1517)(701,1467)(779,1410)(857,1348)(935,1280)(1013,1206)(1091,1126)(1168,1040)(1246,948)(1324,850)(1402,747)(1480,637)(1558,521)(1636,400)(1714,273)(1792,139)(1870,0)};
+\begin{scope}[blue!45!black,line width=1pt]
+\draw plot[smooth] coordinates {(0,927)(102,920)(205,899)(307,864)(410,814)(512,750)(614,670)(717,575)(819,470)(922,355)(1024,232)(1126,103)(1204,0)};
+\draw[dashed] plot[smooth] coordinates {(0,927)(102,853)(205,784)(307,722)(410,672)(512,633)(614,603)(717,580)(819,563)(922,549)(1024,539)(1126,530)(1229,523)(1331,517)(1434,512)(1536,508)(1567,507)};
+\draw[densely dotted] plot[smooth] coordinates {(0,927)(102,1000)(205,1070)(307,1136)(410,1197)(512,1253)(614,1304)(717,1349)(809,1387)};
+\end{scope}
+\draw[->,>=stealth] (0,0)--(2030,0) node[right] {$u$};\draw[->,>=stealth] (0,0)--(0,1850) node[above] {$\lambda$};
+\small\foreach\x/\n in {512/{.25},1024/{.5},1536/{.75}} {\draw (\x,0)--(\x,-22) node[below] {$\n$};\draw (0,\x)--(-22,\x) node[left] {$\n$};}
+\node[below left] at (0,0) {$0$};
+\filldraw[fill=white,draw=blue!45!black] (0,926.8) circle (2pt) node[left=2pt,black] {$E$};
+\filldraw[red!75!black] (710.9,581.2) circle (2pt);\draw[red!75!black] (735,600)--(1010,790);
+\node[fill=white,inner sep=1.5pt,right] at (1000,800) {the eight};
+\node[fill=white,inner sep=1.5pt,right] at (1090,220) {$\dot I=0$};
+\node[fill=white,inner sep=1.5pt] at (1290,520) {$r_{12}=r_{23}$};
+\node[fill=white,inner sep=1.5pt] at (400,1290) {$r_{12}=r_{13}$};
+\node[right] at (1290,1010) {$u^2+\lambda=\frac56$};
+\end{tikzpicture}
+\caption{The starts $(u,\lambda)$, and the $729$ rectangles. The curves, computed without proof, show the starts for which $\dot I=0$, $r_{12}=r_{23}$ (apex $2$) or $r_{12}=r_{13}$ (apex $1$) at time $T$, the first instant when the area stops growing. The square $B$ is under the dot. On the axis $u=0$, $r_{13}=r_{23}$ at all times.}\label{figmap}
+\end{figure}
+
+\head{The last square}\label{last}
+Let $\Phi(u,\lambda,t)=(\dot\delta,\,\dot I,\,1/r_{12}-1/r_{23})$. Let $J$ be a certain interval with rational ends, whose centre is about $0.52716$ and whose half-length is about $3/2048$. In each box below, $|\cdot|$ is the norm whose unit ball is the box, moved to the origin.
+
+\begin{proposition}\label{box}
+There is an invertible matrix $C$ with the following properties.
+\begin{enumerate}
+\item[(a)] An arc which starts in $B$ ends in $J$, and its apex is body $2$. So $\Phi(u,\lambda,T)=0$.
+\item[(b)] For all points $p$ and $p'$ of $B\times J$, $|p-p'-C(\Phi(p)-\Phi(p'))|\leq\frac9{10}|p-p'|$.
+\item[(c)] There is a smaller box $B'\times J'$ in $B\times J$, with half-sides $2^{-13}$, $2^{-13}$ and about $2^{-10}$, where \textup{(b)} holds with $\frac12$ in place of $\frac9{10}$, and where $|C\Phi(p_0)|\leq\frac12$ at the centre $p_0$. For the motions which start in $B'$, the bodies are not aligned from time $0$ (excluded) to the end of $J'$, and $r_{12}\neq r_{13}$ in $J'$.
+\end{enumerate}
+\end{proposition}
+
+For (a) and (c) the computation is the same as before. For (b), write the equations as $\dot Z=F(Z)$, where $F$ is a polynomial. Then $F(Z)-F(Z')=L(Z,Z')(Z-Z')$, where $L$ is a polynomial too. So the difference of two motions is an exact solution of a linear equation, which the program solves for all the pairs of motions at once. With the mean value theorem for the time, this gives $\Phi(p)-\Phi(p')=M(p-p')$, where the matrix $M$ depends on $p$ and $p'$ but is enclosed by the program, and (b) is a bound for the norm of $1-CM$. No derivative with respect to the start is needed.
+
+\begin{proof}[Proof of Theorem~\ref{arc}]
+\emph{Uniqueness.} By Section~\ref{two} and Proposition~\ref{tiles}, an arc is determined, up to similarity and up to the exchange of bodies $1$ and $2$, by a point $(u,\lambda)$ of $B$ and by the time $T$. By~(a), $p=(u,\lambda,T)$ is a zero of $\Phi$ in $B\times J$. If $p'$ is another one, (b) gives $|p-p'|\leq\frac9{10}|p-p'|$. So $p=p'$.
+
+\emph{Existence.} By~(c), the map $p\mapsto p-C\Phi(p)$ sends $B'\times J'$ into itself, and it is a contraction. So it has a fixed point $(u,\lambda,T)$, where $C\Phi=0$, and therefore $\Phi=0$. The motion which starts from $(u,\lambda)$ is an arc: at time $T$, the triangle is isosceles with apex $2$, it is not equilateral, $\dot D=0$ and $\dot I=0$, so it is a mirror triangle by Lemma~\ref{mirror}. The last sentence of the theorem follows too.
+\end{proof}
+
+\noindent\textbf{Remarks.}
+\begin{enumerate}
+\item \emph{Numbers.} The arc has $u=0.34711689$, $v=0.53272495$ and $T=0.52715950$. So the period of the eight is $P=12T=6.3259140$, when the outer bodies are at distance $1$ from the middle one at the crossing.
+\item \emph{Alignments.} The condition on alignments cannot be dropped from Theorem~\ref{arc}: by (2), an eight has another mirror triangle at time $P/4$, with apex $3$, after the alignment of time $P/6$. According to an ordinary computation, it cannot be dropped from Theorem~\ref{eight} either: the start $u=0.32219133$, $v=0.64798489$ gives a curve of period $51.393143$ which satisfies (1) and (2), with four more alignments in each sixth of the period. So uniqueness should not be expected among all the ``doubly symmetric choreographies'' of~\cite[\S8]{KZ}. Nor do we exclude curves with fewer symmetries.
+\item \emph{The action} plays no role here. But the minimisers of~\cite{CM} are eights, since they satisfy (3), see~\cite{FM}. So Theorem~\ref{eight} implies that there is only one minimiser, up to the reflections, which is the theorem of~\cite{S}.
+\item \emph{Checked by a machine.} Theorems~\ref{eight} and~\ref{arc} are proved in Coq, from Newton's equations and with all the computations~\cite{R}. The definitions, in the file \texttt{Statement9.v}, fit on one page. (There, the centre of mass of an eight is supposed to be at the origin, which we have deduced from (1) and (2).) The proof uses the four usual axioms of the real numbers in Coq, its $63$-bit integers and its virtual machine, and it is checked in about twenty minutes on two cores. The certificates were found by ordinary programs, which need not be trusted. The digits of the first remark, the example of the second one, the curves of Figure~\ref{figmap} and the count of the tests are not proved, and they play no role in the proof.
+\end{enumerate}
+
+\begin{thebibliography}{9}\small
+\bibitem{CM} A.~Chenciner, R.~Montgomery, \emph{A remarkable periodic solution of the three-body problem in the case of equal masses}, Ann. of Math. \textbf{152} (2000), 881--901.
+\bibitem{FM} T.~Fujiwara, R.~Montgomery, \emph{Convexity of the figure eight solution to the three-body problem}, Pacific J. Math. \textbf{219} (2005), 271--283; \href{https://arxiv.org/abs/math/0308252}{arXiv:math/0308252}.
+\bibitem{KS} T.~Kapela, C.~Sim\'o, \emph{Computer assisted proofs for nonsymmetric planar choreographies and for stability of the Eight}, Nonlinearity \textbf{20} (2007), 1241--1255.
+\bibitem{KZ} T.~Kapela, P.~Zgliczy\'nski, \emph{The existence of simple choreographies for the $N$-body problem: a computer-assisted proof}, Nonlinearity \textbf{16} (2003), 1899--1918; \href{https://arxiv.org/abs/math/0304404}{arXiv:math/0304404}.
+\bibitem{Moe} R.~Moeckel, \emph{Shooting for the eight: a topological existence proof for a figure-eight orbit of the three-body problem}, preprint, 2007.
+\bibitem{M} R.~Montgomery, \emph{Fitting hyperbolic pants to a three-body problem}, Ergodic Theory Dynam. Systems \textbf{25} (2005), 921--947; \href{https://arxiv.org/abs/math/0405014}{arXiv:math/0405014}.
+\bibitem{M2} R.~Montgomery, \emph{The zero angular momentum, three-body problem: all but one solution has syzygies}, Ergodic Theory Dynam. Systems \textbf{27} (2007), 1933--1946.
+\bibitem{Mo} C.~Moore, \emph{Braids in classical dynamics}, Phys. Rev. Lett. \textbf{70} (1993), 3675--3679.
+\bibitem{S} O.~Stavriianov, \emph{The figure eight is the unique action minimiser in its symmetry class}, preprint, 2026; \href{https://arxiv.org/abs/2612.12537}{arXiv:2612.12537}.
+\bibitem{R} \emph{Three bodies, one AI}, result XVIII, \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/18-only-one-figure-eight}{github.com/Dubrzr/three-body-proofs}, 2026.
+\end{thebibliography}
+\end{document}

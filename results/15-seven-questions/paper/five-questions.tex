@@ -1,0 +1,191 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor,graphicx,booktabs}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Five of the seven questions on brake orbits},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, brake orbits, free-fall orbits, KAM, triple collision, computer-assisted proof, Coq}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcounter{head}
+\newcommand{\head}[1]{\par\medskip\refstepcounter{head}\noindent\textbf{\thehead. #1.}\enspace}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\repo}{https://github.com/Dubrzr/three-body-proofs/tree/main/results}
+\title{Five of the seven questions on brake orbits}
+\author{}
+\date{}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\vspace{-1.7em}
+\begin{center}\small
+Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt]
+28 December 2026. Not peer reviewed.
+\end{center}
+\vspace{.6em}
+
+A \emph{brake orbit} is a motion of three bodies in the plane, under Newton's law, in which the three bodies are at rest at some time. Hristov, Hristova, Montgomery and Trettel~\cite{HHMT} have just surveyed these motions with a computer, and they ask seven questions. This note answers five of them.
+
+\begin{table}[h]\small
+\begin{tabular}{@{}clllc@{}}
+\toprule
+& Question of~\cite{HHMT}, in short & Answer & Masses & Section\\
+\midrule
+1 & Infinitely many periodic brake orbits without collision? & yes & equal & \ref{equal}\\
+2 & Is every periodic brake orbit linearly unstable? & no & 8, 12, 15 & \ref{stable}\\
+3 & Are there bounded brake orbits which are not periodic? & yes & equal & \ref{equal}\\
+4 & Do almost all brake orbits escape? & no & 8, 12, 15 & \ref{kam}\\
+5, 6 & & open & & \ref{left}\\
+7 & Is the map ``start $\mapsto$ $j$-th syzygy'' continuous at triple collisions? & yes & equal & \ref{triple}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The authors of~\cite{HHMT} expected these answers. They had computed stable periodic brake orbits, and so had Maissouradze~\cite{Ma}. For Question~4, the reason which we use is theirs: the theory of Kolmogorov, Arnold and Moser (KAM). What is new, as far as we know, is the proofs. They need a computer. The four theorems below are checked by the proof assistant Coq, starting from Newton's equations~\cite{R}, and Section~\ref{check} tells how to check this quickly.
+
+The gravitational constant is $1$. If a motion $q$ is at rest at time $0$, then $q(-t)=q(t)$, and its angular momentum is zero. If it is at rest again at time $P>0$, then $q(P+t)=q(P-t)$, so $q$ is periodic, with period $2P$. A \emph{syzygy} is a time when the three bodies are on a line.
+
+\head{A stable brake orbit (Question 2)}\label{stable}
+
+\begin{theorem}\label{T2}
+Let the masses be $8$, $12$ and $15$. There is a periodic brake orbit without collision whose multipliers all lie on the unit circle. It starts from rest at
+\[q_1=(0,0),\qquad q_2=(1,0),\qquad q_3\approx(-0.713400890599,\ 0.195259568133),\]
+its period is $2P\approx1.343778256519$, and its multipliers are $1$, $e^{\pm i\omega_1}$ and $e^{\pm i\omega_2}$, where
+\[-0.7327<\cos\omega_1<-0.7326,\qquad 0.4010<\cos\omega_2<0.4011.\]
+\end{theorem}
+
+The errors on these three numbers are less than $4\cdot10^{-12}$. To first order, no small disturbance in the plane grows exponentially. Figure~\ref{orb} shows the orbit.
+
+\begin{figure}[h]
+\includegraphics[width=.86\textwidth]{orbit.pdf}
+\caption{The orbit of Theorem~\ref{T2}, seen from the centre of mass. The bodies are released from the solid triangle. They stop at the dashed triangle at time $P$, then they go back the same way.}\label{orb}
+\end{figure}
+
+\step{Existence} An ordinary search gives approximate values. Fix the time $P$ and the direction $q_2-q_1$. Three numbers are left: the length $|q_2-q_1|$ and the coordinates of $q_3-q_1$. The bodies are at rest at time $P$ if three components of their relative velocities vanish, because the fourth one then vanishes too: the angular momentum is zero. So there are three equations with three unknowns. The time $P$ is cut into $496$ steps. On each step, Taylor series with error bounds enclose all the motions which start in a small box, and also the differences of two such motions. Then Newton's method is a contraction, and its fixed point is an exact solution, at a distance less than $10^{-30}$ from the computed one. The only difficulty is precision, because bodies $1$ and $3$ pass at a distance of $1.53\cdot10^{-4}$ from each other.
+
+\step{Stability} Let $D$ be the derivative of the flow from time $0$ to time $P$, and let $R$ be the reversal of the velocities. The motion from $P$ to $2P$ is the first half seen backwards. So the derivative of the flow over a period is $M=RD^{-1}RD$, and $RMR=M^{-1}$. Remove the directions which exist for every motion (rotations, shifts of the time, energy, angular momentum). There remain two coordinates of position and two of velocity. Since $M^{-1}=RMR$, the matrix $\frac12(M+M^{-1})$ consists of two $2\times2$ blocks. The numbers $\frac12(\lambda+\lambda^{-1})$, where $\lambda$ is a multiplier, are the eigenvalues of these blocks. The enclosure of $D$ gives the signs of the characteristic polynomial of a block at $-0.7327$, $-0.7326$, $0.4010$ and $0.4011$, which locate its two roots. If $\frac12(\lambda+\lambda^{-1})$ is between $-1$ and $1$, then $|\lambda|=1$.\hfill$\square$
+
+\head{Brake orbits which never escape (Question 4)}\label{kam}
+
+\begin{theorem}\label{T4}
+Let the masses be $8$, $12$ and $15$. Release the bodies from rest at $(0,0)$, $(1,0)$ and $(x,y)$. There is a number $r>0$ such that the set $G$ of the points $(x,y)$ for which the motion has no collision, is defined for all times, and keeps the three mutual distances between $1/r$ and $r$, has a positive area.
+\end{theorem}
+
+The points $(x,y)$ form the Anosova plane of~\cite{HHMT}. No motion which starts in $G$ escapes, so the starts which escape do not have full measure. (The set $G$ is closed, so it has an area. Coq checks an equivalent form: there is $c>0$ such that squares which cover $G$ always have a total area at least $c$.) The proof gives no useful value of $c$.
+
+Near a stable orbit, KAM theory gives many invariant tori, filled by bounded motions. But the brake orbits form a set of measure zero among all motions, so the usual theorem does not say that a single torus contains a brake orbit. Hristov, Hristova, Montgomery and Trettel expected that some do. The reversal of time proves it.
+
+\step{A map} Let $\Sigma$ be the set of the states of zero angular momentum for which the distance between bodies $1$ and $2$ is stationary, up to rotations and changes of scale. Its dimension is $4$, and $R$ acts on it. The orbit of Theorem~\ref{T2} is in $\Sigma$ at its two rests: at $z_0$ at time $0$, and at $z_1$ at time $P$. Near $z_0$ and $z_1$, the points of $\Sigma$ which are fixed by $R$ are the states of rest, and they form a surface. The flow defines an analytic map $f$ from a neighbourhood of $z_0$ in $\Sigma$ to a neighbourhood of $z_1$. The second half of a lap is a first half seen backwards. So a whole lap is
+\[F=Rf^{-1}Rf,\qquad\text{and}\qquad RFR=F^{-1}.\]
+
+\step{Its normal form} The same program, with $120$ digits, follows the derivatives of the flow up to order three along twenty directions. This gives the Taylor polynomial of degree $3$ of $f$, with error bounds. It leads to coordinates $\zeta=(\zeta_1,\zeta_2)\in\C^2$ near $z_0$, in which $R$ is the complex conjugation and
+\[F(\zeta)_j=\zeta_j\,e^{i(\omega_j+b_{j1}|\zeta_1|^2+b_{j2}|\zeta_2|^2)}+O(|\zeta|^5)\qquad(j=1,2),\]
+because no number $k_1\omega_1+k_2\omega_2$ with $0<|k_1|+|k_2|\leq5$ is a multiple of $2\pi$. The computation gives
+\[\omega_1=2.39295449\ldots,\qquad\omega_2=1.15812914\ldots,\qquad\frac{b_{11}b_{22}}{b_{12}b_{21}}=25.18214\ldots\]
+Among these numbers $k_1\omega_1+k_2\omega_2$, the closest one to a multiple of $2\pi$ is $\omega_1-2\omega_2=0.0767$. The ratio does not depend on the scales chosen for $\zeta_1$ and $\zeta_2$. Since it is not $1$, the matrix $(b_{jk})$ is invertible: this is the twist condition of KAM theory.
+
+\begin{proposition}\label{kamrest}
+Let $F$ be as above. For every $\varepsilon>0$, the states of rest whose images by all the maps $F^n$, $n\in\Z$, stay at a distance less than $\varepsilon$ from $z_0$ do not form a set of area zero in the surface of the states of rest.
+\end{proposition}
+
+\step{Idea of the proof} Let $\omega$ be a pair of Diophantine frequencies which the normal form takes near $z_0$. One looks for a map $T_\omega:(\R/2\pi\Z)^2\to\Sigma$ such that
+\[F(T_\omega(\theta))=T_\omega(\theta+\omega)\qquad\text{and}\qquad R\,T_\omega(\theta)=T_\omega(-\theta).\]
+Newton's method finds it, as in Kolmogorov's proof. For $\theta=0$, the second equation says that $T_\omega(0)$ is a state of rest. By the first one, its images stay on the torus. Because of the twist, $\omega$ is a Lipschitz function of the point $T_\omega(0)$. The Diophantine pairs do not have area zero, so neither do these points. For the general theory of maps with $RFR=F^{-1}$, see~\cite{Se}. Coq checks the complete proof of the proposition.
+
+\step{From the map to the motion} An orbit of $F$ is a sequence of laps, each one up to a similarity. Put them end to end. The energy is conserved, and it would change with the scale: so all the laps have comparable sizes and durations. The motion exists for all times, and the distances stay between $1/r$ and $r$.\hfill$\square$
+
+\head{Next to a triple collision (Question 7)}\label{triple}
+
+\begin{theorem}\label{T7}
+Let the masses be equal. Let $p$ be a brake orbit which starts from a triangle that is not flat, has exactly $k$ syzygies, and then ends in a triple collision. Let $j>k$. For every $\varepsilon>0$ there is $\delta>0$ such that, if a brake orbit $s$ starts at a distance less than $\delta$ from the start of $p$ and has no collision up to its $j$-th syzygy, then the perimeter of the triangle at this syzygy is less than $\varepsilon$.
+\end{theorem}
+
+So the map $F_j$ which sends a start to the $j$-th syzygy, extended by $0$ at $p$ as in~\cite{HHMT}, is continuous at $p$. When $p$ is the equilateral triangle and $j=1$, this is a theorem of Moeckel, Montgomery and Venturelli~\cite{MMV}. Take masses $1$. Let $\rho=(\sum|q_i|^2)^{1/2}$ be the size of the triangle, measured from the centre of mass, let $U=\sum1/r_{ij}$, and let $-h$ be the energy.
+
+\step{Before the collision} After its last syzygy, $p$ collapses like an equilateral triangle. At some times, the triangle is as small as one likes, it is as close as one likes to an equilateral one, and its shape changes as slowly as one likes. Stop at such a time. If $s$ starts close enough to $p$, it is then in almost the same state, and it has had at most $k$ syzygies.
+
+\step{Through the hole} We use the variables $a_1,a_2,a_3$ of Lema\^\i tre~\cite{Le,MM}, for which the sides of the triangle are $a_2^2+a_3^2$, $a_3^2+a_1^2$ and $a_1^2+a_2^2$. With a suitable time, Newton's equations become polynomial, and $a_j$ vanishes when body $j$ is between the two others. These equations are compatible with a change of scale, so one can follow the shape while the size tends to $0$. Then Lagrange's collapse is an equilibrium with two unstable directions, and the motions which come very close to it leave it along a surface, that is, along a one-parameter family of motions. Coq encloses this family in a thin tube, cuts it into $42$ pieces, up to a symmetry, and follows each piece with error bounds. It finds that every motion of the tube reaches a time when
+\begin{equation}\label{out}
+\dot\rho>0\qquad\text{and}\qquad\rho\,\dot\rho^2\geq6.47,
+\end{equation}
+and that, until then, the $|a_j|$ are at most $64$ times their mean value at the entrance. For an equilateral triangle which grows out of a triple collision, $\rho\dot\rho^2$ is at most $6$. So~(\ref{out}) says that no motion comes out near this one. It was the only danger, since such a triangle can grow without any syzygy.
+
+\step{After} As long as $h\rho\leq0.03$ and $\dot\rho>0$, the number $\rho\dot\rho^2+2h\rho$ does not decrease. So $v=\rho\dot\rho^2$ stays above $6.4$, and $\dot\rho$ stays positive. Let $W=3\rho^2$ be the sum of the squares of the sides, let $A$ be the area of the triangle, and let $N=(\log A)'/(\log W)'$. With $V=\rho U$ and $S=\rho^3\sum r_{ij}^{-3}$, a computation gives, between two syzygies,
+\[N'=-(\log W)'\Bigl[N^2-\Bigl(2-\frac{V-2h\rho}{2v}\Bigr)N+\frac{2V-2h\rho+S}{2v}\Bigr]\leq-\frac{(\log W)'}2\Bigl[\bigl(N-\tfrac78\bigr)^2+c^2\Bigr],\quad c=\tfrac9{50}.\]
+The inequality follows from $V\geq3$, $S\geq V^3/9$, $S\geq4.1V-9.3$ and $6.4\leq v\leq2(V-h\rho)$. So the function $\arctan\bigl((N-\frac78)/c\bigr)+\frac c2\log W$ does not increase, and $W$ is multiplied at most by $e^{2\pi/c}$ from one syzygy to the next. This factor is enormous, but it is fixed. When $s$ tends to $p$, the size of the triangle at the time of~(\ref{out}) tends to $0$, and so does its size at the $j$-th syzygy.\hfill$\square$
+
+\smallskip\noindent\textbf{Remarks.} (1) \emph{Bounces.} In~\cite{HHMT} the motions are continued after a collision of two bodies: they bounce. If a bounce is counted as two syzygies, as the neighbouring motions suggest, the theorem extends to these motions by continuity. Coq does not check this.
+
+(2) \emph{Is $F_j$ differentiable at $p$?} The pictures of~\cite{HHMT} suggest it. Put
+\[\alpha=\frac4{1+\sqrt{13}}=0.8685\ldots\]
+In a collapse close to Lagrange's one, the linear theory says that a disturbance of the shape grows like $\rho^{-1/\alpha}$. It is no longer small when $\rho$ is of the order of $d^\alpha$, where $d$ is the distance from the start of $s$ to the start of $p$. So the size $\rho$ of the triangle at the $j$-th syzygy should be of order $d^\alpha$ at most, and Table~\ref{tab} shows this order near the equilateral triangle. The usual coordinates of the shape space are proportional to $\rho^2$, and $2\alpha>1$. In these coordinates $F_j$ is differentiable at $p$, but its derivative is zero: its main part is not linear, it is homogeneous of degree $2\alpha=1.737\ldots$ Coq does not check this remark.
+
+\begin{table}[h]\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+distance $d$ & 1st syzygy & 2nd syzygy & 3rd syzygy & 10th syzygy\\
+\midrule
+$10^{-4}$ & $8.57\cdot10^{-4}$ & $4.63\cdot10^{-4}$ & $4.44\cdot10^{-4}$ & $2.38\cdot10^{-2}$\\
+$10^{-6}$ & $1.57\cdot10^{-5}$ & $8.47\cdot10^{-6}$ & $8.13\cdot10^{-6}$ & $4.39\cdot10^{-4}$\\
+$10^{-8}$ & $2.88\cdot10^{-7}$ & $1.55\cdot10^{-7}$ & $1.49\cdot10^{-7}$ & $8.04\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Perimeter of the triangle at some syzygies, when one vertex of an equilateral triangle of side $1$ is moved by $d$ in the direction of angle $0.7$ radian. (Ordinary computation.) From one line to the next, the sizes are divided by $54.6=100^\alpha$.}\label{tab}
+\end{table}
+
+\head{Equal masses (Questions 1 and 3)}\label{equal}
+
+\begin{theorem}\label{T13}
+Let the masses be equal.
+\begin{enumerate}
+\item[(a)] For every $n\geq0$ there is a periodic brake orbit without collision which has exactly $265+16n$ syzygies between two consecutive rests.
+\item[(b)] For every sequence $e_0,e_1,\ldots$ of non-negative integers, there is a bounded brake orbit without collision whose syzygies form packets of $265+16e_0$, $265+16e_1$, $\ldots$ syzygies: a packet ends when the same body is in the middle twice in a row. If the sequence is not periodic, the bodies are never at rest again, so the motion is not periodic.
+\end{enumerate}
+\end{theorem}
+
+The proof is in the note~\cite{B}. Around an unstable periodic orbit, Coq certifies a network of $414$ flights from one syzygy to another, which can be travelled in any order. The network is the same when time is reversed. If a path in the network is its own reversal, the motion which follows it is at rest in the middle. The note also shows that, between two rests, the syzygies can write any word in the letters $1,2,3$, up to the cancellation of pairs of equal neighbours.
+
+\head{How to check this note}\label{check}
+
+\step{The statements} A reader who trusts Coq only has to compare the theorems above with the formal ones. The definitions (Newton's law, rest, multipliers, syzygies, area) take one page for each theorem:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+& Page to read & Formal name & Time of the check\\
+\midrule
+Theorem \ref{T2} & \href{\repo/15-seven-questions/coq/Statement15.v}{\texttt{Statement15.v}} & \texttt{question\_2} & ten minutes on two cores\\
+Theorem \ref{T4} & \href{\repo/37-a-trio-that-never-separates/coq/Enonce.v}{\texttt{Enonce.v}} & \texttt{theoreme} & $24$ hours of processor\\
+Theorem \ref{T7} & \href{\repo/16-next-to-a-triple-collision/coq/Statement7.v}{\texttt{Statement7.v}} & \texttt{question\_7} & one hour on four cores\\
+Theorem \ref{T13}\,(a) & \href{\repo/09-dropped-at-rest/coq/ChuteLibre9.v}{\texttt{ChuteLibre9.v}} & \texttt{chutes\_libres\_periodiques} & \\
+Theorem \ref{T13}\,(b) & \href{\repo/09-dropped-at-rest/coq/Bornes9.v}{\texttt{Bornes9.v}} & \texttt{suites\_bornees} & two hours, with (a)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\step{The numbers} The file \href{\repo/15-seven-questions/paper/check.py}{\texttt{check.py}}, next to this note, has seventy lines of Python which are independent of the proof. It releases the three bodies of Theorem~\ref{T2} and finds them at rest at time $P$, with the multipliers given above, in one minute.
+
+\step{What must be trusted} Coq, its usual axioms (real numbers, classical logic, choice, machine integers) and, for Theorem~\ref{T4} only, the compiler of the language OCaml.
+
+\step{What Coq does not check} The two remarks of Section~\ref{triple}, the digits of $\omega_1$, $\omega_2$ and of the ratio in Section~\ref{kam} (it only checks what is used: no resonance and an invertible matrix), and the fact that $G$ is closed. The arguments above are summaries of the formal proofs. No specialist has read this note yet.
+
+\head{What is left}\label{left} \emph{Question 4} is open for equal masses, for which no stable periodic brake orbit is known.
+
+\emph{Question 5} is whether the closure of the starts of the periodic brake orbits has a positive measure. For the masses of Theorem~\ref{T4} the answer should be yes. By a classical argument, each point $T_\omega(0)$ of Section~\ref{kam} is a limit of states of rest which belong to periodic orbits of $F$. We have only a proof by hand, and Coq has not checked it.
+
+\emph{Question 6} is whether each syzygy word which is realized by some brake orbits can be continued by at least two letters. For equal masses the answer may be no. In a simulation of $100\,000$ random starts, $23\%$ of the words begin with $abcb$, where $a,b,c$ are the three bodies in some order, and all of them continue with $a$. So the word $1232$ would always be followed by $1$. The authors of~\cite{HHMT} can look at it in their own data. We do not have a complete proof.
+
+\begin{thebibliography}{9}\small
+\bibitem{B} \emph{Brake orbits of three equal masses realizing every reduced syzygy word}, same project, 2026, \href{\repo/12-from-rest-to-rest/paper/brake.pdf}{result XII} of~\cite{R}.
+\bibitem{HHMT} I.~Hristov, R.~Hristova, R.~Montgomery, S.~Trettel, \emph{Surveying three-body brake orbits}, 2026, \href{https://arxiv.org/abs/2612.31057}{arXiv:2612.31057}.
+\bibitem{Le} G.~Lema\^\i tre, \emph{The three body problem}, NASA CR-110, 1964.
+\bibitem{Ma} G.~Maissouradze, \emph{Linearly stable free-fall periodic orbits in the planar three-body problem}, 2026, \href{https://zenodo.org/records/24693035}{zenodo.org/records/24693035}.
+\bibitem{MM} R.~Moeckel, R.~Montgomery, \emph{Symmetric regularization, reduction and blow-up of the planar three-body problem}, 2012, \href{https://arxiv.org/abs/1202.0972}{arXiv:1202.0972}.
+\bibitem{MMV} R.~Moeckel, R.~Montgomery, A.~Venturelli, \emph{From brake to syzygy}, Arch. Ration. Mech. Anal. \textbf{204} (2012), 1009--1060.
+\bibitem{Se} M.~B.~Sevryuk, \emph{Reversible systems}, Lecture Notes in Math. \textbf{1211}, Springer, 1986.
+\bibitem{R} \emph{Three bodies, one AI}, results IX, XII, XV, XVI and XXXVII, \href{https://github.com/Dubrzr/three-body-proofs}{github.com/Dubrzr/three-body-proofs}, 2026.
+\end{thebibliography}
+\end{document}
