@@ -1,0 +1,20 @@
+# Rebuilds the Coq proof of result XXXVI on GitHub's machines, with the general files of result X that it uses, and prints its axioms.
+name: Coq, result XXXVI
+on:
+  push:
+    paths:
+      - 'results/36-every-dance-with-different-masses/coq/**'
+      - '!results/36-every-dance-with-different-masses/**/*.md'
+      - '.github/workflows/coq-xxxvi.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XXXVI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile the general files, then the proof
+        run: bash results/36-every-dance-with-different-masses/coq/verify.sh -j 4

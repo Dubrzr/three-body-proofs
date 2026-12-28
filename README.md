@@ -1,15 +1,15 @@
-# Three bodies, one AI, thirty-four results
+# Three bodies, one AI, thirty-five results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirty-four results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirty-five results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The thirty-four results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The thirty-five results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -24,6 +24,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [VI](results/06-any-list-of-numbers) | Dictate any list of numbers, a motion recites it. | Coq | 4 |
 | [VII](results/07-ever-farther-and-back) | A body can leave farther and farther, and always come back. | validated numerics | 4 |
 | [XI](results/11-every-braid) | **Every braid exists.** In space-time, three bodies can draw any braid with three strands, and come back exactly. | Coq | 4 |
+| [XXXVI](results/36-every-dance-with-different-masses) | **Every dance, with stars of different masses.** Result X is not a privilege of equal stars. When the third star is half as heavy as the two others, every dance is still possible, without overall rotation. It is also true for three stars of three different masses, when they are close enough to 1, 1 and 1/2. | Coq | 4 |
 | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | **Any triangle in, almost any triangle out.** Three stars, of any masses, come from infinity, in a plane, drawing any triangle. They can leave drawing almost any other triangle: they graze one another, two by two. Two encounters are enough when the masses are comparable. When one star is light, it plays ping-pong between the two others. It answers a question of 2020, and the main part of another one. | Coq | 5 |
 | [XXIX](results/29-any-triangle-in-any-triangle-out) | **Any triangle in, any triangle out.** Three equal stars come from infinity, in a plane, drawing any triangle. Choose another one, with the same energy: any shape, any direction. They can leave drawing it, as closely as one likes, if the two triangles go round in the same sense. And if nobody can tell the three stars apart, no triangle at all is out of reach. Until now, this was known only for forces stronger than Newton's. | Coq | 5 |
 | [XXXII](results/32-the-exact-mirror) | **The exact mirror.** Three stars with any masses come from infinity, in a plane, from the three corners of a triangle: any triangle, up to an error as small as one likes. They can go away for ever to the three corners of its image in any mirror, and this image is exact. The whole motion is symmetric: what happens after is the reflection of what happened before. | Coq | 4 |
@@ -68,7 +69,7 @@ Is the three-body problem getting closer to an answer? No percentage would make 
 | Chazy, 1922 | Can a body go ever farther, and always come back? And must the past of a motion be of the same kind as its future? | Yes to the first, no to the second. This was known in special cases since the 1960s, and in the plane for all masses except three equal ones [in 2022](https://arxiv.org/abs/2207.14351). For three equal masses, [VII](results/07-ever-farther-and-back) settles the case of the plane, by validated numerics, and [XX](results/20-any-past-any-future) that of space, checked by Coq. |
 | Birkhoff, 1927, then Herman, 1998 | As close as one likes to any start, is there one from which a body leaves for ever? | [Open](https://arxiv.org/abs/1305.3191). [XIII](results/13-the-ending) says yes around infinitely many starts, again very special ones. |
 | Alekseev, 1970, after Kolmogorov | Do the motions which go away and come back for ever have measure zero? | [Open](https://arxiv.org/abs/2212.05684). Nothing here brings it closer. |
-| **Hsiang, 1996, then Montgomery** | **Does every family (free homotopy class) exist?** | **Yes for three equal masses: [X](results/10-every-family).** With a small rotation, Moeckel and Montgomery had proved it [in 2014](https://arxiv.org/abs/1412.2263). Open for very different masses. |
+| **Hsiang, 1996, then Montgomery** | **Does every family (free homotopy class) exist?** | **Yes for three equal masses: [X](results/10-every-family).** Yes too for the masses 1, 1, 1/2, and very close to them: [XXXVI](results/36-every-dance-with-different-masses). With a small rotation, Moeckel and Montgomery had proved it [in 2014](https://arxiv.org/abs/1412.2263), for equal or nearly equal masses. Open for the other masses. |
 | Chenciner and Montgomery, 2000 | Is there only one figure eight? | Yes: [XVIII](results/18-only-one-figure-eight), among all the motions with its symmetries and no extra alignment. It was still [an open problem](https://msp.org/pjm/2005/219-2/pjm-v219-n2-p05-s.pdf) in 2005. In December 2026, Stavriianov settled the case of the motions which [minimise the action](https://arxiv.org/abs/2612.12537). |
 | Chenciner, 2001, then Tibboel, 2020 | Bodies follow one another on the same closed road, with the same timetable. Must they have the same mass? | Yes for three bodies, whatever the road and [whatever the delays](https://arxiv.org/abs/2003.10694): [XXXIV](results/34-only-equals-can-follow-one-another). When the delays are equal, Chenciner had proved it for at most five bodies in a plane. For many bodies, it is [open](https://arxiv.org/abs/2503.08374). |
 | Montgomery, 2007, then Tsygvintsev, 2023 | Alignments always come. After how long, at most? | The best possible time, for three equal masses: [XVII](results/17-the-longest-wait). For all masses, Tsygvintsev gave [a first bound](https://arxiv.org/abs/2211.02512). |
@@ -89,7 +90,7 @@ The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
-- **Thirty-one results out of thirty-four are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Thirty-two results out of thirty-five are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 
@@ -147,6 +148,7 @@ flowchart TD
   r33["XXXIII. The grip must loosen"]
   r34["XXXIV. Only equals follow one another"]
   r35["XXXV. Every dance, at a safe distance"]
+  r36["XXXVI. Every dance, with stars of different masses"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -180,6 +182,7 @@ flowchart TD
   r28 --> r32
   r23 --> r33
   r10 --> r35
+  r10 --> r36
 ```
 
 | Result | Rests on | What it takes from there | Coq files |
@@ -218,6 +221,7 @@ flowchart TD
 | [XXXIII](results/33-the-grip-must-loosen) | [XXIII](results/23-a-visitor-that-leaves-no-trace) and, through it: XX, XIX, XV, III | the two facts on the first passage, the motions which leave no trace and their critical mass | 52, of which 11 are new |
 | [XXXIV](results/34-only-equals-can-follow-one-another) | no other result |  | 6 |
 | [XXXV](results/35-every-dance-at-a-safe-distance) | [X](results/10-every-family) and, through it: IX, VI, III, I | the four figures, the chains of flights and the words | 501, of which 13 are new |
+| [XXXVI](results/36-every-dance-with-different-masses) | [X](results/10-every-family) and, through it: III, I | the definitions, the words and the calculator. The rest of the proof of X is written again for any masses | 144, of which 116 are new |
 
 ## When each proof was checked
 

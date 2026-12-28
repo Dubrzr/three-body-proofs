@@ -28,6 +28,7 @@ on:
       - '!results/33-the-grip-must-loosen/**'
       - '!results/34-only-equals-can-follow-one-another/**'
       - '!results/35-every-dance-at-a-safe-distance/**'
+      - '!results/36-every-dance-with-different-masses/**'
   workflow_dispatch:
 concurrency:            # one run at a time: the longest job takes about four hours
   group: proofs
