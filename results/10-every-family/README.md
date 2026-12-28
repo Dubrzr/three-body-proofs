@@ -28,7 +28,7 @@ For equal masses, this answers Open Problem 1 of Moeckel and Montgomery, *Realiz
 
 **Play with it: [every dance exists](https://dubrzr.github.io/three-body-proofs/en/)**, an interactive page for everyone (also
 [in French](https://dubrzr.github.io/three-body-proofs/)). Compose a word on the keypad and watch three bodies dance it, or drop three bodies on
-a map of chaos. It also presents the thirty-two other results of this repository.
+a map of chaos. It also presents the thirty-three other results of this repository.
 
 ## Status, 24 December 2026
 

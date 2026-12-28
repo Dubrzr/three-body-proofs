@@ -256,6 +256,7 @@ Les machines de GitHub ont reconstruit chaque preuve Coq ci-dessous à partir de
 | [XXXII](results/32-the-exact-mirror) | 28 décembre 2026, 7 h 04 min 00 s | [`044636e`](https://github.com/Dubrzr/three-body-proofs/commit/044636e) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52234333958/job/161529080520) |
 | [XXXIII](results/33-the-grip-must-loosen) | 28 décembre 2026, 9 h 16 min 53 s | [`3626c03`](https://github.com/Dubrzr/three-body-proofs/commit/3626c03) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52254372895/job/161592869600) |
 | [XXXIV](results/34-only-equals-can-follow-one-another) | 28 décembre 2026, 9 h 54 min 12 s | [`acbbd99`](https://github.com/Dubrzr/three-body-proofs/commit/acbbd99) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52260649185/job/161613384549) |
+| [XXXV](results/35-every-dance-at-a-safe-distance) | 28 décembre 2026, 11 h 42 min 10 s | [`72e0c04`](https://github.com/Dubrzr/three-body-proofs/commit/72e0c04) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52267951315/job/161637500990) |
 
 Les mêmes contrôles sont relancés chaque fois qu'une preuve change : voir l'onglet [Actions](https://github.com/Dubrzr/three-body-proofs/actions). Les résultats V, VII et VIII ne sont pas dans ce tableau, car ils reposent sur des calculs certifiés et non sur Coq.
 
