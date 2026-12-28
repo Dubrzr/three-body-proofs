@@ -1,0 +1,22 @@
+# Rebuilds the Coq proof of result XXX on GitHub's machines, after the proofs on which it rests (results X, XI, XII and XIII: this is the long part), and prints its axioms.
+name: Coq, result XXX
+on:
+  push:
+    paths:
+      - 'results/30-the-beginning-the-dance-and-the-end/coq/**'
+      - '!results/30-the-beginning-the-dance-and-the-end/**/*.md'
+      - '.github/workflows/coq-xxx.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XXX
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile results X, XI, XII and XIII
+        run: for r in 10-every-family 11-every-braid 12-from-rest-to-rest 13-the-ending; do bash results/$r/coq/verify.sh -j 4 > /tmp/$r.log 2>&1 || { tail -30 /tmp/$r.log; exit 1; }; tail -1 /tmp/$r.log; done
+      - name: Compile the proof
+        run: bash results/30-the-beginning-the-dance-and-the-end/coq/verify.sh

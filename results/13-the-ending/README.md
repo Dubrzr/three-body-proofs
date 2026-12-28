@@ -13,6 +13,8 @@ Three equal masses in the plane, released without velocity. A body is *expelled*
 
 There is such a triangle for every infinite sequence. However close to it one looks, the three endings are all there, and at the centre nobody leaves.
 
+Result [XXX](../30-the-beginning-the-dance-and-the-end) goes further: the three bodies do not start from rest any more. One of them comes from infinity, and it can be chosen too.
+
 ## What was known
 
 - Escapes have been understood since Chazy (1922), and there are criteria that guarantee them.

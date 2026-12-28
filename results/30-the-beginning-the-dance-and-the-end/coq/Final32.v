@@ -1,0 +1,17 @@
+(* In English: the hypotheses of Trajet32.v and Capture32.v are discharged with the certified flights of results IX, X, XI and XIII. *)
+(* Les deux theoremes, avec tous les vols controles par le calcul. *)
+From Coq Require Import Reals ZArith Lra Lia List Bool Arith. From Bignums Require Import BigZ. From Coquelicot Require Import Coquelicot.
+Require Import Mouvement2 Perm2 Final2 Suites2 Enum.
+Require Import Num Suite Flot Code Arc Sym Ballet Code6 Depart6 Vol6 Fam6 Lien6 Appli6 Norm6 Forme6 Vols6 Point6 Real9 Chemin9 Repos9 Borne9 Sensible9 Don9 Atlas9 Atlas9b Atlas9c Miroir10 Boucle10 Reseau10 Reduit10 Atlas10 Reduit11 Tour11 Figures11 Mots11 Atlas11.
+Require Import Evade14 Fuite14 Choix14 Ejection14 Voisin14 Imprevu14 AtlasYZ14 AtlasE Sortie14 Fin14 Mouv32 Mots32 Trajet32 Capture32. Import ListNotations. Open Scope R_scope.
+Theorem trajet : forall (u:list nat)(j k:nat), lettre j -> lettre k -> (forall a, In a u -> lettre a) -> exists (q:mouvement)(tau:nat->R)(v:list nat)(m:nat), length v = S m /\ (0<m)%nat /\ solution_globale 1 1 1 q /\ (forall t, energie 1 1 1 q t = -1) /\ tau 0%nat = 0 /\
+ (forall i, (i<m)%nat -> tau i<tau (S i)) /\ (forall i, (i<=m)%nat -> type (nth i v 0%nat) q (tau i)) /\ (forall t j, 0<=t<=tau m -> type j q t -> exists i, (i<=m)%nat /\ tau i = t /\ nth i v 0%nat = j) /\ rl v u /\ s_arrive q j 0 /\ s_echappe q k (tau m).
+Proof. destruct atlas9 as [NP [NF [NB [TP [TF [TB [HP [HF [HB _]]]]]]]]]. destruct atlasY as [NY [TY HY]]. destruct atlasZ as [NZ [TZ HZ]]. destruct atlasK as [NK [TK HK]]. destruct atlasE as [NE [TE HE]].
+ exact (trajet_ nE kE cE_ NE TE HE eq_refl LE_ HF_ NP NF NY NZ NK NB TP TF TY TZ TK TB HP HF HB HY HZ HK). Qed.
+Theorem capture : forall (u:nat->nat)(j:nat), lettre j -> (forall i, lettre (u i)) -> exists (q:mouvement)(tau:nat->R)(e:nat->nat)(kk:nat->nat)(M:R), solution_globale 1 1 1 q /\ (forall t, energie 1 1 1 q t = -1) /\ s_arrive q j 0 /\ tau 0%nat = 0 /\ (forall i, tau i<tau (S i)) /\
+ (forall i, type (e i) q (tau i)) /\ (forall t j, 0<=t -> type j q t -> exists i, tau i = t /\ e i = j) /\ (forall n, (kk n<kk (S n))%nat) /\ (forall n, rl (map e (seq 0 (kk n))) (map u (seq 0 n)++map (nom_ j) (List.rev f_))) /\ (forall t, 0<=t -> borne_par M q t).
+Proof. destruct atlas9c as [NP [NF [NB [TP [TF [TB [TM [a [b [HP [HF [HB [HR [UP [UF [UB AF]]]]]]]]]]]]]]]]. destruct atlasYb as [NY [TY [BY [HY UY]]]]. destruct atlasZb as [NZ [TZ [BZ [HZ UZ]]]]. destruct atlasK as [NK [TK HK]]. destruct atlasE as [NE [TE HE]].
+ set (TM' := Rmax 0 (Rmax TM (Rmax BY BZ))). assert (m0: 0<=TM') by apply Rmax_l. assert (m1: TM<=TM') by (eapply Rle_trans; [apply Rmax_l|apply Rmax_r]). assert (m2: BY<=TM') by (eapply Rle_trans; [|apply Rmax_r]; eapply Rle_trans; [apply Rmax_l|apply Rmax_r]). assert (m3: BZ<=TM') by (eapply Rle_trans; [|apply Rmax_r]; eapply Rle_trans; [apply Rmax_r|apply Rmax_r]).
+ assert (d0: 0</IZR (2^12)) by (apply Rinv_0_lt_compat,IZR_lt; reflexivity).
+ exact (capture_ nE kE cE_ NE TE HE eq_refl LE_ HF_ NP NF NY NZ NK NB TP TF TY TZ TK TB HP HF HB HY HZ HK (/IZR (2^12)) TM' d0 m0 (fun i Hi z Hz => basP i z Hi Hz) (fun i Hi z Hz => basF i z Hi Hz) (fun i Hi z Hz => basY i z Hi Hz) (fun i Hi z Hz => basZ i z Hi Hz)
+   (fun i t Hi Ht => Rle_trans _ _ _ (UP i t Hi Ht) m1) (fun i t Hi Ht => Rle_trans _ _ _ (UF i t Hi Ht) m1) (fun i t Hi Ht => Rle_trans _ _ _ (UY i t Hi Ht) m2) (fun i t Hi Ht => Rle_trans _ _ _ (UZ i t Hi Ht) m3) (fun t Ht => Rle_trans _ _ _ (UB t Ht) m1)). Qed.

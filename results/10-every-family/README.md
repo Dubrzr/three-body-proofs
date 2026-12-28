@@ -20,7 +20,7 @@ For equal masses, this answers Open Problem 1 of Moeckel and Montgomery, *Realiz
 ([Nonlinearity 28, 2015](https://arxiv.org/abs/1412.2263)), stated as Open Question 3.2 in the
 [public draft](https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf) of Montgomery's book *Four Open Questions for the N-Body Problem*.
 
-**Going further.** Result [XI](../11-every-braid) treats every braid: the bodies may exchange their places, and nothing is left to rotate. Result [XII](../12-from-rest-to-rest) prescribes the word between two instants of rest. Result [XIII](../13-the-ending) prescribes the word, then the body that leaves for ever.
+**Going further.** Result [XI](../11-every-braid) treats every braid: the bodies may exchange their places, and nothing is left to rotate. Result [XII](../12-from-rest-to-rest) prescribes the word between two instants of rest. Result [XIII](../13-the-ending) prescribes the word, then the body that leaves for ever. Result [XXX](../30-the-beginning-the-dance-and-the-end) prescribes the body that comes from infinity, the word, and the body that leaves.
 
 **Rests on** [IX](../09-dropped-at-rest): the passages through rest: a motion which stops goes back the way it came, so a path can be undone ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)).
 
@@ -28,7 +28,7 @@ For equal masses, this answers Open Problem 1 of Moeckel and Montgomery, *Realiz
 
 **Play with it: [every dance exists](https://dubrzr.github.io/three-body-proofs/en/)**, an interactive page for everyone (also
 [in French](https://dubrzr.github.io/three-body-proofs/)). Compose a word on the keypad and watch three bodies dance it, or drop three bodies on
-a map of chaos. It also presents the twenty-seven other results of this repository.
+a map of chaos. It also presents the twenty-eight other results of this repository.
 
 ## Status, 24 December 2026
 

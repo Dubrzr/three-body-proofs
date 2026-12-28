@@ -1,15 +1,15 @@
-# Trois astres, une IA et vingt-huit résultats
+# Trois astres, une IA et vingt-neuf résultats
 
 [English](README.md) | **Français**
 
 [![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
 
-**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient vingt-huit résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient vingt-neuf résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
 
 | Vous êtes curieux | Vous êtes mathématicien |
 |---|---|
 | [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [Les vingt-huit résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
+| [Les vingt-neuf résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
 | | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -30,6 +30,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [XXVII](results/27-three-stars-count-the-digits-of-pi) | **Trois étoiles comptent les décimales de π.** Une étoile légère fait la navette entre deux grosses. Le plus grand nombre de traversées pendant leur rencontre est 3, 31, 314, 3141... selon son poids. Derrière ce jeu, il y a une loi, pour n'importe quel nombre d'étoiles : pendant une rencontre, la forme du groupe change de moins d'un demi-tour. | Coq | 4 |
 | [XVIII](results/18-only-one-figure-eight) | **Une seule danse en huit.** La célèbre danse sur une courbe en forme de 8, dont l'existence est démontrée depuis 2000, est unique : pour chaque période, il y en a exactement une. | Coq | 4 |
 | [XXII](results/22-sisters-of-the-figure-eight) | **Le huit a une infinité de sœurs.** Trois astres de même masse peuvent se suivre sans fin sur une seule courbe fermée, sans que l'ensemble tourne sur lui-même. Le huit est l'une de ces danses. Il y en a une infinité d'autres, avec toutes les listes d'alignements de longueur impaire. | Coq | 4 |
+| [XXX](results/30-the-beginning-the-dance-and-the-end) | **Vous choisissez toute l'histoire.** Une étoile arrive de très loin et en rencontre deux autres. Les trois dansent, puis l'une s'en va pour toujours. Pour trois étoiles égales, sans rotation d'ensemble, on peut choisir d'avance celle qui arrive, la danse, et celle qui repart. On peut aussi décider que personne ne repartira jamais. | Coq | 4 |
 | [XIII](results/13-the-ending) | **Pour certains départs, la fin est imprévisible.** Aussi près qu'on regarde, chacun des trois astres peut être celui qui est chassé. | Coq | 4 |
 | [XXV](results/25-any-shape-in-any-shape-out) | **N'importe quel triangle en entrée, n'importe quel triangle en sortie.** Trois étoiles arrivent de l'infini en dessinant un triangle, se croisent, et repartent pour toujours en en dessinant un autre. Choisissez les deux triangles : s'ils ont deux côtés égaux, et si la troisième étoile n'est pas plus lourde que les deux jumelles, on peut toujours viser juste. | Coq | 4 |
 | [XXIII](results/23-a-visitor-that-leaves-no-trace) | **Le visiteur qui ne laisse pas de trace.** Deux étoiles jumelles tournent sur un cercle parfait, et une troisième plonge au milieu. Peut-elle repartir en les laissant exactement sur le même cercle ? Si elle passe deux fois, oui, pour des masses bien choisies. Si elle ne passe qu'une fois, jamais. C'est la réponse à une question posée en mars 2026. | Coq | 3 |
@@ -81,7 +82,7 @@ La même liste, [dessinée comme une route](https://dubrzr.github.io/three-body-
 ## Ce qu'il faut savoir avant d'y croire
 
 - **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
-- **Vingt-cinq résultats sur vingt-huit sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Vingt-six résultats sur vingt-neuf sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
 
@@ -133,6 +134,7 @@ flowchart TD
   r27["XXVII. Compter les décimales de π"]
   r28["XXVIII. Le même triangle, tourné"]
   r29["XXIX. Vous choisissez les deux triangles"]
+  r30["XXX. Vous choisissez toute l'histoire"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -161,6 +163,7 @@ flowchart TD
   r24 --> r27
   r26 --> r28
   r28 --> r29
+  r13 --> r30
 ```
 
 | Résultat | S'appuie sur | Ce qu'il y prend | Fichiers Coq |
@@ -193,6 +196,7 @@ flowchart TD
 | [XXVII](results/27-three-stars-count-the-digits-of-pi) | [XXVI](results/26-any-triangle-in-almost-any-triangle-out), [XXIV](results/24-a-group-must-breathe) et, à travers eux : XXIII, XX, XIX, XV | la chaîne de rencontres entre deux grosses étoiles et une légère (XXVI), les définitions pour un nombre quelconque d'astres et l'étude des courbes (XXIV) | 78, dont 14 nouveaux |
 | [XXVIII](results/28-the-same-triangle-turned-as-you-like) | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) et, à travers lui : XXIII, XX, XIX, XV | les définitions, et le théorème de visée : deux rencontres qui envoient les étoiles exactement où l'on veut | 74, dont 48 nouveaux |
 | [XXIX](results/29-any-triangle-in-any-triangle-out) | [XXVIII](results/28-the-same-triangle-turned-as-you-like) et, à travers lui : XXVI, XXIII, XX, XIX, XV | toute la méthode : le chemin le moins coûteux, ses frôlements, le mouvement pour tous les temps. Ce qui change, c'est la sorte de chemins parmi lesquels on cherche le moins coûteux | 132, dont 58 nouveaux |
+| [XXX](results/30-the-beginning-the-dance-and-the-end) | [XIII](results/13-the-ending) et, à travers lui : XII, XI, X, IX, VI, III, I | les boucles qui écrivent n'importe quelle danse, et le chemin de sortie du XIII. Lu à l'envers du temps, il devient un chemin d'entrée | 818, dont 9 nouveaux |
 
 ## Quand chaque preuve a été vérifiée
 

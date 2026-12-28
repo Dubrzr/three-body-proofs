@@ -1,15 +1,15 @@
-# Three bodies, one AI, twenty-eight results
+# Three bodies, one AI, twenty-nine results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds twenty-eight results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds twenty-nine results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The twenty-eight results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The twenty-nine results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -30,6 +30,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [XXVII](results/27-three-stars-count-the-digits-of-pi) | **Three stars count the digits of pi.** A light star goes back and forth between two big ones. The greatest number of crossings during their meeting is 3, 31, 314, 3141... according to its weight. Behind this game there is a law, for any number of stars: during a meeting, the shape of the group changes by less than half a turn. | Coq | 4 |
 | [XVIII](results/18-only-one-figure-eight) | **Only one figure eight.** The famous dance on a curve shaped like an 8, proved to exist in 2000, is unique: for each period, there is exactly one. | Coq | 4 |
 | [XXII](results/22-sisters-of-the-figure-eight) | **The figure eight has infinitely many sisters.** Three equal stars can follow one another for ever on one closed curve, while the trio as a whole does not spin at all. The figure eight is one of these dances. There are infinitely many others, with every list of alignments of odd length. | Coq | 4 |
+| [XXX](results/30-the-beginning-the-dance-and-the-end) | **You choose the whole story.** A star comes from very far and meets two others. The three of them dance, then one leaves for ever. For three equal stars which do not spin as a whole, the star that comes, the dance and the star that leaves can all be chosen in advance. You can also decide that nobody ever leaves. | Coq | 4 |
 | [XIII](results/13-the-ending) | **For some starts, the ending cannot be foretold.** However close one looks, each of the three bodies can be the one that is expelled. | Coq | 4 |
 | [XXV](results/25-any-shape-in-any-shape-out) | **Any shape in, any shape out.** Three stars come from infinity drawing a triangle, meet, and go away for ever drawing another one. Choose the two triangles: if they have two equal sides, and if the third star is not heavier than its two twin companions, there is always a way to aim. | Coq | 4 |
 | [XXIII](results/23-a-visitor-that-leaves-no-trace) | **A visitor that leaves no trace.** Two twin stars turn on a perfect circle, and a third one dives through the middle. Can it go away and leave them on exactly the same circle? If it passes twice, yes, for well-chosen masses. If it passes only once, never. It answers a question asked in March 2026. | Coq | 3 |
@@ -81,7 +82,7 @@ The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
-- **Twenty-five results out of twenty-eight are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Twenty-six results out of twenty-nine are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 
@@ -133,6 +134,7 @@ flowchart TD
   r27["XXVII. Counting the digits of pi"]
   r28["XXVIII. The same triangle, turned"]
   r29["XXIX. Any triangle in, any triangle out"]
+  r30["XXX. The beginning, the dance, the end"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -161,6 +163,7 @@ flowchart TD
   r24 --> r27
   r26 --> r28
   r28 --> r29
+  r13 --> r30
 ```
 
 | Result | Rests on | What it takes from there | Coq files |
@@ -193,6 +196,7 @@ flowchart TD
 | [XXVII](results/27-three-stars-count-the-digits-of-pi) | [XXVI](results/26-any-triangle-in-almost-any-triangle-out), [XXIV](results/24-a-group-must-breathe) and, through them: XXIII, XX, XIX, XV | the chain of encounters between two big stars and a light one (XXVI), the definitions for any number of bodies and the study of curves (XXIV) | 78, of which 14 are new |
 | [XXVIII](results/28-the-same-triangle-turned-as-you-like) | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) and, through it: XXIII, XX, XIX, XV | the definitions, and the aiming theorem: two encounters which send the stars exactly where one wants | 74, of which 48 are new |
 | [XXIX](results/29-any-triangle-in-any-triangle-out) | [XXVIII](results/28-the-same-triangle-turned-as-you-like) and, through it: XXVI, XXIII, XX, XIX, XV | the whole method: the cheapest path, its near-collisions, the motion for all the times. What changes is the kind of paths among which one looks for the cheapest | 132, of which 58 are new |
+| [XXX](results/30-the-beginning-the-dance-and-the-end) | [XIII](results/13-the-ending) and, through it: XII, XI, X, IX, VI, III, I | the loops which write any dance, and the way out of XIII. Read backwards in time, the way out becomes a way in | 818, of which 9 are new |
 
 ## When each proof was checked
 
