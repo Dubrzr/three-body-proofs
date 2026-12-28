@@ -68,7 +68,7 @@ gcc -O2 numerics/good_pairs.c -lm -o good_pairs && ./good_pairs 400000 7
 
 ## Limits
 
-- "As closely as you like" is not "exactly". On the computer, the image is exact, and we see why: in the eight motions of the picture, there is a moment when the three stars are aligned on the thin line, and they all cross it at right angles. So the future is the image of the past. The theorem does not say it.
-- Three equal masses only.
+- "As closely as you like" is not "exactly". On the computer, the image is exact, and we see why: in the eight motions of the picture, there is a moment when the three stars are aligned on the thin line, and they all cross it at right angles. So the future is the image of the past. The theorem does not say it, but our result [XXXII](../32-the-exact-mirror) proves it: there, the image is exact.
+- Three equal masses only. For the mirror (Theorem 1), result [XXXII](../32-the-exact-mirror) treats any three masses.
 - About 3 pairs of opposite senses out of 100 are not covered by Theorem 3. For most of them, a finer study of the angles could perhaps conclude. But for a few of them (about 4 in 10,000, on the computer), in all the good kinds, the cheapest path seems to go straight through the triple collision. Then this method cannot work, and we do not know if the three stars can go from A to B.
 - The motions of the theorem may contain near-collisions as close as one likes, and in this case they need a very precise aim.

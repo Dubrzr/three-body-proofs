@@ -24,6 +24,7 @@ on:
       - '!results/29-any-triangle-in-any-triangle-out/**'
       - '!results/30-the-beginning-the-dance-and-the-end/**'
       - '!results/31-through-the-mirror/**'
+      - '!results/32-the-exact-mirror/**'
   workflow_dispatch:
 concurrency:            # one run at a time: the longest job takes about four hours
   group: proofs
