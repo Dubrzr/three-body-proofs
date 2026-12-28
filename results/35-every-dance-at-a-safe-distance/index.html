@@ -41,7 +41,7 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <li>Every infinite sequence of letters is followed by a motion that respects the same limits.</li>
 </ol>
 <p>The three numbers come first. They do not depend on the word, however long it is.</p>
-<p><strong>In the language of Montgomery</strong> (<a href="https://arxiv.org/abs/2603.18434">arXiv 2603.18434</a>, Question 3). For the energy −h, the <em>virial annulus</em> of thickness k is the set of shapes and sizes for which 2h/(1+k) ≤ U ≤ 2h/(1−k), where U is the sum of the inverses of the distances. Neither a stop nor a collision is possible when k &lt; 1. He asks which motions stay in this region for ever when k grows, and whether every topological type of periodic motion could already be there for some fixed k = 1 − ε. For three equal masses, zero angular momentum, and types seen up to a rotation, the answer is yes: one single k &lt; 1 is enough for all of them.</p>
+<p><strong>In the language of Montgomery</strong> (<a href="https://arxiv.org/abs/2603.18434">arXiv 2603.18434</a>, Question 3). For the energy −h, the <em>virial annulus</em> of thickness k is the set of shapes and sizes for which 2h/(1+k) ≤ U ≤ 2h/(1−k), where U is the sum of the inverses of the distances. Neither a stop nor a collision is possible when k &lt; 1. He asks which motions stay in this region for ever when k grows and, in the discussion which follows the question, whether every topological type of periodic motion could already be there for some fixed k = 1 − ε. For three equal masses, zero angular momentum, and types seen up to a rotation, the answer is yes: one single k &lt; 1 is enough for all of them.</p>
 <h2>What was known</h2>
 <ul>
 <li>For equal or nearly equal masses and a small angular momentum which is <em>not</em> zero, Moeckel and Montgomery (<a href="https://arxiv.org/abs/1412.2263">2015</a>) realized every class. A motion that has angular momentum cannot stop. We have not found a common smallest distance stated there; it may follow from their construction.</li>
@@ -99,7 +99,7 @@ python3 numerics/margins.py    # a few seconds, needs numpy and scipy
 <h2>Limits</h2>
 <ul>
 <li>The masses are equal and the angular momentum is zero. The types are seen up to a rotation of the whole.</li>
-<li>The proof says that the three numbers exist, but it does not compute them. For the distances, the simulation suggests about 0.005 and 4.5. For the near stops, the limit is absurdly small: our rough estimate for the kinetic energy is 10⁻²⁵. So this annulus is extremely close to the full one, and what happens for a thinner annulus is open.</li>
+<li>The proof says that the three numbers exist, but it does not compute them. For the distances, the simulation suggests about 0.005 and 4.5. For the near stops, the limit is absurdly small: our rough estimate for the kinetic energy, by linearizing the flow near these points (<a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/35-every-dance-at-a-safe-distance/numerics/near_brakes.py"><code>numerics/near_brakes.py</code></a>, floating point, not a proof), is 10⁻⁸⁵. So this annulus is extremely close to the full one, and what happens for a thinner annulus is open.</li>
 </ul></main>
 <footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
 </body>
