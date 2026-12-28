@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short papers on the three-body problem, made to be read</title>
+<meta name="description" content="Nine short papers: brake orbits, the figure eight and its sisters, braids, free homotopy classes. Statements, ideas, what is checked by Coq, and what is not proved.">
+<meta name="author" content="Julien Dubiel">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/papers/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/papers/">
+<meta property="og:title" content="Short papers on the three-body problem, made to be read">
+<meta property="og:description" content="Nine short papers: brake orbits, the figure eight and its sisters, braids, free homotopy classes. Statements, ideas, what is checked by Coq, and what is not proved.">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Short papers on the three-body problem, made to be read", "description": "Nine short papers: brake orbits, the figure eight and its sisters, braids, free homotopy classes. Statements, ideas, what is checked by Coq, and what is not proved.", "url": "https://dubrzr.github.io/three-body-proofs/papers/", "inLanguage": "en", "hasPart": [{"@type": "ScholarlyArticle", "headline": "Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum", "url": "https://dubrzr.github.io/three-body-proofs/papers/every-homotopy-class/"}, {"@type": "ScholarlyArticle", "headline": "Five of the seven questions on brake orbits", "url": "https://dubrzr.github.io/three-body-proofs/papers/five-questions-on-brake-orbits/"}, {"@type": "ScholarlyArticle", "headline": "There is only one figure eight", "url": "https://dubrzr.github.io/three-body-proofs/papers/only-one-figure-eight/"}, {"@type": "ScholarlyArticle", "headline": "The figure eight has infinitely many sisters", "url": "https://dubrzr.github.io/three-body-proofs/papers/sisters-of-the-figure-eight/"}, {"@type": "ScholarlyArticle", "headline": "Every braid on three strands is drawn by a periodic solution of the three-body problem with equal masses", "url": "https://dubrzr.github.io/three-body-proofs/papers/every-braid-on-three-strands/"}, {"@type": "ScholarlyArticle", "headline": "Brake orbits of three equal masses realizing every reduced syzygy word", "url": "https://dubrzr.github.io/three-body-proofs/papers/brake-orbits-realizing-every-word/"}, {"@type": "ScholarlyArticle", "headline": "Three equal masses with zero angular momentum: no letter can be omitted", "url": "https://dubrzr.github.io/three-body-proofs/papers/no-letter-can-be-omitted/"}, {"@type": "ScholarlyArticle", "headline": "Three bodies which chase one another have equal masses", "url": "https://dubrzr.github.io/three-body-proofs/papers/three-bodies-which-chase-one-another/"}, {"@type": "ScholarlyArticle", "headline": "Every bounded solution crosses its virial hypersurface", "url": "https://dubrzr.github.io/three-body-proofs/papers/crossing-the-virial-hypersurface/"}]}</script>
+<style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html{background:#000;color:#dcd6c8;font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:22px 20px 60px;max-width:44rem;overflow-wrap:break-word}
+a{color:#fff;text-decoration-color:#8b8272;text-underline-offset:4px;text-decoration-thickness:1.2px}a:hover{text-decoration-color:currentColor}a:focus-visible{outline:2px solid #f2a010;outline-offset:3px}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;font-weight:400;color:#fff;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(31px,7.4vw,46px);margin:26px 0 14px}h2{font-size:29px;margin:44px 0 10px}h3{font-size:23px;margin:28px 0 6px}
+.resume{font-size:21px;color:#fff}.nav{font-size:17px;color:#a49b8a}.franc{border-left:3px solid #f2a010;padding:2px 0 2px 14px;margin:24px 0;color:#dcd6c8}
+img{max-width:100%;height:auto;background:#fff;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;background:#14120f;padding:12px 14px}code{font-size:.86em;color:#f0e9d8}
+.tab{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;min-width:100%}th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid #3a352c}th{color:#fff}
+blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{list-style:none;padding:0}.liste li{margin:0 0 20px}.liste a{font-size:21px}.liste span{display:block}footer{margin-top:56px;border-top:1px solid #3a352c;padding-top:16px;font-size:17px;color:#a49b8a}
+</style>
+</head>
+<body>
+<p class="nav"><a href="../results/">All the results</a>, <a href="../en/">the films</a></p>
+<h1>Short papers, made to be read</h1>
+<div class="resume"><p>Each of these papers can be read without opening the code. It says what is proved, what was known before and from whom, how the proof works, what the proof assistant checks, and what is not proved.</p></div>
+<p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in December 2026. No specialist has reviewed them yet.</p>
+<ul class="liste">
+<li><a href="every-homotopy-class/">Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum</a><span>For three equal masses, every dance exists. 6 pages.</span></li>
+<li><a href="five-questions-on-brake-orbits/">Five of the seven questions on brake orbits</a><span>Answers to five of the seven questions of Hristov, Hristova, Montgomery and Trettel. 5 pages.</span></li>
+<li><a href="only-one-figure-eight/">There is only one figure eight</a><span>For each period there is exactly one figure eight, with its symmetries and no extra alignment. 5 pages.</span></li>
+<li><a href="sisters-of-the-figure-eight/">The figure eight has infinitely many sisters</a><span>Infinitely many choreographies with zero angular momentum, of infinitely many types. 3 pages.</span></li>
+<li><a href="every-braid-on-three-strands/">Every braid on three strands is drawn by a periodic solution of the three-body problem with equal masses</a><span>Three equal bodies can draw any braid, and come back exactly. 4 pages.</span></li>
+<li><a href="brake-orbits-realizing-every-word/">Brake orbits of three equal masses realizing every reduced syzygy word</a><span>From one rest to the next, every dance exists too. 4 pages.</span></li>
+<li><a href="no-letter-can-be-omitted/">Three equal masses with zero angular momentum: no letter can be omitted</a><span>Each of three equal bodies passes between the two others again and again. 3 pages.</span></li>
+<li><a href="three-bodies-which-chase-one-another/">Three bodies which chase one another have equal masses</a><span>Whatever the road, and whatever the delays. 2 pages.</span></li>
+<li><a href="crossing-the-virial-hypersurface/">Every bounded solution crosses its virial hypersurface</a><span>A proof in three lines, for any number of bodies. 1 page.</span></li>
+</ul>
+</body>
+</html>

@@ -33,7 +33,7 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <h1>N-body problem: a bounded motion must cross the virial surface U = 2h</h1>
 <div class="resume"><p>Stars which stay together for ever cannot always be close to one another. They cannot always be far apart either. There is an exact border between "too close" and "too far apart", and they have to cross it.</p></div>
 <p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in December 2026. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/24-a-group-must-breathe/README.md">the folder of result XXIV</a> on GitHub.</p>
-<main><p><strong>Read the note: <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/24-a-group-must-breathe/paper/crossing.pdf">paper/crossing.pdf</a></strong> (1 page).</p>
+<main><p><strong>Read the note: <a href="../../papers/crossing-the-virial-hypersurface/">paper/crossing.pdf</a></strong> (1 page).</p>
 <h2>Statement</h2>
 <p>Take any number N of bodies, with any masses, in a space of any dimension. They attract one another as Newton says, they never collide, and their total energy is −h. Let U be the potential, that is, the sum of m<sub>i</sub>m<sub>k</sub>/r<sub>ik</sub> over the pairs. It is large when the bodies are close to one another. The border is the surface <strong>U = 2h</strong>.</p>
 <ol>
@@ -83,7 +83,7 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 </table></div>
 <h2>Files</h2>
 <ul>
-<li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/24-a-group-must-breathe/paper/crossing.pdf"><code>paper/crossing.pdf</code></a>: the statement, the proof and five remarks, on one page.</li>
+<li><a href="../../papers/crossing-the-virial-hypersurface/"><code>paper/crossing.pdf</code></a>: the statement, the proof and five remarks, on one page.</li>
 <li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/24-a-group-must-breathe/coq/Bodies.v"><code>coq/Bodies.v</code></a>: the definitions and the three statements. <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/24-a-group-must-breathe/coq/Crossing.v"><code>coq/Crossing.v</code></a>: the identity of Lagrange and Jacobi, then the theorems <code>every_bounded_motion_crosses</code>, <code>no_motion_stays_below</code> and <code>again_and_again</code>. <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/24-a-group-must-breathe/coq/Bend.v"><code>coq/Bend.v</code></a> and <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/24-a-group-must-breathe/coq/Settle.v"><code>coq/Settle.v</code></a>: the curves which always bend the same way.</li>
 </ul>
 <pre><code>bash coq/verify.sh          # about ten seconds
