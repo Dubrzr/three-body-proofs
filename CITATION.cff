@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Three bodies, one AI, twenty-nine results: computer-assisted proofs on the three-body problem"
+title: "Three bodies, one AI, thirty results: computer-assisted proofs on the three-body problem"
 message: "If you use this work, please cite it as below."
 type: software
 authors:
@@ -23,7 +23,7 @@ keywords:
   - Coq
   - Rocq
 abstract: >-
-  Twenty-nine results on the three-body problem, most of them in the plane, for three equal masses and zero angular momentum, with their proofs. The main one:
+  Thirty results on the three-body problem, most of them in the plane, for three equal masses and zero angular momentum, with their proofs. The main one:
   every free homotopy class of loops in the shape sphere minus the three binary collisions is realized by a collision-free solution that is
   periodic up to a rotation. For equal masses, this answers the case left open by Moeckel and Montgomery (2015). Others: every braid on three strands is drawn by a truly periodic solution with equal masses; every syzygy word is written by a motion between two
   instants of rest; some starts at rest have, arbitrarily close to them, starts from which each of the three bodies is the one expelled; for the masses
@@ -50,8 +50,10 @@ abstract: >-
   distinct asymptotic velocities whose triangles have the same orientation are joined by a motion without collision, up to an error as small as one
   likes on each of them; for three equal masses in a plane with zero angular momentum and negative energy, the body which comes from infinity, any
   finite reduced syzygy word and the body which is expelled can be prescribed together, and a body which comes from infinity can also be captured for
-  ever along any infinite word.
-  Twenty-six results are checked by
+  ever along any infinite word; for three equal masses in a plane and any positive energy, any triple of distinct asymptotic velocities is joined to its
+  image in any mirror by a motion without collision, up to an error as small as one likes, and so are most of the pairs of triples whose triangles have
+  opposite orientations.
+  Twenty-seven results are checked by
   Coq from Newton's equations, three by validated numerics. The mathematics, the programs, the Coq developments and the texts were produced by
   Claude (Claude Opus 5.6, Anthropic), at the request and under the direction of Julien Dubiel. Preliminary version, not peer reviewed.
 preferred-citation:

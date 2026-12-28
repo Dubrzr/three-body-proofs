@@ -68,5 +68,5 @@ python3 numerics/pairs.py           # a few seconds, needs numpy and scipy
 
 - "As closely as you like" is not "exactly". On the computer, the exact triangles seem to be reached. The theorem does not say it. The triangle of arrival is also drawn up to η: the theorem does not say what can be reached from a triangle A which is fixed exactly.
 - Three equal masses only. For other masses, the gate and the detours around the triple collision have to be studied again, and we have not done it.
-- Three stars which have names, and two triangles which go round in opposite senses: this is still open, as far as we know. Near a triple collision, our detours are then not cheaper for all the angles.
+- Three stars which have names, and two triangles which go round in opposite senses: this theorem says nothing about them. Our result [XXXI](../31-through-the-mirror) settles most of these pairs, and all those where B is the image of A in a mirror.
 - The motions of the theorem may contain near-collisions as close as one likes, and in this case they need a very precise aim.

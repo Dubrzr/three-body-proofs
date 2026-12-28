@@ -23,6 +23,7 @@ on:
       - '!results/28-the-same-triangle-turned-as-you-like/**'
       - '!results/29-any-triangle-in-any-triangle-out/**'
       - '!results/30-the-beginning-the-dance-and-the-end/**'
+      - '!results/31-through-the-mirror/**'
   workflow_dispatch:
 concurrency:            # one run at a time: the longest job takes about four hours
   group: proofs

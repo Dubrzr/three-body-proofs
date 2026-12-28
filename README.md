@@ -1,15 +1,15 @@
-# Three bodies, one AI, twenty-nine results
+# Three bodies, one AI, thirty results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds twenty-nine results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirty results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The twenty-nine results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The thirty results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -26,6 +26,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [XI](results/11-every-braid) | **Every braid exists.** In space-time, three bodies can draw any braid with three strands, and come back exactly. | Coq | 4 |
 | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | **Any triangle in, almost any triangle out.** Three stars, of any masses, come from infinity, in a plane, drawing any triangle. They can leave drawing almost any other triangle: they graze one another, two by two. Two encounters are enough when the masses are comparable. When one star is light, it plays ping-pong between the two others. It answers a question of 2020, and the main part of another one. | Coq | 5 |
 | [XXIX](results/29-any-triangle-in-any-triangle-out) | **Any triangle in, any triangle out.** Three equal stars come from infinity, in a plane, drawing any triangle. Choose another one, with the same energy: any shape, any direction. They can leave drawing it, as closely as one likes, if the two triangles go round in the same sense. And if nobody can tell the three stars apart, no triangle at all is out of reach. Until now, this was known only for forces stronger than Newton's. | Coq | 5 |
+| [XXXI](results/31-through-the-mirror) | **Through the mirror.** Three equal stars come from infinity, in a plane, from the three corners of any triangle. They can go away for ever to the three corners of its image in a mirror, as closely as one likes, and the mirror can be turned as one likes. More generally, when two triangles go round in opposite senses, the stars can go from the first one to the second one about 97 times out of 100. | Coq | 4 |
 | [XXVIII](results/28-the-same-triangle-turned-as-you-like) | **The same triangle, turned as you like.** Three stars, of any masses, come from infinity, in a plane, drawing any triangle. Choose an angle, any angle. They can leave drawing the same triangle, turned by this angle, as closely as one likes. Until now, for any triangle, this was known only for forces stronger than Newton's. | Coq | 4 |
 | [XXVII](results/27-three-stars-count-the-digits-of-pi) | **Three stars count the digits of pi.** A light star goes back and forth between two big ones. The greatest number of crossings during their meeting is 3, 31, 314, 3141... according to its weight. Behind this game there is a law, for any number of stars: during a meeting, the shape of the group changes by less than half a turn. | Coq | 4 |
 | [XVIII](results/18-only-one-figure-eight) | **Only one figure eight.** The famous dance on a curve shaped like an 8, proved to exist in 2000, is unique: for each period, there is exactly one. | Coq | 4 |
@@ -71,7 +72,7 @@ Is the three-body problem getting closer to an answer? No percentage would make 
 | Montgomery, 2024 | Does every braid with three strands exist? | Yes, for three equal masses: [XI](results/11-every-braid). |
 | Montgomery, 2024 | At a fixed energy, do three equal masses have infinitely many choreographies? Do they follow infinitely many different sequences of alignments? Even if the spin is fixed too? | Yes to the three questions, when there is no spin at all: [XXII](results/22-sisters-of-the-figure-eight). |
 | Montgomery, 2024 | Without any spin, is there a periodic motion in the family where all the alignments cancel? And a family which cannot do without repeats? | Yes and yes, for three equal masses. Some motions released from rest go back the way they came, so everything cancels ([IX](results/09-dropped-at-rest)). And the family 12 cannot do without a 3, which must then be repeated ([I](results/01-nobody-is-forgotten)). How many repeats a family may need is open. |
-| Duignan, Moeckel, Montgomery and Yu, 2020, then Montgomery, 2024 | Three bodies come from infinity drawing a triangle, and go back to infinity drawing another one. Once the first is chosen, [which ones can the second be](https://arxiv.org/abs/1910.05871)? | All of them, for isosceles triangles and motions which stay symmetric, when the third body is not heavier than its two twins: [XXV](results/25-any-shape-in-any-shape-out). Almost all of them (an open and dense set), for any three masses, if one does not ask in which direction the last triangle points: [XXVI](results/26-any-triangle-in-almost-any-triangle-out). When the two triangles have the same shape, the direction can be chosen too, as closely as one likes: [XXVIII](results/28-the-same-triangle-turned-as-you-like). For three equal bodies, the shape and the direction can be chosen together, if the two triangles go round in the same sense: [XXIX](results/29-any-triangle-in-any-triangle-out). For other masses, the direction is open. Moeckel studied the case without rotation [in February 2026](https://arxiv.org/abs/2602.17506). |
+| Duignan, Moeckel, Montgomery and Yu, 2020, then Montgomery, 2024 | Three bodies come from infinity drawing a triangle, and go back to infinity drawing another one. Once the first is chosen, [which ones can the second be](https://arxiv.org/abs/1910.05871)? | All of them, for isosceles triangles and motions which stay symmetric, when the third body is not heavier than its two twins: [XXV](results/25-any-shape-in-any-shape-out). Almost all of them (an open and dense set), for any three masses, if one does not ask in which direction the last triangle points: [XXVI](results/26-any-triangle-in-almost-any-triangle-out). When the two triangles have the same shape, the direction can be chosen too, as closely as one likes: [XXVIII](results/28-the-same-triangle-turned-as-you-like). For three equal bodies, the shape and the direction can be chosen together, if the two triangles go round in the same sense: [XXIX](results/29-any-triangle-in-any-triangle-out). When they go round in opposite senses, this is proved for about 97 pairs out of 100, and always when the second triangle is the image of the first one in a mirror: [XXXI](results/31-through-the-mirror). For other masses, the direction is open. Moeckel studied the case without rotation [in February 2026](https://arxiv.org/abs/2602.17506). |
 | Maderna and Venturelli, 2020 | Can three equal masses, in a plane, come from an equilateral triangle [and leave on a straight line](https://arxiv.org/abs/1908.09252)? | Yes: [XXVI](results/26-any-triangle-in-almost-any-triangle-out). In space too: [XXV](results/25-any-shape-in-any-shape-out). |
 | Montgomery, March 2026 | A third star passes through a pair which turns on a circle. [Can the pair be on the same circle](https://arxiv.org/abs/2603.18434) long before and long after? | Yes, for every radius, if the visitor passes twice and has a well-chosen mass. Never, if it passes only once: [XXIII](results/23-a-visitor-that-leaves-no-trace). He also asks whether the potential can stay above a given bound all the time: this part is open. |
 | Montgomery, March 2026 | Does every bounded motion [cross the border](https://arxiv.org/abs/2603.18434) where the potential is twice the energy, in absolute value? | Yes, for any number of bodies, unless it stays on the border for ever: [XXIV](results/24-a-group-must-breathe). The proof takes three lines. |
@@ -82,7 +83,7 @@ The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
-- **Twenty-six results out of twenty-nine are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Twenty-seven results out of thirty are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 
@@ -135,6 +136,7 @@ flowchart TD
   r28["XXVIII. The same triangle, turned"]
   r29["XXIX. Any triangle in, any triangle out"]
   r30["XXX. The beginning, the dance, the end"]
+  r31["XXXI. Through the mirror"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -164,6 +166,7 @@ flowchart TD
   r26 --> r28
   r28 --> r29
   r13 --> r30
+  r29 --> r31
 ```
 
 | Result | Rests on | What it takes from there | Coq files |
@@ -197,6 +200,7 @@ flowchart TD
 | [XXVIII](results/28-the-same-triangle-turned-as-you-like) | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) and, through it: XXIII, XX, XIX, XV | the definitions, and the aiming theorem: two encounters which send the stars exactly where one wants | 74, of which 48 are new |
 | [XXIX](results/29-any-triangle-in-any-triangle-out) | [XXVIII](results/28-the-same-triangle-turned-as-you-like) and, through it: XXVI, XXIII, XX, XIX, XV | the whole method: the cheapest path, its near-collisions, the motion for all the times. What changes is the kind of paths among which one looks for the cheapest | 132, of which 58 are new |
 | [XXX](results/30-the-beginning-the-dance-and-the-end) | [XIII](results/13-the-ending) and, through it: XII, XI, X, IX, VI, III, I | the loops which write any dance, and the way out of XIII. Read backwards in time, the way out becomes a way in | 818, of which 9 are new |
+| [XXXI](results/31-through-the-mirror) | [XXIX](results/29-any-triangle-in-any-triangle-out) and, through it: XXVIII, XXVI, XXIII, XX, XIX, XV | the whole method, and the sixteen kinds of paths. What changes is the kind which one takes, and the detours around a triple collision, where the triangle must turn over | 153, of which 21 are new |
 
 ## When each proof was checked
 
