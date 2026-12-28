@@ -54,7 +54,7 @@ The plan is that of result X, but nothing could be kept from its computations, b
 - [`numerics/`](numerics): the check without Coq.
 
 ```
-bash coq/verify.sh -j 4                                    # about an hour with two cores  
+bash coq/verify.sh -j 4                                    # about half an hour with four cores
 python3 numerics/check.py 22 --save orbit.csv              # one minute, needs numpy and scipy
 python3 numerics/replay.py orbit.csv
 python3 numerics/check.py 22 --masses 1.001 1 0.5          # three different masses

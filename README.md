@@ -261,6 +261,7 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XXXIII](results/33-the-grip-must-loosen) | 28 December 2026, 08:16:53 UTC | [`3626c03`](https://github.com/Dubrzr/three-body-proofs/commit/3626c03) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52254372895/job/161592869600) |
 | [XXXIV](results/34-only-equals-can-follow-one-another) | 28 December 2026, 08:54:12 UTC | [`acbbd99`](https://github.com/Dubrzr/three-body-proofs/commit/acbbd99) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52260649185/job/161613384549) |
 | [XXXV](results/35-every-dance-at-a-safe-distance) | 28 December 2026, 10:42:10 UTC | [`72e0c04`](https://github.com/Dubrzr/three-body-proofs/commit/72e0c04) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52267951315/job/161637500990) |
+| [XXXVI](results/36-every-dance-with-different-masses) | 28 December 2026, 12:44:48 UTC | [`de2c5a1`](https://github.com/Dubrzr/three-body-proofs/commit/de2c5a1) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52294004376/job/161724230345) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 
