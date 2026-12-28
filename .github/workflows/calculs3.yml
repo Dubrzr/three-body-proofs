@@ -1,0 +1,51 @@
+# Long computation of the workshop: a trio released from rest that never separates. Not a published result yet.
+name: Workshop 3
+on:
+  push:
+    branches: [calculs]
+    paths: ['kam4/**']
+concurrency: {group: calculs3, cancel-in-progress: true}
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: ~/natif, key: natif-818-v1, fail-on-cache-miss: true}
+      - run: bash outils/paquets.sh
+      - run: bash outils/kam4.sh base
+      - uses: actions/upload-artifact@v4
+        with: {name: base4, path: 'kam4/*.vo', retention-days: 10}
+  morceaux:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ['1 5 9 13', '2 6 10 14', '3 7 11 15', '4 8 12 16']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: ~/natif, key: natif-818-v1, fail-on-cache-miss: true}
+      - run: bash outils/paquets.sh
+      - uses: actions/download-artifact@v4
+        with: {name: base4, path: kam4}
+      - run: bash outils/kam4.sh morceaux ${{ matrix.i }}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'morceaux4-${{ strategy.job-index }}', path: 'kam4/W4_*.vo', retention-days: 10}
+  fin:
+    needs: morceaux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: ~/natif, key: natif-818-v1, fail-on-cache-miss: true}
+      - run: bash outils/paquets.sh
+      - uses: actions/download-artifact@v4
+        with: {name: base4, path: kam4}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'morceaux4-*', path: kam4, merge-multiple: true}
+      - run: bash outils/kam4.sh fin

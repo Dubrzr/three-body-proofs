@@ -1,0 +1,45 @@
+(* Ensembles recouverts par des rectangles ouverts d'aire totale au plus e. *)
+From Coq Require Import Reals ZArith Lra Lia Psatz List ClassicalChoice. From Coquelicot Require Import Coquelicot. Require Import Serie Couv. Import ListNotations. Open Scope R_scope.
+Definition intr (r:rect) (z:R*R) : Prop := let '(x1,x2,y1,y2) := r in x1<fst z<x2 /\ y1<snd z<y2.
+Definition petit (A:R*R->Prop) (e:R) : Prop := exists f:nat->list rect, (forall z, A z -> exists n r, In r (f n) /\ intr r z) /\ exists W, ser (fun n => arl (f n)) W /\ W<=e.
+Lemma petit_0 A e : petit A e -> 0<=e. Proof. intros [f [_ [W [HW E]]]]. eapply Rle_trans; [|exact E]. eapply ser_pos; [|exact HW]. intro; apply arl0. Qed.
+Lemma petit_s A B e e' : (forall z, A z -> B z) -> e<=e' -> petit B e -> petit A e'. Proof. intros H L [f [Hf [W [HW E]]]]. exists f. split. intros z Hz. apply Hf. auto. exists W. split; auto. lra. Qed.
+Lemma petit_l (A:R*R->Prop) (l:list rect) : (forall z, A z -> exists r, In r l /\ intr r z) -> petit A (arl l).
+Proof. intro H. exists (fun n => match n with O => l | _ => [] end). split. intros z Hz. destruct (H z Hz) as [r Hr]. now exists 0%nat,r. exists (arl l). split; [|lra]. match goal with |- ser ?g _ => apply (ser_val g (g 0%nat)); [apply (ser_un g); reflexivity|reflexivity] end. Qed.
+Lemma arl_map n (g:nat->list rect) : arl (flat_map g (seq 0 (S n))) = sum_f_R0 (fun j => arl (g j)) n.
+Proof. induction n as [|n IH]. cbn. now rewrite app_nil_r. rewrite seq_S,flat_map_app,arl_app,IH. cbn [flat_map Nat.add sum_f_R0]. now rewrite app_nil_r. Qed.
+Theorem petit_U (A:nat->R*R->Prop) e E : (forall n, petit (A n) (e n)) -> ser e E -> petit (fun z => exists n, A n z) E.
+Proof. intros H HE. assert (X: forall n, exists fW:(nat->list rect)*R, (forall z, A n z -> exists m r, In r (fst fW m) /\ intr r z) /\ ser (fun m => arl (fst fW m)) (snd fW) /\ snd fW<=e n). { intro n. destruct (H n) as [f [Hf [W [HW L]]]]. now exists (f,W). }
+ apply choice in X as [F HF]. exists (fun n => flat_map (fun j => fst (F j) (n-j)%nat) (seq 0 (S n))). split.
+ - intros z [n Hz]. destruct (HF n) as [h _]. destruct (h z Hz) as [m [r [Hr Ir]]]. exists (n+m)%nat,r. split; auto. apply in_flat_map. exists n. split. apply in_seq. lia. now replace (n+m-n)%nat with m by lia.
+ - assert (V0: forall n, 0<=snd (F n)). { intro n. destruct (HF n) as [_ [h _]]. eapply ser_pos; [|exact h]. intro; apply arl0. } destruct (ser_ex (fun n => snd (F n)) e E) as [W [HW BW]]; auto. intro n. rewrite Rabs_right by (apply Rle_ge,V0). apply HF. exists W. split; [|pose proof (Rle_abs W); lra].
+   apply (ser_ext (diag (fun j i => arl (fst (F j) i)))). intro n. now rewrite arl_map. apply (diag_pos _ (fun n => snd (F n))); auto. intros; apply arl0. intro j. apply HF. Qed.
+Lemma petit_vide e : 0<=e -> petit (fun _ => False) e. Proof. intro H. exists (fun _ => []). split. intros z []. exists 0. split; auto. exact ser_0. Qed.
+Lemma petit_2 A B e e' : petit A e -> petit B e' -> petit (fun z => A z \/ B z) (e+e').
+Proof. intros H K. apply (petit_s _ (fun z => exists n, (match n with O => A | S O => B | _ => fun _ => False end) z) (e+e')). intros z [h|h]; [now exists 0%nat|now exists 1%nat]. lra. apply (petit_U _ (fun n => match n with O => e | S O => e' | _ => 0 end)). intros [|[|n]]; auto. apply petit_vide. lra.
+ rewrite ser_eps. intros eps He. exists 1%nat. intros n Hn. replace (sum_f_R0 (fun n => match n with O => e | S O => e' | _ => 0 end) n) with (e+e'). rewrite Rminus_eq_0,Rabs_R0; auto. induction Hn as [|n Hn IH]. reflexivity. cbn [sum_f_R0]. rewrite <- IH. destruct n; [lia|]. ring. Qed.
+Lemma petit_L {T} (l:list T) (A:T->R*R->Prop) e : 0<=e -> (forall t, In t l -> petit (A t) e) -> petit (fun z => exists t, In t l /\ A t z) (INR (length l)*e).
+Proof. intros e0. induction l as [|t l IH]; intro H. apply (petit_s _ (fun _ => False) 0). intros z [t [[] _]]. cbn. lra. apply petit_vide. lra. cbn [length]. rewrite S_INR. apply (petit_s _ (fun z => A t z \/ exists t, In t l /\ A t z) (e+INR (length l)*e)). intros z [u [[<-|Hu] Hz]]; auto. right. now exists u. lra. apply petit_2. apply H. now left. apply IH. intros u Hu. apply H. now right. Qed.
+(* un carre n'est pas petit *)
+Theorem petit_carre x0 y0 a A B e e' : 0<a -> petit A e -> petit B e' -> (forall z, x0<=fst z<=x0+a -> y0<=snd z<=y0+a -> A z \/ B z) -> a*a<=e+e'.
+Proof. intros a0 HA HB H. destruct (petit_2 A B e e' HA HB) as [f [Hf [W [HW E]]]]. apply Rnot_lt_le. intro L. destruct (couv f W HW x0 y0 a a0 ltac:(lra)) as [z [[h1 h2] h3]]. destruct (Hf z (H z h1 h2)) as [n [r [Hr Ir]]]. destruct r as [[[x1 x2] y1] y2]. exact (h3 n x1 x2 y1 y2 Hr Ir). Qed.
+(* une bande courbe |c + u x^2 + v y^2| <= w dans le carre [1,2]^2, quand |u| est grand *)
+Lemma arl_seq (g:nat->rect) N A0 : (forall i, ar (g i) = A0) -> forall k, arl (map g (seq k N)) = INR N*A0.
+Proof. intro H. induction N as [|N IH]; intro k. cbn. ring. cbn [seq map arl fold_right]. fold (arl (map g (seq (S k) N))). rewrite IH,H,S_INR. ring. Qed.
+Theorem bande c u v w lam : 0<lam<=Rabs u -> 0<w -> petit (fun z => (1<=fst z<=2 /\ 1<=snd z<=2) /\ Rabs (c+u*(fst z*fst z)+v*(snd z*snd z))<=w) (12*(w/lam)).
+Proof. intros Hu Hw. destruct (INR_unbounded (4*Rabs v/w)) as [N0 HN0]. set (N := S N0). assert (Np: 0<INR N) by (unfold N; apply lt_0_INR; lia). assert (HN: 4*Rabs v/w<=INR N) by (unfold N; rewrite S_INR; lra). assert (Hv: Rabs v*(4*/INR N)<=w). { apply Rmult_le_reg_r with (INR N); auto. replace (Rabs v*(4*/INR N)*INR N) with (4*Rabs v) by (field; lra). apply Rmult_le_reg_r with (/w). now apply Rinv_0_lt_compat. replace (w*INR N*/w) with (INR N) by (field; lra). exact HN. }
+ set (h := /INR N). assert (h0: 0<h) by (unfold h; now apply Rinv_0_lt_compat). set (yi := fun i:nat => 1+INR i*h).
+ assert (X: forall i:nat, exists m:R, forall x, 1<=x<=2 -> Rabs (c+u*(x*x)+v*(yi i*yi i))<=2*w -> Rabs (x-m)<=2*(w/lam)).
+ { intro i. destruct (Classical_Prop.classic (exists x, 1<=x<=2 /\ Rabs (c+u*(x*x)+v*(yi i*yi i))<=2*w)) as [[m [m1 m2]]|Q]; [|exists 0; intros x x1 x2; exfalso; apply Q; now exists x]. exists m. intros x x1 x2.
+   assert (E: Rabs u*(Rabs (x-m)*(x+m))<=4*w). { replace (Rabs u*(Rabs (x-m)*(x+m))) with (Rabs ((c+u*(x*x)+v*(yi i*yi i))-(c+u*(m*m)+v*(yi i*yi i)))). eapply Rle_trans. apply Rabs_triang. rewrite Rabs_Ropp. lra. replace ((c+u*(x*x)+v*(yi i*yi i))-(c+u*(m*m)+v*(yi i*yi i))) with (u*((x-m)*(x+m))) by ring. rewrite !Rabs_mult,(Rabs_right (x+m)) by lra. reflexivity. }
+   pose proof (Rabs_pos (x-m)) as p0. apply Rmult_le_reg_l with (2*lam). lra. replace (2*lam*(2*(w/lam))) with (4*w) by (field; lra). eapply Rle_trans; [|exact E]. replace (2*lam*Rabs (x-m)) with (lam*(Rabs (x-m)*2)) by ring. apply Rmult_le_compat; try lra. apply Rmult_le_compat_l; lra. }
+ apply choice in X as [m Hm]. set (g := fun i:nat => ((m i-3*(w/lam)),(m i+3*(w/lam)),(yi i-h/2),(yi i+3*h/2))). assert (wl: 0<w/lam) by (apply Rdiv_lt_0_compat; lra).
+ assert (Ag: forall i, ar (g i) = 12*(w/lam)*h). { intro i. unfold g,ar. rewrite !Rmax_right by lra. field. lra. } apply (petit_s _ (fun z => exists r, In r (map g (seq 0 N)) /\ intr r z) (arl (map g (seq 0 N)))).
+ 2:{ rewrite (arl_seq g N _ Ag). right. unfold h. field. split; lra. } 2:{ apply petit_l. auto. }
+ intros [x y] [[Hx Hy] H]. cbn [fst snd] in *. set (t := (y-1)*INR N). assert (t0: 0<=t<=INR N). { unfold t. split. apply Rmult_le_pos; lra. rewrite <- (Rmult_1_l (INR N)) at 2. apply Rmult_le_compat_r; lra. }
+ (* la tranche de y *)
+ assert (I: exists i:nat, (i<N)%nat /\ INR i<=t<=INR i+1). { assert (G: forall n:nat, t<=INR n -> (0<n)%nat -> exists i:nat, (i<n)%nat /\ INR i<=t<=INR i+1). { induction n as [|n IH]; intros h1 h2. lia. rewrite S_INR in h1. destruct (Rle_dec t (INR n)) as [h3|h3]. destruct n as [|n]. exists 0%nat. cbn in *. split. lia. lra. destruct (IH h3 ltac:(lia)) as [i [i1 i2]]. exists i. split. lia. exact i2. exists n. split. lia. lra. } apply G. lra. unfold N; lia. }
+ destruct I as [i [i1 i2]]. assert (yt: y = 1+t*h) by (unfold t,h; field; lra). assert (Y: 0<=y-yi i<=h). { rewrite yt. unfold yi. split. replace (1+t*h-(1+INR i*h)) with ((t-INR i)*h) by ring. apply Rmult_le_pos; lra. replace (1+t*h-(1+INR i*h)) with ((t-INR i)*h) by ring. rewrite <- (Rmult_1_l h) at 2. apply Rmult_le_compat_r; lra. }
+ assert (yi1: 1<=yi i<=2). { unfold yi. split. assert (0<=INR i*h) by (apply Rmult_le_pos; [apply pos_INR|lra]). lra. assert (INR i*h<=INR N*h) by (apply Rmult_le_compat_r; lra). assert (INR N*h = 1) by (unfold h; field; lra). lra. }
+ exists (g i). split. apply in_map. apply in_seq. lia. unfold g,intr. cbn [fst snd]. split; [|lra]. assert (Q: Rabs (x-m i)<=2*(w/lam)). { apply Hm; auto. replace (c+u*(x*x)+v*(yi i*yi i)) with ((c+u*(x*x)+v*(y*y))-v*((y-yi i)*(y+yi i))) by ring. eapply Rle_trans. apply Rabs_triang. rewrite Rabs_Ropp. assert (Rabs (v*((y-yi i)*(y+yi i)))<=w). { eapply Rle_trans; [|exact Hv]. rewrite Rabs_mult. apply Rmult_le_compat_l. apply Rabs_pos. rewrite Rabs_right. fold h. replace (4*h) with (h*4) by ring. apply Rmult_le_compat; lra. apply Rle_ge,Rmult_le_pos; lra. } lra. }
+ apply Rabs_le_between in Q. lra. Qed.
