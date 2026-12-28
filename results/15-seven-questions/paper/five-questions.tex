@@ -59,9 +59,9 @@ its period is $2P\approx1.343778256519$, and its multipliers are $1$, $e^{\pm i\
 
 The errors on these three numbers are less than $4\cdot10^{-12}$. To first order, no small disturbance in the plane grows exponentially. Figure~\ref{orb} shows the orbit.
 
-\begin{figure}[h]
-\includegraphics[width=.86\textwidth]{orbit.pdf}
-\caption{The orbit of Theorem~\ref{T2}, seen from the centre of mass. The bodies are released from the solid triangle. They stop at the dashed triangle at time $P$, then they go back the same way.}\label{orb}
+\begin{figure}[ht]
+\includegraphics[width=\textwidth]{orbit.pdf}
+\caption{The orbit of Theorem~\ref{T2}, seen from the centre of mass. Left: the position of each body along the long axis of the triangle, as time goes by. The lightest body goes back and forth between the two others, and all three are at rest at times $0$, $P$ and $2P$. Where two curves touch, two bodies pass very close to each other, without a collision. Right: the same motion in the plane, from time $0$ to time $P$. There, the vertical scale is enlarged three times.}\label{orb}
 \end{figure}
 
 \step{Existence} An ordinary search gives approximate values. Fix the time $P$ and the direction $q_2-q_1$. Three numbers are left: the length $|q_2-q_1|$ and the coordinates of $q_3-q_1$. The bodies are at rest at time $P$ if three components of their relative velocities vanish, because the fourth one then vanishes too: the angular momentum is zero. So there are three equations with three unknowns. The time $P$ is cut into $496$ steps. On each step, Taylor series with error bounds enclose all the motions which start in a small box, and also the differences of two such motions. Then Newton's method is a contraction, and its fixed point is an exact solution, at a distance less than $10^{-30}$ from the computed one. The only difficulty is precision, because bodies $1$ and $3$ pass at a distance of $1.53\cdot10^{-4}$ from each other.
