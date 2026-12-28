@@ -245,6 +245,7 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XXXI](results/31-through-the-mirror) | 28 December 2026, 02:33:30 UTC | [`4c21288`](https://github.com/Dubrzr/three-body-proofs/commit/4c21288) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52208449959/job/161446370597) |
 | [XXX](results/30-the-beginning-the-dance-and-the-end) | 28 December 2026, 03:44:30 UTC | [`24ed227`](https://github.com/Dubrzr/three-body-proofs/commit/24ed227) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52193914931/job/161399814285) |
 | [XXXII](results/32-the-exact-mirror) | 28 December 2026, 06:04:00 UTC | [`044636e`](https://github.com/Dubrzr/three-body-proofs/commit/044636e) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52234333958/job/161529080520) |
+| [XXXIII](results/33-the-grip-must-loosen) | 28 December 2026, 08:16:53 UTC | [`3626c03`](https://github.com/Dubrzr/three-body-proofs/commit/3626c03) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52254372895/job/161592869600) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 
