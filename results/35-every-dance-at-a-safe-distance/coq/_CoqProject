@@ -1,0 +1,15 @@
+-R ../../10-every-family/coq ""
+-R . ""
+Blocs38.v
+Palin38.v
+Arret38.v
+Proche38.v
+Voisin38.v
+Local38.v
+Decale38.v
+Chaines38.v
+Eventail38.v
+Continu38.v
+Sur38.v
+Famille38.v
+SafeDistance.v

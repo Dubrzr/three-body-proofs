@@ -1,15 +1,15 @@
-# Three bodies, one AI, thirty-three results
+# Three bodies, one AI, thirty-four results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirty-three results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirty-four results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The thirty-three results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The thirty-four results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -33,6 +33,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [XVIII](results/18-only-one-figure-eight) | **Only one figure eight.** The famous dance on a curve shaped like an 8, proved to exist in 2000, is unique: for each period, there is exactly one. | Coq | 4 |
 | [XXII](results/22-sisters-of-the-figure-eight) | **The figure eight has infinitely many sisters.** Three equal stars can follow one another for ever on one closed curve, while the trio as a whole does not spin at all. The figure eight is one of these dances. There are infinitely many others, with every list of alignments of odd length. | Coq | 4 |
 | [XXX](results/30-the-beginning-the-dance-and-the-end) | **You choose the whole story.** A star comes from very far and meets two others. The three of them dance, then one leaves for ever. For three equal stars which do not spin as a whole, the star that comes, the dance and the star that leaves can all be chosen in advance. You can also decide that nobody ever leaves. | Coq | 4 |
+| [XXXV](results/35-every-dance-at-a-safe-distance) | **Every dance, at a safe distance.** Three equal stars can dance every dance without ever grazing one another and without ever stopping: a smallest distance, a largest distance and a smallest speed are fixed beforehand, the same for all the dances. For three equal stars without overall rotation, this answers a question asked by Montgomery in 2026. | Coq | 3 |
 | [XIII](results/13-the-ending) | **For some starts, the ending cannot be foretold.** However close one looks, each of the three bodies can be the one that is expelled. | Coq | 4 |
 | [XXV](results/25-any-shape-in-any-shape-out) | **Any shape in, any shape out.** Three stars come from infinity drawing a triangle, meet, and go away for ever drawing another one. Choose the two triangles: if they have two equal sides, and if the third star is not heavier than its two twin companions, there is always a way to aim. | Coq | 4 |
 | [XXXIV](results/34-only-equals-can-follow-one-another) | **Only equals can follow one another.** Three stars follow the same road with the same timetable, like three trains on a line: each one passes everywhere exactly as the first one did, only later. Then they have the same mass, whatever the road and whatever the delays, and each one is a third of a lap behind the next. For three stars it was known only for roads which have an axis of symmetry, or for equal delays. | Coq | 3 |
@@ -80,6 +81,7 @@ Is the three-body problem getting closer to an answer? No percentage would make 
 | Maderna and Venturelli, 2020 | Can three equal masses, in a plane, come from an equilateral triangle [and leave on a straight line](https://arxiv.org/abs/1908.09252)? | Yes: [XXVI](results/26-any-triangle-in-almost-any-triangle-out). In space too: [XXV](results/25-any-shape-in-any-shape-out). |
 | Montgomery, March 2026 | A third star passes through a pair which turns on a circle. [Can the pair be on the same circle](https://arxiv.org/abs/2603.18434) long before and long after? | Yes, for every radius, if the visitor passes twice and has a well-chosen mass. Never, if it passes only once: [XXIII](results/23-a-visitor-that-leaves-no-trace). He also asks whether the three stars can stay all the time at least as tightly packed as the pair alone. Never, whatever the masses, but as close to it as one likes: [XXXIII](results/33-the-grip-must-loosen). |
 | Montgomery, March 2026 | Does every bounded motion [cross the border](https://arxiv.org/abs/2603.18434) where the potential is twice the energy, in absolute value? | Yes, for any number of bodies, unless it stays on the border for ever: [XXIV](results/24-a-group-must-breathe). The proof takes three lines. |
+| Montgomery, March 2026 | Take the motions which never go beyond a given thickness: no stop and no collision. [Is every type of periodic motion already there](https://arxiv.org/abs/2603.18434) for one fixed thickness? | Yes for three equal stars without overall rotation, for the types seen up to a rotation: [XXXV](results/35-every-dance-at-a-safe-distance). How the motions grow in number with the thickness is open. |
 | Hristov, Hristova, Montgomery and Trettel, 2026 | [Seven questions](results/15-seven-questions) about motions released from rest | Four have an answer here, for the masses given ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision)). The three others are open. |
 
 The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#chemin).
@@ -87,7 +89,7 @@ The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
-- **Thirty results out of thirty-three are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Thirty-one results out of thirty-four are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 
@@ -144,6 +146,7 @@ flowchart TD
   r32["XXXII. The exact mirror"]
   r33["XXXIII. The grip must loosen"]
   r34["XXXIV. Only equals follow one another"]
+  r35["XXXV. Every dance, at a safe distance"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -176,6 +179,7 @@ flowchart TD
   r29 --> r31
   r28 --> r32
   r23 --> r33
+  r10 --> r35
 ```
 
 | Result | Rests on | What it takes from there | Coq files |
@@ -213,6 +217,7 @@ flowchart TD
 | [XXXII](results/32-the-exact-mirror) | [XXVIII](results/28-the-same-triangle-turned-as-you-like) and, through it: XXVI, XXIII, XX, XIX, XV | the cheapest path between two places and its near-collisions. What is new is the start, which is free on a line, and the proof that the three stars do not start from the same point | 120, of which 46 are new |
 | [XXXIII](results/33-the-grip-must-loosen) | [XXIII](results/23-a-visitor-that-leaves-no-trace) and, through it: XX, XIX, XV, III | the two facts on the first passage, the motions which leave no trace and their critical mass | 52, of which 11 are new |
 | [XXXIV](results/34-only-equals-can-follow-one-another) | no other result |  | 6 |
+| [XXXV](results/35-every-dance-at-a-safe-distance) | [X](results/10-every-family) and, through it: IX, VI, III, I | the four figures, the chains of flights and the words | 501, of which 13 are new |
 
 ## When each proof was checked
 
