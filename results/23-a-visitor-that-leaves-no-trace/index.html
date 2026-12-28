@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isosceles three-body problem: a flyby that leaves a circular binary circular</title>
+<meta name="description" content="A third body passes twice through a circular binary and leaves it on exactly the same circle, for infinitely many masses. Checked by Coq.">
+<meta name="author" content="Julien Dubiel">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/results/23-a-visitor-that-leaves-no-trace/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/results/23-a-visitor-that-leaves-no-trace/">
+<meta property="og:title" content="Isosceles three-body problem: a flyby that leaves a circular binary circular">
+<meta property="og:description" content="A third body passes twice through a circular binary and leaves it on exactly the same circle, for infinitely many masses. Checked by Coq.">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Isosceles three-body problem: a flyby that leaves a circular binary circular", "alternativeHeadline": "XXIII. A visitor that leaves no trace", "abstract": "A third body passes twice through a circular binary and leaves it on exactly the same circle, for infinitely many masses. Checked by Coq.", "url": "https://dubrzr.github.io/three-body-proofs/results/23-a-visitor-that-leaves-no-trace/", "inLanguage": "en", "datePublished": "2026-12-27", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/2207.14351", "https://arxiv.org/abs/2603.08833", "https://arxiv.org/abs/2603.18434"]}</script>
+<style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html{background:#000;color:#dcd6c8;font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:22px 20px 60px;max-width:44rem;overflow-wrap:break-word}
+a{color:#fff;text-decoration-color:#8b8272;text-underline-offset:4px;text-decoration-thickness:1.2px}a:hover{text-decoration-color:currentColor}a:focus-visible{outline:2px solid #f2a010;outline-offset:3px}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;font-weight:400;color:#fff;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(31px,7.4vw,46px);margin:26px 0 14px}h2{font-size:29px;margin:44px 0 10px}h3{font-size:23px;margin:28px 0 6px}
+.resume{font-size:21px;color:#fff}.nav{font-size:17px;color:#a49b8a}.franc{border-left:3px solid #f2a010;padding:2px 0 2px 14px;margin:24px 0;color:#dcd6c8}
+img{max-width:100%;height:auto;background:#fff;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;background:#14120f;padding:12px 14px}code{font-size:.86em;color:#f0e9d8}
+.tab{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;min-width:100%}th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid #3a352c}th{color:#fff}
+blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{list-style:none;padding:0}.liste li{margin:0 0 20px}.liste a{font-size:21px}.liste span{display:block}footer{margin-top:56px;border-top:1px solid #3a352c;padding-top:16px;font-size:17px;color:#a49b8a}
+</style>
+</head>
+<body>
+<p class="nav"><a href="../../en/">Three bodies, the films</a>, <a href="../">all the results</a></p>
+<h1>Isosceles three-body problem: a flyby that leaves a circular binary circular</h1>
+<div class="resume"><p>Two twin stars turn around each other on a perfect circle. A third star arrives from very far away and dives through the middle of the circle, which upsets everything. Can it go away and leave the twins on exactly the same perfect circle, as if nothing had happened? Yes, if its mass is well chosen and if it passes twice. If it passes only once, never.</p></div>
+<p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in December 2026. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/23-a-visitor-that-leaves-no-trace/README.md">the folder of result XXIII</a> on GitHub.</p>
+<main><h2>Statement</h2>
+<p>The twins have the same mass M. The visitor, of mass μ, stays on the vertical line through the centre of the twins, which remain symmetric to each other with respect to this line: this is the <em>isosceles</em> three-body problem in space. All three masses attract, and the twins do feel the visitor.</p>
+<ol>
+<li><strong>Two passages are enough.</strong> Choose any mass M, any radius a, and any energy −h which leaves some speed to the visitor when it is far away: since the circular pair alone has the energy −M²/4a, this means 0 &lt; h &lt; M²/4a. Then there are infinitely many masses μ, all smaller than 2M, for which the following motion exists. The visitor comes from infinitely far below, passes through the pair, stops above it, falls back through the pair and leaves for ever, below. The twins come from the circle of radius a in the infinite past, and they join the circle of radius a again in the infinite future. There is never a collision, and what follows the stop is what came before it, played backwards.</li>
+<li><strong>One passage is never enough.</strong> Whatever the masses, the radii and the energy, a visitor which comes from below, passes through the pair once and leaves above cannot find the twins on a circle and leave them on a circle.</li>
+<li><strong>The reason.</strong> When the twins come from a circle, they are always getting closer to each other at the instant of the first passage, whatever the masses and the energy.</li>
+</ol>
+<h2>The question</h2>
+<p>In <a href="https://arxiv.org/abs/2603.18434"><em>Halfway between Heaven and Hell</em></a> (March 2026), Richard Montgomery looks for motions with a negative energy which never come close to a collision. His Question 5 can be put this way: in the isosceles problem in space, with three masses which are not zero, are there collision-free motions of energy −h for which the pair tends to a circle of radius a both in the distant past and in the distant future, for any a with 2m/a &gt; h? He adds an option: can the potential U also stay above 2m/a all the time?</p>
+<p>The answer to the first part is <strong>yes</strong>: for every radius and for every energy which leaves some speed to the visitor at infinity, provided that the mass of the visitor is well chosen. The option is the subject of result <a href="../33-the-grip-must-loosen/">XXXIII</a>: U always goes below its value for the circular pair alone, but as little as one likes.</p>
+<h2>What was known</h2>
+<ul>
+<li>If the visitor has no mass at all, the twins do not feel it, and one passage is enough. This is the problem of Sitnikov (1960), famous for its chaos when the orbits of the twins are slightly elongated. Alekseev (1969) extended it to visitors which have a mass. The introduction of <a href="https://arxiv.org/abs/2207.14351">this article</a> by Guardia, Martín, Paradela and Seara tells the story.</li>
+<li>When the visitor has a mass, Chesley (<a href="https://doi.org/10.1017/S025292110007264X">1999</a>) explored the problem on a computer and described where the motions which escape are. The motions of this page are not discussed there.</li>
+<li>In the plane, Moeckel (<a href="https://arxiv.org/abs/2603.08833">2026</a>) proved that there are motions with a negative energy whose potential always stays above any number given in advance.</li>
+<li>What is new, as far as we know: the three statements above, and their check by a proof assistant.</li>
+</ul>
+<h2>How it works</h2>
+<ol>
+<li><strong>A distance which cannot grow too fast.</strong> While the visitor is coming, the state of the twins turns around a point which moves slowly. One cannot get away from such a point faster than the point itself moves. So twins which come from a circle stay almost on a circle, within explicit bounds, until the visitor is there.</li>
+<li><strong>One passage is never enough.</strong> The same remark, used a second time, shows that the twins are getting closer at the instant of the first passage. Suppose now that there is only one passage and that the twins end on a circle. Play the film backwards and upside down: it shows the same situation, so the twins are getting closer in this film too, that is, moving apart in the real one. This is a contradiction.</li>
+<li><strong>A critical mass.</strong> A very light visitor always leaves above. A visitor of mass 2M is always stopped, then falls back: this is the only computation of the proof, with bounded rounding errors. Between the two there is a critical mass, for which the visitor slows down for ever without ever stopping.</li>
+<li><strong>All the time in the world.</strong> Just above the critical mass, the visitor stops after a time which can be as long as one likes, and the twins turn as many times as one likes before the stop. On their orbits, which are no longer circles, they are sometimes getting closer and sometimes moving apart. So there are infinitely many masses for which, at the instant of the stop, they do neither.</li>
+<li><strong>The film played backwards.</strong> For these masses, at the same instant, the visitor neither rises nor falls and the twins neither get closer nor move apart. From there, the future can only be the past played backwards. The twins came from a circle: they go back to it.</li>
+</ol>
+<details><summary>For specialists</summary>
+
+Let r be the distance of the twins to the axis, z the height of the visitor above their plane, and take units in which the circle of the given angular momentum has radius 1. With the angle of the pair as a clock, v = 1/r − 1 satisfies v″ + v = F, where F = 4(μ/M)(1 + x²)<sup>−3/2</sup> and x = z/r. This is Binet's equation, exact here.
+
+*Approach.* As long as F increases, (v − F)² + v′² ≤ F²: the point (v, v′) turns around (F, 0), and its distance to this moving centre cannot grow faster than F. If the pair comes from a circle, this gives 0 ≤ v ≤ 2F and |v′| ≤ F until the first passage. The assumption that F increases is itself a consequence, since dx/dθ = L = r z′ − z r′ increases when v ≥ 0.
+
+*First passage.* The same remark applied to v′ and F′ gives v′ ≥ 0 as long as F is convex, that is for x ≤ −1/2. In addition L² ≥ 16(1 + x²)<sup>−1/2</sup> for x ≤ −√3, so L ≥ 2.67 from x = −2 on. The end of the approach is then so quick that v stays below F between x = −1/2 and x = 0, hence v′ > 0 at the passage. No assumption on the masses, on the energy or on the speed at infinity.
+
+*Two passages.* For a fixed energy, the motion whose pair comes from the circle is unique up to time and rotation; it is built as a limit of circular starts at height −n, uniformly in μ, with an inequality between two approaches. Capture for μ = 2M is certified for all the energies by polynomial models in three parameters (236 steps, four ranges of energy). At the infimum μ₀ of the captured masses the visitor escapes with zero limit speed. For μ slightly above μ₀, the time of the stop tends to infinity, the pair turns almost rigidly while the visitor is far away, and the radial speed of the pair at the stop changes sign infinitely many times. Reversibility does the rest: the motion is homoclinic to the circular pair at infinity.
+
+With the symmetry, only one number has to vanish at the stop, and the mass of the visitor is the parameter which achieves it. Without the symmetry there would be two.
+
+</details>
+
+<h2>Status</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked by Coq</td>
+<td>yes, in full, from Newton's equations: the three statements and all the definitions are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/23-a-visitor-that-leaves-no-trace/coq/Visitor.v"><code>coq/Visitor.v</code></a>. Twenty-three <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/23-a-visitor-that-leaves-no-trace/coq/TAMPERING.md">altered versions</a> were rejected, as they should be</td>
+</tr>
+<tr>
+<td>Rests on</td>
+<td><a href="../20-any-past-any-future/">XX</a>: general lemmas, and polynomials which carry an error bar (<a href="https://github.com/Dubrzr/three-body-proofs/#how-the-proofs-rest-on-one-another">the whole picture</a>)</td>
+</tr>
+<tr>
+<td>Reviewed by a specialist</td>
+<td>no</td>
+</tr>
+<tr>
+<td>New</td>
+<td>as far as we know</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/23-a-visitor-that-leaves-no-trace/coq/Visitor.v"><code>coq/Visitor.v</code></a>: the definitions and the three statements. <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/23-a-visitor-that-leaves-no-trace/coq/NoTrace.v"><code>coq/NoTrace.v</code></a>: the theorem <code>two_passages_are_enough</code>. <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/23-a-visitor-that-leaves-no-trace/coq/Once.v"><code>coq/Once.v</code></a>: the theorems <code>one_passage_is_never_enough</code> and <code>first_passage</code>.</li>
+<li><code>coq/Premier.v</code>: the approach, for any masses (points 1 and 2 above). <code>coq/Seuil.v</code> and <code>coq/Retour.v</code>: the critical mass and the infinitely many good masses (points 3 and 4). <code>coq/Symetrie.v</code>: the film played backwards. <code>coq/Pol3.v</code>, <code>coq/Pas3.v</code> and <code>coq/Cert3.v</code>: the certified computation.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/23-a-visitor-that-leaves-no-trace/numerics/visitor.py"><code>numerics/visitor.py</code></a>: finds the first good masses for three energies, then checks one motion for each energy with ordinary numbers, towards the future and towards the past.</li>
+</ul>
+<pre><code>bash coq/verify.sh             # about five minutes; it also compiles twelve general tools of result XX
+python3 numerics/visitor.py    # about a minute, needs numpy and scipy
+</code></pre>
+<p>With M = 1, a = 1 and h = 1/8, the program finds a critical mass near 0.40, and the masses 0.518461, 0.483078, 0.467147, ... For the first one, the visitor stops at the height 14.87 while the twins, for a moment, are 7.4 times farther apart than on their circle.</p>
+<h2>Limits</h2>
+<ul>
+<li>The mass of the visitor has to be adjusted. When the three masses are given in advance, the theorem does not say for which radii such a motion exists, and it should not be expected for every radius: a coincidence is needed.</li>
+<li>In all these motions, the potential U goes below its value for the circular pair alone at some instant: this is a theorem, see result <a href="../33-the-grip-must-loosen/">XXXIII</a>.</li>
+<li>The paper does not define the units of the condition 2m/a &gt; h. The condition used here, h &lt; M²/4a, is the exact one for the visitor to keep some speed at infinity. The case of equality is not covered by statement 1, but it is covered by statements 2 and 3.</li>
+<li>These motions are unstable: the smallest change of the mass or of the start leaves the twins on slightly elongated orbits.</li>
+</ul></main>
+<footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
+</body>
+</html>

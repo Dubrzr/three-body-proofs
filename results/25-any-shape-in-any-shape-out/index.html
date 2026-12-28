@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three-body scattering: any isosceles shape in, any isosceles shape out</title>
+<meta name="description" content="Isosceles three-body problem, positive energy, small angular momentum: any shape in the past can be joined to any shape in the future. Checked by Coq.">
+<meta name="author" content="Julien Dubiel">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/results/25-any-shape-in-any-shape-out/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/results/25-any-shape-in-any-shape-out/">
+<meta property="og:title" content="Three-body scattering: any isosceles shape in, any isosceles shape out">
+<meta property="og:description" content="Isosceles three-body problem, positive energy, small angular momentum: any shape in the past can be joined to any shape in the future. Checked by Coq.">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Three-body scattering: any isosceles shape in, any isosceles shape out", "alternativeHeadline": "XXV. Any shape in, any shape out", "abstract": "Isosceles three-body problem, positive energy, small angular momentum: any shape in the past can be joined to any shape in the future. Checked by Coq.", "url": "https://dubrzr.github.io/three-body-proofs/results/25-any-shape-in-any-shape-out/", "inLanguage": "en", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/1908.09252", "https://arxiv.org/abs/1910.05871", "https://arxiv.org/abs/2602.17506", "https://arxiv.org/abs/2611.02781"]}</script>
+<style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html{background:#000;color:#dcd6c8;font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:22px 20px 60px;max-width:44rem;overflow-wrap:break-word}
+a{color:#fff;text-decoration-color:#8b8272;text-underline-offset:4px;text-decoration-thickness:1.2px}a:hover{text-decoration-color:currentColor}a:focus-visible{outline:2px solid #f2a010;outline-offset:3px}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;font-weight:400;color:#fff;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(31px,7.4vw,46px);margin:26px 0 14px}h2{font-size:29px;margin:44px 0 10px}h3{font-size:23px;margin:28px 0 6px}
+.resume{font-size:21px;color:#fff}.nav{font-size:17px;color:#a49b8a}.franc{border-left:3px solid #f2a010;padding:2px 0 2px 14px;margin:24px 0;color:#dcd6c8}
+img{max-width:100%;height:auto;background:#fff;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;background:#14120f;padding:12px 14px}code{font-size:.86em;color:#f0e9d8}
+.tab{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;min-width:100%}th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid #3a352c}th{color:#fff}
+blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{list-style:none;padding:0}.liste li{margin:0 0 20px}.liste a{font-size:21px}.liste span{display:block}footer{margin-top:56px;border-top:1px solid #3a352c;padding-top:16px;font-size:17px;color:#a49b8a}
+</style>
+</head>
+<body>
+<p class="nav"><a href="../../en/">Three bodies, the films</a>, <a href="../">all the results</a></p>
+<h1>Three-body scattering: any isosceles shape in, any isosceles shape out</h1>
+<div class="resume"><p>Three stars come from infinitely far away. They draw a triangle, smaller and smaller. They meet, swing around one another, and go away for ever, drawing a triangle which gets bigger and bigger. Somebody chooses the first triangle, somebody else chooses the last one. Can we aim well enough to go from one to the other? Yes, always, if the triangles are isosceles, if two of the stars are twins, and if the third one is not heavier than they are.</p></div>
+<p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in December 2026. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/25-any-shape-in-any-shape-out/README.md">the folder of result XXV</a> on GitHub.</p>
+<main><h2>Statement</h2>
+<p>The twins have the same mass M. The third star, of mass μ, stays on a vertical line, and the twins remain symmetric to each other with respect to this line: this is the <em>isosceles</em> three-body problem in space. The three stars attract one another as real ones do.</p>
+<p>When the energy is positive, the three stars finally fly apart, each with its own limit velocity. Seen from farther and farther away, they draw a fixed triangle, bigger and bigger: the positions divided by the time have a limit. The same is true in the distant past.</p>
+<p><strong>Theorem.</strong> Choose the masses with 0 &lt; μ ≤ M, the energy h &gt; 0, and an angular momentum J which is not zero and not too big: hJ² ≤ μM⁴/512. Choose two isosceles triangles of that energy, whatever they are: tall, flat, pointing up or down. Then there is a motion without any collision, with this energy and this angular momentum, which comes from infinity drawing the first triangle and goes back to infinity drawing the second one.</p>
+<p><strong>A particular case.</strong> Three equal stars can come from infinity drawing an equilateral triangle, and go back to infinity on a straight line, one of them exactly in the middle of the two others.</p>
+<h2>The question</h2>
+<p>This is the problem of <em>scattering</em>: throw three bodies at one another from very far away, and look at what comes out.</p>
+<ul>
+<li>Duignan, Moeckel, Montgomery and Yu (<a href="https://arxiv.org/abs/1910.05871">2020</a>) ask which final velocities can follow given initial velocities. They prove that, for a typical choice at the start, the possible ends fill at least a small region.</li>
+<li>Maderna and Venturelli (<a href="https://arxiv.org/abs/1908.09252">Annals of Mathematics, 2020</a>) ask how big the set of all pairs (shape in the past, shape in the future) is (their Question 2). They also ask whether three equal masses, in a plane, can come from an equilateral triangle and leave on a straight line (their Question 3).</li>
+<li>Montgomery made it a chapter of his book <em>Four open questions for the N-body problem</em>: once the shape of arrival is chosen, are the possible shapes of departure dense, that is, can one get as close as one likes to any of them? (Open Question 4.1 in the <a href="https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf">public draft</a>).</li>
+</ul>
+<p>For the motions which stay isosceles, the answer given here could not be better: one does not only get as close as one likes to any isosceles triangle, one reaches it exactly. For motions which are not symmetric, three stars of any masses, in a plane, reach almost every triangle: this is result <a href="../26-any-triangle-in-almost-any-triangle-out/">XXVI</a>.</p>
+<h2>What was known</h2>
+<ul>
+<li>Moeckel (<a href="https://arxiv.org/abs/2602.17506">February 2026</a>) studied the same problem when the three stars do not rotate, and stay in one plane. The twins then fall on each other, and each of these collisions has to be replaced by a bounce. He finds that essentially all the final shapes occur when the third mass is between about 0.38 and 2.66 times that of a twin. One step relies on a numerical observation.</li>
+<li>Lie and Yu (<a href="https://arxiv.org/abs/2611.02781">November 2026</a>) proved that every pair of shapes is possible, in a plane, for any number of bodies, when the attraction is replaced by a stronger one, which grows at least like 1/d³ at short distances. They write that the question remains largely open for the force of gravity.</li>
+<li>What is new, as far as we know: the case of space, with a rotation and without any collision; all the masses of the third star up to that of a twin; no exceptional shape; and a proof without any gap, checked by a proof assistant.</li>
+</ul>
+<h2>How it works</h2>
+<ol>
+<li><strong>A square of launches.</strong> Each point of a square is a way to throw the three stars. For each launch, we look at two numbers: how fast the third star climbs, compared with the twins, in the distant past, and how fast it climbs in the distant future. Once the energy is known, the first number gives the triangle of arrival, and the second one the triangle of departure.</li>
+<li><strong>A complete turn.</strong> On the edge of the square, the third star comes or goes so fast that nothing is left for the twins, which remain a couple. On one side it comes from below in this way, on the next side it leaves by the top, then it comes from above, then it leaves by the bottom. So, when the launch goes once around the edge of the square, the pair of numbers goes once around the set of all the pairs which we want to reach.</li>
+</ol>
+<p><img loading="lazy" src="https://github.com/Dubrzr/three-body-proofs/raw/main/results/25-any-shape-in-any-shape-out/numerics/square.png" width="450" alt="A square inside a frame of four colours. Inside, yellow curves and blue curves cross one another."></p>
+<p><em>The square for three equal masses, drawn by <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/25-any-shape-in-any-shape-out/numerics/square.py"><code>numerics/square.py</code></a>. The frame has one colour for each side of the turn. Along a yellow curve the triangle of arrival is always the same, along a blue curve it is the triangle of departure: where a yellow curve and a blue one cross, there is a launch which goes from one to the other. The thick curves are those of three stars in a row. In the grey part, the third star comes or goes too fast, and the twins remain a couple.</em>
+3. <strong>Then the inside contains everything.</strong> Stretch a rubber sheet over a hoop, and wind the hoop once around a pole: the pole must go through the sheet. In the same way, each pair (triangle of arrival, triangle of departure) is reached somewhere inside the square. The proof colours the corners of finer and finer chessboards with three colours, and counts. The idea is due to Sperner, 1928.
+4. <strong>The computation.</strong> The four sides of the edge are the same one, seen in a mirror or played backwards. So a single side is enough. It is cut into small pieces, for all the masses of the third star at once, and Coq follows each piece step by step, with every rounding error bounded, until the third star has escaped for good. This takes 13,617 steps.
+5. <strong>Why there are always two triangles.</strong> With a positive energy, the size of the trio first decreases, then increases: there is one encounter, and only one. After it, the speed of the third star changes less and less, and the twins, if they have some energy left, fly apart along a straight line.</p>
+<details><summary>For specialists</summary>
+
+Let r be the distance of the twins to the axis, z the height of the third body above their plane, m = μ/M, κ² = m/(2+m), in units where the circle of angular momentum J has radius 1 and the energy is e = 1/2 + η. With p = r′ and w = z′,
+
+(p² + (1/r − 1)²)/2 + κ²w²/2 − 4m(r² + z²)<sup>−1/2</sup> = e, η = mε with 0 < ε ≤ 1/256.
+
+*Limits.* G = r² + κ²z² satisfies G″ ≥ 4η, and |w′| ≤ 4(2+m)/G. So w has limits ω<sub>−</sub>, ω<sub>+</sub> at both ends, which depend continuously on the start. If κ²ω² < 2η, the twins separate with the limit speed (2η − κ²ω²)<sup>1/2</sup> and a limit direction. If κ²ω² > 2η, they stay bound. The aim is to reach every (ω<sub>−</sub>, ω<sub>+</sub>) in the square Q = [−W, W]², W² = 2η/κ².
+
+*The loop.* Let B be a start at rest in the plane r, z (p = w = 0), above the pair, from which the third body leaves below with the pair bound, in both directions of time: (ω<sub>−</sub>, ω<sub>+</sub>)(B) = (b, −b), b > W. Let P be a start with p = z = 0 from which it passes with the pair bound: (ω<sub>−</sub>, ω<sub>+</sub>)(P) = (c, c), c > W. An explicit arc joins B to P inside the set {ω<sub>−</sub> > W}: this is what the computation certifies. The reversal of time and the reflection up-down give three other arcs, and the four of them form a loop along which (ω<sub>−</sub>, ω<sub>+</sub>) turns once around Q. The loop bounds an explicit disc in the energy surface, so Q is covered, its boundary included.
+
+*Small masses.* With g = (p² + (1/r − 1)² − 1)/m, the energy equation reads w²/(2+m) = 8(r² + z²)<sup>−1/2</sup> + 2ε − g. In the coordinates (p, g, w) or (p, g, z) nothing is singular when m tends to 0. This is why the certificate, made of polynomials of degree 4 in three parameters (place on the arc, energy, mass), can treat all the masses 0 < μ ≤ M and all the energies at once, with 438 cells.
+
+</details>
+
+<h2>Status</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked by Coq</td>
+<td>yes, in full, from Newton's equations: the two statements and all the definitions are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/25-any-shape-in-any-shape-out/coq/AnyShape.v"><code>coq/AnyShape.v</code></a>. 22 <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/25-any-shape-in-any-shape-out/coq/TAMPERING.md">altered versions</a> were rejected, as they should be</td>
+</tr>
+<tr>
+<td>Rests on</td>
+<td><a href="../23-a-visitor-that-leaves-no-trace/">XXIII</a>: the equations of the isosceles problem in space, and polynomials which carry an error bar (<a href="https://github.com/Dubrzr/three-body-proofs/#how-the-proofs-rest-on-one-another">the whole picture</a>)</td>
+</tr>
+<tr>
+<td>Reviewed by a specialist</td>
+<td>no</td>
+</tr>
+<tr>
+<td>New</td>
+<td>as far as we know</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/25-any-shape-in-any-shape-out/coq/AnyShape.v"><code>coq/AnyShape.v</code></a>: the definitions and the two statements. <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/25-any-shape-in-any-shape-out/coq/Scatter.v"><code>coq/Scatter.v</code></a>: the theorems <code>any_shape_in_any_shape_out</code> and <code>from_equilateral_to_line</code>.</li>
+<li><code>coq/Asy.v</code>, <code>coq/Fin25.v</code>, <code>coq/Contf.v</code> and <code>coq/Asym25.v</code>: what happens far away. <code>coq/Damier.v</code>: the chessboard. <code>coq/Depart25.v</code> and <code>coq/Carre25.v</code>: the square of launches. <code>coq/Pas25.v</code>, <code>coq/Cellule.v</code>, <code>coq/Route.v</code> and <code>coq/Cert*.v</code>: the certified computation. <code>coq/Newton25.v</code> and <code>coq/Infini25.v</code>: from the reduced variables to Newton's equations.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/25-any-shape-in-any-shape-out/numerics/aim.py"><code>numerics/aim.py</code></a>: give it two shapes, it finds the launch with the idea of the proof, then checks the motion with ordinary numbers and Newton's equations. <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/25-any-shape-in-any-shape-out/numerics/square.py"><code>numerics/square.py</code></a>: the picture above.</li>
+</ul>
+<pre><code>bash coq/verify.sh              # about 35 minutes of computation, shared between the cores; it also compiles some general tools of results XX and XXIII
+python3 numerics/aim.py         # half a minute, needs numpy and scipy
+python3 numerics/aim.py 1 0.7071 0     # three equal masses, from an equilateral triangle to a straight line
+python3 numerics/square.py      # the picture of the square, half a minute, needs matplotlib too
+</code></pre>
+<h2>Limits</h2>
+<ul>
+<li>Only isosceles triangles, and motions which stay symmetric at all times. For all triangles, see result <a href="../26-any-triangle-in-almost-any-triangle-out/">XXVI</a>.</li>
+<li>The direction of the base of the first triangle can be chosen, but the theorem does not say in which horizontal direction the twins leave.</li>
+<li>The third star is not heavier than the twins, and the angular momentum is small. The number 512 is not the best possible one.</li>
+<li>Question 3 of Maderna and Venturelli is about motions in a plane. The motions found here live in space: the answer in a plane is in result <a href="../26-any-triangle-in-almost-any-triangle-out/">XXVI</a>.</li>
+<li>These motions are very sensitive to the launch: in the examples of the program, an error of one millionth on the launch can change the final triangle by up to half a per cent.</li>
+</ul></main>
+<footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
+</body>
+</html>

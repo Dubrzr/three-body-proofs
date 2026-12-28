@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pythagorean three-body problem (Burrau): the escape of the body of mass 3, proved</title>
+<meta name="description" content="Masses 3, 4 and 5 released at rest from a 3-4-5 triangle: no collision, and the lightest body escapes for ever. A proof checked by Coq.">
+<meta name="author" content="Julien Dubiel">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/results/19-the-pythagorean-problem/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/results/19-the-pythagorean-problem/">
+<meta property="og:title" content="Pythagorean three-body problem (Burrau): the escape of the body of mass 3, proved">
+<meta property="og:description" content="Masses 3, 4 and 5 released at rest from a 3-4-5 triangle: no collision, and the lightest body escapes for ever. A proof checked by Coq.">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Pythagorean three-body problem (Burrau): the escape of the body of mass 3, proved", "alternativeHeadline": "XIX. The Pythagorean problem", "abstract": "Masses 3, 4 and 5 released at rest from a 3-4-5 triangle: no collision, and the lightest body escapes for ever. A proof checked by Coq.", "url": "https://dubrzr.github.io/three-body-proofs/results/19-the-pythagorean-problem/", "inLanguage": "en", "datePublished": "2026-12-26", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": []}</script>
+<style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html{background:#000;color:#dcd6c8;font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:22px 20px 60px;max-width:44rem;overflow-wrap:break-word}
+a{color:#fff;text-decoration-color:#8b8272;text-underline-offset:4px;text-decoration-thickness:1.2px}a:hover{text-decoration-color:currentColor}a:focus-visible{outline:2px solid #f2a010;outline-offset:3px}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;font-weight:400;color:#fff;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(31px,7.4vw,46px);margin:26px 0 14px}h2{font-size:29px;margin:44px 0 10px}h3{font-size:23px;margin:28px 0 6px}
+.resume{font-size:21px;color:#fff}.nav{font-size:17px;color:#a49b8a}.franc{border-left:3px solid #f2a010;padding:2px 0 2px 14px;margin:24px 0;color:#dcd6c8}
+img{max-width:100%;height:auto;background:#fff;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;background:#14120f;padding:12px 14px}code{font-size:.86em;color:#f0e9d8}
+.tab{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;min-width:100%}th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid #3a352c}th{color:#fff}
+blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{list-style:none;padding:0}.liste li{margin:0 0 20px}.liste a{font-size:21px}.liste span{display:block}footer{margin-top:56px;border-top:1px solid #3a352c;padding-top:16px;font-size:17px;color:#a49b8a}
+</style>
+</head>
+<body>
+<p class="nav"><a href="../../en/">Three bodies, the films</a>, <a href="../">all the results</a></p>
+<h1>Pythagorean three-body problem (Burrau): the escape of the body of mass 3, proved</h1>
+<div class="resume"><p>Three stars of masses 3, 4 and 5 are released from the corners of a right triangle. In 1913 an astronomer tried to follow them by hand. The lightest one is thrown out for ever, and now a proof assistant has checked it.</p></div>
+<p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in December 2026. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/19-the-pythagorean-problem/README.md">the folder of result XIX</a> on GitHub.</p>
+<main><p>This is not the first proof: see <a href="#what-was-known">what was known</a>.</p>
+<h2>Statement</h2>
+<p>The masses are 3, 4 and 5 (G = 1). They are released from rest at (1, 3), (−2, −1) and (1, −1). These are the corners of the right triangle with sides 3, 4 and 5, and each mass faces the side of the same length.</p>
+<ol>
+<li><strong>No collision, ever.</strong> The motion exists for all times, and no two bodies ever touch.</li>
+<li><strong>The body of mass 3 leaves for ever.</strong> Its distance to the centre of mass of the two others tends to infinity. For every time t ≥ 63 it is at least 10 + 2(t − 63).</li>
+<li><strong>The two others stay together.</strong> Their distance is bounded, and it is at most 3/2 for every t ≥ 63.</li>
+<li>No other motion has this start.</li>
+</ol>
+<h2>What was known</h2>
+<ul>
+<li>Meissel looked at this triangle in 1893 and expected a periodic motion. Burrau followed it by hand and published his <a href="https://ui.adsabs.harvard.edu/abs/1913AN....195..113B">inconclusive computation</a> in 1913.</li>
+<li>Szebehely and Peters followed it to the end on a computer in <a href="https://ui.adsabs.harvard.edu/abs/1967AJ.....72..876S">1967</a>: after many close encounters, the lightest body escapes. This was a simulation, without error bounds.</li>
+<li><strong>Three proofs with error bounds came out in December 2026, before this one</strong>: by <a href="https://github.com/pablosousa7/burrau-three-body-escape">Pablo Sousa</a> (10 December), <a href="https://github.com/Az1z-TheCoder/pythagorean-three-body-proof">Abdulaziz Alsahali</a> (17 December, with the help of Claude) and <a href="https://github.com/ronak14p/burrau-pythagorean-three-body-escape">Ronak Patel</a> (17 December). The last one also gives the closest approach and the final speed with many digits. We found them after our proof was written.</li>
+<li>Greg Laughlin treats this triangle and many others <a href="https://github.com/oklo/pythagorean-burrau">in a wider project</a> (2026). His question is open: can a Pythagorean triangle, whatever its size, ever give a periodic motion?</li>
+<li>What is new here, as far as we know: the whole proof is checked by a proof assistant, from Newton's equations.</li>
+</ul>
+<h2>How it works</h2>
+<ol>
+<li><strong>Following the dance.</strong> Coq computes the motion with whole numbers, and each of them carries a bound of its error. It takes 2016 steps to reach the time 62.03. On the way the bodies 4 and 5 pass at 0.0004 from each other. An error made at the start is multiplied by about two billion at the end, so the numbers have sixty digits, and the neighbouring motions are followed too.</li>
+<li><strong>Eight pieces.</strong> The path is cut into eight pieces which are checked separately. Each one starts from a tiny cube, and Coq shows that all the motions starting in it end in the next cube.</li>
+<li><strong>The farewell.</strong> At the time 62.03 the body 3 is at 8.87 from the centre of the pair, and it goes away at the speed 2.72. The attraction of the two others slows it down, but never below the speed 2. As it leaves, the conservation of energy keeps the pair tight.</li>
+<li><strong>Why the pair never collides.</strong> Two bodies can only meet if their angular momentum vanishes. It is 0.336 when the body 3 leaves, and the tide raised by the body 3 can take away 0.08 at most, for ever.</li>
+<li><strong>The past.</strong> The bodies start from rest, so the past is the mirror image of the future.</li>
+</ol>
+<details><summary>For specialists</summary>
+
+The state is made of two relative positions, their velocities and the inverses of the three distances, so that the equations are polynomial. No regularization is needed. One step uses a Taylor series of order about 70 for the centre, in fixed-point arithmetic with 200 bits, and a series of order about 20 for the differential, on a box transported by an approximate fundamental matrix.
+
+Let S be the component of q₁ − (4q₂ + 5q₃)/9 along the fixed unit vector (12, 35)/37, and s = S − 5/6. While the distance r of the pair is at most 3/2, S″ ≥ −12/s², so S′² − 24/s does not decrease as long as S′ > 0. This gives S′ ≥ 2 for ever, and the energy then gives r < 3/2: the two bounds hold each other. The torque of the body 3 on the pair is at most (81/4)/s³, whose integral is at most (81/16)/s₀² = 0.08. A non-zero angular momentum and a bounded energy keep r away from 0, and the solution is continued for ever by a uniform local existence theorem.
+
+</details>
+
+<h2>Status</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked by Coq</td>
+<td>yes, in full, from Newton's equations: <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/19-the-pythagorean-problem/coq/PythagoreanProblem.v"><code>coq/PythagoreanProblem.v</code></a>. Some <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/19-the-pythagorean-problem/coq/TAMPERING.md">altered inputs</a> were rejected, as they should be</td>
+</tr>
+<tr>
+<td>Rests on</td>
+<td><a href="../15-seven-questions/">XV</a>: the engine which solves the equations with error bars (<a href="https://github.com/Dubrzr/three-body-proofs/#how-the-proofs-rest-on-one-another">the whole picture</a>)</td>
+</tr>
+<tr>
+<td>Second check</td>
+<td>an <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/19-the-pythagorean-problem/numerics/pythagorean.py">ordinary computation</a>, and the three other proofs, reach the same conclusion</td>
+</tr>
+<tr>
+<td>Reviewed by a specialist</td>
+<td>no</td>
+</tr>
+<tr>
+<td>New</td>
+<td>no for the result, yes for the check by a proof assistant, as far as we know</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/19-the-pythagorean-problem/coq/Statement19.v"><code>coq/Statement19.v</code></a>: the definitions (Newton's law, Burrau's start, the distance that tends to infinity). It fits on half a page.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/19-the-pythagorean-problem/coq/PythagoreanProblem.v"><code>coq/PythagoreanProblem.v</code></a>: the theorem.</li>
+<li><code>coq/V_1.v</code> to <code>coq/V_8.v</code>: the computation, in eight pieces. <code>coq/Cert.v</code>: the list of steps and the eight cubes.</li>
+<li><code>coq/Fuite.v</code>, <code>coq/Fuite2.v</code>, <code>coq/Fuite3.v</code>: the farewell. The other files follow the motion and translate it back to the three bodies.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/19-the-pythagorean-problem/numerics/pythagorean.py"><code>numerics/pythagorean.py</code></a>: the ordinary computation, ten seconds, plain Python.</li>
+</ul>
+<pre><code>bash coq/verify.sh          # about half an hour on two cores
+</code></pre>
+<h2>Limits</h2>
+<ul>
+<li>One start only. A slightly different triangle can have a different ending.</li>
+<li>The theorem says that the body 3 leaves at a speed of at least 2. The simulation gives about 2.17 in the end.</li>
+</ul></main>
+<footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
+</body>
+</html>

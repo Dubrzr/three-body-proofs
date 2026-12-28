@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infinitely many symmetric choreographies like the figure eight</title>
+<meta name="description" content="Three equal masses, zero angular momentum: infinitely many planar choreographies with a symmetry axis, one for each word of odd length. Checked by Coq.">
+<meta name="author" content="Julien Dubiel">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/results/22-sisters-of-the-figure-eight/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/results/22-sisters-of-the-figure-eight/">
+<meta property="og:title" content="Infinitely many symmetric choreographies like the figure eight">
+<meta property="og:description" content="Three equal masses, zero angular momentum: infinitely many planar choreographies with a symmetry axis, one for each word of odd length. Checked by Coq.">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Infinitely many symmetric choreographies like the figure eight", "alternativeHeadline": "XXII. The sisters of the figure eight", "abstract": "Three equal masses, zero angular momentum: infinitely many planar choreographies with a symmetry axis, one for each word of odd length. Checked by Coq.", "url": "https://dubrzr.github.io/three-body-proofs/results/22-sisters-of-the-figure-eight/", "inLanguage": "en", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/1105.3235", "https://arxiv.org/abs/1312.7002", "https://arxiv.org/abs/2210.00594", "https://arxiv.org/abs/math/0011268"]}</script>
+<style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html{background:#000;color:#dcd6c8;font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:22px 20px 60px;max-width:44rem;overflow-wrap:break-word}
+a{color:#fff;text-decoration-color:#8b8272;text-underline-offset:4px;text-decoration-thickness:1.2px}a:hover{text-decoration-color:currentColor}a:focus-visible{outline:2px solid #f2a010;outline-offset:3px}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;font-weight:400;color:#fff;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(31px,7.4vw,46px);margin:26px 0 14px}h2{font-size:29px;margin:44px 0 10px}h3{font-size:23px;margin:28px 0 6px}
+.resume{font-size:21px;color:#fff}.nav{font-size:17px;color:#a49b8a}.franc{border-left:3px solid #f2a010;padding:2px 0 2px 14px;margin:24px 0;color:#dcd6c8}
+img{max-width:100%;height:auto;background:#fff;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;background:#14120f;padding:12px 14px}code{font-size:.86em;color:#f0e9d8}
+.tab{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;min-width:100%}th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid #3a352c}th{color:#fff}
+blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{list-style:none;padding:0}.liste li{margin:0 0 20px}.liste a{font-size:21px}.liste span{display:block}footer{margin-top:56px;border-top:1px solid #3a352c;padding-top:16px;font-size:17px;color:#a49b8a}
+</style>
+</head>
+<body>
+<p class="nav"><a href="../../en/">Three bodies, the films</a>, <a href="../">all the results</a></p>
+<h1>Infinitely many symmetric choreographies like the figure eight</h1>
+<div class="resume"><p>Three equal stars can chase one another for ever on a curve shaped like an 8. This dance has a rare quality: the trio as a whole does not spin, and yet it comes back exactly to its place. Does it have sisters, with the same quality, on other curves? Yes: infinitely many.</p></div>
+<p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in December 2026. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/22-sisters-of-the-figure-eight/README.md">the folder of result XXII</a> on GitHub.</p>
+<main><h2>Statement</h2>
+<p>The three masses are equal, the motion takes place in the plane, the angular momentum (the total spin) is exactly zero, and the energy is −1. A <strong>sister of the figure eight</strong> is a motion with two properties of the famous one.</p>
+<ul>
+<li>The three bodies follow one another on one closed curve, a third of the period apart.</li>
+<li>This curve is symmetric with respect to an axis: a sixth of the period later, the triangle is the mirror image of the triangle, with the bodies renamed.</li>
+</ul>
+<p>At each alignment, write down the number of the body in the middle. The <strong>type</strong> of a sister is the list of the numbers written during a sixth of the period, once the doubles are erased (two equal neighbours disappear together). For the figure eight, the list is just: 1.</p>
+<ol>
+<li><strong>Every list of odd length</strong> made with 1, 2 and 3 is the type of a sister. For each list there are even infinitely many of them: their period is as long as one likes.</li>
+<li>In particular, infinitely many sisters have <strong>the type of the figure eight itself</strong>. Result <a href="../18-only-one-figure-eight/">XVIII</a> says that only one of them has no additional alignment, the figure eight: all the others make detours.</li>
+<li>The lists 1, 121, 12121, ... are <strong>really different</strong> types: no list can be reached from two of them by erasing doubles.</li>
+</ol>
+<p>More generally, take any list and any exchange of the three bodies. If their parities differ (an even list with an odd exchange, or the opposite), there is a motion with zero angular momentum which follows the list, ends in the mirror image of its start with the bodies exchanged, and therefore comes back exactly after twice this time. When the exchange is a cycle, this gives the sisters.</p>
+<h2>The question</h2>
+<p>In the <a href="https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf">public draft</a> of <em>Four Open Questions for the N-Body Problem</em>, Richard Montgomery lists more questions at the end of chapter 3. The fifth one asks, for three equal masses and a fixed negative energy, whether there are infinitely many choreographies up to rotation, whether they give infinitely many different sequences of alignments, and whether this is still true when the angular momentum is fixed too.</p>
+<p>With the angular momentum fixed at zero, the answer is <strong>yes to the three questions</strong>. The other values of the angular momentum are not treated here.</p>
+<h2>What was known</h2>
+<ul>
+<li>The figure eight was found on a computer by Moore (<a href="https://doi.org/10.1103/PhysRevLett.70.3675">1993</a>) and proved by Chenciner and Montgomery (<a href="https://arxiv.org/abs/math/0011268">2000</a>).</li>
+<li>Other choreographies with zero angular momentum have been computed, without a proof: a first one by Šuvakov (<a href="https://arxiv.org/abs/1312.7002">2014</a>), three of a really new type by Šuvakov and Shibayama (<a href="https://doi.org/10.1007/s10569-015-9657-9">2016</a>), then hundreds by Hristov, Hristova, Puzynin, Puzynina, Sharipov and Tukhliev (<a href="https://arxiv.org/abs/2210.00594">2022</a>, <a href="https://indico.jinr.ru/event/3505/contributions/21971">2024</a>). Result <a href="../08-2375-catalogue-orbits/">VIII</a> proves, with bounded rounding errors but without Coq, that sixteen of them exist.</li>
+<li>With a rotation, infinitely many choreographies were already known: Chenciner and Féjoz (<a href="https://doi.org/10.1134/S1560354709010079">2009</a>) obtained them from motions in space seen in a rotating frame.</li>
+<li>Kapela and Simó proved that the figure eight is stable in the sense of KAM theory (<a href="https://arxiv.org/abs/1105.3235">2017</a>). Infinitely many sisters very close to the eight, whose types repeat its own, could probably be deduced from it with classical theorems. We have not seen this written.</li>
+<li>Result <a href="../11-every-braid/">XI</a> draws every braid, but either up to a rotation, or with a tiny angular momentum which cannot be chosen.</li>
+<li>What is new, as far as we know: infinitely many choreographies with zero angular momentum which close up exactly, all the types at once, and the check by a proof assistant.</li>
+</ul>
+<h2>How it works</h2>
+<ol>
+<li><strong>The enemy is the rotation.</strong> Without any total spin, a trio which comes back to the same shape can still have turned, like a cat which falls on its feet. Results X and XI leave this angle free, so their dances generally do not close up.</li>
+<li><strong>The mirror cancels it.</strong> Follow a motion by its own mirror image. What the first half has turned to the left, the second half turns to the right. In all, nothing.</li>
+<li><strong>A chain which leads to its own reflection.</strong> The proof of result XI contains a few certified passages, which can be put end to end like the pieces of a railway. Here they are put together so that the line starts from a station and ends in the reflection of this station. Then the reflection of the whole line can be added, and the loop is closed.</li>
+<li><strong>Only one train.</strong> A chain of passages is followed by one motion only. But the motion, looked at in the mirror one lap later, follows the same chain. So it is the same motion, and this is the symmetry of the statement.</li>
+<li><strong>Never too early.</strong> One can add 33 33 33 ... to a list as many times as one likes, since the doubles are erased. This long repetition appears only once per lap. So the motion cannot come back before the end of the lap, and the period is as long as one likes.</li>
+<li><strong>Telling the lists apart.</strong> To each list Coq attaches a whole number which does not change when doubles are erased. For the lists 1, 121, 12121, ... these numbers are 2, 10, 26, 50, ...</li>
+</ol>
+<details><summary>For specialists</summary>
+
+Let S be the reflection in the horizontal axis. For a word u and a permutation p with opposite parities, the theorem gives a solution q with zero angular momentum and energy −1, defined for all time and without collision, such that q<sub>p(i)</sub>(t + P) = S q<sub>i</sub>(t) for all t, whose syzygy sequence e satisfies e(l + n) = p(e(l)), and such that e(0)...e(n−1) reduces to u (cancellation of equal neighbours, and shift twisted by p). Hence q<sub>p(p(i))</sub>(t + 2P) = q<sub>i</sub>(t). For p = (1 3 2) and u of odd length, q is a simple choreography of period 6P.
+
+The parity is explained by the orientation: each syzygy reverses the orientation of the triangle, a permutation reverses it when it is odd, and a reflection reverses it once. So |u| and p must have opposite parities, and no other case is lost. A choreography with zero angular momentum need not have this symmetry: some of the computed ones have only a centre of symmetry, and they are not covered here.
+
+In the network of results X and XI, each passage is a contraction in a pair of charts, and a chain of passages has exactly one solution. The charts are exchanged by two reversals, whose product is the reflection. If u and p have opposite parities, the chain attached to u and p in result XI ends in the reflected chart. The doubled chain is closed. Shifting its solution by one half and reflecting it gives a solution of the same chain, whence the symmetry.
+
+The words are told apart by the trace of a product of integer matrices: one involution of Z³ for each letter, and a permutation matrix for p. For (12)<sup>k</sup>1 the trace is (2k+1)² + 1.
+
+</details>
+
+<h2>Status</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked by Coq</td>
+<td>yes, in full, from Newton's equations: <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/22-sisters-of-the-figure-eight/coq/Sisters.v"><code>coq/Sisters.v</code></a>. Fourteen <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/22-sisters-of-the-figure-eight/coq/TAMPERING.md">altered versions</a> were rejected, as they should be</td>
+</tr>
+<tr>
+<td>Rests on</td>
+<td><a href="../11-every-braid/">XI</a>: the certified passages, put end to end in another way, up to their own reflection (<a href="https://github.com/Dubrzr/three-body-proofs/#how-the-proofs-rest-on-one-another">the whole picture</a>)</td>
+</tr>
+<tr>
+<td>Reviewed by a specialist</td>
+<td>no</td>
+</tr>
+<tr>
+<td>New</td>
+<td>as far as we know</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/22-sisters-of-the-figure-eight/coq/Sisters.v"><code>coq/Sisters.v</code></a>: the definitions and the four theorems, <code>mirror_words</code>, <code>sisters</code>, <code>twins</code> and <code>types</code>. The definitions of a motion, of Newton's law and of the alignments are in <code>AllFamilies.v</code>, <code>AllBraids.v</code> and <code>EveryBraid.v</code> (results X and XI).</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/22-sisters-of-the-figure-eight/numerics/short_sisters.csv"><code>numerics/short_sisters.csv</code></a>: the figure eight and eight short sisters, found by an ordinary computer search. <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/22-sisters-of-the-figure-eight/numerics/short_sisters.py"><code>numerics/short_sisters.py</code></a> integrates them and checks the mirror. They illustrate the result and play no part in the proof.</li>
+<li><code>coq/Glisse.v</code>: the chain followed by its reflection. <code>coq/ReseauG.v</code>: the chain for each list. <code>coq/Periode.v</code> and <code>coq/Miroirs22.v</code>: the period is long.</li>
+</ul>
+<pre><code>bash coq/verify.sh          # about one minute, after results X and XI (several hours)
+</code></pre>
+<h2>Limits</h2>
+<ul>
+<li>The masses are equal and the angular momentum is zero.</li>
+<li>The sisters of the theorem are extremely long and unstable: more than twenty thousand alignments in a sixth of the period. They cannot be drawn. The ones which are shown on the <a href="https://dubrzr.github.io/three-body-proofs/">page</a> are the short ones of the folder <code>numerics</code>.</li>
+<li>Nothing is said about the sisters which have a given type and few alignments: they may exist or not.</li>
+</ul></main>
+<footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
+</body>
+</html>
