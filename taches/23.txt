@@ -1,0 +1,12 @@
+outils/coqz.sh zones/Zone001.v
+outils/coqz.sh zones/Zone002.v
+outils/coqz.sh zones/Zone003.v
+outils/coqz.sh zones/Zone004.v
+outils/coqz.sh zones/Zone005.v
+outils/coqz.sh zones/Zone006.v
+outils/coqz.sh zones/Zone007.v
+outils/coqz.sh zones/Zone008.v
+outils/coqz.sh zones/Zone009.v
+outils/coqz.sh zones/Zone010.v
+outils/coqz.sh zones/Zone011.v
+outils/coqz.sh zones/Zone012.v

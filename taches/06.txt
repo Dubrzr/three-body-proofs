@@ -1,0 +1,13 @@
+python3 outils/explore1.py 60000 6 4 6 85
+python3 outils/explore1.py 60000 6 2 6 66
+python3 outils/explore1.py 60000 6 4 6 82
+python3 outils/explore1.py 60000 6 1 6 55
+python3 outils/explore1.py 60000 6 39 6 46
+python3 outils/explore1.py 60000 6 10 6 101
+python3 outils/explore1.py 60000 6 1 6 65
+python3 outils/explore1.py 60000 6 2 6 105
+python3 outils/explore1.py 60000 6 2 6 107
+python3 outils/explore1.py 60000 6 1 6 102
+python3 outils/explore1.py 60000 6 28 6 78
+python3 outils/explore1.py 60000 6 6 6 90
+python3 outils/explore1.py 60000 6 50 6 53

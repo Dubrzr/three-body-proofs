@@ -1,0 +1,13 @@
+python3 outils/decoupe1.py 900 0 19 70 9
+python3 outils/decoupe1.py 900 1 18 461 13
+python3 outils/decoupe1.py 900 0 19 7 9
+python3 outils/decoupe1.py 900 1 18 456 13
+python3 outils/decoupe1.py 900 0 19 69 9
+python3 outils/decoupe1.py 900 0 17 30 9
+python3 outils/decoupe1.py 900 1 19 75 9
+python3 outils/decoupe1.py 900 0 19 506 11
+python3 outils/decoupe1.py 900 1 19 116 9
+python3 outils/decoupe1.py 900 1 18 476 13
+python3 outils/decoupe1.py 900 0 17 51 9
+python3 outils/decoupe1.py 900 0 18 67 9
+python3 outils/decoupe1.py 900 0 17 46 9

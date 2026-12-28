@@ -1,0 +1,8 @@
+gen/sonde 7 160 0 70 > sortie/s7_000.txt
+gen/sonde 7 160 70 224 > sortie/s7_070.txt
+gen/sonde 8 160 0 45 > sortie/s8_000.txt
+gen/sonde 8 160 45 95 > sortie/s8_045.txt
+gen/sonde 8 160 95 150 > sortie/s8_095.txt
+gen/sonde 8 160 150 215 > sortie/s8_150.txt
+gen/sonde 8 160 215 300 > sortie/s8_215.txt
+gen/sonde 8 160 300 448 > sortie/s8_300.txt
