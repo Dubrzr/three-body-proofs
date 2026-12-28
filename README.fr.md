@@ -235,6 +235,7 @@ Les machines de GitHub ont reconstruit chaque preuve Coq ci-dessous à partir de
 | [XXVIII](results/28-the-same-triangle-turned-as-you-like) | 27 décembre 2026, 19 h 03 min 34 s | [`771cb9d`](https://github.com/Dubrzr/three-body-proofs/commit/771cb9d) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52148036710/job/161252199604) |
 | [XXIX](results/29-any-triangle-in-any-triangle-out) | 28 décembre 2026, 0 h 00 min 36 s | [`b6e7d71`](https://github.com/Dubrzr/three-body-proofs/commit/b6e7d71) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52183528875/job/161366351481) |
 | [XXXI](results/31-through-the-mirror) | 28 décembre 2026, 3 h 33 min 30 s | [`4c21288`](https://github.com/Dubrzr/three-body-proofs/commit/4c21288) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52208449959/job/161446370597) |
+| [XXX](results/30-the-beginning-the-dance-and-the-end) | 28 décembre 2026, 4 h 44 min 30 s | [`24ed227`](https://github.com/Dubrzr/three-body-proofs/commit/24ed227) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52193914931/job/161399814285) |
 
 Les mêmes contrôles sont relancés chaque fois qu'une preuve change : voir l'onglet [Actions](https://github.com/Dubrzr/three-body-proofs/actions). Les résultats V, VII et VIII ne sont pas dans ce tableau, car ils reposent sur des calculs certifiés et non sur Coq.
 
