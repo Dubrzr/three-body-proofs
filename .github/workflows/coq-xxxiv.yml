@@ -1,0 +1,20 @@
+# Rebuilds the Coq proof of result XXXIV on GitHub's machines, and prints its axioms.
+name: Coq, result XXXIV
+on:
+  push:
+    paths:
+      - 'results/34-only-equals-can-follow-one-another/coq/**'
+      - '!results/34-only-equals-can-follow-one-another/**/*.md'
+      - '.github/workflows/coq-xxxiv.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XXXIV
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile the proof
+        run: bash results/34-only-equals-can-follow-one-another/coq/verify.sh

@@ -26,6 +26,7 @@ on:
       - '!results/31-through-the-mirror/**'
       - '!results/32-the-exact-mirror/**'
       - '!results/33-the-grip-must-loosen/**'
+      - '!results/34-only-equals-can-follow-one-another/**'
   workflow_dispatch:
 concurrency:            # one run at a time: the longest job takes about four hours
   group: proofs

@@ -1,0 +1,62 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Three bodies which chase one another have equal masses},pdfauthor={Claude (AI, Anthropic), in a project started and directed by Julien Dubiel},pdfkeywords={three-body problem, choreographies, unequal masses, areal velocity, Coq}]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title[Three bodies which chase one another have equal masses]{Three bodies which chase one another\\ have equal masses}
+\author{}
+\date{}
+\pagestyle{empty}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\vspace{-1.7em}
+\begin{center}\small
+Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel\\[2pt]
+28 December 2026. Not peer reviewed.
+\end{center}
+\vspace{.6em}
+
+Three bodies in $\R^d$, with masses $m_1,m_2,m_3>0$, attract one another by Newton's law and never collide. Suppose that they follow the same closed curve with the same timetable: $q_i(t)=q(t+\tau_i)$, where $q$ is periodic and the time shifts $\tau_i$ are arbitrary. For equal masses, the figure eight is such a motion~\cite{CM}, with shifts of a third of a period. Can the masses be different? When the shifts are equally spaced, Chenciner~\cite{C} showed that they cannot, for at most five bodies in the plane. For arbitrary shifts, Tibboel~\cite{T} wrote that nothing was known, even for three bodies, and he settled the case of three bodies on a curve which has an axis of symmetry. No symmetry is needed.
+
+\begin{theorem}
+The three masses are equal. If $T$ is the smallest period of $q$, the shifts are, modulo $T$ and up to their order, $\tau$, $\tau+T/3$ and $\tau+2T/3$.
+\end{theorem}
+
+\begin{proof}
+The momentum is constant and $q$ is periodic, so the centre of mass is at rest. Put it at the origin. Let $A$ and $B$ be the shifts of time by $a=\tau_2-\tau_1$ and $b=\tau_3-\tau_1$. Then $Pq=0$, where $P=m_1+m_2A+m_3B$.
+
+\smallskip\emph{1. Time can be reversed.} In $L^2(\R/T\Z)$ the operators $A$ and $B$ are unitary and commute. So $P$ is normal, and it has the same kernel as its adjoint $m_1+m_2A^{-1}+m_3B^{-1}$. On this kernel, $m_3^2=(m_3B)(m_3B^{-1})=(m_1+m_2A)(m_1+m_2A^{-1})$, that is
+\[A+A^{-1}=2\cos\alpha,\qquad\text{where}\quad 2m_1m_2\cos\alpha=m_3^2-m_1^2-m_2^2.\]
+As $A$ is unitary, $\cos\alpha=\pm1$ would give $A=\pm1$ on the kernel, and $Aq=q$ is a collision: so $\cos\alpha\neq1$. For the same reasons, $B+B^{-1}=2\cos\beta$ on this kernel, with $2m_1m_3\cos\beta=m_2^2-m_1^2-m_3^2$ and $\cos\beta\neq1$.
+
+\smallskip\emph{2. Areal velocities.} Let $w=q\wedge\dot q$, and let $C$ be the angular momentum, so that $Pw=C$. With $M=m_1+m_2+m_3$, the function $w_0=w-C/M$ is in the kernel of $P$. So, for each $t$, the sequence $n\mapsto w_0(t+na)$ is a combination of $\cos n\alpha$ and $\sin n\alpha$. The sequences $q(t+na)$ and $\dot q(t+na)$ are of this kind too, and $w$ is their product: so $w_0(t+na)$ is also a combination of $1$, $\cos2n\alpha$ and $\sin2n\alpha$. This is possible only if $w_0=0$ or $\cos2\alpha=\cos\alpha$, that is $\cos\alpha=-\frac12$. The same holds for $B$ and $\beta$. If $\cos\alpha=\cos\beta=-\frac12$, the triangle with sides $m_1,m_2,m_3$ has two angles of $60^\circ$, and the masses are equal. \emph{So, if the masses are not equal, $w$ is constant}: the force on each body always points to the centre of mass.
+
+\smallskip\emph{3. Two shapes.} From now on, suppose that the masses are not equal. Put $s_{ij}=|q_i-q_j|^{-3}$. As $q_1\wedge\ddot q_1=0$, we have $m_2s_{12}\,q_1\wedge q_2+m_3s_{13}\,q_1\wedge q_3=0$. The centre of mass gives $m_2\,q_1\wedge q_2+m_3\,q_1\wedge q_3=0$. So $(s_{12}-s_{13})\,q_1\wedge q_2=0$, and the same for the other bodies: at each time, the bodies are aligned or they form an equilateral triangle. By continuity, it is always the same case.
+
+\smallskip\emph{4. Always equilateral.} The distance from the body $i$ to the centre of mass is $(m_j^2+m_jm_k+m_k^2)^{1/2}/M$ times the side. So the ratios of the $|q_i|$ are constant. But these three functions have the same maximum, the one of $|q|$. So the ratios are $1$, which gives $m_1=m_2=m_3$: a contradiction.
+
+\smallskip\emph{5. Always aligned.} If $w\neq0$, the line of the bodies turns with some angular velocity $\omega(t)$, and $|w|=|q_i|^2|\omega|$ for each $i$. So $|q_1|=|q_2|=|q_3|$, and two of the bodies are at the same place. If $w=0$, the line does not turn, and the body at one of its ends is always pulled towards the same side. So its velocity is not periodic. Both are impossible.
+
+\smallskip So the masses are equal, and $A+A^{-1}=-1$ on the kernel of $P$. Hence $A^2q=-q-Aq=Bq$ and $A^3q=q$: the numbers $3a$ and $b-2a$ are multiples of $T$, and $a$ is not, since there is no collision.
+\end{proof}
+
+\noindent\textbf{Remarks.}
+\begin{enumerate}
+\item \emph{Other forces.} The proof works for every attraction $m_jf(|q_j-q_i|)(q_j-q_i)$ with $f>0$ and $f$ injective, for instance for all the power laws except springs. For springs ($f=1$) the theorem is false: three bodies of masses $3$, $4$, $5$ can follow one another on a circle, at the angles $0$, $\pi/2$ and $\theta$ with $\cos\theta=-\frac35$, $\sin\theta=-\frac45$.
+\item \emph{More bodies.} For many bodies and arbitrary shifts, the question contains an open one: on a circle, it asks whether a central configuration inscribed in a circle around its centre of mass is a regular polygon with equal masses~\cite{TZ}. For equally spaced shifts and many bodies, it is open too.
+\item \emph{Checked by a machine.} The theorem, for $d=3$, and the first remark are proved in Coq from the equations of motion~\cite{R}. As far as we know, the theorem is new.
+\end{enumerate}
+
+\begin{thebibliography}{9}\small
+\bibitem{C} A.~Chenciner, \emph{Are there perverse choreographies?}, in: New Advances in Celestial Mechanics and Hamiltonian Systems (HAMSYS, Guanajuato, 2001), 2004.
+\bibitem{CM} A.~Chenciner, R.~Montgomery, \emph{A remarkable periodic solution of the three-body problem in the case of equal masses}, Ann. of Math. \textbf{152} (2000), 881--901.
+\bibitem{R} \emph{Three bodies, one AI}, result XXXIV, \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/34-only-equals-can-follow-one-another}{github.com/Dubrzr/three-body-proofs}, 2026.
+\bibitem{TZ} Z.~Tang, S.~Zhu, \emph{On the nonexistence of centered co-circular central configurations with three unequal masses}, \href{https://arxiv.org/abs/2407.04702}{arXiv:2407.04702}, 2024.
+\bibitem{T} P.~Tibboel, \emph{Results on equality of masses for choreographic solutions of $n$-body problems}, J. Math. Phys. \textbf{61} (2020), 092901; \href{https://arxiv.org/abs/2003.10694}{arXiv:2003.10694}.
+\end{thebibliography}
+\end{document}
