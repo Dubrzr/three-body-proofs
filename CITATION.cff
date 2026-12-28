@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Three bodies, one AI, thirty-five results: computer-assisted proofs on the three-body problem"
+title: "Three bodies, one AI, thirty-six results: computer-assisted proofs on the three-body problem"
 message: "If you use this work, please cite it as below."
 type: software
 authors:
@@ -23,7 +23,7 @@ keywords:
   - Coq
   - Rocq
 abstract: >-
-  Thirty-five results on the three-body problem, most of them in the plane, for three equal masses and zero angular momentum, with their proofs. The main one:
+  Thirty-six results on the three-body problem, most of them in the plane, for three equal masses and zero angular momentum, with their proofs. The main one:
   every free homotopy class of loops in the shape sphere minus the three binary collisions is realized by a collision-free solution that is
   periodic up to a rotation. For equal masses, this answers the case left open by Moeckel and Montgomery (2015). Others: every braid on three strands is drawn by a truly periodic solution with equal masses; every syzygy word is written by a motion between two
   instants of rest; some starts at rest have, arbitrarily close to them, starts from which each of the three bodies is the one expelled; for the masses
@@ -57,12 +57,13 @@ abstract: >-
   the isosceles three-body problem in space, when a pair is asymptotic to a circular motion in the past and in the future and the third body comes from
   infinity and goes back to infinity, the potential is at some instant smaller than the potential of the circular pair alone, whatever the masses, and
   this bound is the best possible; three bodies which attract one another by the law of Newton and follow the same closed curve with the same
-  parametrization, up to arbitrary time shifts, have equal masses and equally spaced time shifts, in a plane or in space; all the reduced free homotopy
-  classes of the planar three-body problem are also realized at zero angular momentum when the masses are 1, 1 and 1/2, and for all the masses in a
-  neighbourhood of these, so for some triples of three different masses; for three equal masses in a plane with zero angular momentum and energy -1, all
-  the reduced free homotopy classes are realized by periodic solutions (modulo rotation) which stay in one and the same virial annulus of thickness
-  smaller than 1, so with common bounds for the mutual distances and for the kinetic energy.
-  Thirty-two results are checked by
+  parametrization, up to arbitrary time shifts, have equal masses and equally spaced time shifts, in a plane or in space; for the masses 8, 12, 15, the
+  set of planar starts from rest for which the three bodies stay together for all times, without collision, does not have area zero (a KAM theorem for
+  brake orbits, checked by Coq); all the reduced free homotopy classes of the planar three-body problem are also realized at zero angular momentum when
+  the masses are 1, 1 and 1/2, and for all the masses in a neighbourhood of these, so for some triples of three different masses; for three equal masses
+  in a plane with zero angular momentum and energy -1, all the reduced free homotopy classes are realized by periodic solutions (modulo rotation) which
+  stay in one and the same virial annulus of thickness smaller than 1, so with common bounds for the mutual distances and for the kinetic energy.
+  Thirty-three results are checked by
   Coq from Newton's equations, three by validated numerics. The mathematics, the programs, the Coq developments and the texts were produced by
   Claude (Claude Opus 5.6, Anthropic), at the request and under the direction of Julien Dubiel. Preliminary version, not peer reviewed.
 preferred-citation:

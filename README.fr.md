@@ -1,15 +1,15 @@
-# Trois astres, une IA et trente-cinq résultats
+# Trois astres, une IA et trente-six résultats
 
 [English](README.md) | **Français**
 
 [![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
 
-**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient trente-cinq résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient trente-six résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
 
 | Vous êtes curieux | Vous êtes mathématicien |
 |---|---|
 | [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [Les trente-cinq résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
+| [Les trente-six résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
 | | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -24,6 +24,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [VI](results/06-any-list-of-numbers) | Dictez n'importe quelle liste de nombres, un mouvement la récite. | Coq | 4 |
 | [VII](results/07-ever-farther-and-back) | Un astre peut partir de plus en plus loin, et toujours revenir. | calcul certifié | 4 |
 | [XI](results/11-every-braid) | **Toutes les tresses existent.** Dans l'espace-temps, trois astres peuvent tracer n'importe quelle tresse à trois brins, et revenir exactement à leur place. | Coq | 4 |
+| [XXXVII](results/37-a-trio-that-never-separates) | **Un trio qui ne se sépare jamais.** Trois étoiles de masses 8, 12 et 15 sont lâchées sans élan. Pour toute une zone de départs, d'aire non nulle, personne ne part jamais et personne ne se heurte. Pour ces masses, c'est la réponse à la quatrième des sept questions posées le 18 décembre 2026. | Coq | 4 |
 | [XXXVI](results/36-every-dance-with-different-masses) | **Toutes les danses, avec des étoiles de poids différents.** Le résultat X n'est pas un privilège des étoiles égales. Quand la troisième pèse deux fois moins que les deux autres, toutes les danses sont encore possibles, sans rotation d'ensemble. C'est vrai aussi pour trois étoiles de trois poids différents, s'ils sont assez proches de 1, 1 et 1/2. | Coq | 4 |
 | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | **N'importe quel triangle en entrée, presque n'importe quel triangle en sortie.** Trois étoiles, de masses quelconques, arrivent de l'infini, dans un plan, en dessinant le triangle que l'on veut. Elles peuvent repartir en dessinant presque n'importe quel autre triangle : elles se frôlent, deux par deux. Deux rencontres suffisent quand les masses se ressemblent. Quand une étoile est légère, elle fait du ping-pong entre les deux autres. C'est la réponse à une question de 2020, et à l'essentiel d'une autre. | Coq | 5 |
 | [XXIX](results/29-any-triangle-in-any-triangle-out) | **Vous choisissez les deux triangles.** Trois étoiles égales arrivent de l'infini, dans un plan, en dessinant n'importe quel triangle. Choisissez-en un autre, de même énergie : la forme que vous voulez, la direction que vous voulez. Elles peuvent repartir en le dessinant, aussi précisément que l'on veut, si les deux triangles tournent dans le même sens. Et si rien ne distingue les trois étoiles, aucun triangle n'est hors d'atteinte. Jusqu'ici, on ne savait le faire qu'avec des forces plus violentes que celle de Newton. | Coq | 5 |
@@ -83,14 +84,14 @@ S'approche-t-on de la réponse au problème des trois corps ? Aucun pourcentage 
 | Montgomery, mars 2026 | Une troisième étoile traverse une paire qui tourne sur un cercle. [La paire peut-elle être sur le même cercle](https://arxiv.org/abs/2603.18434) longtemps avant et longtemps après ? | Oui, pour tous les rayons, si le visiteur passe deux fois et que sa masse est bien choisie. Jamais, s'il ne passe qu'une fois : [XXIII](results/23-a-visitor-that-leaves-no-trace). Il demande aussi si les trois étoiles peuvent rester tout le temps au moins aussi serrées que la paire seule. Jamais, quels que soient les poids, mais aussi près qu'on veut : [XXXIII](results/33-the-grip-must-loosen). |
 | Montgomery, mars 2026 | Tout mouvement borné franchit-il [la frontière](https://arxiv.org/abs/2603.18434) où le potentiel vaut deux fois l'énergie, en valeur absolue ? | Oui, pour n'importe quel nombre d'astres, sauf s'il reste sur la frontière pour toujours : [XXIV](results/24-a-group-must-breathe). La preuve tient en trois lignes. |
 | Montgomery, mars 2026 | On prend les mouvements qui ne dépassent jamais une épaisseur donnée : ni arrêt, ni collision. [Tous les types de mouvements périodiques y sont-ils déjà](https://arxiv.org/abs/2603.18434) pour une seule épaisseur ? | Oui pour trois étoiles égales sans rotation d'ensemble, pour les types vus à une rotation près : [XXXV](results/35-every-dance-at-a-safe-distance). Comment le nombre de mouvements grandit avec l'épaisseur, c'est ouvert. |
-| Hristov, Hristova, Montgomery et Trettel, 2026 | [Sept questions](results/15-seven-questions) sur les mouvements lâchés de l'arrêt | Quatre ont leur réponse ici, pour les masses indiquées ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision)). Les trois autres sont ouvertes. |
+| Hristov, Hristova, Montgomery et Trettel, 2026 | [Sept questions](results/15-seven-questions) sur les mouvements lâchés de l'arrêt | Cinq ont leur réponse ici, pour les masses indiquées ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision), [XXXVII](results/37-a-trio-that-never-separates)). Les deux autres sont ouvertes. |
 
 La même liste, [dessinée comme une route](https://dubrzr.github.io/three-body-proofs/#chemin).
 
 ## Ce qu'il faut savoir avant d'y croire
 
 - **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
-- **Trente-deux résultats sur trente-cinq sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Trente-trois résultats sur trente-six sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
 
@@ -149,6 +150,7 @@ flowchart TD
   r34["XXXIV. On ne se suit qu'entre égales"]
   r35["XXXV. Toutes les danses, à bonne distance"]
   r36["XXXVI. Toutes les danses, avec des poids différents"]
+  r37["XXXVII. Un trio qui ne se sépare jamais"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -183,6 +185,7 @@ flowchart TD
   r23 --> r33
   r10 --> r35
   r10 --> r36
+  r15 --> r37
 ```
 
 | Résultat | S'appuie sur | Ce qu'il y prend | Fichiers Coq |
@@ -222,6 +225,7 @@ flowchart TD
 | [XXXIV](results/34-only-equals-can-follow-one-another) | aucun autre résultat |  | 6 |
 | [XXXV](results/35-every-dance-at-a-safe-distance) | [X](results/10-every-family) et, à travers lui : IX, VI, III, I | les quatre figures, les chaînes de vols et les mots | 501, dont 13 nouveaux |
 | [XXXVI](results/36-every-dance-with-different-masses) | [X](results/10-every-family) et, à travers lui : III, I | les définitions, les mots et le calculateur. Le reste de la preuve du X est réécrit pour des poids quelconques | 144, dont 116 nouveaux |
+| [XXXVII](results/37-a-trio-that-never-separates) | [XV](results/15-seven-questions) et, à travers lui : III | l'existence du mouvement périodique et le calculateur, recompilés avec deux fois plus de chiffres | 143, dont 114 nouveaux |
 
 ## Quand chaque preuve a été vérifiée
 
@@ -262,6 +266,7 @@ Les machines de GitHub ont reconstruit chaque preuve Coq ci-dessous à partir de
 | [XXXIV](results/34-only-equals-can-follow-one-another) | 28 décembre 2026, 9 h 54 min 12 s | [`acbbd99`](https://github.com/Dubrzr/three-body-proofs/commit/acbbd99) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52260649185/job/161613384549) |
 | [XXXV](results/35-every-dance-at-a-safe-distance) | 28 décembre 2026, 11 h 42 min 10 s | [`72e0c04`](https://github.com/Dubrzr/three-body-proofs/commit/72e0c04) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52267951315/job/161637500990) |
 | [XXXVI](results/36-every-dance-with-different-masses) | 28 décembre 2026, 13 h 44 min 48 s | [`de2c5a1`](https://github.com/Dubrzr/three-body-proofs/commit/de2c5a1) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52294004376/job/161724230345) |
+| [XXXVII](results/37-a-trio-that-never-separates) | 28 décembre 2026, 20 h 18 min 18 s | [`18a3840`](https://github.com/Dubrzr/three-body-proofs/commit/18a3840) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52347878358/job/161972348786) |
 
 Les mêmes contrôles sont relancés chaque fois qu'une preuve change : voir l'onglet [Actions](https://github.com/Dubrzr/three-body-proofs/actions). Les résultats V, VII et VIII ne sont pas dans ce tableau, car ils reposent sur des calculs certifiés et non sur Coq.
 

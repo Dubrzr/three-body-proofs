@@ -1,15 +1,15 @@
-# Three bodies, one AI, thirty-five results
+# Three bodies, one AI, thirty-six results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirty-five results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirty-six results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The thirty-five results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The thirty-six results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -26,6 +26,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [VI](results/06-any-list-of-numbers) | Dictate any list of numbers, a motion recites it. | Coq | 4 |
 | [VII](results/07-ever-farther-and-back) | A body can leave farther and farther, and always come back. | validated numerics | 4 |
 | [XI](results/11-every-braid) | **Every braid exists.** In space-time, three bodies can draw any braid with three strands, and come back exactly. | Coq | 4 |
+| [XXXVII](results/37-a-trio-that-never-separates) | **A trio that never separates.** Three stars of masses 8, 12 and 15 are released from rest. For a whole region of starting places, with a non-zero area, nobody ever leaves and nobody ever collides. For these masses, it answers the fourth of the seven questions asked on 18 December 2026. | Coq | 4 |
 | [XXXVI](results/36-every-dance-with-different-masses) | **Every dance, with stars of different masses.** Result X is not a privilege of equal stars. When the third star is half as heavy as the two others, every dance is still possible, without overall rotation. It is also true for three stars of three different masses, when they are close enough to 1, 1 and 1/2. | Coq | 4 |
 | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | **Any triangle in, almost any triangle out.** Three stars, of any masses, come from infinity, in a plane, drawing any triangle. They can leave drawing almost any other triangle: they graze one another, two by two. Two encounters are enough when the masses are comparable. When one star is light, it plays ping-pong between the two others. It answers a question of 2020, and the main part of another one. | Coq | 5 |
 | [XXIX](results/29-any-triangle-in-any-triangle-out) | **Any triangle in, any triangle out.** Three equal stars come from infinity, in a plane, drawing any triangle. Choose another one, with the same energy: any shape, any direction. They can leave drawing it, as closely as one likes, if the two triangles go round in the same sense. And if nobody can tell the three stars apart, no triangle at all is out of reach. Until now, this was known only for forces stronger than Newton's. | Coq | 5 |
@@ -85,14 +86,14 @@ Is the three-body problem getting closer to an answer? No percentage would make 
 | Montgomery, March 2026 | A third star passes through a pair which turns on a circle. [Can the pair be on the same circle](https://arxiv.org/abs/2603.18434) long before and long after? | Yes, for every radius, if the visitor passes twice and has a well-chosen mass. Never, if it passes only once: [XXIII](results/23-a-visitor-that-leaves-no-trace). He also asks whether the three stars can stay all the time at least as tightly packed as the pair alone. Never, whatever the masses, but as close to it as one likes: [XXXIII](results/33-the-grip-must-loosen). |
 | Montgomery, March 2026 | Does every bounded motion [cross the border](https://arxiv.org/abs/2603.18434) where the potential is twice the energy, in absolute value? | Yes, for any number of bodies, unless it stays on the border for ever: [XXIV](results/24-a-group-must-breathe). The proof takes three lines. |
 | Montgomery, March 2026 | Take the motions which never go beyond a given thickness: no stop and no collision. [Is every type of periodic motion already there](https://arxiv.org/abs/2603.18434) for one fixed thickness? | Yes for three equal stars without overall rotation, for the types seen up to a rotation: [XXXV](results/35-every-dance-at-a-safe-distance). How the motions grow in number with the thickness is open. |
-| Hristov, Hristova, Montgomery and Trettel, 2026 | [Seven questions](results/15-seven-questions) about motions released from rest | Four have an answer here, for the masses given ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision)). The three others are open. |
+| Hristov, Hristova, Montgomery and Trettel, 2026 | [Seven questions](results/15-seven-questions) about motions released from rest | Five have an answer here, for the masses given ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision), [XXXVII](results/37-a-trio-that-never-separates)). The two others are open. |
 
 The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#chemin).
 
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
-- **Thirty-two results out of thirty-five are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Thirty-three results out of thirty-six are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 
@@ -151,6 +152,7 @@ flowchart TD
   r34["XXXIV. Only equals follow one another"]
   r35["XXXV. Every dance, at a safe distance"]
   r36["XXXVI. Every dance, with stars of different masses"]
+  r37["XXXVII. A trio that never separates"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -185,6 +187,7 @@ flowchart TD
   r23 --> r33
   r10 --> r35
   r10 --> r36
+  r15 --> r37
 ```
 
 | Result | Rests on | What it takes from there | Coq files |
@@ -224,6 +227,7 @@ flowchart TD
 | [XXXIV](results/34-only-equals-can-follow-one-another) | no other result |  | 6 |
 | [XXXV](results/35-every-dance-at-a-safe-distance) | [X](results/10-every-family) and, through it: IX, VI, III, I | the four figures, the chains of flights and the words | 501, of which 13 are new |
 | [XXXVI](results/36-every-dance-with-different-masses) | [X](results/10-every-family) and, through it: III, I | the definitions, the words and the calculator. The rest of the proof of X is written again for any masses | 144, of which 116 are new |
+| [XXXVII](results/37-a-trio-that-never-separates) | [XV](results/15-seven-questions) and, through it: III | the existence of the periodic motion and the calculator, compiled again with twice as many digits | 143, of which 114 are new |
 
 ## When each proof was checked
 
@@ -264,6 +268,7 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XXXIV](results/34-only-equals-can-follow-one-another) | 28 December 2026, 08:54:12 UTC | [`acbbd99`](https://github.com/Dubrzr/three-body-proofs/commit/acbbd99) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52260649185/job/161613384549) |
 | [XXXV](results/35-every-dance-at-a-safe-distance) | 28 December 2026, 10:42:10 UTC | [`72e0c04`](https://github.com/Dubrzr/three-body-proofs/commit/72e0c04) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52267951315/job/161637500990) |
 | [XXXVI](results/36-every-dance-with-different-masses) | 28 December 2026, 12:44:48 UTC | [`de2c5a1`](https://github.com/Dubrzr/three-body-proofs/commit/de2c5a1) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52294004376/job/161724230345) |
+| [XXXVII](results/37-a-trio-that-never-separates) | 28 December 2026, 19:18:18 UTC | [`18a3840`](https://github.com/Dubrzr/three-body-proofs/commit/18a3840) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52347878358/job/161972348786) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 
