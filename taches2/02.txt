@@ -1,0 +1,12 @@
+python3 outils/q6.py Cem_0_19_130090_19 1500 0 19 130090 19
+python3 outils/q6.py Cem_0_19_113_9 1500 0 19 113 9
+python3 outils/q6.py Cem_0_19_130062_19 1500 0 19 130062 19
+python3 outils/q6.py Cem_0_19_130094_19 1500 0 19 130094 19
+python3 outils/q6.py Cem_0_19_130080_19 1500 0 19 130080 19
+python3 outils/q6.py Cem_0_19_130091_19 1500 0 19 130091 19
+python3 outils/q6.py Cem_1_19_32530_17 1500 1 19 32530 17
+python3 outils/q6.py Cem_1_19_32532_17 1500 1 19 32532 17
+python3 outils/q6.py Cem_0_19_130097_19 1500 0 19 130097 19
+python3 outils/q6.py Cem_0_19_130076_19 1500 0 19 130076 19
+python3 outils/q6.py Cem_0_19_130111_19 1500 0 19 130111 19
+python3 outils/q6.py Cem_0_19_130048_19 1500 0 19 130048 19

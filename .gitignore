@@ -12,3 +12,8 @@ gen/sonde
 deps.mk
 bib.mk
 __pycache__/
+.lia.cache
+.nia.cache
+.nra.cache
+bib3.mk
+deps3.mk

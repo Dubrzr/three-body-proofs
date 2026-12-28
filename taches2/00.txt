@@ -1,0 +1,10 @@
+bash outils/dir3.sh 0
+bash outils/dir3.sh 2
+bash outils/dir3.sh 4
+bash outils/dir3.sh 6
+bash outils/dir3.sh 8
+bash outils/dir3.sh 10
+bash outils/dir3.sh 12
+bash outils/dir3.sh 14
+bash outils/dir3.sh 16
+bash outils/dir3.sh 18
