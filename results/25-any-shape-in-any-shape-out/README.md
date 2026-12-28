@@ -19,7 +19,7 @@ When the energy is positive, the three stars finally fly apart, each with its ow
 This is the problem of *scattering*: throw three bodies at one another from very far away, and look at what comes out.
 
 - Duignan, Moeckel, Montgomery and Yu ([2020](https://arxiv.org/abs/1910.05871)) ask which final velocities can follow given initial velocities. They prove that, for a typical choice at the start, the possible ends fill at least a small region.
-- Maderna and Venturelli ([Annals of Mathematics, 2020](https://arxiv.org/abs/1908.09252)) ask how big the set of all pairs (shape in the past, shape in the future) is (their Question 2). They also ask whether three equal masses, in a plane, can come from an equilateral triangle and leave on a straight line (their Question 3).
+- Maderna and Venturelli ([Annals of Mathematics, 2020](https://arxiv.org/abs/1908.09252)) ask how big the set of all pairs (shape in the past, shape in the future) is (their Question 2). They also ask whether three equal masses, in a plane, can come from an equilateral triangle and leave on a straight line whose direction is given too (their Question 3).
 - Montgomery made it a chapter of his book *Four open questions for the N-body problem*: once the shape of arrival is chosen, are the possible shapes of departure dense, that is, can one get as close as one likes to any of them? (Open Question 4.1 in the [public draft](https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf)).
 
 For the motions which stay isosceles, the answer given here could not be better: one does not only get as close as one likes to any isosceles triangle, one reaches it exactly. For motions which are not symmetric, three stars of any masses, in a plane, reach almost every triangle: this is result [XXVI](../26-any-triangle-in-almost-any-triangle-out).
@@ -83,5 +83,5 @@ python3 numerics/square.py      # the picture of the square, half a minute, need
 - Only isosceles triangles, and motions which stay symmetric at all times. For all triangles, see result [XXVI](../26-any-triangle-in-almost-any-triangle-out).
 - The direction of the base of the first triangle can be chosen, but the theorem does not say in which horizontal direction the twins leave.
 - The third star is not heavier than the twins, and the angular momentum is small. The number 512 is not the best possible one.
-- Question 3 of Maderna and Venturelli is about motions in a plane. The motions found here live in space: the answer in a plane is in result [XXVI](../26-any-triangle-in-almost-any-triangle-out).
+- Question 3 of Maderna and Venturelli is about motions in a plane. The motions found here live in space. For a plane, see result [XXVI](../26-any-triangle-in-almost-any-triangle-out): it reaches the exact shapes, but it does not choose the direction of the line.
 - These motions are very sensitive to the launch: in the examples of the program, an error of one millionth on the launch can change the final triangle by up to half a per cent.

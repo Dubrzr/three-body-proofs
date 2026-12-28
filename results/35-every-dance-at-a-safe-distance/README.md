@@ -15,7 +15,7 @@ There are three positive numbers d, D and c with the following property.
 
 The three numbers come first. They do not depend on the word, however long it is.
 
-**In the language of Montgomery** ([arXiv 2603.18434](https://arxiv.org/abs/2603.18434), Question 3). For the energy −h, the *virial annulus* of thickness k is the set of shapes and sizes for which 2h/(1+k) ≤ U ≤ 2h/(1−k), where U is the sum of the inverses of the distances. Neither a stop nor a collision is possible when k < 1. He asks which motions stay in this region for ever when k grows, and whether every topological type of periodic motion could already be there for some fixed k = 1 − ε. For three equal masses, zero angular momentum, and types seen up to a rotation, the answer is yes: one single k < 1 is enough for all of them.
+**In the language of Montgomery** ([arXiv 2603.18434](https://arxiv.org/abs/2603.18434), Question 3). For the energy −h, the *virial annulus* of thickness k is the set of shapes and sizes for which 2h/(1+k) ≤ U ≤ 2h/(1−k), where U is the sum of the inverses of the distances. Neither a stop nor a collision is possible when k < 1. He asks which motions stay in this region for ever when k grows and, in the discussion which follows the question, whether every topological type of periodic motion could already be there for some fixed k = 1 − ε. For three equal masses, zero angular momentum, and types seen up to a rotation, the answer is yes: one single k < 1 is enough for all of them.
 
 ## What was known
 
@@ -55,4 +55,4 @@ python3 numerics/margins.py    # a few seconds, needs numpy and scipy
 ## Limits
 
 - The masses are equal and the angular momentum is zero. The types are seen up to a rotation of the whole.
-- The proof says that the three numbers exist, but it does not compute them. For the distances, the simulation suggests about 0.005 and 4.5. For the near stops, the limit is absurdly small: our rough estimate for the kinetic energy is 10⁻²⁵. So this annulus is extremely close to the full one, and what happens for a thinner annulus is open.
+- The proof says that the three numbers exist, but it does not compute them. For the distances, the simulation suggests about 0.005 and 4.5. For the near stops, the limit is absurdly small: our rough estimate for the kinetic energy, by linearizing the flow near these points ([`numerics/near_brakes.py`](numerics/near_brakes.py), floating point, not a proof), is 10⁻⁸⁵. So this annulus is extremely close to the full one, and what happens for a thinner annulus is open.
