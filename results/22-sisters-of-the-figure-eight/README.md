@@ -14,7 +14,7 @@ The three masses are equal, the motion takes place in the plane, the angular mom
 At each alignment, write down the number of the body in the middle. The **type** of a sister is the list of the numbers written during a sixth of the period, once the doubles are erased (two equal neighbours disappear together). For the figure eight, the list is just: 1.
 
 1. **Every list of odd length** made with 1, 2 and 3 is the type of a sister. For each list there are even infinitely many of them: their period is as long as one likes.
-2. In particular, infinitely many sisters have **the type of the figure eight itself**. Result [XVIII](../18-only-one-figure-eight) says that only one of them has no additional alignment, the figure eight: all the others make detours.
+2. In particular, infinitely many sisters have **the type of the figure eight itself**. Result [XVIII](../18-only-one-figure-eight) says that the figure eight is the only one which has all the symmetries of the eight, the one in time included, and no additional alignment.
 3. The lists 1, 121, 12121, ... are **really different** types: no list can be reached from two of them by erasing doubles.
 
 More generally, take any list and any exchange of the three bodies. If their parities differ (an even list with an odd exchange, or the opposite), there is a motion with zero angular momentum which follows the list, ends in the mirror image of its start with the bodies exchanged, and therefore comes back exactly after twice this time. When the exchange is a cycle, this gives the sisters.
