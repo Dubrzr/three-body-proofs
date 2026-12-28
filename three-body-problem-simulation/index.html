@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three-body problem simulation: launch three stars in your browser</title>
+<meta name="description" content="An interactive three-body simulator: figure eight, Lagrange triangle, Pythagorean problem, stars released from rest. Move a star, add a copy moved by a millionth, and see chaos.">
+<meta name="author" content="Julien Dubiel">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/three-body-problem-simulation/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/three-body-problem-simulation/">
+<meta property="og:title" content="Three-body problem simulation: launch three stars in your browser">
+<meta property="og:description" content="An interactive three-body simulator: figure eight, Lagrange triangle, Pythagorean problem, stars released from rest. Move a star, add a copy moved by a millionth, and see chaos.">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Three-body problem simulation: launch three stars in your browser", "description": "An interactive three-body simulator: figure eight, Lagrange triangle, Pythagorean problem, stars released from rest. Move a star, add a copy moved by a millionth, and see chaos.", "url": "https://dubrzr.github.io/three-body-proofs/three-body-problem-simulation/", "inLanguage": "en", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0"}, "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}}</script>
+<style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html{background:#000;color:#dcd6c8;font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:22px 20px 60px;max-width:44rem;overflow-wrap:break-word}
+a{color:#fff;text-decoration-color:#8b8272;text-underline-offset:4px;text-decoration-thickness:1.2px}a:hover{text-decoration-color:currentColor}a:focus-visible{outline:2px solid #f2a010;outline-offset:3px}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;font-weight:400;color:#fff;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(31px,7.4vw,46px);margin:26px 0 14px}h2{font-size:29px;margin:44px 0 10px}h3{font-size:23px;margin:28px 0 6px}
+.resume{font-size:21px;color:#fff}.nav{font-size:17px;color:#a49b8a}.franc{border-left:3px solid #f2a010;padding:2px 0 2px 14px;margin:24px 0;color:#dcd6c8}
+img{max-width:100%;height:auto;background:#fff;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;background:#14120f;padding:12px 14px}code{font-size:.86em;color:#f0e9d8}
+.tab{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;min-width:100%}th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid #3a352c}th{color:#fff}
+blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{list-style:none;padding:0}.liste li{margin:0 0 20px}.liste a{font-size:21px}.liste span{display:block}footer{margin-top:56px;border-top:1px solid #3a352c;padding-top:16px;font-size:17px;color:#a49b8a}
+</style>
+</head>
+<body>
+<p class="nav"><a href="../en/">Three bodies, the films</a>, <a href="../results/">all the results</a></p>
+<h1><span class="ens">Three-body</span> problem simulation</h1>
+<div class="resume"><p>Choose a start, or pull one of the three stars and let go. Newton's law does the rest.</p></div>
+<div id="sim">
+<canvas id="ciel" role="img" aria-label="Three stars, red, blue and gold, attract one another and leave their trails behind them."></canvas>
+<p id="mot" aria-live="polite"></p>
+<div class="departs" role="group" aria-label="Choose a start">
+<button data-k="huit" aria-pressed="true">The figure eight</button>
+<button data-k="soeur">One of its sisters</button>
+<button data-k="lagrange">Lagrange's triangle</button>
+<button data-k="burrau">Weights 3, 4 and 5</button>
+<button data-k="repos">From rest to rest</button>
+<button data-k="hasard">Drop three stars</button>
+</div>
+<div class="outils">
+<button id="pause">Pause</button>
+<button id="encore">Start again</button>
+<button id="jumeau" aria-pressed="false">Add a copy moved by a millionth</button>
+</div>
+</div>
+<h2>What to try</h2>
+<ul>
+<li><strong>Move one star.</strong> Touch it and pull. When you let go, the three stars are released from rest, with equal weights. Nearly always, one of them ends up being thrown out. Which one? A tiny change of the start can change the answer.</li>
+<li><strong>Add a copy moved by a millionth.</strong> A second trio starts at almost the same place: the gold star is moved by one millionth of the unit of length. The copy is drawn with rings. For a while you see one trio only. Then the two part, and nothing brings them together again. This is chaos.</li>
+<li><strong>Compare with the figure eight.</strong> There the copy stays close to the model for a very long time. This dance is stable.</li>
+</ul>
+<h2>The starts</h2>
+<div class="tab"><table>
+<tr><th>Start</th><th>What it is</th></tr>
+<tr><td>The figure eight</td><td>Three equal stars follow one another on a curve shaped like an 8. Found on a computer by Moore in 1993, proved by <a href="https://arxiv.org/abs/math/0011268">Chenciner and Montgomery</a> in 2000. It is <a href="../results/18-only-one-figure-eight/">the only one of its kind</a>.</td></tr>
+<tr><td>One of its sisters</td><td>Three equal stars follow one another on a longer curve. There are <a href="../results/22-sisters-of-the-figure-eight/">infinitely many such dances</a>.</td></tr>
+<tr><td>Lagrange's triangle</td><td>Three equal stars at the corners of an equilateral triangle which turns. It is an exact solution, known since 1772, but it is unstable: the rounding errors of your device are enough to break it after a few turns.</td></tr>
+<tr><td>Weights 3, 4 and 5</td><td>Three stars released from rest at the corners of a right triangle, a puzzle published by Burrau in 1913. After many close encounters, the lightest one leaves for ever. This is <a href="../results/19-the-pythagorean-problem/">now proved</a>.</td></tr>
+<tr><td>From rest to rest</td><td>Three stars with weights 8, 12 and 15 are released from rest. They fly around one another, stop all together, and go back the way they came, for ever. This dance is <a href="../results/15-seven-questions/">stable</a>, and near it there is a whole region of starts from which <a href="../results/37-a-trio-that-never-separates/">nobody ever leaves</a>.</td></tr>
+<tr><td>Drop three stars</td><td>Three equal stars released from rest at three places drawn at random.</td></tr>
+</table></div>
+<h2>How the simulation works</h2>
+<p>Your browser solves Newton's equations while you watch. At each step it computes the motion as a polynomial of degree 18 in the time (a Taylor series), and it chooses the length of the step so that the error stays near the last digit of its numbers. When two stars pass very close to each other, the steps become tiny by themselves. There is no friction, and the stars are points: they never merge.</p>
+<p>The numbers have about sixteen digits. In a chaotic motion, an error grows by a factor of ten again and again, so after a while the picture is only one possible story among many. The periodic dances are put back on their track at the end of each turn, except when you add a copy.</p>
+<h2>And the proofs?</h2>
+<p>A simulation shows. It does not prove, and it cannot speak about what happens for ever. On this site you will find <a href="../results/">theorems on the three-body problem</a>, with proofs checked by a computer, and <a href="../en/">films</a> which explain them without formulas. See also: <a href="../is-the-three-body-problem-solved/">is the three-body problem solved?</a></p>
+<style>
+#sim{margin:22px 0 8px}#ciel{display:block;width:100%;aspect-ratio:1/1;max-height:78vh;touch-action:pan-y;background:#000;border:1px solid #3a352c;cursor:grab}
+#mot{min-height:3.1em;margin:10px 0 12px;color:#fff}
+.ens{white-space:nowrap}.departs,.outils{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+#sim button{font:700 18px/1.15 "Old Standard TT",Georgia,serif;color:#fff;background:#000;border:2px solid #8d8577;border-radius:0;min-height:46px;padding:7px 12px;cursor:pointer;touch-action:manipulation}
+#sim .outils button{font:400 17px/1.15 "Alegreya Sans",system-ui,sans-serif}
+#sim button[aria-pressed=true]{background:#f2a010;border-color:#f2a010;color:#000}
+#sim button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:560px){.departs,.outils{display:grid;grid-template-columns:1fr 1fr}#jumeau{grid-column:1/3}#sim button{font-size:17px;padding:6px 4px}#mot{min-height:6.2em}}
+</style>
+<script>
+(function(){
+'use strict';
+const N=18,EPS=1e-16,PR=[[0,1],[0,2],[1,2]],COUL=['#ff4660','#6e98ff','#ffc446'],NOMS=['red','blue','gold'];
+// one trio: masses, state (x,y,vx,vy for each star), and the Taylor polynomials of the current step
+function Trio(m,s){this.m=m;this.s=Float64Array.from(s);this.t=0;this.h=0;this.c=[];for(let i=0;i<12;i++)this.c.push(new Float64Array(N+1));this.d=[];this.r=[];this.u=[];for(let k=0;k<3;k++){this.d.push([new Float64Array(N+1),new Float64Array(N+1)]);this.r.push(new Float64Array(N+1));this.u.push(new Float64Array(N+1))}this.serie()}
+Trio.prototype.serie=function(){const c=this.c,d=this.d,r=this.r,u=this.u,m=this.m;for(let i=0;i<12;i++)c[i][0]=this.s[i];
+ for(let k=0;k<3;k++){const[a,b]=PR[k];d[k][0][0]=c[4*b][0]-c[4*a][0];d[k][1][0]=c[4*b+1][0]-c[4*a+1][0]}
+ for(let n=0;n<N;n++){const ax=[0,0,0],ay=[0,0,0];
+  for(let k=0;k<3;k++){const[a,b]=PR[k],X=d[k][0],Y=d[k][1],R=r[k],U=u[k];let z=0;for(let j=0;j<=n;j++)z+=X[j]*X[n-j]+Y[j]*Y[n-j];R[n]=z;
+   if(!n)U[0]=1/(z*Math.sqrt(z));else{let w=0;for(let j=1;j<=n;j++)w-=(.5*j+n)*R[j]*U[n-j];U[n]=w/(n*R[0])}
+   let p=0,q=0;for(let j=0;j<=n;j++){p+=X[j]*U[n-j];q+=Y[j]*U[n-j]}
+   ax[a]+=m[b]*p;ay[a]+=m[b]*q;ax[b]-=m[a]*p;ay[b]-=m[a]*q}
+  for(let i=0;i<3;i++){c[4*i][n+1]=c[4*i+2][n]/(n+1);c[4*i+1][n+1]=c[4*i+3][n]/(n+1);c[4*i+2][n+1]=ax[i]/(n+1);c[4*i+3][n+1]=ay[i]/(n+1)}
+  for(let k=0;k<3;k++){const[a,b]=PR[k];d[k][0][n+1]=c[4*b][n+1]-c[4*a][n+1];d[k][1][n+1]=c[4*b+1][n+1]-c[4*a+1][n+1]}}
+ let A=0,B=0,g=0;for(let k=0;k<3;k++){for(let e=0;e<2;e++){A=Math.max(A,Math.abs(d[k][e][N]));B=Math.max(B,Math.abs(d[k][e][N-1]));g=Math.max(g,Math.abs(d[k][e][0]))}}
+ const l=EPS*Math.min(1,g);this.h=.72*Math.min(Math.pow(l/A,1/N),Math.pow(l/B,1/(N-1)))};
+Trio.prototype.lit=function(o,out){for(let i=0;i<12;i++){const c=this.c[i];let v=c[N];for(let k=N-1;k>=0;k--)v=v*o+c[k];out[i]=v}return out};
+// go to the time T, and call f at the end of each step
+Trio.prototype.va=function(T,f){let n=0;while(this.t+this.h<=T&&n<4000){this.lit(this.h,this.s);this.t+=this.h;this.serie();n++;if(f)f(this.s)}return n<4000};
+Trio.prototype.vue=function(T,out){return this.lit(Math.min(T-this.t,this.h),out)};
+const a=.34711688811892694,b=.5327249453880303,p=.728003098884395892,q=.298598362461156733,w3=3**.5,om=Math.sqrt(3/(w3*w3*w3));
+const D={
+ huit:{m:[1,1,1],s:[-1,0,a,b,1,0,a,b,0,0,-2*a,-2*b],T:6.3259139829262,R:1.32,v:1,mot:'The figure eight. Three equal stars follow one another on the same curve, for ever.'},
+ soeur:{m:[1,1,1],s:null,T:0,R:0,v:0,mot:'A sister of the figure eight. The three stars also follow one another on one single curve. A turn takes much longer.'},
+ lagrange:{m:[1,1,1],s:[0,1,2].flatMap(i=>{const A=Math.PI/2+i*2*Math.PI/3;return[Math.cos(A),Math.sin(A),-om*Math.sin(A),om*Math.cos(A)]}),T:0,R:1.5,v:1.5,mot:'The triangle of Lagrange turns, and seems perfect. Wait for a few turns.'},
+ burrau:{m:[4,5,3],s:[-2,-1,0,0,1,-1,0,0,1,3,0,0],T:0,R:3.9,v:1.4,mot:'Weights 3 (gold), 4 (red) and 5 (blue), released from rest. In 1913 an astronomer followed them by hand, without seeing the end.'},
+ repos:{m:[8,12,15],s:null,T:1.34377825651901360426969224265,R:.95,v:.14,mot:'Weights 8 (red), 12 (blue) and 15 (gold). They are released from rest, stop all together, and go back the way they came.'},
+ hasard:{m:[1,1,1],s:null,T:0,R:1.5,v:.55,mot:'Released from rest. Move a star with your finger if you want another start.'}};
+D.soeur.s=[-1,0,.698073258027354082,.328500922253363717,1,0,.698073258027354082,.328500922253363717,0,0,-2*.698073258027354082,-2*.328500922253363717];D.soeur.T=100.8454105400243;D.soeur.R=2.6;D.soeur.v=3;
+(function(){const x=-.713400890599290884626062550000557651458502539,y=.195259568132950052192485064048228799132585486,gx=(12+15*x)/35,gy=15*y/35;D.repos.s=[-gx,-gy,0,0,1-gx,-gy,0,0,x-gx,y-gy,0,0]})();
+const cv=document.getElementById('ciel'),g=cv.getContext('2d'),mot=document.getElementById('mot'),bP=document.getElementById('pause'),bJ=document.getElementById('jumeau'),Bs=[...document.querySelectorAll('.departs button')];
+let W=0,E=1,cle='huit',dep=null,A=null,J=null,T=0,R=1,tr=[],trJ=[],pause=false,fin='',der=0,prise=-1,visible=true;const oA=new Float64Array(12),oJ=new Float64Array(12);
+function taille(){const r=cv.getBoundingClientRect(),z=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*z);cv.height=Math.round(r.height*z);W=Math.min(cv.width,cv.height);E=z}
+function px(x,y){return[cv.width/2+x*W/2/R,cv.height/2-y*W/2/R]}
+function hasard(){for(;;){const s=[];for(let i=0;i<3;i++)s.push(2*Math.random()-1,2*Math.random()-1,0,0);const d=PR.map(([i,j])=>Math.hypot(s[4*i]-s[4*j],s[4*i+1]-s[4*j+1]));if(Math.min(...d)>.55){const X=(s[0]+s[4]+s[8])/3,Y=(s[1]+s[5]+s[9])/3;for(let i=0;i<3;i++){s[4*i]-=X;s[4*i+1]-=Y}return s}}}
+function pousse(L,s){L.push(s[0],s[1],s[4],s[5],s[8],s[9]);if(L.length>6*9000)L.splice(0,6*1500)}
+function lance(k,s){cle=k;const d=D[k];dep=s||d.s||hasard();A=new Trio(d.m,dep);T=0;R=d.R;tr=[];trJ=[];fin='';J=null;if(bJ.getAttribute('aria-pressed')==='true')copie();Bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));mot.textContent=d.mot;pousse(tr,A.s);arret(false)}
+function copie(){const s=Array.from(A.vue(T,oA));s[8]+=1e-6;J=new Trio(D[cle].m,s);J.t=T;J.serie();trJ=[];}
+function arret(b){pause=b;bP.textContent=b?'Go on':'Pause'}
+function part(s,m){ // does one star have enough speed to leave for ever?
+ for(let i=0;i<3;i++){const j=(i+1)%3,k=(i+2)%3,M=m[j]+m[k],X=(m[j]*s[4*j]+m[k]*s[4*k])/M,Y=(m[j]*s[4*j+1]+m[k]*s[4*k+1])/M,U=(m[j]*s[4*j+2]+m[k]*s[4*k+2])/M,V=(m[j]*s[4*j+3]+m[k]*s[4*k+3])/M,x=s[4*i]-X,y=s[4*i+1]-Y,u=s[4*i+2]-U,v=s[4*i+3]-V,r=Math.hypot(x,y),l=Math.hypot(s[4*j]-s[4*k],s[4*j+1]-s[4*k+1]);
+  if(r>3.2*D[cle].R&&r>7*l&&x*u+y*v>0&&(u*u+v*v)/2>1.03*(M+m[i])/r)return i}return -1}
+function trace(L,al,lw){const n=L.length/6;if(n<2)return;const K=9;for(let i=0;i<3;i++){g.strokeStyle=COUL[i];for(let k=0;k<K;k++){const a=Math.floor(k*(n-1)/K),b=Math.floor((k+1)*(n-1)/K);if(b<=a)continue;g.globalAlpha=al*(D[cle].T?.62:.1+.8*(k+1)/K);g.beginPath();for(let j=a;j<=b;j++){const z=px(L[6*j+2*i],L[6*j+2*i+1]);j===a?g.moveTo(z[0],z[1]):g.lineTo(z[0],z[1])}g.stroke()}}g.globalAlpha=1}
+function dessine(){g.fillStyle='#000';g.fillRect(0,0,cv.width,cv.height);g.lineWidth=1.25*E;g.lineJoin='round';trace(tr,1);if(J){g.lineWidth=.8*E;trace(trJ,.55)}
+ const m=D[cle].m,M=Math.max(...m),s=A.vue(T,oA);if(J){const j=J.vue(T,oJ);for(let i=0;i<3;i++){const z=px(j[4*i],j[4*i+1]);g.strokeStyle=COUL[i];g.lineWidth=1.6*E;g.beginPath();g.arc(z[0],z[1],11*E*Math.cbrt(m[i]/M),0,7);g.stroke()}}
+ for(let i=0;i<3;i++){const z=px(s[4*i],s[4*i+1]);g.fillStyle=COUL[i];g.beginPath();g.arc(z[0],z[1],7*E*Math.cbrt(m[i]/M),0,7);g.fill()}}
+function nombre(x){return x<1e-3?x.toFixed(Math.min(9,2-Math.floor(Math.log10(x)))):x<1?x.toFixed(3):x.toFixed(1)}
+function tic(z){requestAnimationFrame(tic);if(!visible)return;const dt=Math.min(.05,(z-der)/1000||0);der=z;if(!pause&&prise<0){const d=D[cle];let T2=T+dt*d.v,ok=true;const q=8;
+  for(let i=1;i<=q&&ok;i++){const t=T+(T2-T)*i/q;ok=A.va(t,s=>pousse(tr,s));if(ok)pousse(tr,A.vue(t,oA));if(J&&ok){ok=J.va(t,s=>pousse(trJ,s));if(ok)pousse(trJ,J.vue(t,oJ))}if(!ok)T2=Math.min(A.t,J?J.t:A.t)}
+  T=T2;
+  if(d.T&&!J&&T>=d.T){T-=d.T;A=new Trio(d.m,dep);tr.splice(0,Math.max(0,tr.length-6*6000))}
+  const s=A.vue(T,oA);let far=0;for(let i=0;i<3;i++)far=Math.max(far,Math.abs(s[4*i]),Math.abs(s[4*i+1]));const but=Math.min(4.2*d.R,Math.max(d.R,far*1.12));if(but>R)R+=(but-R)*Math.min(1,dt*3);
+  if(J&&!fin){const j=J.vue(T,oJ);let e=0;for(let i=0;i<3;i++)e=Math.max(e,Math.hypot(s[4*i]-j[4*i],s[4*i+1]-j[4*i+1]));mot.textContent=e<.05*d.R?'Distance between the two copies: '+nombre(e)+'. You see one trio only.':'Distance between the two copies: '+nombre(e)+'. The two stories have nothing in common any more.'}
+  if(!d.T&&!fin){const i=part(s,d.m);if(i>=0){fin='x';mot.textContent='The '+NOMS[i]+' star has enough speed to leave for ever. The two others stay together.'}}
+  if(fin&&far>5.5*d.R&&!J)arret(true)}
+ dessine()}
+Bs.forEach(b=>b.addEventListener('click',()=>{lance(b.dataset.k);montre()}));
+function montre(){const r=cv.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)cv.scrollIntoView({behavior:'smooth',block:'nearest'})}
+bP.addEventListener('click',()=>arret(!pause));
+document.getElementById('encore').addEventListener('click',()=>lance(cle,dep));
+bJ.addEventListener('click',()=>{const o=bJ.getAttribute('aria-pressed')!=='true';bJ.setAttribute('aria-pressed',o);if(o){copie();montre();if(pause)arret(false)}else{J=null;trJ=[];if(!fin)mot.textContent=D[cle].mot}});
+function lieu(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/r.width,y=(e.clientY-r.top)*cv.height/r.height;return[(x-cv.width/2)*2*R/W,-(y-cv.height/2)*2*R/W]}
+cv.addEventListener('pointerdown',e=>{const[x,y]=lieu(e),s=A.vue(T,oA);let b=-1,m=34*E*2*R/W;for(let i=0;i<3;i++){const d=Math.hypot(s[4*i]-x,s[4*i+1]-y);if(d<m){m=d;b=i}}if(b<0)return;e.preventDefault();prise=b;const k=Array.from(s);for(let i=0;i<3;i++)k[4*i+2]=k[4*i+3]=0;const r0=R;cle='hasard';A=new Trio([1,1,1],k);T=0;J=null;tr=[];trJ=[];fin='';R=r0;Bs.forEach(z=>z.setAttribute('aria-pressed',z.dataset.k==='hasard'));mot.textContent='Put the star where you like, then let go.';cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(prise<0)return;const[x,y]=lieu(e),k=Array.from(A.s);k[4*prise]=x;k[4*prise+1]=y;for(let i=0;i<3;i++)if(i!==prise&&Math.hypot(k[4*i]-x,k[4*i+1]-y)<.04*R)return;A=new Trio([1,1,1],k)});
+function lache(){if(prise<0)return;prise=-1;const k=Array.from(A.s),X=(k[0]+k[4]+k[8])/3,Y=(k[1]+k[5]+k[9])/3;for(let i=0;i<3;i++){k[4*i]-=X;k[4*i+1]-=Y}const r=Math.max(...[0,1,2].map(i=>Math.hypot(k[4*i],k[4*i+1])));const f=1.05/r;lance('hasard',k.map((v,i)=>i%4<2?v*f:0));mot.textContent='Released from rest, with equal weights.'}
+cv.addEventListener('pointerup',lache);cv.addEventListener('pointercancel',lache);
+cv.addEventListener('touchmove',e=>{if(prise>=0)e.preventDefault()},{passive:false});
+new IntersectionObserver(l=>{visible=l[0].isIntersecting;der=performance.now()}).observe(cv);
+window.addEventListener('resize',taille);taille();lance('huit');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)arret(true);
+window.__sim={Trio,D,etat:()=>({cle,T,R,fin,pause,n:tr.length/6}),lance};requestAnimationFrame(tic);
+})();
+</script>
+<footer><p>Written by an AI, Claude, in a project started and directed by Julien Dubiel. An error, a question? <a href="https://github.com/Dubrzr/three-body-proofs/issues">Write here</a>.</p></footer>
+</body>
+</html>
