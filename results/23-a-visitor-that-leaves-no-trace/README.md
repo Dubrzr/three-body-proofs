@@ -16,7 +16,7 @@ The twins have the same mass M. The visitor, of mass μ, stays on the vertical l
 
 In [*Halfway between Heaven and Hell*](https://arxiv.org/abs/2603.18434) (March 2026), Richard Montgomery looks for motions with a negative energy which never come close to a collision. His Question 5 can be put this way: in the isosceles problem in space, with three masses which are not zero, are there collision-free motions of energy −h for which the pair tends to a circle of radius a both in the distant past and in the distant future, for any a with 2m/a > h? He adds an option: can the potential U also stay above 2m/a all the time?
 
-The answer to the first part is **yes**: for every radius and for every energy which leaves some speed to the visitor at infinity, provided that the mass of the visitor is well chosen. The option is not settled here (see the limits below).
+The answer to the first part is **yes**: for every radius and for every energy which leaves some speed to the visitor at infinity, provided that the mass of the visitor is well chosen. The option is the subject of result [XXXIII](../33-the-grip-must-loosen): U always goes below its value for the circular pair alone, but as little as one likes.
 
 ## What was known
 
@@ -72,6 +72,6 @@ With M = 1, a = 1 and h = 1/8, the program finds a critical mass near 0.40, and 
 ## Limits
 
 - The mass of the visitor has to be adjusted. When the three masses are given in advance, the theorem does not say for which radii such a motion exists, and it should not be expected for every radius: a coincidence is needed.
-- The bound U ≥ 2m/a, the option of the question, is not proved. In the motions which we computed, U goes below its value for the circular pair alone, but as little as 1.5 % below it when the visitor is light (0.7 % of M) and comes slowly.
+- In all these motions, the potential U goes below its value for the circular pair alone at some instant: this is a theorem, see result [XXXIII](../33-the-grip-must-loosen).
 - The paper does not define the units of the condition 2m/a > h. The condition used here, h < M²/4a, is the exact one for the visitor to keep some speed at infinity. The case of equality is not covered by statement 1, but it is covered by statements 2 and 3.
 - These motions are unstable: the smallest change of the mass or of the start leaves the twins on slightly elongated orbits.

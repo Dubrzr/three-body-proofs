@@ -1,15 +1,15 @@
-# Trois astres, une IA et trente-et-un résultats
+# Trois astres, une IA et trente-deux résultats
 
 [English](README.md) | **Français**
 
 [![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
 
-**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient trente-et-un résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient trente-deux résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
 
 | Vous êtes curieux | Vous êtes mathématicien |
 |---|---|
 | [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [Les trente-et-un résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
+| [Les trente-deux résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
 | | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -36,6 +36,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [XIII](results/13-the-ending) | **Pour certains départs, la fin est imprévisible.** Aussi près qu'on regarde, chacun des trois astres peut être celui qui est chassé. | Coq | 4 |
 | [XXV](results/25-any-shape-in-any-shape-out) | **N'importe quel triangle en entrée, n'importe quel triangle en sortie.** Trois étoiles arrivent de l'infini en dessinant un triangle, se croisent, et repartent pour toujours en en dessinant un autre. Choisissez les deux triangles : s'ils ont deux côtés égaux, et si la troisième étoile n'est pas plus lourde que les deux jumelles, on peut toujours viser juste. | Coq | 4 |
 | [XXIII](results/23-a-visitor-that-leaves-no-trace) | **Le visiteur qui ne laisse pas de trace.** Deux étoiles jumelles tournent sur un cercle parfait, et une troisième plonge au milieu. Peut-elle repartir en les laissant exactement sur le même cercle ? Si elle passe deux fois, oui, pour des masses bien choisies. Si elle ne passe qu'une fois, jamais. C'est la réponse à une question posée en mars 2026. | Coq | 3 |
+| [XXXIII](results/33-the-grip-must-loosen) | **L'étreinte se relâche.** Deux étoiles jumelles tournent sur un cercle parfait. Un visiteur passe au milieu et, à la fin, il les laisse sur le même cercle. Les trois étoiles peuvent-elles rester, à chaque instant, au moins aussi serrées que les jumelles l'étaient seules ? Jamais, quels que soient les poids. Mais on s'en approche autant que l'on veut, avec un visiteur léger et lent. C'est la réponse à la seconde partie de la question du résultat XXIII. | Coq | 3 |
 | [XXI](results/21-even-laplaces-demon) | **Même le démon de Laplace ne saurait pas.** L'un des trois astres partira-t-il pour toujours ? Aucune méthode ne peut répondre à tous les coups, pas même une machine qui calcule avec tous les chiffres et peut regarder le mouvement exact à n'importe quelle date. | Coq | 3 |
 | [XX](results/20-any-past-any-future) | **N'importe quel passé, n'importe quel avenir.** Quand trois astres égaux ne peuvent pas tous se séparer, il y a quatre destins possibles, et les quatre mêmes passés. Dans l'espace, les seize histoires existent toutes. | Coq | 3 |
 | [XV](results/15-seven-questions) | **Lâchés sans élan, et stables.** Trois astres de masses 8, 12 et 15, lâchés de l'arrêt, reviennent s'arrêter sans fin, sans se toucher, et au premier ordre aucune petite perturbation ne grandit de façon exponentielle. C'est la réponse à l'une des sept questions posées le 18 décembre 2026. | Coq | 3 |
@@ -75,7 +76,7 @@ S'approche-t-on de la réponse au problème des trois corps ? Aucun pourcentage 
 | Montgomery, 2024 | Sans rotation, y a-t-il un mouvement périodique dans la famille où tous les alignements s'annulent ? Et une famille qui ne peut pas se passer de doublons ? | Oui et oui, pour trois masses égales. Certains mouvements lâchés de l'arrêt reviennent sur leurs pas, donc tout s'annule ([IX](results/09-dropped-at-rest)). Et la famille 12 ne peut pas se passer d'un 3, qui doit alors être doublé ([I](results/01-nobody-is-forgotten)). Combien de doublons faut-il parfois ? La question reste ouverte. |
 | Duignan, Moeckel, Montgomery et Yu, 2020, puis Montgomery, 2024 | Trois astres arrivent de l'infini en dessinant un triangle, et y repartent en en dessinant un autre. Le premier étant choisi, [que peut être le second](https://arxiv.org/abs/1910.05871) ? | N'importe lequel, pour les triangles isocèles et les mouvements qui restent symétriques, quand le troisième astre n'est pas plus lourd que ses deux jumeaux : [XXV](results/25-any-shape-in-any-shape-out). Presque n'importe lequel (un ensemble ouvert et dense), pour trois masses quelconques, si l'on ne demande pas dans quelle direction pointe le dernier triangle : [XXVI](results/26-any-triangle-in-almost-any-triangle-out). Quand les deux triangles ont la même forme, on peut aussi choisir la direction, aussi précisément que l'on veut : [XXVIII](results/28-the-same-triangle-turned-as-you-like). Pour trois astres égaux, on peut choisir à la fois la forme et la direction, si les deux triangles tournent dans le même sens : [XXIX](results/29-any-triangle-in-any-triangle-out). Quand ils tournent en sens contraires, c'est démontré pour environ 97 paires sur 100, et toujours quand le second triangle est l'image du premier dans un miroir : [XXXI](results/31-through-the-mirror). Pour trois astres de masses quelconques, le second triangle peut être l'image exacte du premier dans n'importe quel miroir : [XXXII](results/32-the-exact-mirror). En dehors de ces cas, la direction reste une question ouverte. Moeckel a étudié le cas sans rotation [en février 2026](https://arxiv.org/abs/2602.17506). |
 | Maderna et Venturelli, 2020 | Trois masses égales, dans un plan, peuvent-elles arriver en triangle équilatéral [et repartir en ligne droite](https://arxiv.org/abs/1908.09252) ? | Oui : [XXVI](results/26-any-triangle-in-almost-any-triangle-out). Dans l'espace aussi : [XXV](results/25-any-shape-in-any-shape-out). |
-| Montgomery, mars 2026 | Une troisième étoile traverse une paire qui tourne sur un cercle. [La paire peut-elle être sur le même cercle](https://arxiv.org/abs/2603.18434) longtemps avant et longtemps après ? | Oui, pour tous les rayons, si le visiteur passe deux fois et que sa masse est bien choisie. Jamais, s'il ne passe qu'une fois : [XXIII](results/23-a-visitor-that-leaves-no-trace). Il demande aussi si le potentiel peut rester tout le temps au-dessus d'une borne donnée : cette partie est ouverte. |
+| Montgomery, mars 2026 | Une troisième étoile traverse une paire qui tourne sur un cercle. [La paire peut-elle être sur le même cercle](https://arxiv.org/abs/2603.18434) longtemps avant et longtemps après ? | Oui, pour tous les rayons, si le visiteur passe deux fois et que sa masse est bien choisie. Jamais, s'il ne passe qu'une fois : [XXIII](results/23-a-visitor-that-leaves-no-trace). Il demande aussi si les trois étoiles peuvent rester tout le temps au moins aussi serrées que la paire seule. Jamais, quels que soient les poids, mais aussi près qu'on veut : [XXXIII](results/33-the-grip-must-loosen). |
 | Montgomery, mars 2026 | Tout mouvement borné franchit-il [la frontière](https://arxiv.org/abs/2603.18434) où le potentiel vaut deux fois l'énergie, en valeur absolue ? | Oui, pour n'importe quel nombre d'astres, sauf s'il reste sur la frontière pour toujours : [XXIV](results/24-a-group-must-breathe). La preuve tient en trois lignes. |
 | Hristov, Hristova, Montgomery et Trettel, 2026 | [Sept questions](results/15-seven-questions) sur les mouvements lâchés de l'arrêt | Quatre ont leur réponse ici, pour les masses indiquées ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision)). Les trois autres sont ouvertes. |
 
@@ -84,7 +85,7 @@ La même liste, [dessinée comme une route](https://dubrzr.github.io/three-body-
 ## Ce qu'il faut savoir avant d'y croire
 
 - **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
-- **Vingt-huit résultats sur trente-et-un sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Vingt-neuf résultats sur trente-deux sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
 
@@ -139,6 +140,7 @@ flowchart TD
   r30["XXX. Vous choisissez toute l'histoire"]
   r31["XXXI. De l'autre côté du miroir"]
   r32["XXXII. Le miroir exact"]
+  r33["XXXIII. L'étreinte se relâche"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -170,6 +172,7 @@ flowchart TD
   r13 --> r30
   r29 --> r31
   r28 --> r32
+  r23 --> r33
 ```
 
 | Résultat | S'appuie sur | Ce qu'il y prend | Fichiers Coq |
@@ -205,6 +208,7 @@ flowchart TD
 | [XXX](results/30-the-beginning-the-dance-and-the-end) | [XIII](results/13-the-ending) et, à travers lui : XII, XI, X, IX, VI, III, I | les boucles qui écrivent n'importe quelle danse, et le chemin de sortie du XIII. Lu à l'envers du temps, il devient un chemin d'entrée | 818, dont 9 nouveaux |
 | [XXXI](results/31-through-the-mirror) | [XXIX](results/29-any-triangle-in-any-triangle-out) et, à travers lui : XXVIII, XXVI, XXIII, XX, XIX, XV | toute la méthode, et les seize sortes de chemins. Ce qui change, c'est la sorte que l'on prend, et les détours autour d'un choc à trois, où le triangle doit se retourner | 153, dont 21 nouveaux |
 | [XXXII](results/32-the-exact-mirror) | [XXVIII](results/28-the-same-triangle-turned-as-you-like) et, à travers lui : XXVI, XXIII, XX, XIX, XV | le chemin le moins cher entre deux endroits, et ses rencontres serrées. Ce qui est nouveau, c'est le départ, libre sur une droite, et la preuve que les trois étoiles ne partent pas du même point | 120, dont 46 nouveaux |
+| [XXXIII](results/33-the-grip-must-loosen) | [XXIII](results/23-a-visitor-that-leaves-no-trace) et, à travers lui : XX, XIX, XV, III | les deux faits sur le premier passage, les mouvements qui ne laissent pas de trace et leur masse critique | 52, dont 11 nouveaux |
 
 ## Quand chaque preuve a été vérifiée
 

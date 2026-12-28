@@ -1,15 +1,15 @@
-# Three bodies, one AI, thirty-one results
+# Three bodies, one AI, thirty-two results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirty-one results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirty-two results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The thirty-one results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The thirty-two results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -36,6 +36,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [XIII](results/13-the-ending) | **For some starts, the ending cannot be foretold.** However close one looks, each of the three bodies can be the one that is expelled. | Coq | 4 |
 | [XXV](results/25-any-shape-in-any-shape-out) | **Any shape in, any shape out.** Three stars come from infinity drawing a triangle, meet, and go away for ever drawing another one. Choose the two triangles: if they have two equal sides, and if the third star is not heavier than its two twin companions, there is always a way to aim. | Coq | 4 |
 | [XXIII](results/23-a-visitor-that-leaves-no-trace) | **A visitor that leaves no trace.** Two twin stars turn on a perfect circle, and a third one dives through the middle. Can it go away and leave them on exactly the same circle? If it passes twice, yes, for well-chosen masses. If it passes only once, never. It answers a question asked in March 2026. | Coq | 3 |
+| [XXXIII](results/33-the-grip-must-loosen) | **The grip must loosen.** Two twin stars turn on a perfect circle. A visitor passes through the middle, and in the end it leaves them on the same circle. Can the three stars stay, at every instant, at least as tightly packed as the twins were alone? Never, whatever the masses. But they can come as close to it as one likes, with a light and slow visitor. It answers the second part of the question of result XXIII. | Coq | 3 |
 | [XXI](results/21-even-laplaces-demon) | **Even Laplace's demon cannot tell.** Will one of three equal stars leave for ever? No method can answer in every case, not even a machine which computes with all the digits and can watch the exact motion at any time. | Coq | 3 |
 | [XX](results/20-any-past-any-future) | **Any past, any future.** When three equal stars cannot all fly apart, four fates are possible, and the same four pasts. In space, all the sixteen histories exist. | Coq | 3 |
 | [XV](results/15-seven-questions) | **Released from rest, and stable.** Three stars of masses 8, 12 and 15, dropped without velocity, come back to rest for ever, without collision, and to first order no small disturbance grows exponentially. It answers one of seven questions asked on 18 December 2026. | Coq | 3 |
@@ -75,7 +76,7 @@ Is the three-body problem getting closer to an answer? No percentage would make 
 | Montgomery, 2024 | Without any spin, is there a periodic motion in the family where all the alignments cancel? And a family which cannot do without repeats? | Yes and yes, for three equal masses. Some motions released from rest go back the way they came, so everything cancels ([IX](results/09-dropped-at-rest)). And the family 12 cannot do without a 3, which must then be repeated ([I](results/01-nobody-is-forgotten)). How many repeats a family may need is open. |
 | Duignan, Moeckel, Montgomery and Yu, 2020, then Montgomery, 2024 | Three bodies come from infinity drawing a triangle, and go back to infinity drawing another one. Once the first is chosen, [which ones can the second be](https://arxiv.org/abs/1910.05871)? | All of them, for isosceles triangles and motions which stay symmetric, when the third body is not heavier than its two twins: [XXV](results/25-any-shape-in-any-shape-out). Almost all of them (an open and dense set), for any three masses, if one does not ask in which direction the last triangle points: [XXVI](results/26-any-triangle-in-almost-any-triangle-out). When the two triangles have the same shape, the direction can be chosen too, as closely as one likes: [XXVIII](results/28-the-same-triangle-turned-as-you-like). For three equal bodies, the shape and the direction can be chosen together, if the two triangles go round in the same sense: [XXIX](results/29-any-triangle-in-any-triangle-out). When they go round in opposite senses, this is proved for about 97 pairs out of 100, and always when the second triangle is the image of the first one in a mirror: [XXXI](results/31-through-the-mirror). For three bodies with any masses, the second triangle can be the exact image of the first one in any mirror: [XXXII](results/32-the-exact-mirror). Apart from these cases, the direction is open. Moeckel studied the case without rotation [in February 2026](https://arxiv.org/abs/2602.17506). |
 | Maderna and Venturelli, 2020 | Can three equal masses, in a plane, come from an equilateral triangle [and leave on a straight line](https://arxiv.org/abs/1908.09252)? | Yes: [XXVI](results/26-any-triangle-in-almost-any-triangle-out). In space too: [XXV](results/25-any-shape-in-any-shape-out). |
-| Montgomery, March 2026 | A third star passes through a pair which turns on a circle. [Can the pair be on the same circle](https://arxiv.org/abs/2603.18434) long before and long after? | Yes, for every radius, if the visitor passes twice and has a well-chosen mass. Never, if it passes only once: [XXIII](results/23-a-visitor-that-leaves-no-trace). He also asks whether the potential can stay above a given bound all the time: this part is open. |
+| Montgomery, March 2026 | A third star passes through a pair which turns on a circle. [Can the pair be on the same circle](https://arxiv.org/abs/2603.18434) long before and long after? | Yes, for every radius, if the visitor passes twice and has a well-chosen mass. Never, if it passes only once: [XXIII](results/23-a-visitor-that-leaves-no-trace). He also asks whether the three stars can stay all the time at least as tightly packed as the pair alone. Never, whatever the masses, but as close to it as one likes: [XXXIII](results/33-the-grip-must-loosen). |
 | Montgomery, March 2026 | Does every bounded motion [cross the border](https://arxiv.org/abs/2603.18434) where the potential is twice the energy, in absolute value? | Yes, for any number of bodies, unless it stays on the border for ever: [XXIV](results/24-a-group-must-breathe). The proof takes three lines. |
 | Hristov, Hristova, Montgomery and Trettel, 2026 | [Seven questions](results/15-seven-questions) about motions released from rest | Four have an answer here, for the masses given ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision)). The three others are open. |
 
@@ -84,7 +85,7 @@ The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
-- **Twenty-eight results out of thirty-one are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Twenty-nine results out of thirty-two are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 
@@ -139,6 +140,7 @@ flowchart TD
   r30["XXX. The beginning, the dance, the end"]
   r31["XXXI. Through the mirror"]
   r32["XXXII. The exact mirror"]
+  r33["XXXIII. The grip must loosen"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -170,6 +172,7 @@ flowchart TD
   r13 --> r30
   r29 --> r31
   r28 --> r32
+  r23 --> r33
 ```
 
 | Result | Rests on | What it takes from there | Coq files |
@@ -205,6 +208,7 @@ flowchart TD
 | [XXX](results/30-the-beginning-the-dance-and-the-end) | [XIII](results/13-the-ending) and, through it: XII, XI, X, IX, VI, III, I | the loops which write any dance, and the way out of XIII. Read backwards in time, the way out becomes a way in | 818, of which 9 are new |
 | [XXXI](results/31-through-the-mirror) | [XXIX](results/29-any-triangle-in-any-triangle-out) and, through it: XXVIII, XXVI, XXIII, XX, XIX, XV | the whole method, and the sixteen kinds of paths. What changes is the kind which one takes, and the detours around a triple collision, where the triangle must turn over | 153, of which 21 are new |
 | [XXXII](results/32-the-exact-mirror) | [XXVIII](results/28-the-same-triangle-turned-as-you-like) and, through it: XXVI, XXIII, XX, XIX, XV | the cheapest path between two places and its near-collisions. What is new is the start, which is free on a line, and the proof that the three stars do not start from the same point | 120, of which 46 are new |
+| [XXXIII](results/33-the-grip-must-loosen) | [XXIII](results/23-a-visitor-that-leaves-no-trace) and, through it: XX, XIX, XV, III | the two facts on the first passage, the motions which leave no trace and their critical mass | 52, of which 11 are new |
 
 ## When each proof was checked
 

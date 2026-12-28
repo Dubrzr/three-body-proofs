@@ -1,0 +1,20 @@
+# Rebuilds the Coq proof of result XXXIII on GitHub's machines, with the files of result XXIII and the tools of result XX, and prints its axioms.
+name: Coq, result XXXIII
+on:
+  push:
+    paths:
+      - 'results/33-the-grip-must-loosen/coq/**'
+      - '!results/33-the-grip-must-loosen/**/*.md'
+      - '.github/workflows/coq-xxxiii.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XXXIII
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile the general tools, then the proof
+        run: bash results/33-the-grip-must-loosen/coq/verify.sh
