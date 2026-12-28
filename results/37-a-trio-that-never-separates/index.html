@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A set of positive area of brake orbits that never escape (KAM)</title>
+<meta name="description" content="Three bodies of masses 8, 12, 15 released from rest: the starting points for which they stay together for ever do not have area zero. Checked by Coq.">
+<meta name="author" content="Julien Dubiel">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/results/37-a-trio-that-never-separates/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/results/37-a-trio-that-never-separates/">
+<meta property="og:title" content="A set of positive area of brake orbits that never escape (KAM)">
+<meta property="og:description" content="Three bodies of masses 8, 12, 15 released from rest: the starting points for which they stay together for ever do not have area zero. Checked by Coq.">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "A set of positive area of brake orbits that never escape (KAM)", "alternativeHeadline": "XXXVII. A trio that never separates", "abstract": "Three bodies of masses 8, 12, 15 released from rest: the starting points for which they stay together for ever do not have area zero. Checked by Coq.", "url": "https://dubrzr.github.io/three-body-proofs/results/37-a-trio-that-never-separates/", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/2612.31057", "https://arxiv.org/abs/2612.37210"]}</script>
+<style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html{background:#000;color:#dcd6c8;font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:22px 20px 60px;max-width:44rem;overflow-wrap:break-word}
+a{color:#fff;text-decoration-color:#8b8272;text-underline-offset:4px;text-decoration-thickness:1.2px}a:hover{text-decoration-color:currentColor}a:focus-visible{outline:2px solid #f2a010;outline-offset:3px}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;font-weight:400;color:#fff;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(31px,7.4vw,46px);margin:26px 0 14px}h2{font-size:29px;margin:44px 0 10px}h3{font-size:23px;margin:28px 0 6px}
+.resume{font-size:21px;color:#fff}.nav{font-size:17px;color:#a49b8a}.franc{border-left:3px solid #f2a010;padding:2px 0 2px 14px;margin:24px 0;color:#dcd6c8}
+img{max-width:100%;height:auto;background:#fff;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;background:#14120f;padding:12px 14px}code{font-size:.86em;color:#f0e9d8}
+.tab{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;min-width:100%}th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid #3a352c}th{color:#fff}
+blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{list-style:none;padding:0}.liste li{margin:0 0 20px}.liste a{font-size:21px}.liste span{display:block}footer{margin-top:56px;border-top:1px solid #3a352c;padding-top:16px;font-size:17px;color:#a49b8a}
+</style>
+</head>
+<body>
+<p class="nav"><a href="../../en/">Three bodies, the films</a>, <a href="../">all the results</a></p>
+<h1>A set of positive area of brake orbits that never escape (KAM)</h1>
+<div class="resume"><p>Three stars with masses 8, 12 and 15 are released from rest. Two of them have a fixed place, and you choose where to drop the third one. In simulations, one of the three nearly always ends up being thrown out. Yet there is a whole region of choices, with a non-zero area, for which nobody ever leaves and nobody ever collides.</p></div>
+<p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in December 2026. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/37-a-trio-that-never-separates/README.md">the folder of result XXXVII</a> on GitHub.</p>
+<main><h2>Statement</h2>
+<p>Three bodies in the plane, with masses 8, 12 and 15 (G = 1). Body 1 is at (0, 0), body 2 at (a, 0), body 3 at (x, y), and all three are at rest at time 0.</p>
+<p>There are three numbers a, R &gt; 0 and c &gt; 0 with the following property. Call (x, y) <em>good</em> when the motion exists for all times, past and future, and the three mutual distances always stay between 1/R and R. Then the set of good points does not have area zero: whenever countably many squares cover it, their total area is at least c.</p>
+<p>What the statement does not say:</p>
+<ul>
+<li>how large c is. It is certainly tiny;</li>
+<li>whether a given point is good. The proof shows that there are many good points, without naming one;</li>
+<li>anything about other masses, or about a push out of the plane.</li>
+</ul>
+<h2>The question</h2>
+<p>Fourth of the seven questions asked by Hristov, Hristova, Montgomery and Trettel on 18 December 2026 (<a href="https://arxiv.org/abs/2612.31057">arXiv:2612.31057</a>): do almost all the starts from rest end with an escape? They expected a no when the masses allow a linearly stable periodic motion, and probably a yes for equal masses.</p>
+<p>For the masses 8, 12 and 15, the answer is no: the good points never escape, and they do not have area zero. For equal masses, the question is still open.</p>
+<h2>What was known</h2>
+<ul>
+<li>The general reason is the theory of Kolmogorov (1954), Moser (1962) and Arnold (1963), called KAM. Near a periodic motion which is stable to first order, most motions stay close to it for ever, provided that two conditions hold: its rhythms are not in a simple ratio, and they change with the size of the oscillation.</li>
+<li>KAM theorems have been proved in another proof assistant, Lean, since October 2026 (for instance <a href="https://github.com/scottnarmstrong/KAM-dev">KAM-dev</a>). Ours is not the first one.</li>
+<li>In December 2026, KAM stability was established with the help of a computer for other three-body motions, in space (<a href="https://arxiv.org/abs/2612.37210">arXiv:2612.37210</a>).</li>
+<li>For motions released from rest, we have found nothing earlier. The usual theorem says nothing about them: the starts from rest form a slice of zero volume among all the starts, and a slice can miss a set of positive volume.</li>
+</ul>
+<h2>The idea of the proof</h2>
+<ol>
+<li><strong>The heart of the region.</strong> The periodic motion of result <a href="../15-seven-questions/">XV</a> goes from rest to rest for ever, and to first order small disturbances do not grow. That result is about infinitely small disturbances. Here they are real ones, and the promise is for ever.</li>
+<li><strong>Four numbers.</strong> Up to a rotation and a change of scale, a motion close to this one is described by four numbers, read each time the distance between stars 1 and 2 stops growing or shrinking. One lap becomes a map from four numbers to four numbers.</li>
+<li><strong>The computation.</strong> Coq follows the periodic motion in 496 steps with whole numbers of about 120 digits, each with a margin which contains the true value. It also follows, up to third order, how neighbours move away along twenty directions. The result is 240 numbers.</li>
+<li><strong>The test.</strong> From these numbers, Coq checks the two conditions of the theory: no simple ratio between the two rhythms up to order four, and rhythms which do change with the size of the oscillation.</li>
+<li><strong>For ever.</strong> A version of the KAM theorem, proved here for the starts from rest, thanks to the fact that a motion released from rest is the same in the past and in the future. If the test passes, then for a set of starts of non-zero area, the four numbers stay small at every lap.</li>
+<li><strong>Lap after lap.</strong> The laps are put end to end. Each one comes with its own scale, and the conservation of energy prevents the scale from drifting.</li>
+</ol>
+<h2>Status</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked by Coq</td>
+<td>yes: <code>theoreme</code>, at the end of <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/37-a-trio-that-never-separates/coq/Total4.v"><code>coq/Total4.v</code></a>, from Newton's equations. Seven <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/37-a-trio-that-never-separates/coq/TAMPERING.md">altered versions</a> were rejected, as they should be</td>
+</tr>
+<tr>
+<td>Rests on</td>
+<td><a href="../15-seven-questions/">XV</a>: the existence of the periodic motion and the calculator, compiled again with twice as many digits (<a href="https://github.com/Dubrzr/three-body-proofs/#how-the-proofs-rest-on-one-another">the whole picture</a>)</td>
+</tr>
+<tr>
+<td>Where</td>
+<td>on GitHub's machines, on 28 December 2026: <a href="https://github.com/Dubrzr/three-body-proofs/actions/runs/52347878358">the run, with its log</a>. The sixteen long pieces ran in parallel</td>
+</tr>
+<tr>
+<td>What must be trusted</td>
+<td>Coq 8.18 and its usual axioms (real numbers, classical logic, choice, machine integers). For the sixteen long pieces only, also the compiler of the OCaml language, because they use <code>native_compute</code></td>
+</tr>
+<tr>
+<td>Second check</td>
+<td>another program, in C++, makes the same computation with the same whole numbers, digit for digit</td>
+</tr>
+<tr>
+<td>Reviewed by a specialist</td>
+<td>no</td>
+</tr>
+<tr>
+<td>New</td>
+<td>as far as we know</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/37-a-trio-that-never-separates/coq/Enonce.v"><code>coq/Enonce.v</code></a>: the statement, with <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/37-a-trio-that-never-separates/coq/Statement15.v"><code>coq/Statement15.v</code></a> for Newton's equations. The two files to read if you trust Coq.</li>
+<li><code>coq/Kam1.v</code>, <code>coq/Kam2.v</code> and the files they use: the KAM theorem. <code>coq/Theo.v</code>: the same, for a map known through its expansions along twenty directions. <code>coq/Juge.v</code>: the test.</li>
+<li><code>coq/Chemin.v</code>: from the four numbers to a motion for all times. <code>coq/Fin37.v</code>: from this motion to the statement.</li>
+<li><code>coq/W4_1.v</code> to <code>coq/W4_16.v</code>: the long computation, in sixteen pieces of 31 steps. <code>coq/Etats4.v</code> and <code>coq/Dirs4.v</code>: the values at the cuts.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/37-a-trio-that-never-separates/numerics"><code>numerics/</code></a>: the program in C++ which writes these values.</li>
+</ul>
+<pre><code>bash coq/verify.sh -j 4      # about 24 hours of processor time. Needs Coq 8.18 with its native compiler: see coq/native-coq.sh
+</code></pre></main>
+<footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
+</body>
+</html>
