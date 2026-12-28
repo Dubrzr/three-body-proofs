@@ -8,7 +8,7 @@
 
 | You are curious | You are a mathematician |
 |---|---|
-| [Play with the three bodies](https://dubrzr.github.io/three-body-proofs/en/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
+| [Films without formulas](https://dubrzr.github.io/three-body-proofs/en/), and [a simulation to touch](https://dubrzr.github.io/three-body-proofs/three-body-problem-simulation/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
 | [The thirty-six results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
