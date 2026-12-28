@@ -1,9 +1,0 @@
-(* Du certificat au depart temoin. *)
-From Coq Require Import Reals ZArith Lra Lia Psatz List Bool. From Bignums Require Import BigN BigZ. From Coquelicot Require Import Coquelicot.
-Require Import Num Gen1 Gen2 Champ Flot Red Poly Pas Compte Bloc1 Evt Depart Case Cas2 Pave Rang Trois. Import ListNotations. Open Scope R_scope.
-Lemma R0le1 : Rabs 0<=1. Proof. rewrite Rabs_R0. lra. Qed.
-Definition le_mot_existe := exists (m:mouvement) A B t1 t2 t3 t4 t5, A<0 /\ newton m A B /\ arret m 0 /\ ~aligne m 0 /\ (0<t1 /\ t1<t2 /\ t2<t3 /\ t3<t4 /\ t4<t5 /\ t5<B) /\ (forall t, 0<t<=t5 -> aligne m t -> t = t1 \/ t = t2 \/ t = t3 \/ t = t4 \/ t = t5) /\ milieu m 3 t1 /\ milieu m 3 t2 /\ milieu m 2 t3 /\ milieu m 3 t4 /\ milieu m 1 t5.
-Theorem temoin_si tv tw h a0 a1 a2 a3 : Z.ltb 0 (zz tv) = true -> Z.ltb 0 (zz tw) = true -> cel2 (egal 0 0 2) tv h tw h a0 = true -> cel2 (egal 0 1 2) tv h tw h a1 = true -> cel2 (egal 0 1 3) tv h tw h a2 = true -> cel2 (egal 1 1 3) tv h tw h a3 = true -> le_mot_existe.
-Proof. intros Hv Hw E0 E1 E2 E3. pose proof u1p as U. apply Z.ltb_lt in Hv,Hw. apply IZR_lt in Hv,Hw. set (V := iz tv/u1). set (T := iz tw/u1). assert (V0: 0<V) by (now apply Rdiv_lt_0_compat). assert (T0: 0<T) by (now apply Rdiv_lt_0_compat).
- assert (G: forall dec a, cel2 dec tv h tw h a = true -> Ev dec (Red V T (x0 V T)) nn0). { intros dec a E. pose proof (cel2_ok dec tv h tw h a (fun _ => 0) (fun _ => R0le1) E) as K. cbv zeta beta in K. replace ((iz tv+iz h*0)/u1) with V in K by (unfold V; f_equal; ring). replace ((iz tw+iz h*0)/u1) with T in K by (unfold T; f_equal; ring). now apply K. }
- apply (temoin (Red V T (x0 V T))); try (cbn [Red x0]; try reflexivity; try ring; nra). exact (proj2 (proj2 (proj2 (Cond_x0 V T V0)))). exact (G _ _ E0). exact (G _ _ E1). exact (G _ _ E2). exact (G _ _ E3). Qed.
