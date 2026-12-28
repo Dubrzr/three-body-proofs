@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XIII. The ending cannot be foretold**
+[All the results](../../README.md) | **XIII. The ending cannot be foretold** | [web page](https://dubrzr.github.io/three-body-proofs/results/13-the-ending/)
 
 # XIII. The ending cannot be foretold
 

@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXV. Any shape in, any shape out**
+[All the results](../../README.md) | **XXV. Any shape in, any shape out** | [web page](https://dubrzr.github.io/three-body-proofs/results/25-any-shape-in-any-shape-out/)
 
 # XXV. Any shape in, any shape out
 

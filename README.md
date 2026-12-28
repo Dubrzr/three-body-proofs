@@ -13,6 +13,8 @@
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
+[Every result on its own page](https://dubrzr.github.io/three-body-proofs/results/)
+
 ## The results
 
 When three bodies are on a line, one of them is in the middle. Write down its number each time and you get a sequence: 3, 1, 2, 3, 2… Almost everything below is about these sequences, for three equal masses without overall rotation (zero angular momentum).

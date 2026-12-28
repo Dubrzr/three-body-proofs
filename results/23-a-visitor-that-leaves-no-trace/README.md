@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXIII. A visitor that leaves no trace**
+[All the results](../../README.md) | **XXIII. A visitor that leaves no trace** | [web page](https://dubrzr.github.io/three-body-proofs/results/23-a-visitor-that-leaves-no-trace/)
 
 # XXIII. A visitor that leaves no trace
 

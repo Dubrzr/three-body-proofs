@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXI. Even Laplace's demon cannot tell**
+[All the results](../../README.md) | **XXI. Even Laplace's demon cannot tell** | [web page](https://dubrzr.github.io/three-body-proofs/results/21-even-laplaces-demon/)
 
 # XXI. Even Laplace's demon cannot tell
 

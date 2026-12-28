@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXXIII. The grip must loosen**
+[All the results](../../README.md) | **XXXIII. The grip must loosen** | [web page](https://dubrzr.github.io/three-body-proofs/results/33-the-grip-must-loosen/)
 
 # XXXIII. The grip must loosen
 

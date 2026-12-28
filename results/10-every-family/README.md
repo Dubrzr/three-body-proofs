@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **X. Every family**
+[All the results](../../README.md) | **X. Every family** | [web page](https://dubrzr.github.io/three-body-proofs/results/10-every-family/)
 
 # Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum
 

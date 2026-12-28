@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **II. Nobody keeps the middle**
+[All the results](../../README.md) | **II. Nobody keeps the middle** | [web page](https://dubrzr.github.io/three-body-proofs/results/02-nobody-keeps-the-middle/)
 
 # II. Nobody keeps the middle
 

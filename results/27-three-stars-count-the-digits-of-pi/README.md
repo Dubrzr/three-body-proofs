@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXVII. Three stars count the digits of pi**
+[All the results](../../README.md) | **XXVII. Three stars count the digits of pi** | [web page](https://dubrzr.github.io/three-body-proofs/results/27-three-stars-count-the-digits-of-pi/)
 
 # XXVII. Three stars count the digits of pi
 

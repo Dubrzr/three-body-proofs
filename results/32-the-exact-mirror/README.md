@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXXII. The exact mirror**
+[All the results](../../README.md) | **XXXII. The exact mirror** | [web page](https://dubrzr.github.io/three-body-proofs/results/32-the-exact-mirror/)
 
 # XXXII. The exact mirror
 

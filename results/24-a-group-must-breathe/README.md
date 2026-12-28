@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXIV. A group which stays together must breathe**
+[All the results](../../README.md) | **XXIV. A group which stays together must breathe** | [web page](https://dubrzr.github.io/three-body-proofs/results/24-a-group-must-breathe/)
 
 # XXIV. A group which stays together must breathe
 

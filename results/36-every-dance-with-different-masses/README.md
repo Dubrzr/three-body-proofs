@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXXVI. Every dance, with stars of different masses**
+[All the results](../../README.md) | **XXXVI. Every dance, with stars of different masses** | [web page](https://dubrzr.github.io/three-body-proofs/results/36-every-dance-with-different-masses/)
 
 # XXXVI. Every dance, with stars of different masses
 

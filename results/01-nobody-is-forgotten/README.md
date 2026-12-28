@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **I. Nobody is forgotten**
+[All the results](../../README.md) | **I. Nobody is forgotten** | [web page](https://dubrzr.github.io/three-body-proofs/results/01-nobody-is-forgotten/)
 
 # I. Nobody is forgotten
 

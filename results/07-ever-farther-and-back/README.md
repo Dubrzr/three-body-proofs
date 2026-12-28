@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **VII. Ever farther, and back**
+[All the results](../../README.md) | **VII. Ever farther, and back** | [web page](https://dubrzr.github.io/three-body-proofs/results/07-ever-farther-and-back/)
 
 # VII. Ever farther, and back
 

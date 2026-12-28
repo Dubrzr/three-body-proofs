@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **IX. Dropped at rest**
+[All the results](../../README.md) | **IX. Dropped at rest** | [web page](https://dubrzr.github.io/three-body-proofs/results/09-dropped-at-rest/)
 
 # IX. Dropped at rest
 

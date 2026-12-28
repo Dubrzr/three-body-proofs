@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XII. From rest to rest**
+[All the results](../../README.md) | **XII. From rest to rest** | [web page](https://dubrzr.github.io/three-body-proofs/results/12-from-rest-to-rest/)
 
 # XII. From rest to rest
 

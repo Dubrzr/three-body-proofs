@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXXIV. Only equals can follow one another**
+[All the results](../../README.md) | **XXXIV. Only equals can follow one another** | [web page](https://dubrzr.github.io/three-body-proofs/results/34-only-equals-can-follow-one-another/)
 
 # XXXIV. Only equals can follow one another
 

@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXVIII. The same triangle, turned as you like**
+[All the results](../../README.md) | **XXVIII. The same triangle, turned as you like** | [web page](https://dubrzr.github.io/three-body-proofs/results/28-the-same-triangle-turned-as-you-like/)
 
 # XXVIII. The same triangle, turned as you like
 

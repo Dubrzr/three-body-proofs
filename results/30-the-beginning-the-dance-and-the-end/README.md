@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXX. The beginning, the dance and the end**
+[All the results](../../README.md) | **XXX. The beginning, the dance and the end** | [web page](https://dubrzr.github.io/three-body-proofs/results/30-the-beginning-the-dance-and-the-end/)
 
 # XXX. The beginning, the dance and the end
 

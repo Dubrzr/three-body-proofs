@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XVII. The longest wait**
+[All the results](../../README.md) | **XVII. The longest wait** | [web page](https://dubrzr.github.io/three-body-proofs/results/17-the-longest-wait/)
 
 # XVII. The longest wait
 

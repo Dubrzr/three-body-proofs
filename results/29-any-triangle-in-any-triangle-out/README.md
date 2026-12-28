@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXIX. Any triangle in, any triangle out**
+[All the results](../../README.md) | **XXIX. Any triangle in, any triangle out** | [web page](https://dubrzr.github.io/three-body-proofs/results/29-any-triangle-in-any-triangle-out/)
 
 # XXIX. Any triangle in, any triangle out
 

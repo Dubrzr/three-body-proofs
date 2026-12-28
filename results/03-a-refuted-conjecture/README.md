@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **III. A refuted conjecture**
+[All the results](../../README.md) | **III. A refuted conjecture** | [web page](https://dubrzr.github.io/three-body-proofs/results/03-a-refuted-conjecture/)
 
 # III. A refuted conjecture
 

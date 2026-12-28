@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XI. Every braid**
+[All the results](../../README.md) | **XI. Every braid** | [web page](https://dubrzr.github.io/three-body-proofs/results/11-every-braid/)
 
 # XI. Every braid
 

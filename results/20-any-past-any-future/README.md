@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XX. Any past, any future**
+[All the results](../../README.md) | **XX. Any past, any future** | [web page](https://dubrzr.github.io/three-body-proofs/results/20-any-past-any-future/)
 
 # XX. Any past, any future
 

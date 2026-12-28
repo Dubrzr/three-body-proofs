@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXXV. Every dance, at a safe distance**
+[All the results](../../README.md) | **XXXV. Every dance, at a safe distance** | [web page](https://dubrzr.github.io/three-body-proofs/results/35-every-dance-at-a-safe-distance/)
 
 # XXXV. Every dance, at a safe distance
 

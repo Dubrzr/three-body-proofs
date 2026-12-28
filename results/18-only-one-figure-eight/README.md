@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XVIII. Only one figure eight**
+[All the results](../../README.md) | **XVIII. Only one figure eight** | [web page](https://dubrzr.github.io/three-body-proofs/results/18-only-one-figure-eight/)
 
 # XVIII. Only one figure eight
 

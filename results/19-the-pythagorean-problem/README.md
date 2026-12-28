@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XIX. The Pythagorean problem**
+[All the results](../../README.md) | **XIX. The Pythagorean problem** | [web page](https://dubrzr.github.io/three-body-proofs/results/19-the-pythagorean-problem/)
 
 # XIX. The Pythagorean problem
 

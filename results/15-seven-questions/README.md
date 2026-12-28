@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XV. Released from rest, and stable**
+[All the results](../../README.md) | **XV. Released from rest, and stable** | [web page](https://dubrzr.github.io/three-body-proofs/results/15-seven-questions/)
 
 # XV. Released from rest, and stable
 

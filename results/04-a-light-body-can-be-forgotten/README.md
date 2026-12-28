@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **IV. A light body can be forgotten**
+[All the results](../../README.md) | **IV. A light body can be forgotten** | [web page](https://dubrzr.github.io/three-body-proofs/results/04-a-light-body-can-be-forgotten/)
 
 # IV. A light body can be forgotten
 

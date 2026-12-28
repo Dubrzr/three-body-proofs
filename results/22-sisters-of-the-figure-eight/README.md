@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXII. The sisters of the figure eight**
+[All the results](../../README.md) | **XXII. The sisters of the figure eight** | [web page](https://dubrzr.github.io/three-body-proofs/results/22-sisters-of-the-figure-eight/)
 
 # XXII. The sisters of the figure eight
 

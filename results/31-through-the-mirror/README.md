@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XXXI. Through the mirror**
+[All the results](../../README.md) | **XXXI. Through the mirror** | [web page](https://dubrzr.github.io/three-body-proofs/results/31-through-the-mirror/)
 
 # XXXI. Through the mirror
 

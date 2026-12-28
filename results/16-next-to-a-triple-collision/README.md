@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **XVI. Next to a triple collision**
+[All the results](../../README.md) | **XVI. Next to a triple collision** | [web page](https://dubrzr.github.io/three-body-proofs/results/16-next-to-a-triple-collision/)
 
 # XVI. Next to a triple collision
 

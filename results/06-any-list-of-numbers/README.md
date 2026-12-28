@@ -1,4 +1,4 @@
-[All the results](../../README.md) | **VI. Any list of numbers**
+[All the results](../../README.md) | **VI. Any list of numbers** | [web page](https://dubrzr.github.io/three-body-proofs/results/06-any-list-of-numbers/)
 
 # VI. Any list of numbers
 
