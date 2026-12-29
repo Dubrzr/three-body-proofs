@@ -1,0 +1,57 @@
+# Full verification of result XXXVIII (first in, first out), from the files that are published.
+name: Verification XXXVIII
+on:
+  push:
+    branches: [calculs]
+    paths: ['final38/**']
+concurrency: {group: final38, cancel-in-progress: true}
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: ~/natif, key: natif-818-v1, fail-on-cache-miss: true}
+      - run: bash outils/paquets.sh
+      - run: bash outils/final38.sh base
+      - uses: actions/upload-artifact@v4
+        with: {name: base38, path: 'final38/coq/*.vo', retention-days: 10}
+  morceaux:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 17
+      matrix:
+        i: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: ~/natif, key: natif-818-v1, fail-on-cache-miss: true}
+      - run: bash outils/paquets.sh
+      - uses: actions/download-artifact@v4
+        with: {name: base38, path: final38/coq}
+      - run: bash outils/final38.sh morceaux ${{ matrix.i }} 17
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'morceaux38-${{ strategy.job-index }}'
+          retention-days: 10
+          path: |
+            final38/coq/Cases*.vo
+            final38/coq/Tube*.vo
+  fin:
+    needs: morceaux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: ~/natif, key: natif-818-v1, fail-on-cache-miss: true}
+      - run: bash outils/paquets.sh
+      - uses: actions/download-artifact@v4
+        with: {name: base38, path: final38/coq}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'morceaux38-*', path: final38/coq, merge-multiple: true}
+      - run: bash outils/final38.sh fin
