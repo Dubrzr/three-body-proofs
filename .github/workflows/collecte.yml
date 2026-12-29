@@ -1,0 +1,22 @@
+# Gathers the certificates produced by the workshop runs listed in collecte/runs.txt and stores them on this branch.
+name: Collect
+on:
+  push:
+    branches: [calculs]
+    paths: ['collecte/**']
+permissions: {contents: write, actions: read}
+jobs:
+  collecte:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p fifo/cert
+          for r in $(cat collecte/runs.txt); do gh run download $r -D /tmp/a$r || exit 1; done
+          find /tmp/a* -name '*.xz' -exec cp {} fifo/cert/ \;
+          ls fifo/cert | wc -l
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fifo/cert; git commit -q -m "Certificates of the workshop runs $(cat collecte/runs.txt | tr '\n' ' ')" || exit 0
+          git pull -q --rebase && git push -q
