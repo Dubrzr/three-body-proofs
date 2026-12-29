@@ -7,5 +7,5 @@ if [ $((10#$N)) -ge 90 ]; then
   exit 0
 fi
 (cd fifo/gen && g++ -O2 -march=native -std=c++17 -w -o gen gen2.cpp -lflint -lmpfr -lgmp && g++ -O2 -march=native -std=c++17 -w -o mots5 mots5.cpp) || exit 1
-python3 outils/fifo.py $N
+python3 outils/${OUTIL:-fifo.py} $N
 exit 0
