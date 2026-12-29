@@ -20,7 +20,7 @@ Chacun de ces papiers (en anglais) se lit sans ouvrir le code. Il dit ce qui est
 | Papier | Pages | En une phrase |
 |---|---|---|
 | [Every free homotopy class is realized at zero angular momentum](results/10-every-family/paper/paper.pdf) | 6 | Pour trois masses égales, toutes les danses existent. |
-| [Five of the seven questions on brake orbits](results/15-seven-questions/paper/five-questions.pdf) | 5 | Cinq réponses aux sept questions de Hristov, Hristova, Montgomery et Trettel (décembre 2026). |
+| [Six of the seven questions on brake orbits](results/15-seven-questions/paper/six-questions.pdf) | 6 | Six réponses aux sept questions de Hristov, Hristova, Montgomery et Trettel (décembre 2026). |
 | [There is only one figure eight](results/18-only-one-figure-eight/paper/only-one-figure-eight.pdf) | 5 | Pour chaque période, il y en a exactement une, avec ses symétries et sans alignement de plus. |
 | [The figure eight has infinitely many sisters](results/22-sisters-of-the-figure-eight/paper/sisters-of-the-figure-eight.pdf) | 3 | Une infinité de chorégraphies sans rotation d'ensemble, d'une infinité de types. |
 | [Every braid on three strands](results/11-every-braid/paper/braids.pdf) | 4 | Trois étoiles égales peuvent dessiner n'importe quelle tresse, et revenir exactement. |

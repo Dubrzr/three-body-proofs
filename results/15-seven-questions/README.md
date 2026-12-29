@@ -4,7 +4,7 @@
 
 **Three bodies are released without velocity. They fly around each other, stop all together, go back, and start again for ever. And this motion is stable: to first order, no small disturbance grows exponentially.**
 
-**Read the paper: [Five of the seven questions on brake orbits](paper/five-questions.pdf)** (5 pages). It covers this result and the results [IX](../09-dropped-at-rest), [XVI](../16-next-to-a-triple-collision) and [XXXVII](../37-a-trio-that-never-separates). The program [`paper/check.py`](paper/check.py) recomputes the orbit in one minute.
+**Read the paper: [Six of the seven questions on brake orbits](paper/six-questions.pdf)** (6 pages). It covers this result and the results [IX](../09-dropped-at-rest), [XVI](../16-next-to-a-triple-collision), [XXXVII](../37-a-trio-that-never-separates) and [XXXVIII](../38-first-in-first-out). The program [`paper/check.py`](paper/check.py) recomputes the orbit in one minute.
 
 ## Statement
 

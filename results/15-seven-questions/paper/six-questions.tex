@@ -3,17 +3,17 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amssymb,microtype,xcolor,graphicx,booktabs}
-\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Five of the seven questions on brake orbits},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, brake orbits, free-fall orbits, KAM, triple collision, computer-assisted proof, Coq}]{hyperref}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Six of the seven questions on brake orbits},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, brake orbits, free-fall orbits, KAM, triple collision, computer-assisted proof, Coq}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcounter{head}
-\newcommand{\head}[1]{\par\medskip\refstepcounter{head}\noindent\textbf{\thehead. #1.}\enspace}
+\newcommand{\head}[1]{\par\vskip0pt plus 4\baselineskip\penalty-200\vskip0pt plus -4\baselineskip\medskip\refstepcounter{head}\noindent\textbf{\thehead. #1.}\enspace}
 \newcommand{\step}[1]{\smallskip\noindent\emph{#1.}\enspace}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\C}{\mathbb C}
 \newcommand{\repo}{https://github.com/Dubrzr/three-body-proofs/tree/main/results}
-\title{Five of the seven questions on brake orbits}
+\title{Six of the seven questions on brake orbits}
 \author{}
 \date{}
 \pagestyle{plain}
@@ -23,11 +23,11 @@
 \vspace{-1.7em}
 \begin{center}\small
 Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt]
-28 December 2026. Not peer reviewed.
+29 December 2026. Not peer reviewed.
 \end{center}
 \vspace{.6em}
 
-A \emph{brake orbit} is a motion of three bodies in the plane, under Newton's law, in which the three bodies are at rest at some time. Hristov, Hristova, Montgomery and Trettel~\cite{HHMT} have just surveyed these motions with a computer, and they ask seven questions. This note answers five of them.
+A \emph{brake orbit} is a motion of three bodies in the plane, under Newton's law, in which the three bodies are at rest at some time. Hristov, Hristova, Montgomery and Trettel~\cite{HHMT} have just surveyed these motions with a computer, and they ask seven questions. This note answers six of them.
 
 \begin{table}[h]\small
 \begin{tabular}{@{}clllc@{}}
@@ -38,13 +38,14 @@ A \emph{brake orbit} is a motion of three bodies in the plane, under Newton's la
 2 & Is every periodic brake orbit linearly unstable? & no & 8, 12, 15 & \ref{stable}\\
 3 & Are there bounded brake orbits which are not periodic? & yes & equal & \ref{equal}\\
 4 & Do almost all brake orbits escape? & no & 8, 12, 15 & \ref{kam}\\
-5, 6 & & open & & \ref{left}\\
+5 & Do the periodic starts have a closure of positive measure? & open & & \ref{left}\\
+6 & Does every cylinder set split at the next letter? & no & equal & \ref{forced}\\
 7 & Is the map ``start $\mapsto$ $j$-th syzygy'' continuous at triple collisions? & yes & equal & \ref{triple}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The authors of~\cite{HHMT} expected these answers. They had computed stable periodic brake orbits, and so had Maissouradze~\cite{Ma}. For Question~4, the reason which we use is theirs: the theory of Kolmogorov, Arnold and Moser (KAM). What is new, as far as we know, is the proofs. They need a computer. The four theorems below are checked by the proof assistant Coq, starting from Newton's equations~\cite{R}, and Section~\ref{check} tells how to check this quickly.
+The authors of~\cite{HHMT} expected these answers, except for Question~6, to which they answered ``Probably''. They had computed stable periodic brake orbits, and so had Maissouradze~\cite{Ma}. For Question~4, the reason which we use is theirs: the theory of Kolmogorov, Arnold and Moser (KAM). What is new, as far as we know, is the proofs. They need a computer. The five theorems below are checked by the proof assistant Coq, starting from Newton's equations~\cite{R}, and Section~\ref{check} tells how to check this quickly.
 
 The gravitational constant is $1$. If a motion $q$ is at rest at time $0$, then $q(-t)=q(t)$, and its angular momentum is zero. If it is at rest again at time $P>0$, then $q(P+t)=q(P-t)$, so $q$ is periodic, with period $2P$. A \emph{syzygy} is a time when the three bodies are on a line.
 
@@ -137,6 +138,38 @@ $10^{-8}$ & $2.88\cdot10^{-7}$ & $1.55\cdot10^{-7}$ & $1.49\cdot10^{-7}$ & $8.04
 \caption{Perimeter of the triangle at some syzygies, when one vertex of an equilateral triangle of side $1$ is moved by $d$ in the direction of angle $0.7$ radian. (Ordinary computation.) From one line to the next, the sizes are divided by $54.6=100^\alpha$.}\label{tab}
 \end{table}
 
+\head{A letter which is forced (Question 6)}\label{forced}
+
+The \emph{type} of a syzygy is the body in the middle, $1$, $2$ or $3$. The types of the successive syzygies form the \emph{word} of the motion. A cylinder set of generation $k$ gathers the starts from rest whose words have the same first $k$ letters.
+
+\begin{theorem}\label{T6}
+Let the masses be equal, and let $a,b,c$ be the three bodies in some order. Let a brake orbit start from a triangle that is not flat, and have no collision up to its fifth syzygy. If its word begins with $abcb$, then its fifth letter is $a$. Such brake orbits exist.
+\end{theorem}
+
+So the cylinder set of the word $abcb$, which is open and not empty, has only one child, $abcba$. It is not a rare set: in a simulation of $100\,000$ random starts, $23\%$ of the words begin in this way.
+
+\step{The reason} Let $r_j$ be the side opposite to body $j$, let $2\sigma$ be the perimeter, and let $a_j=\pm\sqrt{\sigma-r_j}$ be the variables of Lema\^\i tre. The variable $a_j$ vanishes when body $j$ is between the two others. Let $b_j$ be its conjugate momentum. The angular momentum of the motion is zero, but there is another one, hidden in the space of these variables: $L=a\times b$. A computation gives
+\[|L_3|=2\sqrt{r_1r_2}\;|v_3\cdot n_3|,\]
+where $v_3$ is the velocity of body $3$, and $n_3$ is a unit vector perpendicular to the bisector of the triangle at body $3$.
+
+\begin{proposition}\label{alt}
+As long as $L_3$ does not vanish, the letters $1$ and $2$ alternate in the word.
+\end{proposition}
+
+Indeed, when $a_1=0$, the derivative $\dot a_1$ is a positive multiple of $b_1$, and it is not zero. So $b_1$ has opposite signs at two consecutive zeros of $a_1$. If $a_2$ does not vanish in between, then $L_3=-a_2b_1$ has opposite signs at these two times.\hfill$\square$
+
+\smallskip In other words, let an observer stand on body $3$. The letter $1$ appears when body $1$ passes in front of body $2$, and the letter $2$ when body $2$ passes in front of body $1$. As long as these two bodies turn around each other in the same direction, they take turns.
+
+Now let a word begin with $3212$. If the fifth letter is $2$, there is no $1$ between two consecutive $2$'s, so $L_3$ has vanished. If it is $1$, there is no $3$ between two consecutive $1$'s, so $L_2$ has vanished. In a simulation of $1\,200\,000$ random starts, $149\,678$ words begin with $3212$, and neither $L_2$ nor $L_3$ ever vanishes before the fifth syzygy. In all these cases body $1$ starts farthest from the others. Only $L_1$, which does not involve body $1$, changes its sign. We have no short proof of this. The proof of the theorem does not use it: it counts the syzygies.
+
+\step{The proof} Up to a similarity and to the names of the bodies, a start from rest is given by $(a_1,a_2,a_3)=(1,V,VT)$ with $0<V,T\leq1$. So the side opposite to body $1$ is the shortest one, and the side opposite to body $3$ is the longest one. The square of $(V,T)$ is cut into $1\,891$ rectangles. For each rectangle, Taylor series with error bounds follow all the starts at once, through the binary collisions, until one of three facts is certain:
+\begin{enumerate}
+\item[(A)] body $3$ passes first, and it passes twice before another body does;
+\item[(B)] bodies $2$ and $3$ pass once each before body $1$, and twice each before body $1$ passes twice;
+\item[(C)] there are three syzygies without body $1$ in the middle.
+\end{enumerate}
+In each case, a word $abcbx$ with $x\neq a$ is impossible. Some starts lead to a triple collision. The computation would never end near them, so it stops at the entrance of a small neighbourhood of the triple collision. What comes out of it is studied once and for all, as in Section~\ref{triple}: here the tube is cut into $193$ pieces. Every motion of the tube has first one syzygy of each type, and it satisfies (A), (B) or (C), for some order of the three bodies. The last sentence of the theorem is proved by one explicit start, with $V$ close to $0.87$ and $T$ close to $0.55$, whose word begins with $32123$.\hfill$\square$
+
 \head{Equal masses (Questions 1 and 3)}\label{equal}
 
 \begin{theorem}\label{T13}
@@ -159,6 +192,7 @@ The proof is in the note~\cite{B}. Around an unstable periodic orbit, Coq certif
 \midrule
 Theorem \ref{T2} & \href{\repo/15-seven-questions/coq/Statement15.v}{\texttt{Statement15.v}} & \texttt{question\_2} & ten minutes on two cores\\
 Theorem \ref{T4} & \href{\repo/37-a-trio-that-never-separates/coq/Enonce.v}{\texttt{Enonce.v}} & \texttt{theoreme} & $24$ hours of processor\\
+Theorem \ref{T6} & \href{\repo/38-first-in-first-out/coq/Trois.v}{\texttt{Trois.v}}, end of \href{\repo/38-first-in-first-out/coq/Fin38.v}{\texttt{Fin38.v}} & \texttt{premiere\_entree} & $62$ hours of processor\\
 Theorem \ref{T7} & \href{\repo/16-next-to-a-triple-collision/coq/Statement7.v}{\texttt{Statement7.v}} & \texttt{question\_7} & one hour on four cores\\
 Theorem \ref{T13}\,(a) & \href{\repo/09-dropped-at-rest/coq/ChuteLibre9.v}{\texttt{ChuteLibre9.v}} & \texttt{chutes\_libres\_periodiques} & \\
 Theorem \ref{T13}\,(b) & \href{\repo/09-dropped-at-rest/coq/Bornes9.v}{\texttt{Bornes9.v}} & \texttt{suites\_bornees} & two hours, with (a)\\
@@ -168,15 +202,13 @@ Theorem \ref{T13}\,(b) & \href{\repo/09-dropped-at-rest/coq/Bornes9.v}{\texttt{B
 
 \step{The numbers} The file \href{\repo/15-seven-questions/paper/check.py}{\texttt{check.py}}, next to this note, has seventy lines of Python which are independent of the proof. It releases the three bodies of Theorem~\ref{T2} and finds them at rest at time $P$, with the multipliers given above, in one minute.
 
-\step{What must be trusted} Coq, its usual axioms (real numbers, classical logic, choice, machine integers) and, for Theorem~\ref{T4} only, the compiler of the language OCaml.
+\step{What must be trusted} Coq, its usual axioms (real numbers, classical logic, choice, machine integers) and, for Theorems~\ref{T4} and~\ref{T6} only, the compiler of the language OCaml.
 
-\step{What Coq does not check} The two remarks of Section~\ref{triple}, the digits of $\omega_1$, $\omega_2$ and of the ratio in Section~\ref{kam} (it only checks what is used: no resonance and an invertible matrix), and the fact that $G$ is closed. The arguments above are summaries of the formal proofs. No specialist has read this note yet.
+\step{What Coq does not check} The two remarks of Section~\ref{triple}, Proposition~\ref{alt}, the digits of $\omega_1$, $\omega_2$ and of the ratio in Section~\ref{kam} (it only checks what is used: no resonance and an invertible matrix), and the fact that $G$ is closed. The arguments above are summaries of the formal proofs. No specialist has read this note yet.
 
 \head{What is left}\label{left} \emph{Question 4} is open for equal masses, for which no stable periodic brake orbit is known.
 
 \emph{Question 5} is whether the closure of the starts of the periodic brake orbits has a positive measure. For the masses of Theorem~\ref{T4} the answer should be yes. By a classical argument, each point $T_\omega(0)$ of Section~\ref{kam} is a limit of states of rest which belong to periodic orbits of $F$. We have only a proof by hand, and Coq has not checked it.
-
-\emph{Question 6} is whether each syzygy word which is realized by some brake orbits can be continued by at least two letters. For equal masses the answer may be no. In a simulation of $100\,000$ random starts, $23\%$ of the words begin with $abcb$, where $a,b,c$ are the three bodies in some order, and all of them continue with $a$. So the word $1232$ would always be followed by $1$. The authors of~\cite{HHMT} can look at it in their own data. We do not have a complete proof.
 
 \begin{thebibliography}{9}\small
 \bibitem{B} \emph{Brake orbits of three equal masses realizing every reduced syzygy word}, same project, 2026, \href{\repo/12-from-rest-to-rest/paper/brake.pdf}{result XII} of~\cite{R}.
@@ -186,6 +218,6 @@ Theorem \ref{T13}\,(b) & \href{\repo/09-dropped-at-rest/coq/Bornes9.v}{\texttt{B
 \bibitem{MM} R.~Moeckel, R.~Montgomery, \emph{Symmetric regularization, reduction and blow-up of the planar three-body problem}, 2012, \href{https://arxiv.org/abs/1202.0972}{arXiv:1202.0972}.
 \bibitem{MMV} R.~Moeckel, R.~Montgomery, A.~Venturelli, \emph{From brake to syzygy}, Arch. Ration. Mech. Anal. \textbf{204} (2012), 1009--1060.
 \bibitem{Se} M.~B.~Sevryuk, \emph{Reversible systems}, Lecture Notes in Math. \textbf{1211}, Springer, 1986.
-\bibitem{R} \emph{Three bodies, one AI}, results IX, XII, XV, XVI and XXXVII, \href{https://github.com/Dubrzr/three-body-proofs}{github.com/Dubrzr/three-body-proofs}, 2026.
+\bibitem{R} \emph{Three bodies, one AI}, results IX, XII, XV, XVI, XXXVII and XXXVIII, \href{https://github.com/Dubrzr/three-body-proofs}{github.com/Dubrzr/three-body-proofs}, 2026.
 \end{thebibliography}
 \end{document}

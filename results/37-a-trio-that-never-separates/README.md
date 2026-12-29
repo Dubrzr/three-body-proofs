@@ -4,7 +4,7 @@
 
 **Three stars with masses 8, 12 and 15 are released from rest. Two of them have a fixed place, and you choose where to drop the third one. In simulations, one of the three nearly always ends up being thrown out. Yet there is a whole region of choices, with a non-zero area, for which nobody ever leaves and nobody ever collides.**
 
-**Read the paper: [Five of the seven questions on brake orbits](../15-seven-questions/paper/five-questions.pdf)** (5 pages).
+**Read the paper: [Six of the seven questions on brake orbits](../15-seven-questions/paper/six-questions.pdf)** (6 pages).
 
 ## Statement
 

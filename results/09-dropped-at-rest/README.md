@@ -4,7 +4,7 @@
 
 **Three motionless bodies are released. For infinitely many triangles, they fall, dance, stop together, and do it all again backwards.**
 
-**Read the paper: [Five of the seven questions on brake orbits](../15-seven-questions/paper/five-questions.pdf)** (5 pages).
+**Read the paper: [Six of the seven questions on brake orbits](../15-seven-questions/paper/six-questions.pdf)** (6 pages).
 
 ## Statement
 

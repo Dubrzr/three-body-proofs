@@ -2,6 +2,8 @@
 
 # XXXVIII. First in, first out
 
+**Read the paper: [Six of the seven questions on brake orbits](../15-seven-questions/paper/six-questions.pdf)** (6 pages). This result is its Section 4.
+
 **Three equal stars are released from rest. Each time they line up, write down the number of the one in the middle. If the list begins with three different numbers and then the second one comes back, for example 3, 2, 1, 2, then the fifth number is forced: it is always the first one, here 3.**
 
 ## Statement
