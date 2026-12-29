@@ -1,6 +1,6 @@
 #!/bin/bash
 # final38.sh base | morceaux K N | fin : verification complete du resultat XXXVIII, dans final38/coq
-. outils/env.sh; ulimit -s unlimited; cd final38/coq; export COQC="$COQN"
+. outils/env.sh; ulimit -s unlimited; cd final38/coq; export COQC="$COQN"; tar xJf flight-plans.tar.xz
 case $1 in
 base) CIBLES="$(ls *.v | grep -v '^Cases\|^Tube\|^Fin38' | sed 's/\.v$/.vo/')" bash verify.sh -j 4;;
 morceaux) touch *.vo; ls Cases*.v Tube*.v | sort | awk -v k=$2 -v n=$3 'NR%n==k' > /tmp/liste; cat /tmp/liste
