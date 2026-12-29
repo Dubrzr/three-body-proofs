@@ -1,6 +1,6 @@
 #!/bin/bash
 # versions alterees de la preuve de la question 5 : chacune doit etre refusee par Coq. Les seize longs calculs (W4_*.v) ne dependent pas des fichiers changes.
-# (second essai : le premier avait accepte toute la preuve, puis s etait arrete avant ces essais)
+# (essais precedents : preuve acceptee, versions alterees refusees ; cette fois la liste des axiomes est imprimee en entier)
 # usage : pieges.sh DOSSIER (deja compile) ; COQC choisit le compilateur
 S=$(cd "$1" && pwd); D=$S-piege; COQC=${COQC:-coqc}; mal=0
 essai(){ # nom fichier avant apres fichiers-a-recompiler...
