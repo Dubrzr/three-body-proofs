@@ -4,6 +4,8 @@
 
 **Three bodies in the plane draw a braid in space-time. Pick any braid with three strands: three equal masses can draw it, and then draw it again for ever.**
 
+**Read the paper: [Every braid on three strands is drawn by a periodic solution of the three-body problem with equal masses](paper/braids.pdf)** (4 pages).
+
 ## Statement
 
 Three equal masses move in the plane under Newton's law, without collision.

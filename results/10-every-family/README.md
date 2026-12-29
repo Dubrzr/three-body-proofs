@@ -22,7 +22,7 @@ For equal masses, this answers Open Problem 1 of Moeckel and Montgomery, *Realiz
 
 **Going further.** Result [XI](../11-every-braid) treats every braid: the bodies may exchange their places, and nothing is left to rotate. Result [XII](../12-from-rest-to-rest) prescribes the word between two instants of rest. Result [XIII](../13-the-ending) prescribes the word, then the body that leaves for ever. Result [XXX](../30-the-beginning-the-dance-and-the-end) prescribes the body that comes from infinity, the word, and the body that leaves. Result [XXXV](../35-every-dance-at-a-safe-distance) keeps the bodies at a safe distance from one another. Result [XXXVI](../36-every-dance-with-different-masses) treats three different masses.
 
-**Read the paper: [paper/paper.pdf](paper/paper.pdf)** (6 pages).
+**Read the paper: [Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum](paper/paper.pdf)** (6 pages).
 
 **Play with it: [every dance exists](https://dubrzr.github.io/three-body-proofs/en/)**, an interactive page for everyone (also
 [in French](https://dubrzr.github.io/three-body-proofs/)). Compose a word on the keypad and watch three bodies dance it, or drop three bodies on

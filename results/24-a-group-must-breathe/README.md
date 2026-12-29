@@ -4,7 +4,7 @@
 
 **Stars which stay together for ever cannot always be close to one another. They cannot always be far apart either. There is an exact border between "too close" and "too far apart", and they have to cross it.**
 
-**Read the note: [paper/crossing.pdf](paper/crossing.pdf)** (1 page).
+**Read the paper: [Every bounded solution crosses its virial hypersurface](paper/crossing.pdf)** (1 page).
 
 ## Statement
 

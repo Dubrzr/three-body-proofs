@@ -4,6 +4,8 @@
 
 **Place three motionless bodies and let them go. For any family of dances that you choose, there is a triangle from which they dance it, stop together, and go back.**
 
+**Read the paper: [Brake orbits of three equal masses realizing every reduced syzygy word](paper/brake.pdf)** (4 pages).
+
 A family is what remains of the sequence of syzygies once pairs of equal neighbours are erased, as in result [X](../10-every-family).
 
 ## Statement

@@ -4,7 +4,7 @@
 
 **Three stars follow the same road with the same timetable, like three trains on a line: each one passes everywhere exactly as the first one did, only later. The most famous example is the figure eight, danced by three equal stars. Can stars of different masses do it? No, never, whatever the road and whatever the delays.**
 
-**Read the note: [paper/follow.pdf](paper/follow.pdf)** (one page and a half).
+**Read the paper: [Three bodies which chase one another have equal masses](paper/follow.pdf)** (2 pages).
 
 ![On the left, three equal stars follow one another on a road shaped like an 8. On the right, the same start with one star 20 per cent heavier: the three stars leave the road, each one on its own way.](numerics/road.png)
 

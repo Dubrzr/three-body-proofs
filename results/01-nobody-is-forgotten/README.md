@@ -4,6 +4,8 @@
 
 **Three equal masses that stay together: each of them must pass between the two others, again and again.**
 
+**Read the paper: [Three equal masses with zero angular momentum: no letter can be omitted](paper/paper.pdf)** (3 pages).
+
 ## Statement
 
 Three equal point masses move in the plane under Newton's law, without collision, with zero angular momentum and fixed centre of mass. A *syzygy of type k* is an instant when the three bodies are on a line with body k strictly in the middle.
