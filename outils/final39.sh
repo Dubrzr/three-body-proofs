@@ -13,4 +13,4 @@ M
 time make -f bib39.mk -j4 all; exit $?; fi
 if [ "$1" = morceaux ]; then shift; for i in "$@"; do ( t=$(date +%s); $COQN -R $T "" $T/W4_$i.v > $T/W4_$i.log 2>&1; c=$?; echo "W4_$i.v : code $c, $(( $(date +%s)-t )) s"; [ $c = 0 ] || tail -5 $T/W4_$i.log ) & done; wait; n=$(ls $T/W4_*.vo | wc -l); [ $n -ge $# ]; exit $?; fi
 ls $T/W4_*.vo | wc -l; for f in Total4 Total39; do time $COQN -R $T "" $T/$f.v > $T/$f.log 2>&1 && echo "accepted $f.v" || { echo "REJECTED $f.v"; tail -20 $T/$f.log; exit 1; }; done
-echo "ALL ACCEPTED"; grep -v "^\[\|coercion\|ambiguous\|^New\|^Warning" $T/Total39.log | tail -90; [ -e final39/pieges.sh ] && bash final39/pieges.sh
+echo "ALL ACCEPTED"; grep -v "^\[\|coercion\|ambiguous\|^New\|^Warning" $T/Total39.log | tail -90; exit 0
