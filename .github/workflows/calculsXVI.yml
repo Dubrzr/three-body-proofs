@@ -1,0 +1,54 @@
+# Long computations of the workshop. Nothing here is a published result.
+name: Workshop 16
+on:
+  push:
+    branches: [calculs]
+    paths: ['taches16/**']
+concurrency: {group: calculsXVI, cancel-in-progress: true}
+jobs:
+  outils:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: natif
+        with: {path: ~/natif, key: natif-818-v1}
+      - uses: actions/cache@v4
+        id: biblio
+        with:
+          path: |
+            lib/*.vo
+            carte/*.vo
+          key: biblio-v1-${{ hashFiles('lib/*.v', 'carte/*.v') }}
+      - if: steps.natif.outputs.cache-hit != 'true' || steps.biblio.outputs.cache-hit != 'true'
+        run: bash outils/paquets.sh
+      - if: steps.natif.outputs.cache-hit != 'true'
+        run: bash outils/natif.sh
+      - if: steps.biblio.outputs.cache-hit != 'true'
+        run: bash outils/biblio.sh
+  travail:
+    needs: outils
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 17
+      matrix:
+        i: ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: ~/natif, key: natif-818-v1, fail-on-cache-miss: true}
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            lib/*.vo
+            carte/*.vo
+          key: biblio-v1-${{ hashFiles('lib/*.v', 'carte/*.v') }}
+          fail-on-cache-miss: true
+      - run: bash outils/paquets.sh
+      - run: OUTIL=fifo4.py SANS_COQ=1 TACHES=taches16 TL=50 bash outils/travail7.sh ${{ matrix.i }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'sortie16-${{ matrix.i }}', path: sortie, retention-days: 20, if-no-files-found: ignore}
