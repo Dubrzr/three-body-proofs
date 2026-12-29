@@ -52,7 +52,7 @@ With the symmetry, only one number has to vanish at the stop, and the mass of th
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: the three statements and all the definitions are in [`coq/Visitor.v`](coq/Visitor.v). Twenty-three [altered versions](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [XX](../20-any-past-any-future): general lemmas, and polynomials which carry an error bar ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XX](../20-any-past-any-future): general lemmas, and polynomials which carry an error bar ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

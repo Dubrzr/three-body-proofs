@@ -58,7 +58,7 @@ The proof does not give the size of the first absences explicitly, and it does n
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: [`coq/AnyPastAnyFuture.v`](coq/AnyPastAnyFuture.v). Some [altered versions](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [XIX](../19-the-pythagorean-problem): the same engine, and general lemmas on differential equations ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XIX](../19-the-pythagorean-problem): the same engine, and general lemmas on differential equations ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Second check | an [ordinary computation](numerics/one_passage.py) gives the same passage |
 | Reviewed by a specialist | no |
 | New | yes for three equal masses, as far as we know, with the reservation above about the article of 1984 |

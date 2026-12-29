@@ -25,7 +25,7 @@ Result [XII](../12-from-rest-to-rest) goes further: the whole reduced word betwe
 | | |
 |---|---|
 | Checked by Coq | yes for k = 265 + 16 n, for the sequences and for everything about them |
-| Rests on | [VI](../06-any-list-of-numbers): the theorem which puts passages end to end, like pieces of a railway ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [VI](../06-any-list-of-numbers): the theorem which puts passages end to end, like pieces of a railway ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Checked by validated numerics | the full statement, every k ≥ 17 |
 | Reviewed by a specialist | no |
 | New | as far as we know |

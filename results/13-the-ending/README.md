@@ -33,7 +33,7 @@ Result [XXX](../30-the-beginning-the-dance-and-the-end) goes further: the three 
 | | |
 |---|---|
 | Checked by Coq | yes: `every_word_and_every_ending` and `the_ending_cannot_be_foretold` in `coq/EveryEnding.v`. Ten [altered versions](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [XI](../11-every-braid), [XII](../12-from-rest-to-rest): the dances of X, the exchanges of places of XI, the stops of XII, to which a way out is added ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XI](../11-every-braid), [XII](../12-from-rest-to-rest): the dances of X, the exchanges of places of XI, the stops of XII, to which a way out is added ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

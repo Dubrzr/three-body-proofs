@@ -42,7 +42,7 @@ The picture shows the stars, not their velocities. The dotted triangle is A' ups
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: the statement is in [`coq/ExactMirror.v`](coq/ExactMirror.v), and the words which it uses are defined in [`Triangles.v`](../26-any-triangle-in-almost-any-triangle-out/coq/Triangles.v). It uses only the four usual axioms of the real numbers in Coq. 33 altered versions were [rejected](coq/TAMPERING.md) |
-| Rests on | [XXVIII](../28-the-same-triangle-turned-as-you-like): the cheapest path between two places and its near-collisions. What is new is the start, which is free on a line, and the proof that the three stars do not start from the same point ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XXVIII](../28-the-same-triangle-turned-as-you-like): the cheapest path between two places and its near-collisions. What is new is the start, which is free on a line, and the proof that the three stars do not start from the same point ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

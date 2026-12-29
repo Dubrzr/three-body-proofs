@@ -41,7 +41,7 @@ No computer calculation is needed in this proof.
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from the equations of motion: the statements and all the definitions are in [`coq/Follow.v`](coq/Follow.v). It uses only the four usual axioms of the real numbers in Coq. Twenty-nine [altered versions](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | no other result of this repository ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | no other result of this repository ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Second check | a [search by computer](numerics/follow.py) among closed roads, for the masses 1, 1 and M. The best road breaks Newton's law by 6 % for M = 0.8, 1.4 % for M = 0.95, 0.28 % for M = 0.99 and 0 for M = 1 |
 | Reviewed by a specialist | no |
 | New | as far as we know |

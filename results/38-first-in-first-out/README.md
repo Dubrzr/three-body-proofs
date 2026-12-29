@@ -52,7 +52,7 @@ What is proved, and what is not:
 | | |
 |---|---|
 | Checked by Coq | yes: `premiere_entree_premiere_sortie` and `ce_debut_existe`, at the end of [`coq/Fin38.v`](coq/Fin38.v), from Newton's equations |
-| Rests on | [XVI](../16-next-to-a-triple-collision): the engine which solves the equations with error bars, and the study of the neighbourhood of the triple collision ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XVI](../16-next-to-a-triple-collision): the engine which solves the equations with error bars, and the study of the neighbourhood of the triple collision ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Where | on GitHub's machines, on 29 December 2026: [the run, with its log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52527021670). The 408 files of flight plans ran in parallel |
 | What must be trusted | Coq 8.18 and its usual axioms (real numbers, classical logic, choice, machine integers). For the long pieces only, also the compiler of the OCaml language, because they use `native_compute` |
 | Second check | another program, without proof, follows 1,200,000 starts drawn at random. For 149,678 of them the list begins with 3, 2, 1, 2, and the next number is always 3 |

@@ -33,7 +33,7 @@ a map of chaos. It also presents the thirty-seven other results of this reposito
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations to the two theorems: [`coq/AllFamilies.v`](coq/AllFamilies.v). Some [altered inputs](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [IX](../09-dropped-at-rest): the passages through rest: a motion which stops goes back the way it came, so a path can be undone ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [IX](../09-dropped-at-rest): the passages through rest: a motion which stops goes back the way it came, so a path can be undone ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Second check | a [plain Python program](numerics/check.py), without Coq, for the word of your choice |
 | Reviewed by a specialist | no. A review by a separate AI agent found no error in the theorems; its remarks on the text and the programs were taken into account |
 | New | as far as we know: no published answer was found on 24 December 2026 |

@@ -61,7 +61,7 @@ Let r be the distance of the twins to the axis, z the height of the third body a
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: the two statements and all the definitions are in [`coq/AnyShape.v`](coq/AnyShape.v). 22 [altered versions](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [XXIII](../23-a-visitor-that-leaves-no-trace): the equations of the isosceles problem in space, and polynomials which carry an error bar ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XXIII](../23-a-visitor-that-leaves-no-trace): the equations of the isosceles problem in space, and polynomials which carry an error bar ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

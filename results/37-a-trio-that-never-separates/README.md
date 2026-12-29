@@ -45,7 +45,7 @@ For the masses 8, 12 and 15, the answer is no: the good points never escape, and
 | | |
 |---|---|
 | Checked by Coq | yes: `theoreme`, at the end of [`coq/Total4.v`](coq/Total4.v), from Newton's equations. Seven [altered versions](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [XV](../15-seven-questions): the existence of the periodic motion and the calculator, compiled again with twice as many digits ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XV](../15-seven-questions): the existence of the periodic motion and the calculator, compiled again with twice as many digits ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Where | on GitHub's machines, on 28 December 2026: [the run, with its log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52347878358). The sixteen long pieces ran in parallel |
 | What must be trusted | Coq 8.18 and its usual axioms (real numbers, classical logic, choice, machine integers). For the sixteen long pieces only, also the compiler of the OCaml language, because they use `native_compute` |
 | Second check | another program, in C++, makes the same computation with the same whole numbers, digit for digit |

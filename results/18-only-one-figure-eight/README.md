@@ -52,7 +52,7 @@ In the square, let Φ(p, λ, t) = (D′, I′/2, 1/r₁₂ − 1/r₂₃). For t
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: [`coq/TheFigureEight.v`](coq/TheFigureEight.v). Some [altered inputs](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [XVI](../16-next-to-a-triple-collision), [XVII](../17-the-longest-wait): the equation of the area of the triangle, and the program which follows a whole tile of starts at once (XVI), general facts on a motion of three equal bodies (XVII) ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XVI](../16-next-to-a-triple-collision), [XVII](../17-the-longest-wait): the equation of the area of the triangle, and the program which follows a whole tile of starts at once (XVI), general facts on a motion of three equal bodies (XVII) ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Second check | an [ordinary computation](numerics/figure_eight.py), without Coq, sweeps the whole map of starts and finds the conditions satisfied at one place only |
 | Reviewed by a specialist | no |
 | New | as far as we know, for the uniqueness |

@@ -45,7 +45,7 @@ The delicate step is the second one, because the errors of all the laps add up. 
 | | |
 |---|---|
 | Checked by Coq | yes: `question_5_yes`, at the end of [`coq/Total39.v`](coq/Total39.v), from Newton's equations. Nine [altered versions](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [XXXVII](../37-a-trio-that-never-separates), [XXVI](../26-any-triangle-in-almost-any-triangle-out): the whole proof of XXXVII: the KAM theorem, the long computation along the stable motion, and the passage from four numbers to a real motion. From XXVI, the theorem of Poincaré and Miranda in any dimension ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XXXVII](../37-a-trio-that-never-separates), [XXVI](../26-any-triangle-in-almost-any-triangle-out): the whole proof of XXXVII: the KAM theorem, the long computation along the stable motion, and the passage from four numbers to a real motion. From XXVI, the theorem of Poincaré and Miranda in any dimension ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Where | on GitHub's machines, on 29 December 2026: [the long pieces](https://github.com/Dubrzr/three-body-proofs/actions/runs/52565744485), then [the end of the proof, with its log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52589887637) |
 | What must be trusted | Coq 8.18 and its usual axioms (real numbers, classical logic, choice, machine integers). For the sixteen long pieces only, also the compiler of the OCaml language, because they use `native_compute` |
 | Reviewed by a specialist | no |

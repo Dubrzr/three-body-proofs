@@ -44,7 +44,7 @@ Let S be the component of q₁ − (4q₂ + 5q₃)/9 along the fixed unit vector
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: [`coq/PythagoreanProblem.v`](coq/PythagoreanProblem.v). Some [altered inputs](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [XV](../15-seven-questions): the engine which solves the equations with error bars ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XV](../15-seven-questions): the engine which solves the equations with error bars ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Second check | an [ordinary computation](numerics/pythagorean.py), and the three other proofs, reach the same conclusion |
 | Reviewed by a specialist | no |
 | New | no for the result, yes for the check by a proof assistant, as far as we know |

@@ -62,7 +62,7 @@ The machine contains the one of Blum, Shub and Smale over the real numbers, with
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: [`coq/NoMethod.v`](coq/NoMethod.v). Some [altered versions](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [XX](../20-any-past-any-future): the tree of starts: a star goes away and comes back, and one chooses how long each time ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XX](../20-any-past-any-future): the tree of starts: a star goes away and comes back, and one chooses how long each time ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Second check | the statement was tested on machines: [`coq/Usual.v`](coq/Usual.v) proves that the usual functions are allowed, and that the machine answers correctly when the question has a deadline |
 | Reviewed by a specialist | no |
 | New | yes for three bodies, as far as we know; the idea is known for other sets |

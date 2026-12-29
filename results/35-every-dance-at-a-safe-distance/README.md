@@ -34,7 +34,7 @@ The three numbers come first. They do not depend on the word, however long it is
 | | |
 |---|---|
 | Checked by Coq | yes: `every_family_at_a_safe_distance` and `question_3_of_montgomery` in [`coq/SafeDistance.v`](coq/SafeDistance.v). Twenty-six [altered versions](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [X](../10-every-family): the four figures, the chains of flights and the words ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [X](../10-every-family): the four figures, the chains of flights and the words ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Second check | a [simulation](numerics/margins.py), without Coq: along the 414 pieces from which all these motions are built, the distances stay between 0.0054 and 4.53. One complete motion was computed, for the word 13, with 2,872 syzygies per period |
 | Reviewed by a specialist | no |
 | New | as far as we know |

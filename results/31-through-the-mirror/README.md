@@ -46,7 +46,7 @@ With result XXIX, this settles all the pairs of the same sense, and about 97 pai
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: the three statements are in [`coq/Mirror.v`](coq/Mirror.v), and the words which they use are defined in [`Triangles.v`](../26-any-triangle-in-almost-any-triangle-out/coq/Triangles.v) and [`Angle.v`](../28-the-same-triangle-turned-as-you-like/coq/Angle.v). They use only the four usual axioms of the real numbers in Coq. 31 altered versions were [rejected](coq/TAMPERING.md). The percentages of Theorem 3 come from a program, not from Coq |
-| Rests on | [XXIX](../29-any-triangle-in-any-triangle-out): the whole method, and the sixteen kinds of paths. What changes is the kind which one takes, and the detours around a triple collision, where the triangle must turn over ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XXIX](../29-any-triangle-in-any-triangle-out): the whole method, and the sixteen kinds of paths. What changes is the kind which one takes, and the detours around a triple collision, where the triangle must turn over ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

@@ -41,7 +41,7 @@ The plan is that of result X, but nothing could be kept from its computations, b
 | | |
 |---|---|
 | Checked by Coq | yes: three theorems in [`coq/DifferentMasses.v`](coq/DifferentMasses.v), from Newton's equations. Thirty-six [altered versions](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [X](../10-every-family): the definitions, the words and the calculator. The rest of the proof of X is written again for any masses ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [X](../10-every-family): the definitions, the words and the calculator. The rest of the proof of X is written again for any masses ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Second check | another [program](numerics/check.py), without Coq, finds complete periodic motions for the word of your choice and for the masses of your choice near 1, 1, 1/2. A [second one](numerics/replay.py) replays them with Newton's law only. Done for the words 12 and 22, each time with the masses 1, 1, 0.5 and with the masses 1.001, 1, 0.5 |
 | Reviewed by a specialist | no |
 | New | as far as we know |

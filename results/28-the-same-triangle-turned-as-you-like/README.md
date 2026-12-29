@@ -42,7 +42,7 @@ The triangle A may be flat: three stars on a line are allowed.
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: the statement is in [`coq/Angle.v`](coq/Angle.v), and the words which it uses are defined in [`Triangles.v`](../26-any-triangle-in-almost-any-triangle-out/coq/Triangles.v). It uses only the four usual axioms of the real numbers in Coq. [28 altered versions](coq/TAMPERING.md) were rejected |
-| Rests on | [XXVI](../26-any-triangle-in-almost-any-triangle-out): the definitions, and the aiming theorem: two encounters which send the stars exactly where one wants ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XXVI](../26-any-triangle-in-almost-any-triangle-out): the definitions, and the aiming theorem: two encounters which send the stars exactly where one wants ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

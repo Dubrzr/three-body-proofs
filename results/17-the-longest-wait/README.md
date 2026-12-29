@@ -55,7 +55,7 @@ The two facts used about the potential hold for every triangle with sides r₁, 
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: [`coq/LongestWait.v`](coq/LongestWait.v). Some [altered inputs](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [XVI](../16-next-to-a-triple-collision): the equation of the area of the triangle, and what happens next to the equilateral triangle ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XVI](../16-next-to-a-triple-collision): the equation of the area of the triangle, and what happens next to the equilateral triangle ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Second check | a [search by computer](numerics/longest_wait.c) among random motions climbs to 1.00000 times T(h) and stops there |
 | Reviewed by a specialist | no |
 | New | as far as we know |

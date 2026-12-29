@@ -68,7 +68,7 @@ So, for these three stars, the past does not decide the future, not even a littl
 | | |
 |---|---|
 | Checked by Coq | yes: the three statements and their definitions are in [`coq/BeginningDanceEnd.v`](coq/BeginningDanceEnd.v). They use only the usual axioms of the real numbers in Coq, and its 63-bit integers. 24 altered versions were [rejected](coq/TAMPERING.md) |
-| Rests on | [XIII](../13-the-ending): the loops which write any dance, and the way out of XIII. Read backwards in time, the way out becomes a way in ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XIII](../13-the-ending): the loops which write any dance, and the way out of XIII. Read backwards in time, the way out becomes a way in ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

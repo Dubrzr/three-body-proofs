@@ -34,7 +34,7 @@ Montgomery proved it in 2005 for the 1/r² potential. For Newton's potential the
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations |
-| Rests on | no other result of this repository ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | no other result of this repository ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Second proof | the periodic case, by hand, with another function: [paper](paper/paper.pdf) and [exact check](paper/check.py) |
 | Reviewed by a specialist | no |
 | New | as far as we know |

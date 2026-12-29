@@ -61,7 +61,7 @@ Take the units in which the circle of the given angular momentum has radius 1, a
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: the three statements are in [`coq/Grip.v`](coq/Grip.v), with the definitions of [`Visitor.v`](../23-a-visitor-that-leaves-no-trace/coq/Visitor.v). It uses only the four usual axioms of the real numbers in Coq. Thirty [altered versions](coq/TAMPERING.md) were rejected, as they should be |
-| Rests on | [XXIII](../23-a-visitor-that-leaves-no-trace): the two facts on the first passage, the motions which leave no trace and their critical mass ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XXIII](../23-a-visitor-that-leaves-no-trace): the two facts on the first passage, the motions which leave no trace and their critical mass ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 

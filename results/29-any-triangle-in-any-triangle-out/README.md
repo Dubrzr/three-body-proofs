@@ -45,7 +45,7 @@ Both the shape and the direction of B are free. The triangles may be flat (three
 | | |
 |---|---|
 | Checked by Coq | yes, in full, from Newton's equations: the two statements are in [`coq/AnyPair.v`](coq/AnyPair.v), and the words which they use are defined in [`Triangles.v`](../26-any-triangle-in-almost-any-triangle-out/coq/Triangles.v) and [`Angle.v`](../28-the-same-triangle-turned-as-you-like/coq/Angle.v). They use only the four usual axioms of the real numbers in Coq. 30 altered versions were [rejected](coq/TAMPERING.md) |
-| Rests on | [XXVIII](../28-the-same-triangle-turned-as-you-like): the whole method: the cheapest path, its near-collisions, the motion for all the times. What changes is the kind of paths among which one looks for the cheapest ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Rests on | [XXVIII](../28-the-same-triangle-turned-as-you-like): the whole method: the cheapest path, its near-collisions, the motion for all the times. What changes is the kind of paths among which one looks for the cheapest ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 
