@@ -1,15 +1,15 @@
-# Three bodies, one AI, thirty-seven results
+# Three bodies, one AI, thirty-eight results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirty-seven results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirty-eight results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
 
 | You are curious | You are a mathematician |
 |---|---|
 | [Films without formulas](https://dubrzr.github.io/three-body-proofs/en/), and [a simulation to touch](https://dubrzr.github.io/three-body-proofs/three-body-problem-simulation/) | [The paper, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [The thirty-seven results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
+| [The thirty-eight results](#the-results), one sentence each | [The statement in Coq](results/10-every-family/coq/AllFamilies.v), with every definition |
 | [What is sure, and what is not](#before-you-believe-it) | [The folder of the main result](results/10-every-family) |
 | [Is the three-body problem solved?](https://dubrzr.github.io/three-body-proofs/is-the-three-body-problem-solved/) | [Report an error](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -62,6 +62,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 | [XXI](results/21-even-laplaces-demon) | **Even Laplace's demon cannot tell.** Will one of three equal stars leave for ever? No method can answer in every case, not even a machine which computes with all the digits and can watch the exact motion at any time. | Coq | 3 |
 | [XX](results/20-any-past-any-future) | **Any past, any future.** When three equal stars cannot all fly apart, four fates are possible, and the same four pasts. In space, all the sixteen histories exist. | Coq | 3 |
 | [XV](results/15-seven-questions) | **A dance that holds.** Three stars of masses 8, 12 and 15, dropped without velocity, come back to rest for ever, without collision, and to first order no small disturbance grows exponentially. It answers one of seven questions asked on 18 December 2026. | Coq | 3 |
+| [XXXIX](results/39-a-corner-full-of-refrains) | **A corner full of refrains.** Three stars of masses 8, 12 and 15 are released from rest. For some starts, the motion repeats itself exactly, for ever. These starts, together with all the points they approach, fill a non-zero area. For these masses, it answers the fifth of the seven questions asked on 18 December 2026, the last one which had no answer. | Coq | 3 |
 | [XXXVIII](results/38-first-in-first-out) | **First in, first out.** Three equal stars are released from rest. If the first four alignments have the bodies a, b, c, b in the middle, all three different, then the fifth one always has a. It answers the sixth of the seven questions asked on 18 December 2026: the same beginning does not always leave two possible continuations. | Coq | 3 |
 | [XVI](results/16-next-to-a-triple-collision) | **A hair's breadth from the crash.** Some starts at rest make three equal stars fall together at one point. Start just next to one of them: at the next alignment, at the one after, at every later one, the triangle is as small as one likes. It answers another of the seven questions. | Coq | 3 |
 | [XVII](results/17-the-longest-wait) | **The wait has a limit.** Between two alignments, three equal stars never make you wait longer than a limit, which depends only on their energy. The equilateral triangle reaches it, so it is the best possible one. | Coq | 3 |
@@ -103,14 +104,14 @@ Is the three-body problem getting closer to an answer? No percentage would make 
 | Montgomery, March 2026 | A third star passes through a pair which turns on a circle. [Can the pair be on the same circle](https://arxiv.org/abs/2603.18434) long before and long after? | Yes, for every radius, if the visitor passes twice and has a well-chosen mass. Never, if it passes only once: [XXIII](results/23-a-visitor-that-leaves-no-trace). He also asks whether the three stars can stay all the time at least as tightly packed as the pair alone. Never, whatever the masses, but as close to it as one likes: [XXXIII](results/33-the-grip-must-loosen). |
 | Montgomery, March 2026 | Does every bounded motion [cross the border](https://arxiv.org/abs/2603.18434) where the potential is twice the energy, in absolute value? | Yes, for any number of bodies, unless it stays on the border for ever: [XXIV](results/24-a-group-must-breathe). The proof takes three lines. |
 | Montgomery, March 2026 | Take the motions which never go beyond a given thickness: no stop and no collision. [Is every type of periodic motion already there](https://arxiv.org/abs/2603.18434) for one fixed thickness? | Yes for three equal stars without overall rotation, for the types seen up to a rotation: [XXXV](results/35-every-dance-at-a-safe-distance). How the motions grow in number with the thickness is open. |
-| Hristov, Hristova, Montgomery and Trettel, 2026 | [Seven questions](results/15-seven-questions) about motions released from rest | Six have an answer here, for the masses given ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision), [XXXVII](results/37-a-trio-that-never-separates), [XXXVIII](results/38-first-in-first-out)). The fifth one is open. |
+| Hristov, Hristova, Montgomery and Trettel, 2026 | [Seven questions](results/15-seven-questions) about motions released from rest | Each has an answer here, at least for some masses ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision), [XXXVII](results/37-a-trio-that-never-separates), [XXXVIII](results/38-first-in-first-out), [XXXIX](results/39-a-corner-full-of-refrains)). The second, the fourth and the fifth are open for equal masses. |
 
 The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#chemin).
 
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), in a project started and directed by Julien Dubiel, who publishes them.
-- **Thirty-four results out of thirty-seven are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Thirty-five results out of thirty-eight are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 
@@ -171,6 +172,7 @@ flowchart TD
   r36["XXXVI. Every dance, even<br/>with a lighter star"]
   r37["XXXVII. The trio that never separates"]
   r38["XXXVIII. First in, first out"]
+  r39["XXXIX. A corner full of refrains"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -207,6 +209,8 @@ flowchart TD
   r10 --> r36
   r15 --> r37
   r16 --> r38
+  r37 --> r39
+  r26 -.-> r39
 ```
 
 | Result | Rests on | What it takes from there | Coq files |
@@ -248,6 +252,7 @@ flowchart TD
 | [XXXVI](results/36-every-dance-with-different-masses) | [X](results/10-every-family) and, through it: III, I | the definitions, the words and the calculator. The rest of the proof of X is written again for any masses | 144, of which 116 are new |
 | [XXXVII](results/37-a-trio-that-never-separates) | [XV](results/15-seven-questions) and, through it: III | the existence of the periodic motion and the calculator, compiled again with twice as many digits | 143, of which 114 are new |
 | [XXXVIII](results/38-first-in-first-out) | [XVI](results/16-next-to-a-triple-collision) and, through it: XV, III | the engine which solves the equations with error bars, and the study of the neighbourhood of the triple collision | 70, of which 28 are new |
+| [XXXIX](results/39-a-corner-full-of-refrains) | [XXXVII](results/37-a-trio-that-never-separates), [XXVI](results/26-any-triangle-in-almost-any-triangle-out) and, through them: XV, III | the whole proof of XXXVII: the KAM theorem, the long computation along the stable motion, and the passage from four numbers to a real motion. From XXVI, the theorem of Poincaré and Miranda in any dimension | 155, of which 11 are new |
 
 ## When each proof was checked
 
@@ -290,6 +295,7 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XXXVI](results/36-every-dance-with-different-masses) | 28 December 2026, 12:44:48 UTC | [`de2c5a1`](https://github.com/Dubrzr/three-body-proofs/commit/de2c5a1) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52294004376/job/161724230345) |
 | [XXXVII](results/37-a-trio-that-never-separates) | 28 December 2026, 19:18:18 UTC | [`18a3840`](https://github.com/Dubrzr/three-body-proofs/commit/18a3840) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52347878358/job/161972348786) |
 | [XXXVIII](results/38-first-in-first-out) | 29 December 2026, 14:38:57 UTC | [`1e10556`](https://github.com/Dubrzr/three-body-proofs/commit/1e10556) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52527021670/job/162564431586) |
+| [XXXIX](results/39-a-corner-full-of-refrains) | 29 December 2026, 18:52:39 UTC | [`069423d`](https://github.com/Dubrzr/three-body-proofs/commit/069423d) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52589887637/job/162728393148) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 
