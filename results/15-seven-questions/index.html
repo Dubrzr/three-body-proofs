@@ -13,7 +13,7 @@
 <meta property="og:description" content="No. For the masses 8, 12 and 15 there is a linearly stable, collision-free periodic brake orbit. This answers a question of 2026; checked by Coq.">
 <meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Is every periodic brake orbit of the three-body problem linearly unstable?", "alternativeHeadline": "XV. Released from rest, and stable", "abstract": "No. For the masses 8, 12 and 15 there is a linearly stable, collision-free periodic brake orbit. This answers a question of 2026; checked by Coq.", "url": "https://dubrzr.github.io/three-body-proofs/results/15-seven-questions/", "inLanguage": "en", "datePublished": "2026-12-26", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/2612.31057"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Is every periodic brake orbit of the three-body problem linearly unstable?", "alternativeHeadline": "XV. Released from rest, and stable", "abstract": "No. For the masses 8, 12 and 15 there is a linearly stable, collision-free periodic brake orbit. This answers a question of 2026; checked by Coq.", "url": "https://dubrzr.github.io/three-body-proofs/results/15-seven-questions/", "inLanguage": "en", "datePublished": "2026-12-26", "dateModified": "2026-12-29", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/2612.31057"]}</script>
 <style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
@@ -33,7 +33,7 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <h1>Is every periodic brake orbit of the three-body problem linearly unstable?</h1>
 <div class="resume"><p>Three bodies are released without velocity. They fly around each other, stop all together, go back, and start again for ever. And this motion is stable: to first order, no small disturbance grows exponentially.</p></div>
 <p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in December 2026. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/15-seven-questions/README.md">the folder of result XV</a> on GitHub.</p>
-<main><p><strong>Read the paper: <a href="../../papers/five-questions-on-brake-orbits/">Five of the seven questions on brake orbits</a></strong> (5 pages). It covers this result and the results <a href="../09-dropped-at-rest/">IX</a>, <a href="../16-next-to-a-triple-collision/">XVI</a> and <a href="../37-a-trio-that-never-separates/">XXXVII</a>. The program <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/15-seven-questions/paper/check.py"><code>paper/check.py</code></a> recomputes the orbit in one minute.</p>
+<main><p><strong>Read the paper: <a href="../../papers/six-questions-on-brake-orbits/">Six of the seven questions on brake orbits</a></strong> (6 pages). It covers this result and the results <a href="../09-dropped-at-rest/">IX</a>, <a href="../16-next-to-a-triple-collision/">XVI</a>, <a href="../37-a-trio-that-never-separates/">XXXVII</a> and <a href="../38-first-in-first-out/">XXXVIII</a>. The program <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/15-seven-questions/paper/check.py"><code>paper/check.py</code></a> recomputes the orbit in one minute.</p>
 <h2>Statement</h2>
 <p>For the masses 8, 12 and 15 there is a motion of the three bodies in the plane, under Newton's law, without collision, which</p>
 <ol>
@@ -78,10 +78,16 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <td><strong>No</strong>, for the masses 8, 12, 15 (<a href="../37-a-trio-that-never-separates/">XXXVII</a>)</td>
 </tr>
 <tr>
-<td>5, 6</td>
+<td>5</td>
 <td></td>
 <td></td>
 <td>not treated yet</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Does every set of starts which share their first k alignments give birth to at least two new sets at the next alignment?</td>
+<td>Probably</td>
+<td><strong>No</strong>, for equal masses (<a href="../38-first-in-first-out/">XXXVIII</a>)</td>
 </tr>
 <tr>
 <td>7</td>

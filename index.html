@@ -588,6 +588,8 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
 #histoire .astre:focus-visible{outline:3px solid #fff}
 #histoire [role=group] .plaque{margin:0;min-width:0;padding:8px 10px}
 @media (max-width:379px){#histoire [role=group]{grid-template-columns:44px 44px 44px auto}#histoire [role=group]>span{grid-column:1/-1;text-align:center}}
+#ronde .ecran{aspect-ratio:36/17}#ronde .suite{display:flex;justify-content:center;gap:6px;min-height:30px;margin:10px 0 0;max-width:100%}
+#ronde .suite i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:18px;line-height:1;color:#000;font-variant-numeric:lining-nums}
 #histoire .suite{display:flex;justify-content:center;gap:4px;height:12px;margin-top:8px;overflow:hidden;max-width:100%}
 #histoire .suite i{flex:none;width:11px;height:11px;border-radius:50%}
 #histoire .dit{min-height:1.6em;margin:6px 0 4px;color:#fff;text-align:center;text-wrap:balance}
@@ -1169,6 +1171,32 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <p><strong>Ce que ça change.</strong> Pour des étoiles lâchées sans élan, on connaissait des trios qui restent ensemble, mais chacun demandait un départ réglé avec une précision infinie. Cette fois, toute une zone convient.</p>
     <p><strong>Ce que ça peut ouvrir.</strong> La même méthode peut servir à d'autres danses qui résistent, avec d'autres masses.</p>
     <p><strong>Pourquoi 4 et pas 5.</strong> La réponse était attendue, la théorie a plus de soixante ans, et c'est un seul choix de masses.</p>
+   </div></details>
+   </div></details>
+   </div></details>
+  <details class="resultat" id="r38"><summary><strong>Première entrée, première sortie</strong><span class="court">Trois étoiles identiques, lâchées sans élan. On note chaque fois laquelle passe au milieu. Si la liste commence par 3, 2, 1, 2, le numéro suivant n'a pas le choix.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></span><span class="sr">Niveau 3 sur 6</span><span class="num">résultat XXXVIII</span><a class="depot" href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/38-first-in-first-out" aria-label="Le dossier du résultat XXXVIII sur GitHub"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5h5l2 2h8v8.5h-15z"/></svg>GitHub</a></span></summary>
+   <div class="corps">
+<div class="film" id="ronde"><div class="ecran"><canvas role="img" aria-label="Vue de l'étoile jaune, à gauche, la rouge et la bleue tournent l'une autour de l'autre. Chacune passe devant l'autre à son tour, et une liste de numéros s'écrit : 1, 2, 1, 2."></canvas></div><p class="dit" aria-live="polite"></p><p class="suite" aria-hidden="true"></p><button class="plaque" type="button">Inverser la ronde</button></div>
+<p><strong>L'image.</strong> Mettez-vous sur l'étoile jaune, la 3, et regardez les deux autres. Elles tournent l'une autour de l'autre. Une fois c'est la rouge qui passe devant, une fois c'est la bleue. Tant que la ronde garde le même sens, elles passent chacune leur tour.</p>
+<p><strong>La règle.</strong> Lâchez trois étoiles identiques. Chaque fois qu'elles s'alignent, notez le numéro de celle du milieu. Si la liste commence par 3, 2, 1, 2, le numéro suivant est toujours 3. Pourquoi ? Vu de l'étoile 3, un 2 ne revient pas avant un 1. Vu de l'étoile 2, un 1 ne revient pas avant un 3. Il ne reste que 3 : la première entrée est la première à revenir.</p>
+<p><strong>Ce qui est sûr.</strong> La règle est démontrée pour tous les départs. La raison, elle, n'est démontrée qu'à moitié : dans les simulations, ces deux rondes gardent toujours leur sens, sans une exception sur 149 678 départs, mais je ne l'ai pas prouvé.</p>
+   <details class="volet plus"><summary>Aller plus loin</summary><div>
+<p class="grand">Trois étoiles de même masse, lâchées sans élan. Si leurs quatre premiers alignements ont au milieu a, b, c, b, où a, b et c sont les trois étoiles, alors le cinquième a au milieu a.</p>
+  <p><strong>L'une des sept questions.</strong> Hristov, Hristova, Montgomery et Trettel demandaient, dans leurs <a href="https://arxiv.org/abs/2612.31057">sept questions</a>, si un même début de liste laisse toujours au moins deux suites possibles. Ils répondaient : probablement. Pour trois masses égales, la réponse est non.</p>
+  <p><strong>Ce n'est pas rare.</strong> Sur cent triangles tirés au hasard, environ vingt-trois donnent une liste de cette forme.</p>
+  <p><strong>L'autre moitié de la règle.</strong> Après 3, 2, 1, 3, les simulations donnent toujours 2. Autrement dit, après trois numéros différents, les deux premiers reviennent toujours avant le troisième. Cette moitié-là n'est pas démontrée.</p>
+  <p class="avant"><strong>Ce qu'on savait avant.</strong> Montgomery a démontré en 2002 qu'il y a toujours un alignement suivant, sauf si les trois étoiles se heurtent au même point. À ma connaissance, personne n'avait trouvé de suite forcée.</p>
+  <details class="volet"><summary>Comment Coq l'a contrôlé, en trois étapes</summary><div>
+  <ol class="raisons">
+   <li><h3>Tous les départs dans un carré</h3>À la taille près, un départ tient en deux nombres. Tous les départs remplissent un carré, que l'on coupe en 1 891 rectangles.</li>
+   <li><h3>Un plan de vol par rectangle</h3>Coq suit d'un coup tous les départs d'un rectangle, avec des marges qui contiennent le vrai mouvement, jusqu'à ce que la règle soit acquise.</li>
+   <li><h3>À côté du choc à trois</h3>Certains départs envoient les trois étoiles au même point. Tout près d'eux, le calcul ne finirait jamais. Coq étudie donc une fois pour toutes ce qui ressort du voisinage du choc, en 193 morceaux.</li>
+  </ol>
+  </div></details>
+   <details class="volet" id="effet-38"><summary>Ce que ça change, et pourquoi le niveau 3</summary><div>
+    <p><strong>Ce que ça change.</strong> C'est la réponse à l'une des sept questions posées le 18 décembre 2026, et ses auteurs penchaient pour l'autre réponse.</p>
+    <p><strong>Ce que ça peut ouvrir.</strong> La raison des rondes est simple. Elle peut aider à trouver d'autres suites forcées, et à comprendre l'ordre des passages.</p>
+    <p><strong>Pourquoi 3 et pas 4.</strong> La règle ne concerne que le début des listes, pour trois étoiles identiques. Et il manque une démonstration courte, qui passerait par les rondes.</p>
    </div></details>
    </div></details>
    </div></details>
@@ -1805,7 +1833,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <li><i class="pt p-fait">3</i><span>Peut-on rester ensemble pour toujours sans jamais se répéter ? <strong>Oui</strong> : <a href="#r9">résultat IX</a>.</span></li>
     <li><i class="pt p-demi">4</i><span>Une étoile finit-elle presque toujours chassée ? <strong>Non</strong> pour certains poids : <a href="#r37">résultat XXXVII</a>. Pour trois poids égaux, on ne sait pas.</span></li>
     <li><i class="pt p-vide">5</i><span>Les départs parfaits sont-ils assez nombreux pour couvrir une surface ?</span></li>
-    <li><i class="pt p-cours">6</i><span>Après un même début, plusieurs suites sont-elles toujours possibles ? <strong>En cours</strong>.</span></li>
+    <li><i class="pt p-fait">6</i><span>Après un même début, plusieurs suites sont-elles toujours possibles ? <strong>Non</strong> : <a href="#r38">résultat XXXVIII</a>.</span></li>
     <li><i class="pt p-fait">7</i><span>À deux doigts d'un choc à trois, reste-t-il de l'ordre ? <strong>Oui</strong> : <a href="#r16">résultat XVI</a>.</span></li>
    </ol></li>
   <li class="fin"><i class="pt p-inconnu">?</i><h3>Et les questions que personne n'a encore posées</h3>
@@ -1824,8 +1852,8 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   <p>Le problème à trois corps n'est pas résolu pour autant, et personne du métier n'a encore relu ces preuves. L'étape suivante est là : un spécialiste qui les lit, puis un article relu par d'autres.</p>
  </div></details>
 <details class="volet" id="verifie"><summary>Comment c'est vérifié, et comment refaire les contrôles</summary><div>
-<p>Les résultats I à IV, le VI, les IX à XIII et les XV à XXXVII sont vérifiés par <a href="https://github.com/coq/coq">Coq</a>, un logiciel qui n'accepte un théorème que si son noyau a contrôlé chaque étape logique. La preuve part des équations de Newton, sans aucune étape admise.</p>
- <p>Les résultats V, VII et VIII reposent sur un calcul certifié : chaque nombre y est accompagné d'une marge qui contient à coup sûr la vraie valeur. Coq ne les a pas encore contrôlés. Pour le IX, Coq a contrôlé qu'il existe une infinité de ces mouvements périodiques, qu'on peut dicter leur suite, et qu'une infinité non dénombrable d'autres mouvements partis de l'arrêt restent bornés sans jamais se répéter. L'énoncé complet, avec tous les nombres à partir de 17, reste un calcul certifié. Le X est entièrement passé par Coq : les 414 vols, leur enchaînement, et l'effacement des doublons. Les XI à XIII et XV à XXXVII aussi. Une seule chose reste démontrée à la main dans le XI : la traduction entre les suites d'alignements et les tresses.</p>
+<p>Les résultats I à IV, le VI, les IX à XIII et les XV à XXXVIII sont vérifiés par <a href="https://github.com/coq/coq">Coq</a>, un logiciel qui n'accepte un théorème que si son noyau a contrôlé chaque étape logique. La preuve part des équations de Newton, sans aucune étape admise.</p>
+ <p>Les résultats V, VII et VIII reposent sur un calcul certifié : chaque nombre y est accompagné d'une marge qui contient à coup sûr la vraie valeur. Coq ne les a pas encore contrôlés. Pour le IX, Coq a contrôlé qu'il existe une infinité de ces mouvements périodiques, qu'on peut dicter leur suite, et qu'une infinité non dénombrable d'autres mouvements partis de l'arrêt restent bornés sans jamais se répéter. L'énoncé complet, avec tous les nombres à partir de 17, reste un calcul certifié. Le X est entièrement passé par Coq : les 414 vols, leur enchaînement, et l'effacement des doublons. Les XI à XIII et XV à XXXVIII aussi. Une seule chose reste démontrée à la main dans le XI : la traduction entre les suites d'alignements et les tresses.</p>
  <p>Le résultat VII et l'énoncé complet du IX sont les moins contrôlés. Leurs calculs ont été recoupés par un second programme, qui part directement des équations de Newton : les deux s'accordent à neuf décimales au moins.</p>
  <h3>Alors pourquoi le faire relire ?</h3>
  <p>Coq garantit que la conclusion découle des définitions que j'ai écrites. Il ne peut pas dire si ces définitions traduisent bien la question de Montgomery, ni si le résultat est nouveau. Pour les résultats passés par Coq, un spécialiste n'a donc pas à refaire la preuve : il lui reste une page de définitions à lire. Pour le VII et l'énoncé complet du IX, il doit aussi suivre un raisonnement de quelques pages, qui relie le calcul au théorème.</p>
@@ -1926,7 +1954,7 @@ Theorem conjecture_1_fausse :
 <p>La réponse du résultat X vaut pour trois masses égales. Elle s'étend à des masses presque égales, par un raisonnement à la main que Coq n'a pas contrôlé. Pour des masses très différentes, la question reste entière.</p>
 </div></details>
 <details class="volet"><summary>Les départs à l'arrêt</summary><div>
-<p>Sur les sept questions posées le 18 décembre 2026, cinq ont leur réponse ici, pour les masses indiquées. Les deux autres sont en cours.</p>
+<p>Sur les sept questions posées le 18 décembre 2026, six ont leur réponse ici, pour les masses indiquées. Il reste la cinquième.</p>
 </div></details>
 <details class="volet"><summary>Quatre astres et plus</summary><div>
 <p>Avec quatre astres, la question des tresses se pose de la même façon, et là, presque tout reste à faire.</p>
@@ -1946,7 +1974,7 @@ Theorem conjecture_1_fausse :
 <section class="bande" id="preuve">
  <h2>Pour les spécialistes</h2>
  <p><strong>Neuf papiers courts</strong> (en anglais) se lisent sans ouvrir le code : <a href="papers/">voici la liste</a>.</p>
- <p>Les démonstrations sont écrites pour des mathématiciens. Celles des résultats III, IV, V et VIII sont des calculs, dans les fichiers à télécharger plus bas. Celles des résultats VI, VII, IX à XIII et XV à XXXVII mêlent un calcul et un raisonnement : le raisonnement est ici, le texte complet dans les archives.</p>
+ <p>Les démonstrations sont écrites pour des mathématiciens. Celles des résultats III, IV, V et VIII sont des calculs, dans les fichiers à télécharger plus bas. Celles des résultats VI, VII, IX à XIII et XV à XXXVIII mêlent un calcul et un raisonnement : le raisonnement est ici, le texte complet dans les archives.</p>
  <div class="volets">
  <details class="volet"><summary>Résultat I, la démonstration</summary><div>
  <p class="enonce"><strong>Théorème 1.</strong> Trois points de même masse s'attirent dans un plan selon la loi de Newton, sans collision, avec un moment cinétique nul et un centre de masse immobile. Si les distances restent bornées pour <math><mrow><mi>t</mi><mo>&#x02265;</mo><msub><mi>t</mi><mn>0</mn></msub></mrow></math>, chacun des trois corps se trouve au milieu une infinité de fois. Si le mouvement est défini pour tout <math><mrow><mi>t</mi><mo>&#x02208;</mo><mi>&#x0211D;</mi></mrow></math>, avec une énergie <math><mrow><mi>E</mi><mo>&#x0003C;</mo><mn>0</mn></mrow></math>, chacun s'y trouve au moins une fois.</p>
@@ -4370,6 +4398,27 @@ function bulles(M){
 films.push(bulles({une:'Chaque étoile a sa bulle.',taille:'<b>La taille des bulles est fixée</b>, une fois pour toutes.',autre:'Une autre danse. Mêmes bulles.',touche:'Elles se touchent parfois. <b>Elles ne se mélangent jamais.</b>',encore:'Encore une autre. Toujours les mêmes bulles.',fin:'Et une seule taille de bulle <b>suffit pour toutes les danses</b>.'}));
 
 /* ---------- plume : trois danses où l'étoile jaune pèse deux fois moins que les deux autres. En haut, une balance : deux jaunes pèsent autant qu'une rouge ---------- */
+function ronde(M){
+  // vu de l'étoile 3, les deux autres passent devant chacune leur tour, tant que la ronde garde son sens
+  const F=$('#ronde'),cv=F.querySelector('canvas'),g=cv.getContext('2d'),dit=F.querySelector('.dit'),liste=F.querySelector('.suite'),bt=F.querySelector('button');
+  let etoiles=[],a=.9,v=1,but=1,W=0,H=0,vu=false,cle='',eclat=[0,0],dernier=-1,gele=false,auto=9;
+  const parle=x=>{if(x!==cle)dit.innerHTML=cle=x};
+  function note(i){eclat[i]=1;const e=document.createElement('i');e.textContent=i+1;e.style.background=`rgb(${LUEUR[i]})`;liste.append(e);while(liste.children.length>9)liste.firstChild.remove();parle(i===dernier?M.double(i):M.passe(i));dernier=i}
+  function dessine(){if(!W||!etoiles.length)return;const d=W/360,ox=52*d,cx=226*d,y=H/2,R=88*d,r=34*d,P=i=>{const s=i?-1:1;return[cx-s*R*Math.cos(a),y-s*r*Math.sin(a)]};
+    g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,H);g.lineCap='round';
+    g.strokeStyle='rgba(220,214,200,.5)';g.lineWidth=1.2*d;g.setLineDash([2*d,6*d]);g.beginPath();g.moveTo(ox+22*d,y);g.lineTo(W-14*d,y);g.stroke();g.setLineDash([]);
+    g.strokeStyle='rgba(220,214,200,.28)';g.lineWidth=1*d;g.beginPath();g.ellipse(cx,y,R,r,0,0,7);g.stroke();
+    // le sens de la ronde
+    const w=a+(v>=0?.62:-.62);for(const s of[1,-1]){const x=cx-s*R*Math.cos(w),z=y-s*r*Math.sin(w),tx=s*R*Math.sin(w)*(v>=0?1:-1),tz=-s*r*Math.cos(w)*(v>=0?1:-1),n=Math.hypot(tx,tz)||1,q=6*d,ux=tx/n,uz=tz/n;g.strokeStyle='rgba(220,214,200,.75)';g.lineWidth=1.6*d;g.beginPath();g.moveTo(x-q*ux+q*.8*uz,z-q*uz-q*.8*ux);g.lineTo(x,z);g.lineTo(x-q*ux-q*.8*uz,z-q*uz+q*.8*ux);g.stroke()}
+    const nom=(t,x,z,c)=>{g.fillStyle=`rgb(${c})`;g.font=`${Math.round(19*d)}px "Alegreya Sans",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,z)};
+    const L=30*d;g.drawImage(etoiles[2],ox-L/2,y-L/2,L,L);nom('3',ox,y+30*d,LUEUR[2]);
+    for(const i of Math.sin(a)>0?[0,1]:[1,0]){const[x,z]=P(i),l=(28+11*eclat[i])*d;if(eclat[i]>.02){g.strokeStyle=`rgba(${LUEUR[i]},${eclat[i].toFixed(3)})`;g.lineWidth=2*d;g.beginPath();g.arc(x,z,(17+9*(1-eclat[i]))*d,0,7);g.stroke()}g.drawImage(etoiles[i],x-l/2,z-l/2,l,l);nom(i+1,x,z+(z>y+1?27:-27)*d,LUEUR[i])}}
+  function image(dt){if(!vu||!W||CALME||gele)return;v+=Math.max(-2.2*dt,Math.min(2.2*dt,but-v));const b=a+1.35*v*dt,m=x=>Math.floor(x/Math.PI);if(m(a)!==m(b)){const k=v>0?m(b):m(a);note(((k%2)+2)%2)}a=b;for(let i=0;i<2;i++)eclat[i]*=Math.exp(-2.2*dt);auto-=dt;dessine()}
+  bt.onclick=()=>{but=-but;auto=1e9;if(CALME){parle(M.calme)}else parle(M.inverse)};
+  function taille(){const x=Math.round(cv.clientWidth*ppp()),z=Math.round(cv.clientHeight*ppp());if(!x)return;if(cv.width!==x||cv.height!==z||!etoiles.length){cv.width=W=x;cv.height=H=z;etoiles=destins.outils.pastilles()}dessine();if(CALME&&!liste.children.length){for(const i of[0,1,0,1,0,1]){dernier=-1;note(i)}eclat=[0,0];dernier=-1;parle(M.calme);dessine()}}
+  new IntersectionObserver(e=>{vu=e[e.length-1].isIntersecting;if(vu)taille()},{rootMargin:'40px'}).observe(cv);addEventListener('resize',()=>setTimeout(taille,140));
+  return{image,taille,a(x,s){gele=true;a=x;v=but=s;dessine()},libre(){gele=false},get dit(){return cle}}}
+films.push(ronde({passe:i=>i?'La <b>bleue</b> passe devant : on note 2.':'La <b>rouge</b> passe devant : on note 1.',double:i=>i?'La bleue repasse devant : <b>2 deux fois de suite</b>.':'La rouge repasse devant : <b>1 deux fois de suite</b>.',inverse:'La ronde change de sens…',calme:'Chacune passe devant à son tour : 1, 2, 1, 2…'}));
 function plume(M){
   const F=$('#plume'),cv=F.querySelector('canvas'),g=cv.getContext('2d'),dit=F.querySelector('.dit'),bt=[...F.querySelectorAll('[role=group] button')],
     // demi-écart de départ, vitesse de départ des deux lourdes (la légère part quatre fois plus vite dans l'autre sens), période, demi-largeur à montrer, durée à l'écran
