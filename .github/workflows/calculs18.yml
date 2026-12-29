@@ -1,0 +1,51 @@
+# Full verification of question 5 (starts from rest which come back to rest), from the files of result XXXVII and the new ones.
+name: Verification XXXIX
+on:
+  push:
+    branches: [calculs]
+    paths: ['final39/**']
+concurrency: {group: final39, cancel-in-progress: true}
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: ~/natif, key: natif-818-v1, fail-on-cache-miss: true}
+      - run: bash outils/paquets.sh
+      - run: bash outils/final39.sh base
+      - uses: actions/upload-artifact@v4
+        with: {name: base39, path: 'final39/tout/*.vo', retention-days: 30}
+  morceaux:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ['1 9', '2 10', '3 11', '4 12', '5 13', '6 14', '7 15', '8 16']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: ~/natif, key: natif-818-v1, fail-on-cache-miss: true}
+      - run: bash outils/paquets.sh
+      - uses: actions/download-artifact@v4
+        with: {name: base39, path: final39/tout}
+      - run: bash outils/final39.sh morceaux ${{ matrix.i }}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'morceaux39-${{ strategy.job-index }}', path: 'final39/tout/W4_*.vo', retention-days: 30}
+  fin:
+    needs: morceaux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: ~/natif, key: natif-818-v1, fail-on-cache-miss: true}
+      - run: bash outils/paquets.sh
+      - uses: actions/download-artifact@v4
+        with: {name: base39, path: final39/tout}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'morceaux39-*', path: final39/tout, merge-multiple: true}
+      - run: bash outils/final39.sh fin
