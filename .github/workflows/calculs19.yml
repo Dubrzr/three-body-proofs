@@ -1,0 +1,31 @@
+# Last step of the verification of question 5: waits for the long pieces of the run 52565744485, then compiles Total4.v and Total39.v on top of them and tries the altered versions.
+name: Verification XXXIX, last step
+on:
+  push:
+    branches: [calculs]
+    paths: ['fin39/**']
+concurrency: {group: fin39, cancel-in-progress: true}
+permissions: {actions: read, contents: read}
+env: {RUN: '52565744485', GH_TOKEN: '${{ github.token }}'}
+jobs:
+  attente:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - run: |
+          for i in $(seq 1 170); do s=$(gh api repos/${{ github.repository }}/actions/runs/$RUN/artifacts --jq '[.artifacts[]|select(.name|startswith("morceaux39-"))]|length'); echo "$(date -u +%H:%M) $s"; [ "$s" = 8 ] && exit 0; sleep 120; done; exit 1
+  fin:
+    needs: attente
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: ~/natif, key: natif-818-v1, fail-on-cache-miss: true}
+      - run: bash outils/paquets.sh
+      - uses: actions/download-artifact@v4
+        with: {name: base39, path: final39/tout, run-id: '${{ env.RUN }}', github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'morceaux39-*', path: final39/tout, merge-multiple: true, run-id: '${{ env.RUN }}', github-token: '${{ github.token }}'}
+      - run: cp fin39/Total39.v final39/tout/ && bash outils/final39.sh fin
+      - run: . outils/env.sh; ulimit -s unlimited; COQC="$COQN" bash fin39/pieges.sh final39/tout

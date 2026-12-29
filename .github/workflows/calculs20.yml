@@ -1,0 +1,20 @@
+# Question 4 with three equal stars: is there a start from rest around which the three stars stay together for ever? Random starts, 10 machines, about five hours.
+name: Search IV
+on:
+  push:
+    branches: [calculs]
+    paths: ['stable/**']
+concurrency: {group: stable, cancel-in-progress: true}
+jobs:
+  cherche:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix: {m: [1,2,3,4,5,6,7,8,9,10]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -march=native -ffast-math -fno-finite-math-only -funroll-loops -o cherche stable/stable.cpp 2>/dev/null; grep -m1 'model name' /proc/cpuinfo
+      - run: |
+          for k in 0 1 2 3; do ./cherche 19000 $((${{ matrix.m }}*10+k)) 20 4000 20000 20000 > s$k.txt & done; wait
+          grep -h STAYS s?.txt | sort -k6 -n | head -300; grep -h -A2 STARTS s?.txt
