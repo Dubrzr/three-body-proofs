@@ -25,7 +25,8 @@ On 18 December 2026, Hristov, Hristova, Montgomery and Trettel asked seven quest
 | 2 | Is every periodic brake orbit linearly unstable? | No, for some unequal masses | **No** (this result) |
 | 3 | Are there brake orbits that stay bounded and never repeat? | Yes | **Yes**, for equal masses ([IX](../09-dropped-at-rest)) |
 | 4 | Do almost all the starts from rest end with an escape? | No, for some unequal masses. Probably yes for equal masses | **No**, for the masses 8, 12, 15 ([XXXVII](../37-a-trio-that-never-separates)) |
-| 5, 6 | | | not treated yet |
+| 5 | | | not treated yet |
+| 6 | Does every set of starts which share their first k alignments give birth to at least two new sets at the next alignment? | Probably | **No**, for equal masses ([XXXVIII](../38-first-in-first-out)) |
 | 7 | Do the maps "start → k-th alignment" extend continuously to the starts which end in a triple collision? | The pictures suggest yes | **Yes**, for equal masses ([XVI](../16-next-to-a-triple-collision)) |
 
 ## What was known

@@ -1,0 +1,3 @@
+// lit des lignes « V T », ecrit les six premieres lettres (1 : l'etoile la plus loin, 3 : la plus proche). Sert seulement a deviner la sorte d'une case.
+#include "sys.h"
+int main(){double V,T;while(scanf("%lf %lf",&V,&T)==2){Z z;depart(V,T,z);string w;double h=.02;int it=0;while((int)w.size()<6&&it++<4000){Z y;double hs;if(!pas78(z,h,y,1e-11,hs))break;int c=0;for(int k=0;k<3;k++)c+=(z.a[k]>0)!=(y.a[k]>0);if(c>1&&h>1e-7){h/=4;continue;}for(int k=0;k<3;k++)if((z.a[k]>0)!=(y.a[k]>0))w+=char('1'+k);z=y;h=hs;if(fabs(z.a[0])+fabs(z.a[1])+fabs(z.a[2])>40)break;}while(w.size()<6)w+='.';puts(w.substr(0,6).c_str());fflush(stdout);}}

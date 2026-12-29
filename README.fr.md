@@ -1,15 +1,15 @@
-# Trois astres, une IA et trente-six résultats
+# Trois astres, une IA et trente-sept résultats
 
 [English](README.md) | **Français**
 
 [![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
 
-**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient trente-six résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient trente-sept résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
 
 | Vous êtes curieux | Vous êtes mathématicien |
 |---|---|
 | [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
-| [Les trente-six résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
+| [Les trente-sept résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
 | | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
@@ -60,6 +60,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [XXI](results/21-even-laplaces-demon) | **Même le démon de Laplace ne saurait pas.** L'un des trois astres partira-t-il pour toujours ? Aucune méthode ne peut répondre à tous les coups, pas même une machine qui calcule avec tous les chiffres et peut regarder le mouvement exact à n'importe quelle date. | Coq | 3 |
 | [XX](results/20-any-past-any-future) | **N'importe quel passé, n'importe quel avenir.** Quand trois astres égaux ne peuvent pas tous se séparer, il y a quatre destins possibles, et les quatre mêmes passés. Dans l'espace, les seize histoires existent toutes. | Coq | 3 |
 | [XV](results/15-seven-questions) | **Lâchés sans élan, et stables.** Trois astres de masses 8, 12 et 15, lâchés de l'arrêt, reviennent s'arrêter sans fin, sans se toucher, et au premier ordre aucune petite perturbation ne grandit de façon exponentielle. C'est la réponse à l'une des sept questions posées le 18 décembre 2026. | Coq | 3 |
+| [XXXVIII](results/38-first-in-first-out) | **Première entrée, première sortie.** Trois étoiles égales sont lâchées sans élan. Si les quatre premiers alignements ont au milieu a, b, c, b, trois étoiles différentes, alors le cinquième a toujours a. C'est la réponse à la sixième des sept questions posées le 18 décembre 2026 : un même début ne laisse pas toujours deux suites possibles. | Coq | 3 |
 | [XVI](results/16-next-to-a-triple-collision) | **À côté d'une collision à trois.** Certains départs à l'arrêt font tomber trois astres égaux ensemble sur le même point. Partez juste à côté : à l'alignement suivant, puis à tous les autres, le triangle est aussi petit qu'on veut. C'est la réponse à une autre des sept questions. | Coq | 3 |
 | [XVII](results/17-the-longest-wait) | **La plus longue attente.** Entre deux alignements, trois astres égaux ne se font jamais attendre plus longtemps qu'une limite, qui ne dépend que de leur énergie. Le triangle équilatéral l'atteint : on ne peut donc pas faire mieux. | Coq | 3 |
 | [I](results/01-nobody-is-forgotten) | Aucun des trois ne peut éviter le milieu pour toujours. | Coq | 3 |
@@ -100,14 +101,14 @@ S'approche-t-on de la réponse au problème des trois corps ? Aucun pourcentage 
 | Montgomery, mars 2026 | Une troisième étoile traverse une paire qui tourne sur un cercle. [La paire peut-elle être sur le même cercle](https://arxiv.org/abs/2603.18434) longtemps avant et longtemps après ? | Oui, pour tous les rayons, si le visiteur passe deux fois et que sa masse est bien choisie. Jamais, s'il ne passe qu'une fois : [XXIII](results/23-a-visitor-that-leaves-no-trace). Il demande aussi si les trois étoiles peuvent rester tout le temps au moins aussi serrées que la paire seule. Jamais, quels que soient les poids, mais aussi près qu'on veut : [XXXIII](results/33-the-grip-must-loosen). |
 | Montgomery, mars 2026 | Tout mouvement borné franchit-il [la frontière](https://arxiv.org/abs/2603.18434) où le potentiel vaut deux fois l'énergie, en valeur absolue ? | Oui, pour n'importe quel nombre d'astres, sauf s'il reste sur la frontière pour toujours : [XXIV](results/24-a-group-must-breathe). La preuve tient en trois lignes. |
 | Montgomery, mars 2026 | On prend les mouvements qui ne dépassent jamais une épaisseur donnée : ni arrêt, ni collision. [Tous les types de mouvements périodiques y sont-ils déjà](https://arxiv.org/abs/2603.18434) pour une seule épaisseur ? | Oui pour trois étoiles égales sans rotation d'ensemble, pour les types vus à une rotation près : [XXXV](results/35-every-dance-at-a-safe-distance). Comment le nombre de mouvements grandit avec l'épaisseur, c'est ouvert. |
-| Hristov, Hristova, Montgomery et Trettel, 2026 | [Sept questions](results/15-seven-questions) sur les mouvements lâchés de l'arrêt | Cinq ont leur réponse ici, pour les masses indiquées ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision), [XXXVII](results/37-a-trio-that-never-separates)). Les deux autres sont ouvertes. |
+| Hristov, Hristova, Montgomery et Trettel, 2026 | [Sept questions](results/15-seven-questions) sur les mouvements lâchés de l'arrêt | Six ont leur réponse ici, pour les masses indiquées ([IX](results/09-dropped-at-rest), [XV](results/15-seven-questions), [XVI](results/16-next-to-a-triple-collision), [XXXVII](results/37-a-trio-that-never-separates), [XXXVIII](results/38-first-in-first-out)). La cinquième est ouverte. |
 
 La même liste, [dessinée comme une route](https://dubrzr.github.io/three-body-proofs/#chemin).
 
 ## Ce qu'il faut savoir avant d'y croire
 
 - **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
-- **Trente-trois résultats sur trente-six sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Trente-quatre résultats sur trente-sept sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
 
@@ -167,6 +168,7 @@ flowchart TD
   r35["XXXV. Toutes les danses, à bonne distance"]
   r36["XXXVI. Toutes les danses, avec des poids différents"]
   r37["XXXVII. Un trio qui ne se sépare jamais"]
+  r38["XXXVIII. Première entrée, première sortie"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -202,6 +204,7 @@ flowchart TD
   r10 --> r35
   r10 --> r36
   r15 --> r37
+  r16 --> r38
 ```
 
 | Résultat | S'appuie sur | Ce qu'il y prend | Fichiers Coq |
@@ -242,6 +245,7 @@ flowchart TD
 | [XXXV](results/35-every-dance-at-a-safe-distance) | [X](results/10-every-family) et, à travers lui : IX, VI, III, I | les quatre figures, les chaînes de vols et les mots | 501, dont 13 nouveaux |
 | [XXXVI](results/36-every-dance-with-different-masses) | [X](results/10-every-family) et, à travers lui : III, I | les définitions, les mots et le calculateur. Le reste de la preuve du X est réécrit pour des poids quelconques | 144, dont 116 nouveaux |
 | [XXXVII](results/37-a-trio-that-never-separates) | [XV](results/15-seven-questions) et, à travers lui : III | l'existence du mouvement périodique et le calculateur, recompilés avec deux fois plus de chiffres | 143, dont 114 nouveaux |
+| [XXXVIII](results/38-first-in-first-out) | [XVI](results/16-next-to-a-triple-collision) et, à travers lui : XV, III | le moteur qui résout les équations avec leurs marges d'erreur, et l'étude du voisinage du choc triple | 70, dont 28 nouveaux |
 
 ## Quand chaque preuve a été vérifiée
 
