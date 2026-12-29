@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XXVII. Three stars count the digits of pi** | [web page](https://dubrzr.github.io/three-body-proofs/results/27-three-stars-count-the-digits-of-pi/)
+[All the results](../../README.md) | **XXVII. Three stars count the digits of π** | [web page](https://dubrzr.github.io/three-body-proofs/results/27-three-stars-count-the-digits-of-pi/)
 
-# XXVII. Three stars count the digits of pi
+# XXVII. Three stars count the digits of π
 
 **Two big stars rush towards each other. Between them, a tiny star goes back and forth: it grazes one, then the other, then the first one again. How many times can it cross before the meeting is over? 3 times, 31 times, 314 times, 3141 times: it depends on its weight, and these are the digits of π. Behind this game there is a law, which is true for any number of stars: during a meeting, the shape of a group never changes by more than half a turn.**
 

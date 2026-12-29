@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **IV. A light body can be forgotten** | [web page](https://dubrzr.github.io/three-body-proofs/results/04-a-light-body-can-be-forgotten/)
+[All the results](../../README.md) | **IV. A light star can hide** | [web page](https://dubrzr.github.io/three-body-proofs/results/04-a-light-body-can-be-forgotten/)
 
-# IV. A light body can be forgotten
+# IV. A light star can hide
 
 **If one of the three bodies weighs half as much as the others, it can avoid the middle for ever.**
 

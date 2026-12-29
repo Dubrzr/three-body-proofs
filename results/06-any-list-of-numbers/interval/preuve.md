@@ -197,7 +197,7 @@ Le nombre de familles réalisées par des mots d'au plus L lettres croît ainsi 
 
 ## 9. Ce qui était connu
 
-* Moeckel et Montgomery (Realizing all reduced syzygy sequences in the planar three-body problem, arXiv 1412.2263) réalisent toutes les classes pour un moment cinétique petit **et non nul**, masses égales ou presque. Ils laissent le cas du moment nul ouvert.
+* Moeckel et Montgomery (Realizing all reduced syzygy sequences in the planar three-body problem, arXiv 1412.2263) réalisent toutes les classes pour un moment cinétique petit **et non nul**, masses égales ou presque. Ils laissent le cas du moment nul ouvert (le [résultat X](../../10-every-family) y a répondu ensuite, pour trois masses égales).
 * Montgomery (Infinitely many syzygies, arXiv math/0110300) demande s'il existe une dynamique symbolique à moment nul.
 * À moment nul, on connaît le ballet en huit (Moore ; Chenciner et Montgomery), des centaines de solutions périodiques trouvées par simulation (Suvakov et Dmitrasinovic, Li et Liao), quelques chorégraphies elles aussi simulées,
   et plus de cent satellites du huit, dont le mot est (213)^(2k), une répétition de celui du huit (Hristov et ses coauteurs, arXiv 2510.22802).
@@ -211,7 +211,7 @@ Je n'ai trouvé aucune preuve antérieure des théorèmes A et B. Seul un spéci
 
 ## 10. Ce que cela ne dit pas
 
-* Que toutes les familles existent : la question de Montgomery reste ouverte à moment nul.
+* Que toutes les familles existent. Cette preuve ne le dit pas : c'est le [résultat X](../../10-every-family), trouvé ensuite, qui le démontre pour trois masses égales.
 * Rien d'explicite sur les autres masses : la démonstration utilise l'échange de 1 et 2 et celui de 1 et 3, donc l'égalité des trois masses.
   Remarque. Pour des masses quelconques, on lit un alignement de la même façon, p désignant alors les quantités de mouvement et c² dépendant des masses. Les conditions (V) et (R) des 69 vols sont ouvertes, sur des boîtes compactes : elles restent vraies, avec les mêmes boîtes, pour toutes les masses assez proches de 1, et pour les six façons de les permuter.
   Or R_ij transforme une solution pour les masses (m1, m2, m3) en une solution, parcourue à l'envers, pour les masses où m_i et m_j sont échangées. Le raisonnement de la partie 7 s'applique donc encore, en permutant les masses avec les noms :

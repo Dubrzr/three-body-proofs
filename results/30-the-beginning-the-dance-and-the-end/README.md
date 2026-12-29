@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XXX. The beginning, the dance and the end** | [web page](https://dubrzr.github.io/three-body-proofs/results/30-the-beginning-the-dance-and-the-end/)
+[All the results](../../README.md) | **XXX. You choose the whole story** | [web page](https://dubrzr.github.io/three-body-proofs/results/30-the-beginning-the-dance-and-the-end/)
 
-# XXX. The beginning, the dance and the end
+# XXX. You choose the whole story
 
 **A star comes from very far and meets two others. The three of them dance. Then one of them leaves for ever. For three equal stars, you choose everything in advance: the star that comes, the dance, and the star that leaves. You can also decide that nobody ever leaves.**
 

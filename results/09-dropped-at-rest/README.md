@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **IX. Dropped at rest** | [web page](https://dubrzr.github.io/three-body-proofs/results/09-dropped-at-rest/)
+[All the results](../../README.md) | **IX. They all stop at the same time** | [web page](https://dubrzr.github.io/three-body-proofs/results/09-dropped-at-rest/)
 
-# IX. Dropped at rest
+# IX. They all stop at the same time
 
 **Three motionless bodies are released. For infinitely many triangles, they fall, dance, stop together, and do it all again backwards.**
 

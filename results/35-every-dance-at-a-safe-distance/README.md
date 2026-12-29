@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XXXV. Every dance, at a safe distance** | [web page](https://dubrzr.github.io/three-body-proofs/results/35-every-dance-at-a-safe-distance/)
+[All the results](../../README.md) | **XXXV. Every dance, without ever grazing** | [web page](https://dubrzr.github.io/three-body-proofs/results/35-every-dance-at-a-safe-distance/)
 
-# XXXV. Every dance, at a safe distance
+# XXXV. Every dance, without ever grazing
 
 **Result [X](../10-every-family) says that three equal stars can dance every dance. But do some dances force the stars to graze one another, closer and closer as the dance becomes more complicated? No. A smallest distance, a largest distance and a smallest speed can be fixed beforehand, the same for all the dances, and every dance can be danced within these limits.**
 

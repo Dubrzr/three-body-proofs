@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **VI. Any list of numbers** | [web page](https://dubrzr.github.io/three-body-proofs/results/06-any-list-of-numbers/)
+[All the results](../../README.md) | **VI. Reciting any number** | [web page](https://dubrzr.github.io/three-body-proofs/results/06-any-list-of-numbers/)
 
-# VI. Any list of numbers
+# VI. Reciting any number
 
 **Dictate a phone number, or all the digits of pi: there is a motion of three bodies that recites them.**
 

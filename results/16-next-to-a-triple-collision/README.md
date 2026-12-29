@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XVI. Next to a triple collision** | [web page](https://dubrzr.github.io/three-body-proofs/results/16-next-to-a-triple-collision/)
+[All the results](../../README.md) | **XVI. A hair's breadth from the crash** | [web page](https://dubrzr.github.io/three-body-proofs/results/16-next-to-a-triple-collision/)
 
-# XVI. Next to a triple collision
+# XVI. A hair's breadth from the crash
 
 **Three equal stars are released without velocity, from a start which makes them all fall together at one point. Release them a tiny bit to the side: they miss each other and fly on. At their next alignment, and at the one after, and at the hundredth, the triangle is still tiny: as small as one likes, if the start was close enough.**
 

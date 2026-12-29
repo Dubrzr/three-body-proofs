@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **III. A refuted conjecture** | [web page](https://dubrzr.github.io/three-body-proofs/results/03-a-refuted-conjecture/)
+[All the results](../../README.md) | **III. A dance that was thought impossible** | [web page](https://dubrzr.github.io/three-body-proofs/results/03-a-refuted-conjecture/)
 
-# III. A refuted conjecture
+# III. A dance that was thought impossible
 
 **A specialist thought that a certain dance was impossible. Here it is.**
 

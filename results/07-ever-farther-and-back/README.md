@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **VII. Ever farther, and back** | [web page](https://dubrzr.github.io/three-body-proofs/results/07-ever-farther-and-back/)
+[All the results](../../README.md) | **VII. Going ever farther, and always coming back** | [web page](https://dubrzr.github.io/three-body-proofs/results/07-ever-farther-and-back/)
 
-# VII. Ever farther, and back
+# VII. Going ever farther, and always coming back
 
 **One body leaves as if for ever, comes back, leaves even farther, and never stops.**
 

@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XXXVII. A trio that never separates** | [web page](https://dubrzr.github.io/three-body-proofs/results/37-a-trio-that-never-separates/)
+[All the results](../../README.md) | **XXXVII. The trio that never separates** | [web page](https://dubrzr.github.io/three-body-proofs/results/37-a-trio-that-never-separates/)
 
-# XXXVII. A trio that never separates
+# XXXVII. The trio that never separates
 
 **Three stars with masses 8, 12 and 15 are released from rest. Two of them have a fixed place, and you choose where to drop the third one. In simulations, one of the three nearly always ends up being thrown out. Yet there is a whole region of choices, with a non-zero area, for which nobody ever leaves and nobody ever collides.**
 
@@ -50,7 +50,7 @@ For the masses 8, 12 and 15, the answer is no: the good points never escape, and
 | What must be trusted | Coq 8.18 and its usual axioms (real numbers, classical logic, choice, machine integers). For the sixteen long pieces only, also the compiler of the OCaml language, because they use `native_compute` |
 | Second check | another program, in C++, makes the same computation with the same whole numbers, digit for digit |
 | Reviewed by a specialist | no |
-| New | as far as we know |
+| New | the proof, as far as we know. The authors of the question expected this answer, and they named the theory which gives it (KAM) |
 
 ## Files
 

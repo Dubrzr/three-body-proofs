@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XXXVI. Every dance, with stars of different masses** | [web page](https://dubrzr.github.io/three-body-proofs/results/36-every-dance-with-different-masses/)
+[All the results](../../README.md) | **XXXVI. Every dance, even with a lighter star** | [web page](https://dubrzr.github.io/three-body-proofs/results/36-every-dance-with-different-masses/)
 
-# XXXVI. Every dance, with stars of different masses
+# XXXVI. Every dance, even with a lighter star
 
 **Result [X](../10-every-family) says that three equal stars can dance every dance. Is this a privilege of equal stars? No. It is still true when the third star is half as heavy as the two others, and it is still true for three stars of three different masses, when these masses are close enough to 1, 1 and 1/2.**
 

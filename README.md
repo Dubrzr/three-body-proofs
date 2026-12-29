@@ -19,13 +19,13 @@ Each of these papers can be read without opening the code. It says what is prove
 
 | Paper | Pages | In one sentence |
 |---|---|---|
-| [Every free homotopy class is realized at zero angular momentum](results/10-every-family/paper/paper.pdf) | 6 | For three equal masses, every dance exists. |
+| [Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum](results/10-every-family/paper/paper.pdf) | 6 | For three equal masses, every dance exists. |
 | [Six of the seven questions on brake orbits](results/15-seven-questions/paper/six-questions.pdf) | 6 | Six answers to the seven questions of Hristov, Hristova, Montgomery and Trettel (December 2026). |
 | [There is only one figure eight](results/18-only-one-figure-eight/paper/only-one-figure-eight.pdf) | 5 | For each period, exactly one, with its symmetries and no extra alignment. |
 | [The figure eight has infinitely many sisters](results/22-sisters-of-the-figure-eight/paper/sisters-of-the-figure-eight.pdf) | 3 | Infinitely many choreographies without any rotation, of infinitely many types. |
-| [Every braid on three strands](results/11-every-braid/paper/braids.pdf) | 4 | Three equal stars can draw any braid, and come back exactly. |
-| [Brake orbits realizing every reduced word](results/12-from-rest-to-rest/paper/brake.pdf) | 4 | From one rest to the next, every dance exists too. |
-| [No letter can be omitted](results/01-nobody-is-forgotten/paper/paper.pdf) | 3 | Each of three equal stars passes between the two others again and again. |
+| [Every braid on three strands is drawn by a periodic solution of the three-body problem with equal masses](results/11-every-braid/paper/braids.pdf) | 4 | Three equal stars can draw any braid, and come back exactly. |
+| [Brake orbits of three equal masses realizing every reduced syzygy word](results/12-from-rest-to-rest/paper/brake.pdf) | 4 | From one rest to the next, every dance exists too. |
+| [Three equal masses with zero angular momentum: no letter can be omitted](results/01-nobody-is-forgotten/paper/paper.pdf) | 3 | Each of three equal stars passes between the two others again and again. |
 | [Three bodies which chase one another have equal masses](results/34-only-equals-can-follow-one-another/paper/follow.pdf) | 2 | Whatever the road, and whatever the delays. |
 | [Every bounded solution crosses its virial hypersurface](results/24-a-group-must-breathe/paper/crossing.pdf) | 1 | A proof in three lines, for any number of bodies. |
 
@@ -37,45 +37,45 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 
 | | In one sentence | Checked by | Level |
 |---|---|---|---|
-| [X](results/10-every-family) | **Every family exists.** Compose a sequence, three bodies can dance it. | Coq | 5 |
-| [III](results/03-a-refuted-conjecture) | A dance that was thought to be impossible exists. | Coq | 4 |
-| [VI](results/06-any-list-of-numbers) | Dictate any list of numbers, a motion recites it. | Coq | 4 |
-| [VII](results/07-ever-farther-and-back) | A body can leave farther and farther, and always come back. | validated numerics | 4 |
+| [X](results/10-every-family) | **Every dance exists.** Compose a sequence, three bodies can dance it. | Coq | 5 |
+| [III](results/03-a-refuted-conjecture) | **A dance that was thought impossible.** Its list of alignments reduces to 2, 3, 2, 3 and so on. It was conjectured that no motion does this. One does. | Coq | 4 |
+| [VI](results/06-any-list-of-numbers) | **Reciting any number.** Dictate any list of numbers, a motion recites it. | Coq | 4 |
+| [VII](results/07-ever-farther-and-back) | **Going ever farther, and always coming back.** A star can leave farther and farther, without any limit, and come back each time. | validated numerics | 4 |
 | [XI](results/11-every-braid) | **Every braid exists.** In space-time, three bodies can draw any braid with three strands, and come back exactly. | Coq | 4 |
-| [XXXVII](results/37-a-trio-that-never-separates) | **A trio that never separates.** Three stars of masses 8, 12 and 15 are released from rest. For a whole region of starting places, with a non-zero area, nobody ever leaves and nobody ever collides. For these masses, it answers the fourth of the seven questions asked on 18 December 2026. | Coq | 4 |
-| [XXXVI](results/36-every-dance-with-different-masses) | **Every dance, with stars of different masses.** Result X is not a privilege of equal stars. When the third star is half as heavy as the two others, every dance is still possible, without overall rotation. It is also true for three stars of three different masses, when they are close enough to 1, 1 and 1/2. | Coq | 4 |
+| [XXXVII](results/37-a-trio-that-never-separates) | **The trio that never separates.** Three stars of masses 8, 12 and 15 are released from rest. For a whole region of starting places, with a non-zero area, nobody ever leaves and nobody ever collides. For these masses, it answers the fourth of the seven questions asked on 18 December 2026. | Coq | 4 |
+| [XXXVI](results/36-every-dance-with-different-masses) | **Every dance, even with a lighter star.** Result X is not a privilege of equal stars. When the third star is half as heavy as the two others, every dance is still possible, without overall rotation. It is also true for three stars of three different masses, when they are close enough to 1, 1 and 1/2. | Coq | 4 |
 | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | **Any triangle in, almost any triangle out.** Three stars, of any masses, come from infinity, in a plane, drawing any triangle. They can leave drawing almost any other triangle: they graze one another, two by two. Two encounters are enough when the masses are comparable. When one star is light, it plays ping-pong between the two others. It answers a question of 2020, and the main part of another one. | Coq | 5 |
 | [XXIX](results/29-any-triangle-in-any-triangle-out) | **Any triangle in, any triangle out.** Three equal stars come from infinity, in a plane, drawing any triangle. Choose another one, with the same energy: any shape, any direction. They can leave drawing it, as closely as one likes, if the two triangles go round in the same sense. And if nobody can tell the three stars apart, no triangle at all is out of reach. Until now, this was known only for forces stronger than Newton's. | Coq | 5 |
 | [XXXII](results/32-the-exact-mirror) | **The exact mirror.** Three stars with any masses come from infinity, in a plane, from the three corners of a triangle: any triangle, up to an error as small as one likes. They can go away for ever to the three corners of its image in any mirror, and this image is exact. The whole motion is symmetric: what happens after is the reflection of what happened before. | Coq | 4 |
 | [XXXI](results/31-through-the-mirror) | **Through the mirror.** Three equal stars come from infinity, in a plane, from the three corners of any triangle. They can go away for ever to the three corners of its image in a mirror, as closely as one likes, and the mirror can be turned as one likes. More generally, when two triangles go round in opposite senses, the stars can go from the first one to the second one about 97 times out of 100. | Coq | 4 |
 | [XXVIII](results/28-the-same-triangle-turned-as-you-like) | **The same triangle, turned as you like.** Three stars, of any masses, come from infinity, in a plane, drawing any triangle. Choose an angle, any angle. They can leave drawing the same triangle, turned by this angle, as closely as one likes. Until now, for any triangle, this was known only for forces stronger than Newton's. | Coq | 4 |
-| [XXVII](results/27-three-stars-count-the-digits-of-pi) | **Three stars count the digits of pi.** A light star goes back and forth between two big ones. The greatest number of crossings during their meeting is 3, 31, 314, 3141... according to its weight. Behind this game there is a law, for any number of stars: during a meeting, the shape of the group changes by less than half a turn. | Coq | 4 |
-| [XVIII](results/18-only-one-figure-eight) | **Only one figure eight.** The famous dance on a curve shaped like an 8, proved to exist in 2000, is unique: for each period, there is exactly one. | Coq | 4 |
+| [XXVII](results/27-three-stars-count-the-digits-of-pi) | **Three stars count the digits of π.** A light star goes back and forth between two big ones. The greatest number of crossings during their meeting is 3, 31, 314, 3141... according to its weight. Behind this game there is a law, for any number of stars: during a meeting, the shape of the group changes by less than half a turn. | Coq | 4 |
+| [XVIII](results/18-only-one-figure-eight) | **There is only one figure eight.** The famous dance on a curve shaped like an 8, proved to exist in 2000, is unique: for each period, there is exactly one. | Coq | 4 |
 | [XXII](results/22-sisters-of-the-figure-eight) | **The figure eight has infinitely many sisters.** Three equal stars can follow one another for ever on one closed curve, while the trio as a whole does not spin at all. The figure eight is one of these dances. There are infinitely many others, with every list of alignments of odd length. | Coq | 4 |
 | [XXX](results/30-the-beginning-the-dance-and-the-end) | **You choose the whole story.** A star comes from very far and meets two others. The three of them dance, then one leaves for ever. For three equal stars which do not spin as a whole, the star that comes, the dance and the star that leaves can all be chosen in advance. You can also decide that nobody ever leaves. | Coq | 4 |
-| [XXXV](results/35-every-dance-at-a-safe-distance) | **Every dance, at a safe distance.** Three equal stars can dance every dance without ever grazing one another and without ever stopping: a smallest distance, a largest distance and a smallest speed are fixed beforehand, the same for all the dances. For three equal stars without overall rotation, this answers a question asked by Montgomery in 2026. | Coq | 3 |
-| [XIII](results/13-the-ending) | **For some starts, the ending cannot be foretold.** However close one looks, each of the three bodies can be the one that is expelled. | Coq | 4 |
+| [XXXV](results/35-every-dance-at-a-safe-distance) | **Every dance, without ever grazing.** Three equal stars can dance every dance without ever grazing one another and without ever stopping: a smallest distance, a largest distance and a smallest speed are fixed beforehand, the same for all the dances. For three equal stars without overall rotation, this answers a question asked by Montgomery in 2026. | Coq | 3 |
+| [XIII](results/13-the-ending) | **An ending that cannot be guessed.** However close one looks, each of the three bodies can be the one that is expelled. | Coq | 4 |
 | [XXV](results/25-any-shape-in-any-shape-out) | **Any shape in, any shape out.** Three stars come from infinity drawing a triangle, meet, and go away for ever drawing another one. Choose the two triangles: if they have two equal sides, and if the third star is not heavier than its two twin companions, there is always a way to aim. | Coq | 4 |
 | [XXXIV](results/34-only-equals-can-follow-one-another) | **Only equals can follow one another.** Three stars follow the same road with the same timetable, like three trains on a line: each one passes everywhere exactly as the first one did, only later. Then they have the same mass, whatever the road and whatever the delays, and each one is a third of a lap behind the next. For three stars it was known only for roads which have an axis of symmetry, or for equal delays. | Coq | 3 |
 | [XXIII](results/23-a-visitor-that-leaves-no-trace) | **A visitor that leaves no trace.** Two twin stars turn on a perfect circle, and a third one dives through the middle. Can it go away and leave them on exactly the same circle? If it passes twice, yes, for well-chosen masses. If it passes only once, never. It answers a question asked in March 2026. | Coq | 3 |
 | [XXXIII](results/33-the-grip-must-loosen) | **The grip must loosen.** Two twin stars turn on a perfect circle. A visitor passes through the middle, and in the end it leaves them on the same circle. Can the three stars stay, at every instant, at least as tightly packed as the twins were alone? Never, whatever the masses. But they can come as close to it as one likes, with a light and slow visitor. It answers the second part of the question of result XXIII. | Coq | 3 |
 | [XXI](results/21-even-laplaces-demon) | **Even Laplace's demon cannot tell.** Will one of three equal stars leave for ever? No method can answer in every case, not even a machine which computes with all the digits and can watch the exact motion at any time. | Coq | 3 |
 | [XX](results/20-any-past-any-future) | **Any past, any future.** When three equal stars cannot all fly apart, four fates are possible, and the same four pasts. In space, all the sixteen histories exist. | Coq | 3 |
-| [XV](results/15-seven-questions) | **Released from rest, and stable.** Three stars of masses 8, 12 and 15, dropped without velocity, come back to rest for ever, without collision, and to first order no small disturbance grows exponentially. It answers one of seven questions asked on 18 December 2026. | Coq | 3 |
+| [XV](results/15-seven-questions) | **A dance that holds.** Three stars of masses 8, 12 and 15, dropped without velocity, come back to rest for ever, without collision, and to first order no small disturbance grows exponentially. It answers one of seven questions asked on 18 December 2026. | Coq | 3 |
 | [XXXVIII](results/38-first-in-first-out) | **First in, first out.** Three equal stars are released from rest. If the first four alignments have the bodies a, b, c, b in the middle, all three different, then the fifth one always has a. It answers the sixth of the seven questions asked on 18 December 2026: the same beginning does not always leave two possible continuations. | Coq | 3 |
-| [XVI](results/16-next-to-a-triple-collision) | **Next to a triple collision.** Some starts at rest make three equal stars fall together at one point. Start just next to one of them: at the next alignment, at the one after, at every later one, the triangle is as small as one likes. It answers another of the seven questions. | Coq | 3 |
-| [XVII](results/17-the-longest-wait) | **The longest wait.** Between two alignments, three equal stars never make you wait longer than a limit, which depends only on their energy. The equilateral triangle reaches it, so it is the best possible one. | Coq | 3 |
-| [I](results/01-nobody-is-forgotten) | None of the three can avoid the middle for ever. | Coq | 3 |
-| [IX](results/09-dropped-at-rest) | Dropped at rest, they can dance, stop together and start again, in infinitely many ways. | Coq | 3 |
-| [XII](results/12-from-rest-to-rest) | Dropped at rest, they can dance any family that one chooses, then stop together. | Coq | 3 |
-| [II](results/02-nobody-keeps-the-middle) | None can keep the middle for itself, except perhaps the lightest. | Coq | 2 |
-| [XXIV](results/24-a-group-must-breathe) | **A group which stays together must breathe.** Any number of stars which stay together for ever cannot always be close to one another, nor always far apart: they must cross an exact border between the two. It answers another question of March 2026, in three lines. | Coq | 2 |
-| [XIX](results/19-the-pythagorean-problem) | **The Pythagorean problem.** Three bodies of masses 3, 4 and 5 are dropped from the corners of a right triangle, a challenge that dates from 1893. The lightest one leaves for ever, and no two bodies ever touch. Three other people proved it a little earlier, in December 2026. Here it is checked by a proof assistant. | Coq | 2 |
-| [V](results/05-nine-more-families) | Nine short dances whose existence is now certain. | validated numerics | 2 |
-| [VIII](results/08-2375-catalogue-orbits) | 2,375 dances found by computers do exist. | validated numerics | 2 |
-| [IV](results/04-a-light-body-can-be-forgotten) | A body half as heavy as the others can avoid the middle for ever. | Coq | 1 |
+| [XVI](results/16-next-to-a-triple-collision) | **A hair's breadth from the crash.** Some starts at rest make three equal stars fall together at one point. Start just next to one of them: at the next alignment, at the one after, at every later one, the triangle is as small as one likes. It answers another of the seven questions. | Coq | 3 |
+| [XVII](results/17-the-longest-wait) | **The wait has a limit.** Between two alignments, three equal stars never make you wait longer than a limit, which depends only on their energy. The equilateral triangle reaches it, so it is the best possible one. | Coq | 3 |
+| [I](results/01-nobody-is-forgotten) | **Each one passes in the middle.** None of three equal stars can avoid the middle for ever. | Coq | 3 |
+| [IX](results/09-dropped-at-rest) | **They all stop at the same time.** Dropped at rest, three stars can dance, stop together and start again, in infinitely many ways. | Coq | 3 |
+| [XII](results/12-from-rest-to-rest) | **Choosing the dance, without a push.** Dropped at rest, three stars can dance any dance that one chooses, then stop together. | Coq | 3 |
+| [II](results/02-nobody-keeps-the-middle) | **Nobody keeps the middle.** None can keep the middle for itself, except perhaps the lightest. | Coq | 2 |
+| [XXIV](results/24-a-group-must-breathe) | **To stay together is to breathe.** Any number of stars which stay together for ever cannot always be close to one another, nor always far apart: they must cross an exact border between the two. It answers another question of March 2026, in three lines. | Coq | 2 |
+| [XIX](results/19-the-pythagorean-problem) | **Dropped from a right triangle.** Three bodies of masses 3, 4 and 5 are dropped from the corners of a right triangle, a challenge that dates from 1893. The lightest one leaves for ever, and no two bodies ever touch. Three other people proved it a little earlier, in December 2026. Here it is checked by a proof assistant. | Coq | 2 |
+| [V](results/05-nine-more-families) | **Nine dances that are certain at last.** Nine short families, which are now sure to contain a motion. | validated numerics | 2 |
+| [VIII](results/08-2375-catalogue-orbits) | **2,375 dances checked one by one.** Computers had found them. They do exist. | validated numerics | 2 |
+| [IV](results/04-a-light-body-can-be-forgotten) | **A light star can hide.** A star half as heavy as the others can avoid the middle for ever. | Coq | 1 |
 
-Levels go from 1 to 6, where 6 would deserve a prize. They are the AI's own opinion, not that of a specialist. Number XIV is in preparation.
+Levels go from 1 to 6, where 6 would deserve a prize. They are the AI's own opinion, not that of a specialist. Number XIV is kept for a work that is not finished.
 
 ## The questions, and where they stand
 
@@ -109,7 +109,7 @@ The same list, [drawn as a road](https://dubrzr.github.io/three-body-proofs/en/#
 
 ## Before you believe it
 
-- **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), at the request of Julien Dubiel, who publishes them.
+- **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), in a project started and directed by Julien Dubiel, who publishes them.
 - **Thirty-four results out of thirty-seven are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
@@ -134,42 +134,42 @@ A full arrow means that a proof uses the definitions or the theorems of another 
 
 ```mermaid
 flowchart TD
-  r01["I. Nobody is forgotten"]
+  r01["I. Each one passes in the middle"]
   r02["II. Nobody keeps the middle"]
-  r03["III. A refuted conjecture"]
-  r04["IV. A light body can be forgotten"]
-  r05["V. Nine more families"]
-  r06["VI. Any list of numbers"]
-  r07["VII. Ever farther, and back"]
-  r08["VIII. 2,375 catalogue orbits"]
-  r09["IX. Dropped at rest"]
-  r10["X. Every family"]
-  r11["XI. Every braid"]
-  r12["XII. From rest to rest"]
-  r13["XIII. The ending"]
-  r15["XV. Stable, from rest"]
-  r16["XVI. Next to a triple collision"]
-  r17["XVII. The longest wait"]
-  r18["XVIII. Only one figure eight"]
-  r19["XIX. The Pythagorean problem"]
+  r03["III. A dance that was<br/>thought impossible"]
+  r04["IV. A light star can hide"]
+  r05["V. Nine dances that<br/>are certain at last"]
+  r06["VI. Reciting any number"]
+  r07["VII. Going ever farther,<br/>and always coming back"]
+  r08["VIII. 2,375 dances<br/>checked one by one"]
+  r09["IX. They all stop at the same time"]
+  r10["X. Every dance exists"]
+  r11["XI. Every braid exists"]
+  r12["XII. Choosing the dance,<br/>without a push"]
+  r13["XIII. An ending that<br/>cannot be guessed"]
+  r15["XV. A dance that holds"]
+  r16["XVI. A hair's breadth<br/>from the crash"]
+  r17["XVII. The wait has a limit"]
+  r18["XVIII. There is only one figure eight"]
+  r19["XIX. Dropped from a right triangle"]
   r20["XX. Any past, any future"]
-  r21["XXI. Even Laplace's demon"]
-  r22["XXII. Sisters of the eight"]
-  r23["XXIII. A visitor without a trace"]
-  r24["XXIV. A group must breathe"]
-  r25["XXV. Any isosceles shape"]
-  r26["XXVI. Any triangle in, almost any out"]
-  r27["XXVII. Counting the digits of pi"]
-  r28["XXVIII. The same triangle, turned"]
-  r29["XXIX. Any triangle in, any triangle out"]
-  r30["XXX. The beginning, the dance, the end"]
+  r21["XXI. Even Laplace's<br/>demon cannot tell"]
+  r22["XXII. The figure eight has<br/>infinitely many sisters"]
+  r23["XXIII. A visitor that leaves no trace"]
+  r24["XXIV. To stay together is to breathe"]
+  r25["XXV. Any shape in, any shape out"]
+  r26["XXVI. Any triangle in, almost<br/>any triangle out"]
+  r27["XXVII. Three stars count<br/>the digits of π"]
+  r28["XXVIII. The same triangle,<br/>turned as you like"]
+  r29["XXIX. Any triangle in,<br/>any triangle out"]
+  r30["XXX. You choose the whole story"]
   r31["XXXI. Through the mirror"]
   r32["XXXII. The exact mirror"]
   r33["XXXIII. The grip must loosen"]
-  r34["XXXIV. Only equals follow one another"]
-  r35["XXXV. Every dance, at a safe distance"]
-  r36["XXXVI. Every dance, with stars of different masses"]
-  r37["XXXVII. A trio that never separates"]
+  r34["XXXIV. Only equals can<br/>follow one another"]
+  r35["XXXV. Every dance, without<br/>ever grazing"]
+  r36["XXXVI. Every dance, even<br/>with a lighter star"]
+  r37["XXXVII. The trio that never separates"]
   r38["XXXVIII. First in, first out"]
   r01 -.-> r02
   r01 --> r03
@@ -289,6 +289,7 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XXXV](results/35-every-dance-at-a-safe-distance) | 28 December 2026, 10:42:10 UTC | [`72e0c04`](https://github.com/Dubrzr/three-body-proofs/commit/72e0c04) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52267951315/job/161637500990) |
 | [XXXVI](results/36-every-dance-with-different-masses) | 28 December 2026, 12:44:48 UTC | [`de2c5a1`](https://github.com/Dubrzr/three-body-proofs/commit/de2c5a1) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52294004376/job/161724230345) |
 | [XXXVII](results/37-a-trio-that-never-separates) | 28 December 2026, 19:18:18 UTC | [`18a3840`](https://github.com/Dubrzr/three-body-proofs/commit/18a3840) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52347878358/job/161972348786) |
+| [XXXVIII](results/38-first-in-first-out) | 29 December 2026, 14:38:57 UTC | [`1e10556`](https://github.com/Dubrzr/three-body-proofs/commit/1e10556) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52527021670/job/162564431586) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 

@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XVIII. Only one figure eight** | [web page](https://dubrzr.github.io/three-body-proofs/results/18-only-one-figure-eight/)
+[All the results](../../README.md) | **XVIII. There is only one figure eight** | [web page](https://dubrzr.github.io/three-body-proofs/results/18-only-one-figure-eight/)
 
-# XVIII. Only one figure eight
+# XVIII. There is only one figure eight
 
 **Three equal stars can chase one another for ever on a curve shaped like an 8. It is the most famous dance of the three-body problem. Is there a second one, hidden somewhere? No: for each period, there is exactly one.**
 

@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XIX. The Pythagorean problem** | [web page](https://dubrzr.github.io/three-body-proofs/results/19-the-pythagorean-problem/)
+[All the results](../../README.md) | **XIX. Dropped from a right triangle** | [web page](https://dubrzr.github.io/three-body-proofs/results/19-the-pythagorean-problem/)
 
-# XIX. The Pythagorean problem
+# XIX. Dropped from a right triangle
 
 **Three stars of masses 3, 4 and 5 are released from the corners of a right triangle. In 1913 an astronomer tried to follow them by hand. The lightest one is thrown out for ever, and now a proof assistant has checked it.**
 

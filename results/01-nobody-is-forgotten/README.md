@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **I. Nobody is forgotten** | [web page](https://dubrzr.github.io/three-body-proofs/results/01-nobody-is-forgotten/)
+[All the results](../../README.md) | **I. Each one passes in the middle** | [web page](https://dubrzr.github.io/three-body-proofs/results/01-nobody-is-forgotten/)
 
-# I. Nobody is forgotten
+# I. Each one passes in the middle
 
 **Three equal masses that stay together: each of them must pass between the two others, again and again.**
 

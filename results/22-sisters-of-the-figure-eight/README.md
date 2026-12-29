@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XXII. The sisters of the figure eight** | [web page](https://dubrzr.github.io/three-body-proofs/results/22-sisters-of-the-figure-eight/)
+[All the results](../../README.md) | **XXII. The figure eight has infinitely many sisters** | [web page](https://dubrzr.github.io/three-body-proofs/results/22-sisters-of-the-figure-eight/)
 
-# XXII. The sisters of the figure eight
+# XXII. The figure eight has infinitely many sisters
 
 **Three equal stars can chase one another for ever on a curve shaped like an 8. This dance has a rare quality: the trio as a whole does not spin, and yet it comes back exactly to its place. Does it have sisters, with the same quality, on other curves? Yes: infinitely many.**
 

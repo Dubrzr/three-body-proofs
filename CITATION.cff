@@ -67,7 +67,7 @@ abstract: >-
   bounds for the mutual distances and for the kinetic energy.
   Thirty-four results are checked by
   Coq from Newton's equations, three by validated numerics. The mathematics, the programs, the Coq developments and the texts were produced by
-  Claude (Claude Opus 5.6, Anthropic), at the request and under the direction of Julien Dubiel. Preliminary version, not peer reviewed.
+  Claude (Claude Opus 5.6, Anthropic), in a project started and directed by Julien Dubiel. Preliminary version, not peer reviewed.
 preferred-citation:
   type: unpublished
   title: "Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum"

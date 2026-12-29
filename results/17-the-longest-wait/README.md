@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XVII. The longest wait** | [web page](https://dubrzr.github.io/three-body-proofs/results/17-the-longest-wait/)
+[All the results](../../README.md) | **XVII. The wait has a limit** | [web page](https://dubrzr.github.io/three-body-proofs/results/17-the-longest-wait/)
 
-# XVII. The longest wait
+# XVII. The wait has a limit
 
 **Three equal stars, launched without making them turn as a whole, always end up on a line, and then again, and again. How long can they make you wait? There is a limit, which depends only on their energy, and the record is held by a perfect triangle.**
 
@@ -18,7 +18,7 @@ T(h) = 3π / (√2 h^(3/2)).
 
 ## What was known
 
-- Montgomery proved that alignments always come: a bounded motion has infinitely many of them ([2002](https://people.ucsc.edu/~rmont/papers/LeviS.pdf)), and every motion has at least one, except Lagrange's ([2007](https://arxiv.org/abs/math/0601269)). These theorems give no time.
+- Montgomery proved that alignments always come: a bounded motion without triple collision has infinitely many of them ([2002](https://people.ucsc.edu/~rmont/papers/LeviS.pdf)), and every motion has at least one, except Lagrange's ([2007](https://arxiv.org/abs/math/0601269)). These theorems give no time.
 - Tsygvintsev gave a time, for all masses (*On some collinear configurations in the planar three-body problem*, Nonlinearity 36, 2023, [arXiv:2211.02512](https://arxiv.org/abs/2211.02512), Theorem 2.1). For three equal masses it is 3π / h^(3/2), which is √2 times longer than T(h).
 - What is new, as far as we know: the best possible time, for equal masses.
 

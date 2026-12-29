@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XI. Every braid** | [web page](https://dubrzr.github.io/three-body-proofs/results/11-every-braid/)
+[All the results](../../README.md) | **XI. Every braid exists** | [web page](https://dubrzr.github.io/three-body-proofs/results/11-every-braid/)
 
-# XI. Every braid
+# XI. Every braid exists
 
 **Three bodies in the plane draw a braid in space-time. Pick any braid with three strands: three equal masses can draw it, and then draw it again for ever.**
 

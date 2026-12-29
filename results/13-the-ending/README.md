@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XIII. The ending cannot be foretold** | [web page](https://dubrzr.github.io/three-body-proofs/results/13-the-ending/)
+[All the results](../../README.md) | **XIII. An ending that cannot be guessed** | [web page](https://dubrzr.github.io/three-body-proofs/results/13-the-ending/)
 
-# XIII. The ending cannot be foretold
+# XIII. An ending that cannot be guessed
 
 **Three motionless bodies are released. Often one of them ends up expelled for ever. Which one? For some starts, no measurement of the triangle, however precise, can tell.**
 

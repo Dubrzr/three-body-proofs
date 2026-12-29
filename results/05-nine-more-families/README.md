@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **V. Nine more families** | [web page](https://dubrzr.github.io/three-body-proofs/results/05-nine-more-families/)
+[All the results](../../README.md) | **V. Nine dances that are certain at last** | [web page](https://dubrzr.github.io/three-body-proofs/results/05-nine-more-families/)
 
-# V. Nine more families
+# V. Nine dances that are certain at last
 
 **Nine short dances whose existence is now certain.**
 

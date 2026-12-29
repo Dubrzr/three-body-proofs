@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XXIV. A group which stays together must breathe** | [web page](https://dubrzr.github.io/three-body-proofs/results/24-a-group-must-breathe/)
+[All the results](../../README.md) | **XXIV. To stay together is to breathe** | [web page](https://dubrzr.github.io/three-body-proofs/results/24-a-group-must-breathe/)
 
-# XXIV. A group which stays together must breathe
+# XXIV. To stay together is to breathe
 
 **Stars which stay together for ever cannot always be close to one another. They cannot always be far apart either. There is an exact border between "too close" and "too far apart", and they have to cross it.**
 

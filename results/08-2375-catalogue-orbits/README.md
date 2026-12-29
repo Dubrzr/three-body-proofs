@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **VIII. 2,375 catalogue orbits** | [web page](https://dubrzr.github.io/three-body-proofs/results/08-2375-catalogue-orbits/)
+[All the results](../../README.md) | **VIII. 2,375 dances checked one by one** | [web page](https://dubrzr.github.io/three-body-proofs/results/08-2375-catalogue-orbits/)
 
-# VIII. 2,375 catalogue orbits
+# VIII. 2,375 dances checked one by one
 
 **Computers had found these dances. A simulation can be an illusion. Now each of them is proved to exist.**
 

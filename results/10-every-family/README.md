@@ -1,8 +1,8 @@
-[All the results](../../README.md) | **X. Every family** | [web page](https://dubrzr.github.io/three-body-proofs/results/10-every-family/)
+[All the results](../../README.md) | **X. Every dance exists** | [web page](https://dubrzr.github.io/three-body-proofs/results/10-every-family/)
 
-# Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum
+# X. Every dance exists
 
-**A computer-assisted proof, checked by Coq (Rocq), of the zero angular momentum case left open by Richard Moeckel and Richard Montgomery in 2015.**
+**Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum. A computer-assisted proof, checked by Coq (Rocq), of the case left open by Richard Moeckel and Richard Montgomery in 2015.**
 
 ![Four pieces of orbit: one lap, the way to rest, and two turning points](paper/pieces.png)
 
@@ -20,27 +20,27 @@ For equal masses, this answers Open Problem 1 of Moeckel and Montgomery, *Realiz
 ([Nonlinearity 28, 2015](https://arxiv.org/abs/1412.2263)), stated as Open Question 3.2 in the
 [public draft](https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf) of Montgomery's book *Four Open Questions for the N-Body Problem*.
 
-**Going further.** Result [XI](../11-every-braid) treats every braid: the bodies may exchange their places, and nothing is left to rotate. Result [XII](../12-from-rest-to-rest) prescribes the word between two instants of rest. Result [XIII](../13-the-ending) prescribes the word, then the body that leaves for ever. Result [XXX](../30-the-beginning-the-dance-and-the-end) prescribes the body that comes from infinity, the word, and the body that leaves.
-
-**Rests on** [IX](../09-dropped-at-rest): the passages through rest: a motion which stops goes back the way it came, so a path can be undone ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)).
+**Going further.** Result [XI](../11-every-braid) treats every braid: the bodies may exchange their places, and nothing is left to rotate. Result [XII](../12-from-rest-to-rest) prescribes the word between two instants of rest. Result [XIII](../13-the-ending) prescribes the word, then the body that leaves for ever. Result [XXX](../30-the-beginning-the-dance-and-the-end) prescribes the body that comes from infinity, the word, and the body that leaves. Result [XXXV](../35-every-dance-at-a-safe-distance) keeps the bodies at a safe distance from one another. Result [XXXVI](../36-every-dance-with-different-masses) treats three different masses.
 
 **Read the paper: [paper/paper.pdf](paper/paper.pdf)** (6 pages).
 
 **Play with it: [every dance exists](https://dubrzr.github.io/three-body-proofs/en/)**, an interactive page for everyone (also
 [in French](https://dubrzr.github.io/three-body-proofs/)). Compose a word on the keypad and watch three bodies dance it, or drop three bodies on
-a map of chaos. It also presents the thirty-four other results of this repository.
+a map of chaos. It also presents the thirty-six other results of this repository.
 
-## Status, 24 December 2026
+## Status
 
-- **Made by an AI.** The mathematics, the programs, the Coq proof and the texts were produced by Claude (Claude Opus 5.6, Anthropic), at the
-  request and under the direction of Julien Dubiel, who publishes them.
-- **Checked by Coq**, from Newton's equations to the two theorems of [`coq/AllFamilies.v`](coq/AllFamilies.v), including the rigorous
-  integration of the differential equations.
-- **Not reviewed** by any specialist yet, and not peer reviewed. A review by a separate AI agent found no error in the theorems; its remarks on
-  the text and the programs were taken into account.
-- **New, as far as we know**: no published answer was found on 24 December 2026.
-- It does **not** solve the three-body problem: it gives no formula, the masses are equal (or nearly equal, by an argument made by hand), and the
-  motions are very long and very unstable.
+| | |
+|---|---|
+| Checked by Coq | yes, in full, from Newton's equations to the two theorems: [`coq/AllFamilies.v`](coq/AllFamilies.v). Some [altered inputs](coq/TAMPERING.md) were rejected, as they should be |
+| Rests on | [IX](../09-dropped-at-rest): the passages through rest: a motion which stops goes back the way it came, so a path can be undone ([the whole picture](../../README.md#how-the-proofs-rest-on-one-another)) |
+| Second check | a [plain Python program](numerics/check.py), without Coq, for the word of your choice |
+| Reviewed by a specialist | no. A review by a separate AI agent found no error in the theorems; its remarks on the text and the programs were taken into account |
+| New | as far as we know: no published answer was found on 24 December 2026 |
+
+The mathematics, the programs, the Coq proof and the texts were produced by Claude (Claude Opus 5.6, Anthropic), in a project started and directed by Julien Dubiel, who publishes them.
+
+This does **not** solve the three-body problem: it gives no formula, the masses are equal (or nearly equal, by an argument made by hand), and the motions are very long and very unstable.
 
 If you find an error, or know an earlier proof, please [open an issue](https://github.com/Dubrzr/three-body-proofs/issues).
 

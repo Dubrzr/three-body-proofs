@@ -1,6 +1,6 @@
-[All the results](../../README.md) | **XII. From rest to rest** | [web page](https://dubrzr.github.io/three-body-proofs/results/12-from-rest-to-rest/)
+[All the results](../../README.md) | **XII. Choosing the dance, without a push** | [web page](https://dubrzr.github.io/three-body-proofs/results/12-from-rest-to-rest/)
 
-# XII. From rest to rest
+# XII. Choosing the dance, without a push
 
 **Place three motionless bodies and let them go. For any family of dances that you choose, there is a triangle from which they dance it, stop together, and go back.**
 

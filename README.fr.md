@@ -8,10 +8,10 @@
 
 | Vous êtes curieux | Vous êtes mathématicien |
 |---|---|
-| [Jouez avec les trois astres](https://dubrzr.github.io/three-body-proofs/) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
+| [Des films sans formules](https://dubrzr.github.io/three-body-proofs/), et [une simulation à toucher](https://dubrzr.github.io/three-body-proofs/three-body-problem-simulation/) (en anglais) | [L'article, 6 pages](results/10-every-family/paper/paper.pdf) |
 | [Les trente-sept résultats](#les-résultats), une phrase chacun | [L'énoncé en Coq](results/10-every-family/coq/AllFamilies.v), avec toutes ses définitions |
 | [Ce qui est sûr, et ce qui ne l'est pas](#ce-quil-faut-savoir-avant-dy-croire) | [Le dossier du résultat principal](results/10-every-family) |
-| | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
+| [Le problème à trois corps est-il résolu ?](https://dubrzr.github.io/three-body-proofs/is-the-three-body-problem-solved/) (en anglais) | [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues) |
 
 ## Des papiers courts, faits pour être lus
 
@@ -19,13 +19,13 @@ Chacun de ces papiers (en anglais) se lit sans ouvrir le code. Il dit ce qui est
 
 | Papier | Pages | En une phrase |
 |---|---|---|
-| [Every free homotopy class is realized at zero angular momentum](results/10-every-family/paper/paper.pdf) | 6 | Pour trois masses égales, toutes les danses existent. |
+| [Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum](results/10-every-family/paper/paper.pdf) | 6 | Pour trois masses égales, toutes les danses existent. |
 | [Six of the seven questions on brake orbits](results/15-seven-questions/paper/six-questions.pdf) | 6 | Six réponses aux sept questions de Hristov, Hristova, Montgomery et Trettel (décembre 2026). |
 | [There is only one figure eight](results/18-only-one-figure-eight/paper/only-one-figure-eight.pdf) | 5 | Pour chaque période, il y en a exactement une, avec ses symétries et sans alignement de plus. |
 | [The figure eight has infinitely many sisters](results/22-sisters-of-the-figure-eight/paper/sisters-of-the-figure-eight.pdf) | 3 | Une infinité de chorégraphies sans rotation d'ensemble, d'une infinité de types. |
-| [Every braid on three strands](results/11-every-braid/paper/braids.pdf) | 4 | Trois étoiles égales peuvent dessiner n'importe quelle tresse, et revenir exactement. |
-| [Brake orbits realizing every reduced word](results/12-from-rest-to-rest/paper/brake.pdf) | 4 | D'un arrêt au suivant aussi, toutes les danses existent. |
-| [No letter can be omitted](results/01-nobody-is-forgotten/paper/paper.pdf) | 3 | Chacune de trois étoiles égales repasse sans fin entre les deux autres. |
+| [Every braid on three strands is drawn by a periodic solution of the three-body problem with equal masses](results/11-every-braid/paper/braids.pdf) | 4 | Trois étoiles égales peuvent dessiner n'importe quelle tresse, et revenir exactement. |
+| [Brake orbits of three equal masses realizing every reduced syzygy word](results/12-from-rest-to-rest/paper/brake.pdf) | 4 | D'un arrêt au suivant aussi, toutes les danses existent. |
+| [Three equal masses with zero angular momentum: no letter can be omitted](results/01-nobody-is-forgotten/paper/paper.pdf) | 3 | Chacune de trois étoiles égales repasse sans fin entre les deux autres. |
 | [Three bodies which chase one another have equal masses](results/34-only-equals-can-follow-one-another/paper/follow.pdf) | 2 | Quels que soient la route et les retards. |
 | [Every bounded solution crosses its virial hypersurface](results/24-a-group-must-breathe/paper/crossing.pdf) | 1 | Une preuve en trois lignes, pour un nombre quelconque d'étoiles. |
 
@@ -35,13 +35,13 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 
 | | En une phrase | Contrôle | Niveau |
 |---|---|---|---|
-| [X](results/10-every-family) | **Toutes les familles existent.** Composez une suite, trois astres peuvent la danser. | Coq | 5 |
-| [III](results/03-a-refuted-conjecture) | Une danse que l'on croyait impossible existe. | Coq | 4 |
-| [VI](results/06-any-list-of-numbers) | Dictez n'importe quelle liste de nombres, un mouvement la récite. | Coq | 4 |
-| [VII](results/07-ever-farther-and-back) | Un astre peut partir de plus en plus loin, et toujours revenir. | calcul certifié | 4 |
+| [X](results/10-every-family) | **Toutes les danses existent.** Composez une suite, trois astres peuvent la danser. | Coq | 5 |
+| [III](results/03-a-refuted-conjecture) | **Une danse que l'on croyait impossible.** Sa liste d'alignements se réduit à 2, 3, 2, 3 et ainsi de suite. On conjecturait qu'aucun mouvement n'y arrive. En voici un. | Coq | 4 |
+| [VI](results/06-any-list-of-numbers) | **Réciter n'importe quel nombre.** Dictez n'importe quelle liste de nombres, un mouvement la récite. | Coq | 4 |
+| [VII](results/07-ever-farther-and-back) | **Partir toujours plus loin, et toujours revenir.** Une étoile peut partir de plus en plus loin, sans limite, et revenir à chaque fois. | calcul certifié | 4 |
 | [XI](results/11-every-braid) | **Toutes les tresses existent.** Dans l'espace-temps, trois astres peuvent tracer n'importe quelle tresse à trois brins, et revenir exactement à leur place. | Coq | 4 |
-| [XXXVII](results/37-a-trio-that-never-separates) | **Un trio qui ne se sépare jamais.** Trois étoiles de masses 8, 12 et 15 sont lâchées sans élan. Pour toute une zone de départs, d'aire non nulle, personne ne part jamais et personne ne se heurte. Pour ces masses, c'est la réponse à la quatrième des sept questions posées le 18 décembre 2026. | Coq | 4 |
-| [XXXVI](results/36-every-dance-with-different-masses) | **Toutes les danses, avec des étoiles de poids différents.** Le résultat X n'est pas un privilège des étoiles égales. Quand la troisième pèse deux fois moins que les deux autres, toutes les danses sont encore possibles, sans rotation d'ensemble. C'est vrai aussi pour trois étoiles de trois poids différents, s'ils sont assez proches de 1, 1 et 1/2. | Coq | 4 |
+| [XXXVII](results/37-a-trio-that-never-separates) | **Le trio qui ne se sépare jamais.** Trois étoiles de masses 8, 12 et 15 sont lâchées sans élan. Pour toute une zone de départs, d'aire non nulle, personne ne part jamais et personne ne se heurte. Pour ces masses, c'est la réponse à la quatrième des sept questions posées le 18 décembre 2026. | Coq | 4 |
+| [XXXVI](results/36-every-dance-with-different-masses) | **Toutes les danses, même avec une étoile plus légère.** Le résultat X n'est pas un privilège des étoiles égales. Quand la troisième pèse deux fois moins que les deux autres, toutes les danses sont encore possibles, sans rotation d'ensemble. C'est vrai aussi pour trois étoiles de trois poids différents, s'ils sont assez proches de 1, 1 et 1/2. | Coq | 4 |
 | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | **N'importe quel triangle en entrée, presque n'importe quel triangle en sortie.** Trois étoiles, de masses quelconques, arrivent de l'infini, dans un plan, en dessinant le triangle que l'on veut. Elles peuvent repartir en dessinant presque n'importe quel autre triangle : elles se frôlent, deux par deux. Deux rencontres suffisent quand les masses se ressemblent. Quand une étoile est légère, elle fait du ping-pong entre les deux autres. C'est la réponse à une question de 2020, et à l'essentiel d'une autre. | Coq | 5 |
 | [XXIX](results/29-any-triangle-in-any-triangle-out) | **Vous choisissez les deux triangles.** Trois étoiles égales arrivent de l'infini, dans un plan, en dessinant n'importe quel triangle. Choisissez-en un autre, de même énergie : la forme que vous voulez, la direction que vous voulez. Elles peuvent repartir en le dessinant, aussi précisément que l'on veut, si les deux triangles tournent dans le même sens. Et si rien ne distingue les trois étoiles, aucun triangle n'est hors d'atteinte. Jusqu'ici, on ne savait le faire qu'avec des forces plus violentes que celle de Newton. | Coq | 5 |
 | [XXXII](results/32-the-exact-mirror) | **Le miroir exact.** Trois étoiles de poids quelconques arrivent de l'infini, dans un plan, depuis les trois coins d'un triangle : n'importe lequel, à une erreur près, aussi petite que l'on veut. Elles peuvent repartir pour toujours vers les trois coins de son image dans n'importe quel miroir, et cette image est exacte. Tout le mouvement est symétrique : ce qui se passe après est le reflet de ce qui s'est passé avant. | Coq | 4 |
@@ -51,29 +51,29 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 | [XVIII](results/18-only-one-figure-eight) | **Une seule danse en huit.** La célèbre danse sur une courbe en forme de 8, dont l'existence est démontrée depuis 2000, est unique : pour chaque période, il y en a exactement une. | Coq | 4 |
 | [XXII](results/22-sisters-of-the-figure-eight) | **Le huit a une infinité de sœurs.** Trois astres de même masse peuvent se suivre sans fin sur une seule courbe fermée, sans que l'ensemble tourne sur lui-même. Le huit est l'une de ces danses. Il y en a une infinité d'autres, avec toutes les listes d'alignements de longueur impaire. | Coq | 4 |
 | [XXX](results/30-the-beginning-the-dance-and-the-end) | **Vous choisissez toute l'histoire.** Une étoile arrive de très loin et en rencontre deux autres. Les trois dansent, puis l'une s'en va pour toujours. Pour trois étoiles égales, sans rotation d'ensemble, on peut choisir d'avance celle qui arrive, la danse, et celle qui repart. On peut aussi décider que personne ne repartira jamais. | Coq | 4 |
-| [XXXV](results/35-every-dance-at-a-safe-distance) | **Toutes les danses, à bonne distance.** Trois étoiles égales peuvent danser toutes les danses sans jamais se frôler et sans jamais s'arrêter : une distance minimale, une distance maximale et une vitesse minimale sont fixées d'avance, les mêmes pour toutes les danses. Pour trois étoiles égales et sans rotation d'ensemble, cela répond à une question posée par Montgomery en 2026. | Coq | 3 |
-| [XIII](results/13-the-ending) | **Pour certains départs, la fin est imprévisible.** Aussi près qu'on regarde, chacun des trois astres peut être celui qui est chassé. | Coq | 4 |
+| [XXXV](results/35-every-dance-at-a-safe-distance) | **Toutes les danses, sans jamais se frôler.** Trois étoiles égales peuvent danser toutes les danses sans jamais se frôler et sans jamais s'arrêter : une distance minimale, une distance maximale et une vitesse minimale sont fixées d'avance, les mêmes pour toutes les danses. Pour trois étoiles égales et sans rotation d'ensemble, cela répond à une question posée par Montgomery en 2026. | Coq | 3 |
+| [XIII](results/13-the-ending) | **Une fin impossible à deviner.** Aussi près qu'on regarde, chacun des trois astres peut être celui qui est chassé. | Coq | 4 |
 | [XXV](results/25-any-shape-in-any-shape-out) | **N'importe quel triangle en entrée, n'importe quel triangle en sortie.** Trois étoiles arrivent de l'infini en dessinant un triangle, se croisent, et repartent pour toujours en en dessinant un autre. Choisissez les deux triangles : s'ils ont deux côtés égaux, et si la troisième étoile n'est pas plus lourde que les deux jumelles, on peut toujours viser juste. | Coq | 4 |
 | [XXXIV](results/34-only-equals-can-follow-one-another) | **On ne se suit qu'entre égales.** Trois étoiles suivent la même route avec le même horaire, comme trois trains sur une ligne : chacune passe partout exactement comme la première, seulement plus tard. Alors elles ont le même poids, quels que soient la route et les décalages, et chacune passe un tiers de tour après la précédente. Pour trois étoiles, on ne le savait que si la route a un axe de symétrie, ou si les décalages sont égaux. | Coq | 3 |
 | [XXIII](results/23-a-visitor-that-leaves-no-trace) | **Le visiteur qui ne laisse pas de trace.** Deux étoiles jumelles tournent sur un cercle parfait, et une troisième plonge au milieu. Peut-elle repartir en les laissant exactement sur le même cercle ? Si elle passe deux fois, oui, pour des masses bien choisies. Si elle ne passe qu'une fois, jamais. C'est la réponse à une question posée en mars 2026. | Coq | 3 |
 | [XXXIII](results/33-the-grip-must-loosen) | **L'étreinte se relâche.** Deux étoiles jumelles tournent sur un cercle parfait. Un visiteur passe au milieu et, à la fin, il les laisse sur le même cercle. Les trois étoiles peuvent-elles rester, à chaque instant, au moins aussi serrées que les jumelles l'étaient seules ? Jamais, quels que soient les poids. Mais on s'en approche autant que l'on veut, avec un visiteur léger et lent. C'est la réponse à la seconde partie de la question du résultat XXIII. | Coq | 3 |
 | [XXI](results/21-even-laplaces-demon) | **Même le démon de Laplace ne saurait pas.** L'un des trois astres partira-t-il pour toujours ? Aucune méthode ne peut répondre à tous les coups, pas même une machine qui calcule avec tous les chiffres et peut regarder le mouvement exact à n'importe quelle date. | Coq | 3 |
 | [XX](results/20-any-past-any-future) | **N'importe quel passé, n'importe quel avenir.** Quand trois astres égaux ne peuvent pas tous se séparer, il y a quatre destins possibles, et les quatre mêmes passés. Dans l'espace, les seize histoires existent toutes. | Coq | 3 |
-| [XV](results/15-seven-questions) | **Lâchés sans élan, et stables.** Trois astres de masses 8, 12 et 15, lâchés de l'arrêt, reviennent s'arrêter sans fin, sans se toucher, et au premier ordre aucune petite perturbation ne grandit de façon exponentielle. C'est la réponse à l'une des sept questions posées le 18 décembre 2026. | Coq | 3 |
+| [XV](results/15-seven-questions) | **Une danse qui résiste.** Trois astres de masses 8, 12 et 15, lâchés de l'arrêt, reviennent s'arrêter sans fin, sans se toucher, et au premier ordre aucune petite perturbation ne grandit de façon exponentielle. C'est la réponse à l'une des sept questions posées le 18 décembre 2026. | Coq | 3 |
 | [XXXVIII](results/38-first-in-first-out) | **Première entrée, première sortie.** Trois étoiles égales sont lâchées sans élan. Si les quatre premiers alignements ont au milieu a, b, c, b, trois étoiles différentes, alors le cinquième a toujours a. C'est la réponse à la sixième des sept questions posées le 18 décembre 2026 : un même début ne laisse pas toujours deux suites possibles. | Coq | 3 |
-| [XVI](results/16-next-to-a-triple-collision) | **À côté d'une collision à trois.** Certains départs à l'arrêt font tomber trois astres égaux ensemble sur le même point. Partez juste à côté : à l'alignement suivant, puis à tous les autres, le triangle est aussi petit qu'on veut. C'est la réponse à une autre des sept questions. | Coq | 3 |
-| [XVII](results/17-the-longest-wait) | **La plus longue attente.** Entre deux alignements, trois astres égaux ne se font jamais attendre plus longtemps qu'une limite, qui ne dépend que de leur énergie. Le triangle équilatéral l'atteint : on ne peut donc pas faire mieux. | Coq | 3 |
-| [I](results/01-nobody-is-forgotten) | Aucun des trois ne peut éviter le milieu pour toujours. | Coq | 3 |
-| [IX](results/09-dropped-at-rest) | Lâchés sans élan, ils peuvent danser, s'arrêter ensemble et recommencer, d'une infinité de façons. | Coq | 3 |
-| [XII](results/12-from-rest-to-rest) | Lâchés sans élan, ils peuvent danser la famille que l'on veut, puis s'arrêter tous ensemble. | Coq | 3 |
-| [II](results/02-nobody-keeps-the-middle) | Aucun ne peut garder le milieu pour lui seul, sauf peut-être le plus léger. | Coq | 2 |
+| [XVI](results/16-next-to-a-triple-collision) | **À deux doigts du choc.** Certains départs à l'arrêt font tomber trois astres égaux ensemble sur le même point. Partez juste à côté : à l'alignement suivant, puis à tous les autres, le triangle est aussi petit qu'on veut. C'est la réponse à une autre des sept questions. | Coq | 3 |
+| [XVII](results/17-the-longest-wait) | **L'attente a une limite.** Entre deux alignements, trois astres égaux ne se font jamais attendre plus longtemps qu'une limite, qui ne dépend que de leur énergie. Le triangle équilatéral l'atteint : on ne peut donc pas faire mieux. | Coq | 3 |
+| [I](results/01-nobody-is-forgotten) | **Chacune passe au milieu.** Aucune de trois étoiles égales ne peut éviter le milieu pour toujours. | Coq | 3 |
+| [IX](results/09-dropped-at-rest) | **Elles s'arrêtent toutes en même temps.** Lâchées sans élan, trois étoiles peuvent danser, s'arrêter ensemble et recommencer, d'une infinité de façons. | Coq | 3 |
+| [XII](results/12-from-rest-to-rest) | **Choisir la danse, sans pousser.** Lâchées sans élan, trois étoiles peuvent danser la danse que l'on veut, puis s'arrêter toutes ensemble. | Coq | 3 |
+| [II](results/02-nobody-keeps-the-middle) | **Personne ne garde le milieu.** Aucune ne peut garder le milieu pour elle seule, sauf peut-être la plus légère. | Coq | 2 |
 | [XXIV](results/24-a-group-must-breathe) | **Rester ensemble, c'est respirer.** Des astres, aussi nombreux qu'on veut, qui restent ensemble pour toujours ne peuvent pas rester toujours serrés, ni toujours écartés : ils doivent franchir une frontière exacte entre les deux. C'est la réponse, en trois lignes, à une autre question de mars 2026. | Coq | 2 |
-| [XIX](results/19-the-pythagorean-problem) | **Le problème pythagoricien.** Trois astres de masses 3, 4 et 5 sont lâchés des coins d'un triangle rectangle, un défi qui date de 1893. Le plus léger s'en va pour toujours, et aucun ne touche jamais un autre. Trois autres personnes l'ont démontré un peu plus tôt, en décembre 2026. Ici, c'est vérifié par un assistant de preuve. | Coq | 2 |
-| [V](results/05-nine-more-families) | Neuf danses courtes, dont l'existence est maintenant sûre. | calcul certifié | 2 |
-| [VIII](results/08-2375-catalogue-orbits) | 2 375 danses trouvées par ordinateur existent bel et bien. | calcul certifié | 2 |
-| [IV](results/04-a-light-body-can-be-forgotten) | S'il est deux fois plus léger, un astre peut éviter le milieu pour toujours. | Coq | 1 |
+| [XIX](results/19-the-pythagorean-problem) | **Lâchées d'un triangle rectangle.** Trois astres de masses 3, 4 et 5 sont lâchés des coins d'un triangle rectangle, un défi qui date de 1893. Le plus léger s'en va pour toujours, et aucun ne touche jamais un autre. Trois autres personnes l'ont démontré un peu plus tôt, en décembre 2026. Ici, c'est vérifié par un assistant de preuve. | Coq | 2 |
+| [V](results/05-nine-more-families) | **Neuf danses dont on est enfin sûr.** Neuf familles courtes, qui contiennent maintenant à coup sûr un mouvement. | calcul certifié | 2 |
+| [VIII](results/08-2375-catalogue-orbits) | **2 375 danses vérifiées une par une.** Des ordinateurs les avaient trouvées. Elles existent bel et bien. | calcul certifié | 2 |
+| [IV](results/04-a-light-body-can-be-forgotten) | **Une étoile légère peut se cacher.** Une étoile deux fois plus légère que les autres peut éviter le milieu pour toujours. | Coq | 1 |
 
-Le niveau va de 1 à 6, où 6 mériterait un prix. C'est l'avis de l'IA, pas celui d'un spécialiste. Le numéro XIV est en préparation.
+Le niveau va de 1 à 6, où 6 mériterait un prix. C'est l'avis de l'IA, pas celui d'un spécialiste. Le numéro XIV est gardé pour un travail qui n'est pas fini.
 
 ## Les questions, et où elles en sont
 
@@ -107,7 +107,7 @@ La même liste, [dessinée comme une route](https://dubrzr.github.io/three-body-
 
 ## Ce qu'il faut savoir avant d'y croire
 
-- **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), à la demande de Julien Dubiel, qui les publie.
+- **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), dans un projet lancé et dirigé par Julien Dubiel, qui les publie.
 - **Trente-quatre résultats sur trente-sept sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
@@ -132,43 +132,43 @@ Une flèche pleine : la preuve utilise les définitions ou les théorèmes d'un 
 
 ```mermaid
 flowchart TD
-  r01["I. Personne n'est oublié"]
+  r01["I. Chacune passe au milieu"]
   r02["II. Personne ne garde le milieu"]
-  r03["III. Une conjecture réfutée"]
-  r04["IV. Un astre léger peut être oublié"]
-  r05["V. Neuf familles de plus"]
-  r06["VI. N'importe quelle liste"]
-  r07["VII. Toujours plus loin, et retour"]
-  r08["VIII. 2 375 danses du catalogue"]
-  r09["IX. Lâchés de l'arrêt"]
-  r10["X. Toutes les familles"]
-  r11["XI. Toutes les tresses"]
-  r12["XII. D'un arrêt à l'autre"]
-  r13["XIII. La fin imprévisible"]
-  r15["XV. Stable, depuis l'arrêt"]
-  r16["XVI. À côté d'un choc à trois"]
-  r17["XVII. La plus longue attente"]
-  r18["XVIII. Un seul huit"]
-  r19["XIX. Le problème pythagoricien"]
-  r20["XX. Tout passé, tout avenir"]
-  r21["XXI. Même le démon de Laplace"]
-  r22["XXII. Les sœurs du huit"]
-  r23["XXIII. Le visiteur sans trace"]
-  r24["XXIV. Un groupe respire"]
-  r25["XXV. Tout triangle isocèle"]
-  r26["XXVI. Tout triangle, ou presque"]
-  r27["XXVII. Compter les décimales de π"]
-  r28["XXVIII. Le même triangle, tourné"]
-  r29["XXIX. Vous choisissez les deux triangles"]
-  r30["XXX. Vous choisissez toute l'histoire"]
+  r03["III. Une danse que l'on<br/>croyait impossible"]
+  r04["IV. Une étoile légère<br/>peut se cacher"]
+  r05["V. Neuf danses dont<br/>on est enfin sûr"]
+  r06["VI. Réciter n'importe quel nombre"]
+  r07["VII. Partir toujours plus<br/>loin, et toujours revenir"]
+  r08["VIII. 2 375 danses<br/>vérifiées une par une"]
+  r09["IX. Elles s'arrêtent<br/>toutes en même temps"]
+  r10["X. Toutes les danses existent"]
+  r11["XI. Toutes les tresses existent"]
+  r12["XII. Choisir la danse, sans pousser"]
+  r13["XIII. Une fin impossible à deviner"]
+  r15["XV. Une danse qui résiste"]
+  r16["XVI. À deux doigts du choc"]
+  r17["XVII. L'attente a une limite"]
+  r18["XVIII. Une seule danse en huit"]
+  r19["XIX. Lâchées d'un<br/>triangle rectangle"]
+  r20["XX. N'importe quel passé,<br/>n'importe quel avenir"]
+  r21["XXI. Même le démon de<br/>Laplace ne saurait pas"]
+  r22["XXII. Le huit a une<br/>infinité de sœurs"]
+  r23["XXIII. Le visiteur qui ne<br/>laisse pas de trace"]
+  r24["XXIV. Rester ensemble,<br/>c'est respirer"]
+  r25["XXV. N'importe quel triangle en entrée,<br/>n'importe quel triangle en sortie"]
+  r26["XXVI. N'importe quel triangle en entrée,<br/>presque n'importe quel triangle en sortie"]
+  r27["XXVII. Trois étoiles comptent<br/>les décimales de π"]
+  r28["XXVIII. Le même triangle,<br/>tourné comme on veut"]
+  r29["XXIX. Vous choisissez<br/>les deux triangles"]
+  r30["XXX. Vous choisissez<br/>toute l'histoire"]
   r31["XXXI. De l'autre côté du miroir"]
   r32["XXXII. Le miroir exact"]
   r33["XXXIII. L'étreinte se relâche"]
   r34["XXXIV. On ne se suit qu'entre égales"]
-  r35["XXXV. Toutes les danses, à bonne distance"]
-  r36["XXXVI. Toutes les danses, avec des poids différents"]
-  r37["XXXVII. Un trio qui ne se sépare jamais"]
-  r38["XXXVIII. Première entrée, première sortie"]
+  r35["XXXV. Toutes les danses,<br/>sans jamais se frôler"]
+  r36["XXXVI. Toutes les danses, même<br/>avec une étoile plus légère"]
+  r37["XXXVII. Le trio qui ne<br/>se sépare jamais"]
+  r38["XXXVIII. Première entrée,<br/>première sortie"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -287,6 +287,7 @@ Les machines de GitHub ont reconstruit chaque preuve Coq ci-dessous à partir de
 | [XXXV](results/35-every-dance-at-a-safe-distance) | 28 décembre 2026, 11 h 42 min 10 s | [`72e0c04`](https://github.com/Dubrzr/three-body-proofs/commit/72e0c04) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52267951315/job/161637500990) |
 | [XXXVI](results/36-every-dance-with-different-masses) | 28 décembre 2026, 13 h 44 min 48 s | [`de2c5a1`](https://github.com/Dubrzr/three-body-proofs/commit/de2c5a1) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52294004376/job/161724230345) |
 | [XXXVII](results/37-a-trio-that-never-separates) | 28 décembre 2026, 20 h 18 min 18 s | [`18a3840`](https://github.com/Dubrzr/three-body-proofs/commit/18a3840) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52347878358/job/161972348786) |
+| [XXXVIII](results/38-first-in-first-out) | 29 décembre 2026, 15 h 38 min 57 s | [`1e10556`](https://github.com/Dubrzr/three-body-proofs/commit/1e10556) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52527021670/job/162564431586) |
 
 Les mêmes contrôles sont relancés chaque fois qu'une preuve change : voir l'onglet [Actions](https://github.com/Dubrzr/three-body-proofs/actions). Les résultats V, VII et VIII ne sont pas dans ce tableau, car ils reposent sur des calculs certifiés et non sur Coq.
 
