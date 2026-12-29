@@ -13,7 +13,7 @@
 <meta property="og:description" content="For three equal masses, every reduced syzygy sequence is realized by a periodic solution at zero angular momentum. Computer-assisted proof checked by Coq.">
 <meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Every free homotopy class of the planar three-body problem at zero angular momentum", "alternativeHeadline": "Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum", "abstract": "For three equal masses, every reduced syzygy sequence is realized by a periodic solution at zero angular momentum. Computer-assisted proof checked by Coq.", "url": "https://dubrzr.github.io/three-body-proofs/results/10-every-family/", "inLanguage": "en", "datePublished": "2026-12-24", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/1412.2263"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Every free homotopy class of the planar three-body problem at zero angular momentum", "alternativeHeadline": "X. Every dance exists", "abstract": "For three equal masses, every reduced syzygy sequence is realized by a periodic solution at zero angular momentum. Computer-assisted proof checked by Coq.", "url": "https://dubrzr.github.io/three-body-proofs/results/10-every-family/", "inLanguage": "en", "datePublished": "2026-12-24", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/1412.2263"]}</script>
 <style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
@@ -31,7 +31,7 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <body>
 <p class="nav"><a href="../../en/">Three bodies, the films</a>, <a href="../">all the results</a></p>
 <h1>Every free homotopy class of the planar three-body problem at zero angular momentum</h1>
-<div class="resume"><p>A computer-assisted proof, checked by Coq (Rocq), of the zero angular momentum case left open by Richard Moeckel and Richard Montgomery in 2015.</p></div>
+<div class="resume"><p>Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum. A computer-assisted proof, checked by Coq (Rocq), of the case left open by Richard Moeckel and Richard Montgomery in 2015.</p></div>
 <p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in December 2026. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/10-every-family/README.md">the folder of result X</a> on GitHub.</p>
 <main><p><img loading="lazy" alt="Four pieces of orbit: one lap, the way to rest, and two turning points" src="https://github.com/Dubrzr/three-body-proofs/raw/main/results/10-every-family/paper/pieces.png" /></p>
 <p>Three equal masses move in the plane under Newton's law of gravitation, without overall rotation (zero angular momentum). Each time the three
@@ -44,24 +44,44 @@ solution. This last step, from words to homotopy classes, is a classical diction
 <p>For equal masses, this answers Open Problem 1 of Moeckel and Montgomery, <em>Realizing all reduced syzygy sequences in the planar three-body problem</em>
 (<a href="https://arxiv.org/abs/1412.2263">Nonlinearity 28, 2015</a>), stated as Open Question 3.2 in the
 <a href="https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf">public draft</a> of Montgomery's book <em>Four Open Questions for the N-Body Problem</em>.</p>
-<p><strong>Going further.</strong> Result <a href="../11-every-braid/">XI</a> treats every braid: the bodies may exchange their places, and nothing is left to rotate. Result <a href="../12-from-rest-to-rest/">XII</a> prescribes the word between two instants of rest. Result <a href="../13-the-ending/">XIII</a> prescribes the word, then the body that leaves for ever. Result <a href="../30-the-beginning-the-dance-and-the-end/">XXX</a> prescribes the body that comes from infinity, the word, and the body that leaves.</p>
-<p><strong>Rests on</strong> <a href="../09-dropped-at-rest/">IX</a>: the passages through rest: a motion which stops goes back the way it came, so a path can be undone (<a href="https://github.com/Dubrzr/three-body-proofs/#how-the-proofs-rest-on-one-another">the whole picture</a>).</p>
+<p><strong>Going further.</strong> Result <a href="../11-every-braid/">XI</a> treats every braid: the bodies may exchange their places, and nothing is left to rotate. Result <a href="../12-from-rest-to-rest/">XII</a> prescribes the word between two instants of rest. Result <a href="../13-the-ending/">XIII</a> prescribes the word, then the body that leaves for ever. Result <a href="../30-the-beginning-the-dance-and-the-end/">XXX</a> prescribes the body that comes from infinity, the word, and the body that leaves. Result <a href="../35-every-dance-at-a-safe-distance/">XXXV</a> keeps the bodies at a safe distance from one another. Result <a href="../36-every-dance-with-different-masses/">XXXVI</a> treats three different masses.</p>
 <p><strong>Read the paper: <a href="../../papers/every-homotopy-class/">paper/paper.pdf</a></strong> (6 pages).</p>
 <p><strong>Play with it: <a href="https://dubrzr.github.io/three-body-proofs/en/">every dance exists</a></strong>, an interactive page for everyone (also
 <a href="https://dubrzr.github.io/three-body-proofs/">in French</a>). Compose a word on the keypad and watch three bodies dance it, or drop three bodies on
-a map of chaos. It also presents the thirty-four other results of this repository.</p>
-<h2>Status, 24 December 2026</h2>
-<ul>
-<li><strong>Made by an AI.</strong> The mathematics, the programs, the Coq proof and the texts were produced by Claude (Claude Opus 5.6, Anthropic), at the
-  request and under the direction of Julien Dubiel, who publishes them.</li>
-<li><strong>Checked by Coq</strong>, from Newton's equations to the two theorems of <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/10-every-family/coq/AllFamilies.v"><code>coq/AllFamilies.v</code></a>, including the rigorous
-  integration of the differential equations.</li>
-<li><strong>Not reviewed</strong> by any specialist yet, and not peer reviewed. A review by a separate AI agent found no error in the theorems; its remarks on
-  the text and the programs were taken into account.</li>
-<li><strong>New, as far as we know</strong>: no published answer was found on 24 December 2026.</li>
-<li>It does <strong>not</strong> solve the three-body problem: it gives no formula, the masses are equal (or nearly equal, by an argument made by hand), and the
-  motions are very long and very unstable.</li>
-</ul>
+a map of chaos. It also presents the thirty-six other results of this repository.</p>
+<h2>Status</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked by Coq</td>
+<td>yes, in full, from Newton's equations to the two theorems: <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/10-every-family/coq/AllFamilies.v"><code>coq/AllFamilies.v</code></a>. Some <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/10-every-family/coq/TAMPERING.md">altered inputs</a> were rejected, as they should be</td>
+</tr>
+<tr>
+<td>Rests on</td>
+<td><a href="../09-dropped-at-rest/">IX</a>: the passages through rest: a motion which stops goes back the way it came, so a path can be undone (<a href="https://github.com/Dubrzr/three-body-proofs/#how-the-proofs-rest-on-one-another">the whole picture</a>)</td>
+</tr>
+<tr>
+<td>Second check</td>
+<td>a <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/10-every-family/numerics/check.py">plain Python program</a>, without Coq, for the word of your choice</td>
+</tr>
+<tr>
+<td>Reviewed by a specialist</td>
+<td>no. A review by a separate AI agent found no error in the theorems; its remarks on the text and the programs were taken into account</td>
+</tr>
+<tr>
+<td>New</td>
+<td>as far as we know: no published answer was found on 24 December 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>The mathematics, the programs, the Coq proof and the texts were produced by Claude (Claude Opus 5.6, Anthropic), in a project started and directed by Julien Dubiel, who publishes them.</p>
+<p>This does <strong>not</strong> solve the three-body problem: it gives no formula, the masses are equal (or nearly equal, by an argument made by hand), and the motions are very long and very unstable.</p>
 <p>If you find an error, or know an earlier proof, please <a href="https://github.com/Dubrzr/three-body-proofs/issues">open an issue</a>.</p>
 <h2>Where to look</h2>
 <div class="tab"><table>

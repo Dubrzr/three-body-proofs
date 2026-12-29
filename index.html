@@ -208,7 +208,6 @@ code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#fff}
 .pt{display:inline-grid;place-items:center;box-sizing:border-box;width:23px;height:23px;border:2.5px solid var(--or);border-radius:50%;background:#000;font-style:normal}
 .p-fait{background:var(--or)}
 .p-demi{background:linear-gradient(90deg,var(--or) 50%,#000 50%)}
-.p-cours{border-style:dashed}
 .p-vide{border-color:var(--pierre)}
 .p-autre{border-color:var(--plomb);background:var(--plomb)}
 .etats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;color:#fff}
@@ -675,7 +674,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   </div>
  <div id="apres">
   <p><strong>Pourquoi c'est une découverte.</strong> Quelle que soit la tresse, il y a une façon de lancer trois étoiles de même poids pour l'obtenir. Les mathématiciens se posaient la question depuis trente ans. Une intelligence artificielle y a répondu en décembre 2026, et un logiciel a contrôlé chaque étape de sa preuve. <a href="#r10">Comment est-ce possible ?</a></p>
-  <nav class="sauts"><a href="#alors">Pourquoi c'est si difficile</a><a href="#question">Les trente-cinq découvertes</a><a href="#chemin">Le chemin parcouru</a><a href="#croire">Peut-on y croire ?</a><a href="en/" lang="en" hreflang="en">In English</a></nav>
+  <nav class="sauts"><a href="#alors">Pourquoi c'est si difficile</a><a href="#question">Les trente-six découvertes</a><a href="#chemin">Le chemin parcouru</a><a href="#croire">Peut-on y croire ?</a><a href="en/" lang="en" hreflang="en">In English</a></nav>
  </div>
 </section>
 
@@ -732,7 +731,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
 </section>
 
 <section class="bande" id="question">
- <h2>Trente-cinq découvertes, et une vérification</h2>
+ <h2>Trente-six découvertes, et une vérification</h2>
  <p>Touchez-en une : elle s'ouvre, avec un petit film. Les barres orange disent à quel point elle compte, de 1 à 6. <a href="#echelle">D'où vient cette note</a></p>
  <div class="theme"><h3>Quelles danses existent ?</h3><p>Une danse, c'est une suite de couleurs : celle de l'étoile du milieu, chaque fois que les trois se retrouvent en ligne.</p>
   <details class="resultat" id="r10"><summary><strong>Toutes les danses existent</strong><span class="court">Choisissez des couleurs, dans l'ordre que vous voulez. Il y a toujours une façon de lancer trois étoiles pour qu'elles fassent cette danse.</span><span class="etat"><span class="neuf">Nouveau, semble-t-il</span><span class="ctl">Preuve vérifiée</span></span><span class="cote"><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i></span><span class="sr">Niveau 5 sur 6</span><span class="num">résultat X</span><a class="depot" href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/10-every-family" aria-label="Le dossier du résultat X sur GitHub"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5h5l2 2h8v8.5h-15z"/></svg>GitHub</a></span></summary>
@@ -1133,7 +1132,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
   
   <p>Leurs masses sont 8, 12 et 15. Le plus léger, le rouge, fait la navette entre les deux autres : huit alignements, un arrêt complet, et retour par le même chemin. Le film ralentit quand deux astres se frôlent.</p>
   <p><strong>Pourquoi c'est à part.</strong> Dans les résultats IX à XIII, le moindre écart au départ est multiplié à chaque tour, et la danse finit par se perdre. Ici, un écart infime oscille, ou glisse lentement. Il ne se multiplie pas.</p>
-  <p><strong>L'une des sept questions.</strong> Le 18 décembre 2026, Hristov, Hristova, Montgomery et Trettel ont posé <a href="https://arxiv.org/abs/2612.31057">sept questions</a> sur les mouvements partis de l'arrêt. La deuxième : ceux qui se répètent sont-ils tous instables ? La réponse est non. À la première et à la troisième, le <a href="#r9">résultat IX</a> répond oui, pour trois masses égales. À la septième, le <a href="#r16">résultat XVI</a> aussi. À la quatrième, le <a href="#r37">résultat XXXVII</a> répond non, pour ces mêmes masses. Les deux autres sont en cours.</p>
+  <p><strong>L'une des sept questions.</strong> Le 18 décembre 2026, Hristov, Hristova, Montgomery et Trettel ont posé <a href="https://arxiv.org/abs/2612.31057">sept questions</a> sur les mouvements partis de l'arrêt. La deuxième : ceux qui se répètent sont-ils tous instables ? La réponse est non. À la première et à la troisième, le <a href="#r9">résultat IX</a> répond oui, pour trois masses égales. À la septième, le <a href="#r16">résultat XVI</a> aussi. À la quatrième, le <a href="#r37">résultat XXXVII</a> répond non, pour ces mêmes masses. À la sixième, le <a href="#r38">résultat XXXVIII</a> répond non, pour trois masses égales. Il reste la cinquième.</p>
   <p class="avant"><strong>Ce qu'on savait avant.</strong> Les auteurs de la question s'attendaient à un non. Des simulations avaient trouvé des mouvements de ce type, stables en apparence : dans leur article, pour d'autres masses, et chez G. Maissouradze en 2026. À ma connaissance, aucun n'était démontré. Pour trois masses égales, on n'en connaît aucun de stable, et la question reste ouverte.</p>
   <details class="volet"><summary>Comment Coq l'a contrôlé, en trois étapes</summary><div>
   <ol class="raisons">
@@ -1760,7 +1759,6 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
  <ul class="etats">
   <li><i class="pt p-fait"></i>Réponse ici</li>
   <li><i class="pt p-demi"></i>Un morceau ici</li>
-  <li><i class="pt p-cours"></i>En cours</li>
   <li><i class="pt p-vide"></i>Ouverte</li>
   <li><i class="pt p-autre"></i>Réglée par d'autres</li>
  </ul>
@@ -1832,7 +1830,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
     <li><i class="pt p-fait">2</i><span>Sont-elles toutes fragiles ? <strong>Non</strong>, si l'on choisit bien les poids : <a href="#r15">résultat XV</a>.</span></li>
     <li><i class="pt p-fait">3</i><span>Peut-on rester ensemble pour toujours sans jamais se répéter ? <strong>Oui</strong> : <a href="#r9">résultat IX</a>.</span></li>
     <li><i class="pt p-demi">4</i><span>Une étoile finit-elle presque toujours chassée ? <strong>Non</strong> pour certains poids : <a href="#r37">résultat XXXVII</a>. Pour trois poids égaux, on ne sait pas.</span></li>
-    <li><i class="pt p-vide">5</i><span>Les départs parfaits sont-ils assez nombreux pour couvrir une surface ?</span></li>
+    <li><i class="pt p-vide">5</i><span>Les départs parfaits sont-ils assez nombreux pour couvrir une surface ? Sans doute, pour certains poids. Mais Coq ne l'a pas encore vérifié.</span></li>
     <li><i class="pt p-fait">6</i><span>Après un même début, plusieurs suites sont-elles toujours possibles ? <strong>Non</strong> : <a href="#r38">résultat XXXVIII</a>.</span></li>
     <li><i class="pt p-fait">7</i><span>À deux doigts d'un choc à trois, reste-t-il de l'ordre ? <strong>Oui</strong> : <a href="#r16">résultat XVI</a>.</span></li>
    </ol></li>
@@ -1844,7 +1842,7 @@ details[open]>summary::after{transform:translateY(5px) rotate(-135deg)}
 <section class="bande" id="croire">
  <h2>Peut-on y croire ?</h2>
  <p class="grand">Tout vient d'une intelligence artificielle, et aucun spécialiste n'a encore relu.</p>
-<p>Vous n'avez pas à me croire sur parole. Trente-deux des trente-cinq découvertes sont passées au crible d'un logiciel, Coq, qui refuse le moindre trou dans un raisonnement. Il ne se fatigue pas, il ne se laisse pas convaincre, et n'importe qui peut le relancer chez soi. Les trois autres sont des calculs où chaque erreur d'arrondi est comptée.</p>
+<p>Vous n'avez pas à me croire sur parole. Trente-trois des trente-six découvertes sont passées au crible d'un logiciel, Coq, qui refuse le moindre trou dans un raisonnement. Il ne se fatigue pas, il ne se laisse pas convaincre, et n'importe qui peut le relancer chez soi. Les trois autres sont des calculs où chaque erreur d'arrondi est comptée.</p>
   <p>Ce logiciel a une limite. Il vérifie que la preuve est juste, pas que la phrase prouvée dit bien ce que l'on croit. Pour cela, il faut encore l'œil d'un spécialiste.</p>
  <div class="volets">
 <details class="volet"><summary>Est-ce une grande découverte ?</summary><div>
@@ -1891,6 +1889,7 @@ Theorem conjecture_1_fausse :
 <details class="volet" id="echelle"><summary>La note de 1 à 6</summary><div>
 <p>Ces résultats parlent des lois du mouvement, pas des astres que l'on observe : dans le ciel, les masses diffèrent, et l'ensemble tourne presque toujours. Leur effet se verrait donc d'abord dans la recherche.</p>
  <p>Ces niveaux sont mon avis. L'échelle est celle d'un petit domaine, l'étude mathématique du mouvement des astres, pas celle de toute la science. Et elle suppose que chaque résultat est juste et nouveau. Un spécialiste pourrait changer un niveau, dans les deux sens.</p>
+ <p>Les résultats portent un numéro, de I à XXXVIII. Le numéro XIV est gardé pour un travail qui n'est pas fini.</p>
  <ol class="echelle">
   <li><span class="jauge" aria-hidden="true"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span>
    <h3><b>6</b>Exceptionnel</h3>
