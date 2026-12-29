@@ -1,6 +1,6 @@
 (* De tous les couples (V,T) de ]0,1] a tous les triangles, pour la conclusion NC. *)
 From Coq Require Import Reals ZArith Lra Lia Psatz List Bool. From Coquelicot Require Import Coquelicot.
-Require Import Gen1 Gen2 Gen5 Prog Champ Flot Ech Red Zeros Bloc1 Bloc7 Evt Trans Pas Depart Case Lien1 Lien4 Lien5 Fin1 Trois Dom Regles Blocg Concl6 Casg Sortes. Require Ham. Import ListNotations. Open Scope R_scope.
+Require Import Pave Gen1 Gen2 Gen5 Prog Champ Flot Ech Red Zeros Bloc1 Bloc7 Evt Trans Pas Depart Case Lien1 Lien4 Lien5 Fin1 Trois Dom Regles Blocg Concl6 Casg Sortes. Require Ham. Import ListNotations. Open Scope R_scope.
 Definition DOM6 := forall V T, 0<V<=1 -> 0<T<=1 -> NX V T.
 Definition PN a b c := NCn (st a b c) z0.
 Lemma trie6 (Dm:DOM6) a b c : 0<c -> c<=b -> b<=a -> PN a b c.
@@ -18,3 +18,5 @@ Proof. intros Ha Hb Hc. destruct (Rle_dec b a); destruct (Rle_dec c b); destruct
 Theorem depart6 (Dm:DOM6) m A B : newton m A B -> A<0 -> 0<B -> ~aligne m 0 -> NCn (y0 m) z0.
 Proof. intros N A0 B0 NA. destruct (al_ m A B N A0 B0 NA) as [l1 [l2 [l3 [a1 [a2 a3]]]]]. destruct (qp m A B N A0 B0) as [P1 [P2 P3]]. assert (E: eq9 (st (al1 m) (al2 m) (al3 m)) (y0 m)). { intros i Hi. cas i 9%nat; try lia; cbn [st y0]; try reflexivity. rewrite a1,a2,a3. f_equal; [f_equal|]; f_equal; lra. }
  exact (NCn_eq _ _ _ E (tous6 Dm _ _ _ l1 l2 l3)). Qed.
+Lemma dom_ : Bx NX 0 0 0 0 -> DOM6.
+Proof. intros H V T HV HT. assert (E0: Pave.d2 0 0 = 0) by (unfold Pave.d2; simpl; lra). assert (E1: Pave.d2 (0+1) 0 = 1) by (unfold Pave.d2; simpl; lra). apply H; rewrite ?E0,?E1; lra. Qed.

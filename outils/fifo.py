@@ -2,11 +2,11 @@
 import sys,os,json,subprocess,threading,time,lzma
 N=sys.argv[1]; R=os.environ['RAC']; FIN=time.time()+float(os.environ.get('DUREE','18600')); NW=int(os.environ.get('NW','4')); COQ=os.environ.get('SANS_COQ')!='1'
 S=R+'/sortie'; T='/tmp/fifo'; os.makedirs(S+'/cert',exist_ok=True); os.makedirs(T,exist_ok=True)
-E=dict(os.environ,RHOB='.1995',ZB='.0498',ZAB='.00695',EB='.00495',DLX='5',CP='80',EMAX='1e-4',PB='56',DIRF='1'); CMAX=1500
+E=dict(os.environ,RHOB='.1995',ZB='.0498',ZAB='.00695',EB='.00495',DLX='5',CP='80',EMAX='1e-4',PB='56',DIRF='1'); CMAX=1500; TL=float(os.environ.get('TL','25'))
 H='''From Coq Require Import ZArith List Bool. From Bignums Require Import BigN BigZ. Require Import Num Poly Pas Compte Depart Case Pave Regles Blocg Concl6 Casg Sortes. Import ListNotations. Open Scope bigZ_scope.
 '''
 L=threading.Lock(); cours=[0]; bil={'ok':0,'coupe':0,'refus':0}; laisse=[]
-pile=[(tuple(c),0) for c in json.load(open(R+'/taches7/'+N+'.json'))]
+pile=[(tuple(c),0) for c in json.load(open(R+'/'+os.environ.get('TACHES','taches7')+'/'+N+'.json'))]
 def dit(o): print(json.dumps(o),flush=True)
 class Mots:
     def __init__(s): s.p=subprocess.Popen([R+'/fifo/gen/mots5'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
@@ -39,7 +39,7 @@ def une(c,M):
     for s in so:
         O=[]
         for dec in reversed(PH[s]):
-            o=plan(dec,c,8 if s=='S' else 25)
+            o=plan(dec,c,TL)
             if not o['ok'] or o['coq']>CMAX: d=o.get('dir',-1); break
             O.append((dec,o))
         if len(O)<len(PH[s]): continue
