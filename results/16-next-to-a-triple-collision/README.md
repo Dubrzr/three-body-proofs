@@ -4,7 +4,7 @@
 
 **Three equal stars are released without velocity, from a start which makes them all fall together at one point. Release them a tiny bit to the side: they miss each other and fly on. At their next alignment, and at the one after, and at the hundredth, the triangle is still tiny: as small as one likes, if the start was close enough.**
 
-**Read the paper: [Six of the seven questions on brake orbits](../15-seven-questions/paper/six-questions.pdf)** (6 pages).
+**Read the paper: [Answers to seven questions on brake orbits](../15-seven-questions/paper/seven-questions.pdf)** (7 pages).
 
 ## Statement
 

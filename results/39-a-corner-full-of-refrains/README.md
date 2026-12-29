@@ -4,6 +4,8 @@
 
 **Three stars with masses 8, 12 and 15 are released from rest. Two of them have a fixed place, and you choose where to drop the third one. For some choices, the whole dance starts again from the beginning, exactly, for ever, like a refrain. These choices are packed so tightly that, together with the points they approach, they fill a non-zero area.**
 
+**Read the paper: [Answers to seven questions on brake orbits](../15-seven-questions/paper/seven-questions.pdf)** (7 pages). This result is its Section 3.
+
 ## Statement
 
 Three bodies in the plane, with masses 8, 12 and 15 (G = 1). Body 1 is at (0, 0), body 2 at (1, 0), body 3 at (x, y), and all three are at rest at time 0.

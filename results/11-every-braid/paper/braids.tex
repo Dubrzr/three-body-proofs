@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amssymb,microtype,xcolor}
-\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Every braid on three strands is drawn by a periodic solution of the three-body problem with equal masses},pdfauthor={Julien Dubiel},pdfkeywords={three-body problem, braid group, periodic solution, choreography, syzygy sequence, computer-assisted proof, Coq}]{hyperref}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Every braid on three strands is drawn by a periodic solution of the three-body problem with equal masses},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, braid group, periodic solution, choreography, syzygy sequence, computer-assisted proof, Coq}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -14,9 +14,11 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\code}[1]{\texttt{#1}}
-\title[Every braid on three strands]{Every braid on three strands is drawn by a periodic solution\\ of the three-body problem with equal masses}
-\author{Julien Dubiel}
-\date{25 December 2026. Preliminary version, not peer reviewed.}
+\title[Every braid on three strands]{Every braid on three strands\\ is drawn by a periodic solution\\ of the three-body problem with equal masses}
+\author{}
+\date{}
+\dedicatory{\upshape\small Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt] 25 December 2026, signature revised on 29 December 2026. Not peer reviewed.}
+\pagestyle{plain}
 \subjclass[2020]{70F07, 20F36, 37C27, 65G20, 68V15}
 \keywords{three-body problem, braid group, periodic solution, choreography, syzygy sequence, computer-assisted proof, Coq}
 \emergencystretch=2em
@@ -25,11 +27,7 @@
 Three bodies moving in the plane without collision draw a braid with three strands. We show that every conjugacy class of the braid group $B_3$ is drawn by a periodic solution of the Newtonian three-body problem with equal masses, energy $-1$ and an angular momentum smaller than $10^{-30}$. If the closure of the braid is a knot, the solution is a simple choreography: the three bodies follow one closed curve with equal time lags. For three equal masses, this answers positively Open Question~3.1 in the public draft of Montgomery's book, and Question~5.1 of Kajihara, Kin and Shibayama on choreographies. At zero angular momentum, every conjugacy class of $B_3$ modulo its centre is realized up to a rotation. The proof is computer assisted and checked by the Coq proof assistant, except for the classical dictionary between braids and syzygies.
 \end{abstract}
 \maketitle
-\vspace{-1.2em}
-\begin{center}\fbox{\begin{minipage}{.93\textwidth}\small\smallskip
-\textbf{Who did what.} The mathematics, the programs, the Coq development and this text were produced by Claude, an artificial intelligence (Claude Opus~5.6, Anthropic), at the request and under the direction of Julien Dubiel, who publishes this work and answers for it. No specialist has reviewed it yet. Corrections are welcome. This note continues \cite{X}, whose notation and results are used.\smallskip
-\end{minipage}}\end{center}
-
+\noindent This note continues \cite{X}, whose notation and results are used. No specialist has reviewed it yet. Corrections are welcome.
 \section{Statements}
 
 Three bodies of mass $1$ move in the plane under Newton's law, with centre of mass at rest and energy $-1$; $J$ denotes the angular momentum. A \emph{syzygy} of type $k$ is an instant at which the bodies lie on a line with body $k$ in the middle. Erasing two equal neighbours in a word is written $\to$. A permutation $\sigma$ of $\{1,2,3\}$ acts on words letter by letter.
@@ -104,7 +102,7 @@ Theorems~\ref{zero} and~\ref{small} are the statements \code{all\_braid\_types} 
 
 \begin{thebibliography}{99}\small
 \bibitem{CM} A.~Chenciner, R.~Montgomery, \emph{A remarkable periodic solution of the three-body problem in the case of equal masses}, Ann. of Math. \textbf{152} (2000), 881--901.
-\bibitem{X} J.~Dubiel, \emph{Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum}, 2026, in the same repository.
+\bibitem{X} \emph{Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum}, same project, 2026, \href{https://github.com/Dubrzr/three-body-proofs/blob/main/results/10-every-family/paper/paper.pdf}{result X}.
 \bibitem{KKS1} Y.~Kajihara, E.~Kin, M.~Shibayama, \emph{Braids, metallic ratios and periodic solutions of the $2n$-body problem}, \href{https://arxiv.org/abs/2204.01420}{arXiv:2204.01420}.
 \bibitem{KKS2} Y.~Kajihara, E.~Kin, M.~Shibayama, \emph{A study of braids arising from simple choreographies of the planar Newtonian $N$-body problem}, \href{https://arxiv.org/abs/2505.01867}{arXiv:2505.01867}.
 \bibitem{MM} R.~Moeckel, R.~Montgomery, \emph{Realizing all reduced syzygy sequences in the planar three-body problem}, Nonlinearity \textbf{28} (2015), 1919--1935. \href{https://arxiv.org/abs/1412.2263}{arXiv:1412.2263}.

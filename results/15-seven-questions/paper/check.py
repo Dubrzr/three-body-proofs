@@ -1,4 +1,4 @@
-# The brake orbit of Theorem 2, by an ordinary computation (no proof, no error bounds). Masses 8, 12, 15 and G = 1.
+# The brake orbit of Theorem 1, by an ordinary computation (no proof, no error bounds). Masses 8, 12, 15 and G = 1.
 #   python3 check.py        about one minute; needs mpmath, and gmpy2 for speed
 # It releases the three bodies from rest, follows them until the time P with Taylor series, prints what is left of the
 # velocities, then differentiates the motion with respect to its start and prints the multipliers of the periodic orbit.

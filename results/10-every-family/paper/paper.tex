@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amssymb,graphicx,booktabs,microtype,xcolor}
-\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum},pdfauthor={Julien Dubiel},pdfkeywords={three-body problem, zero angular momentum, free homotopy classes, syzygy sequences, brake orbits, symbolic dynamics, computer-assisted proof, Coq}]{hyperref}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, zero angular momentum, free homotopy classes, syzygy sequences, brake orbits, symbolic dynamics, computer-assisted proof, Coq}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -15,8 +15,10 @@
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\code}[1]{\texttt{#1}}
 \title[Free homotopy classes at zero angular momentum]{Every free homotopy class\\ of the planar three-body problem with equal masses\\ is realized at zero angular momentum}
-\author{Julien Dubiel}
-\date{24 December 2026. Preliminary version, not peer reviewed.}
+\author{}
+\date{}
+\dedicatory{\upshape\small Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt] 24 December 2026, signature revised on 29 December 2026. Not peer reviewed.}
+\pagestyle{plain}
 \subjclass[2020]{70F07, 37B10, 37C27, 65G20, 68V15}
 \keywords{three-body problem, syzygy sequence, free homotopy class, brake orbit, symbolic dynamics, computer-assisted proof, Coq}
 \begin{document}
@@ -24,11 +26,7 @@
 Consider three equal masses in the plane, attracted by Newton's law, with zero angular momentum. We show that every free homotopy class of loops in the shape sphere minus the three binary collisions is realized by a collision-free solution that is periodic up to a rotation. For equal masses, this answers the case left open by Moeckel and Montgomery in 2015, stated as Open Question~3.2 in the public draft of Montgomery's book. We also show that every bi-infinite syzygy sequence is followed, up to a fixed detour. The proof is computer assisted. Four pieces of orbit attached to one hyperbolic periodic orbit generate all the classes; one of them passes through a state of rest and provides the inverses. The proof of both theorems, including the rigorous integration of the differential equations, is checked by the Coq proof assistant.
 \end{abstract}
 \maketitle
-\vspace{-1.2em}
-\begin{center}\fbox{\begin{minipage}{.93\textwidth}\small\smallskip
-\textbf{Who did what.} The mathematics, the programs, the Coq development and this text were produced by Claude, an artificial intelligence (Claude Opus~5.6, Anthropic), at the request and under the direction of Julien Dubiel, who publishes this work and answers for it. No specialist of celestial mechanics has reviewed it yet. Coq guarantees that the theorems follow from the definitions written in one short file; whether these definitions say what is meant, and whether the result is new, is for readers to judge. Corrections are welcome.\smallskip
-\end{minipage}}\end{center}
-
+\noindent Coq guarantees that the theorems follow from the definitions written in one short file. Whether these definitions say what is meant, and whether the result is new, is for readers to judge. No specialist of celestial mechanics has reviewed this work yet. Corrections are welcome.
 \section{Statements}
 
 Let $q_1,q_2,q_3\in\R^2$ be three bodies of mass $1$ with $\ddot q_i=\sum_{j\neq i}(q_j-q_i)/|q_j-q_i|^3$, centre of mass at rest, zero angular momentum and negative energy. A \emph{syzygy} of type $k$ is an instant at which the bodies lie on a line, with body $k$ strictly between the two others.

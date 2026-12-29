@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amssymb,microtype,xcolor,graphicx,booktabs}
-\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Six of the seven questions on brake orbits},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, brake orbits, free-fall orbits, KAM, triple collision, computer-assisted proof, Coq}]{hyperref}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Answers to seven questions on brake orbits},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, brake orbits, free-fall orbits, KAM, closure of periodic orbits, triple collision, computer-assisted proof, Coq}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcounter{head}
@@ -13,7 +13,7 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\C}{\mathbb C}
 \newcommand{\repo}{https://github.com/Dubrzr/three-body-proofs/tree/main/results}
-\title{Six of the seven questions on brake orbits}
+\title{Answers to seven questions on brake orbits}
 \author{}
 \date{}
 \pagestyle{plain}
@@ -27,7 +27,7 @@ Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project 
 \end{center}
 \vspace{.6em}
 
-A \emph{brake orbit} is a motion of three bodies in the plane, under Newton's law, in which the three bodies are at rest at some time. Hristov, Hristova, Montgomery and Trettel~\cite{HHMT} have just surveyed these motions with a computer, and they ask seven questions. This note answers six of them.
+A \emph{brake orbit} is a motion of three bodies in the plane, under Newton's law, in which the three bodies are at rest at some time. Hristov, Hristova, Montgomery and Trettel~\cite{HHMT} have just surveyed these motions with a computer, and they ask seven questions. This note answers each of them, for equal masses or for the masses $8$, $12$ and $15$.
 
 \begin{table}[h]\small
 \begin{tabular}{@{}clllc@{}}
@@ -38,14 +38,14 @@ A \emph{brake orbit} is a motion of three bodies in the plane, under Newton's la
 2 & Is every periodic brake orbit linearly unstable? & no & 8, 12, 15 & \ref{stable}\\
 3 & Are there bounded brake orbits which are not periodic? & yes & equal & \ref{equal}\\
 4 & Do almost all brake orbits escape? & no & 8, 12, 15 & \ref{kam}\\
-5 & Do the periodic starts have a closure of positive measure? & open & & \ref{left}\\
+5 & Do the periodic starts have a closure of positive measure? & yes & 8, 12, 15 & \ref{clos}\\
 6 & Does every cylinder set split at the next letter? & no & equal & \ref{forced}\\
 7 & Is the map ``start $\mapsto$ $j$-th syzygy'' continuous at triple collisions? & yes & equal & \ref{triple}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The authors of~\cite{HHMT} expected these answers, except for Question~6, to which they answered ``Probably''. They had computed stable periodic brake orbits, and so had Maissouradze~\cite{Ma}. For Question~4, the reason which we use is theirs: the theory of Kolmogorov, Arnold and Moser (KAM). What is new, as far as we know, is the proofs. They need a computer. The five theorems below are checked by the proof assistant Coq, starting from Newton's equations~\cite{R}, and Section~\ref{check} tells how to check this quickly.
+The authors of~\cite{HHMT} expected these answers, except for Question~6, to which they answered ``Probably''. For Question~5, they wrote ``Who knows?'', and that the pictures suggest a yes. They had computed stable periodic brake orbits, and so had Maissouradze~\cite{Ma}. For Question~4, the reason which we use is theirs: the theory of Kolmogorov, Arnold and Moser (KAM). What is new, as far as we know, is the proofs. They need a computer. The six theorems below are checked by the proof assistant Coq, starting from Newton's equations~\cite{R}, and Section~\ref{check} tells how to check this quickly.
 
 The gravitational constant is $1$. If a motion $q$ is at rest at time $0$, then $q(-t)=q(t)$, and its angular momentum is zero. If it is at rest again at time $P>0$, then $q(P+t)=q(P-t)$, so $q$ is periodic, with period $2P$. A \emph{syzygy} is a time when the three bodies are on a line.
 
@@ -97,6 +97,22 @@ Let $F$ be as above. For every $\varepsilon>0$, the states of rest whose images 
 Newton's method finds it, as in Kolmogorov's proof. For $\theta=0$, the second equation says that $T_\omega(0)$ is a state of rest. By the first one, its images stay on the torus. Because of the twist, $\omega$ is a Lipschitz function of the point $T_\omega(0)$. The Diophantine pairs do not have area zero, so neither do these points. For the general theory of maps with $RFR=F^{-1}$, see~\cite{Se}. Coq checks the complete proof of the proposition.
 
 \step{From the map to the motion} An orbit of $F$ is a sequence of laps, each one up to a similarity. Put them end to end. The energy is conserved, and it would change with the scale: so all the laps have comparable sizes and durations. The motion exists for all times, and the distances stay between $1/r$ and $r$.\hfill$\square$
+
+\head{Limits of periodic brake orbits (Question 5)}\label{clos}
+
+\begin{theorem}\label{T5}
+Let the masses be $8$, $12$ and $15$. Release the bodies from rest at $(0,0)$, $(1,0)$ and $(x,y)$. Let $\Pi$ be the set of the points $(x,y)$ for which the motion has no collision, is defined for all times and is periodic. Then the closure of $\Pi$ has a positive area.
+\end{theorem}
+
+\step{Idea of the proof} The points $T_\omega(0)$ of Section~\ref{kam} do not have area zero. So it is enough to show that each of them is a limit of points of $\Pi$. Newton's method also gives coordinates $(\theta,J)$ around the torus of $T_\omega$, with $J\in\R^2$, in which $R$ is $(\theta,J)\mapsto(-\theta,J)$ and
+\[F(\theta,J)=(\theta+\omega+AJ,\ J)+O(|J|^2),\]
+where $A$ is a constant invertible matrix. Let $\varepsilon>0$. By Dirichlet's theorem there are $N\geq1$ and $m\in\Z^2$ such that $|N\omega-2\pi m|\leq\varepsilon$. We look for $N$ laps which start at rest at $\theta=0$ and end at rest at $\theta=2\pi m$. To first order, $J$ must be $-A^{-1}(N\omega-2\pi m)/N$, which is of order $\varepsilon/N$. Each lap adds an error of order $\varepsilon^2/N^2$. After $N$ laps, these errors have moved $J$ by $\varepsilon^2/N$ and $\theta$ by $\varepsilon^2$ at most, up to a factor which does not depend on $N$. So there is a solution as soon as $\varepsilon$ is small enough. The bodies are at rest twice, so the motion is periodic, and its start is at a distance $O(\varepsilon/N)$ from $T_\omega(0)$.
+
+Coq solves the $N$ laps at the same time, $2+4N$ equations with as many unknowns, with the theorem of Poincar\'e and Miranda (the intermediate value theorem in dimension $2+4N$).\hfill$\square$
+
+\smallskip Among all motions, without the condition of rest, this was known: Conley and Zehnder~\cite{CZ} proved in 1983 that near a typical stable equilibrium of a Hamiltonian system, the periodic orbits have a closure of positive measure.
+
+\smallskip\noindent\textbf{Remark.} \emph{Questions 4 and 5 are linked.} For given masses, the two answers cannot both be yes. Indeed the starts which escape hyperbolically form an open set. It contains no periodic start, so it contains no limit of periodic starts. If it has full measure, then the closure of the periodic starts has measure zero. For equal masses, the authors of~\cite{HHMT} lean towards a yes to Question~4. If they are right, the answer to Question~5 is no for these masses.
 
 \head{Next to a triple collision (Question 7)}\label{triple}
 
@@ -192,6 +208,7 @@ The proof is in the note~\cite{B}. Around an unstable periodic orbit, Coq certif
 \midrule
 Theorem \ref{T2} & \href{\repo/15-seven-questions/coq/Statement15.v}{\texttt{Statement15.v}} & \texttt{question\_2} & ten minutes on two cores\\
 Theorem \ref{T4} & \href{\repo/37-a-trio-that-never-separates/coq/Enonce.v}{\texttt{Enonce.v}} & \texttt{theoreme} & $24$ hours of processor\\
+Theorem \ref{T5} & \href{\repo/39-a-corner-full-of-refrains/coq/Enonce39.v}{\texttt{Enonce39.v}} & \texttt{question\_5\_yes} & the same $24$ hours\\
 Theorem \ref{T6} & \href{\repo/38-first-in-first-out/coq/Trois.v}{\texttt{Trois.v}}, end of \href{\repo/38-first-in-first-out/coq/Fin38.v}{\texttt{Fin38.v}} & \texttt{premiere\_entree} & $62$ hours of processor\\
 Theorem \ref{T7} & \href{\repo/16-next-to-a-triple-collision/coq/Statement7.v}{\texttt{Statement7.v}} & \texttt{question\_7} & one hour on four cores\\
 Theorem \ref{T13}\,(a) & \href{\repo/09-dropped-at-rest/coq/ChuteLibre9.v}{\texttt{ChuteLibre9.v}} & \texttt{chutes\_libres\_periodiques} & \\
@@ -202,22 +219,21 @@ Theorem \ref{T13}\,(b) & \href{\repo/09-dropped-at-rest/coq/Bornes9.v}{\texttt{B
 
 \step{The numbers} The file \href{\repo/15-seven-questions/paper/check.py}{\texttt{check.py}}, next to this note, has seventy lines of Python which are independent of the proof. It releases the three bodies of Theorem~\ref{T2} and finds them at rest at time $P$, with the multipliers given above, in one minute.
 
-\step{What must be trusted} Coq, its usual axioms (real numbers, classical logic, choice, machine integers) and, for Theorems~\ref{T4} and~\ref{T6} only, the compiler of the language OCaml.
+\step{What must be trusted} Coq, its usual axioms (real numbers, classical logic, choice, machine integers) and, for Theorems~\ref{T4}, \ref{T5} and~\ref{T6} only, the compiler of the language OCaml.
 
-\step{What Coq does not check} The two remarks of Section~\ref{triple}, Proposition~\ref{alt}, the digits of $\omega_1$, $\omega_2$ and of the ratio in Section~\ref{kam} (it only checks what is used: no resonance and an invertible matrix), and the fact that $G$ is closed. The arguments above are summaries of the formal proofs. No specialist has read this note yet.
+\step{What Coq does not check} The remarks of Sections~\ref{clos} and~\ref{triple}, Proposition~\ref{alt}, the digits of $\omega_1$, $\omega_2$ and of the ratio in Section~\ref{kam} (it only checks what is used: no resonance and an invertible matrix), and the fact that $G$ is closed. The arguments above are summaries of the formal proofs. No specialist has read this note yet.
 
-\head{What is left}\label{left} \emph{Question 4} is open for equal masses, for which no stable periodic brake orbit is known.
-
-\emph{Question 5} is whether the closure of the starts of the periodic brake orbits has a positive measure. For the masses of Theorem~\ref{T4} the answer should be yes. By a classical argument, each point $T_\omega(0)$ of Section~\ref{kam} is a limit of states of rest which belong to periodic orbits of $F$. We have only a proof by hand, and Coq has not checked it.
+\head{What is left}\label{left} For equal masses, Questions 2, 4 and 5 are open. A linearly stable periodic brake orbit, with the twist condition, would answer all three. None is known. We have looked for one: an ordinary computation found $16\,116$ periodic brake orbits with equal masses, and none of them is stable. The least unstable one multiplies some small disturbances by $18.9$ at each period.
 
 \begin{thebibliography}{9}\small
 \bibitem{B} \emph{Brake orbits of three equal masses realizing every reduced syzygy word}, same project, 2026, \href{\repo/12-from-rest-to-rest/paper/brake.pdf}{result XII} of~\cite{R}.
+\bibitem{CZ} C.~C.~Conley, E.~Zehnder, \emph{An index theory for periodic solutions of a Hamiltonian system}, in: Geometric dynamics, Lecture Notes in Math. \textbf{1007}, Springer, 1983, 132--145.
 \bibitem{HHMT} I.~Hristov, R.~Hristova, R.~Montgomery, S.~Trettel, \emph{Surveying three-body brake orbits}, 2026, \href{https://arxiv.org/abs/2612.31057}{arXiv:2612.31057}.
 \bibitem{Le} G.~Lema\^\i tre, \emph{The three body problem}, NASA CR-110, 1964.
 \bibitem{Ma} G.~Maissouradze, \emph{Linearly stable free-fall periodic orbits in the planar three-body problem}, 2026, \href{https://zenodo.org/records/24693035}{zenodo.org/records/24693035}.
 \bibitem{MM} R.~Moeckel, R.~Montgomery, \emph{Symmetric regularization, reduction and blow-up of the planar three-body problem}, 2012, \href{https://arxiv.org/abs/1202.0972}{arXiv:1202.0972}.
 \bibitem{MMV} R.~Moeckel, R.~Montgomery, A.~Venturelli, \emph{From brake to syzygy}, Arch. Ration. Mech. Anal. \textbf{204} (2012), 1009--1060.
 \bibitem{Se} M.~B.~Sevryuk, \emph{Reversible systems}, Lecture Notes in Math. \textbf{1211}, Springer, 1986.
-\bibitem{R} \emph{Three bodies, one AI}, results IX, XII, XV, XVI, XXXVII and XXXVIII, \href{https://github.com/Dubrzr/three-body-proofs}{github.com/Dubrzr/three-body-proofs}, 2026.
+\bibitem{R} \emph{Three bodies, one AI}, results IX, XII, XV, XVI and XXXVII to XXXIX, \href{https://github.com/Dubrzr/three-body-proofs}{github.com/Dubrzr/three-body-proofs}, 2026.
 \end{thebibliography}
 \end{document}
