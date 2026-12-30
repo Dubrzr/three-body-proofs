@@ -1,0 +1,22 @@
+# Links between boxes for the restricted problem: every link is checked by Coq.
+name: Links 42
+on:
+  push:
+    branches: [calculs]
+    paths: ['reseau42/**']
+jobs:
+  coq:
+    name: links ${{ matrix.g }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {g: [0,1,2,3,4,5,6,7,8,9]}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update > /dev/null && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums > /dev/null
+      - name: Library
+        run: cd reseau42/coq && make lib > /tmp/l.log 2>&1 || { tail -30 /tmp/l.log; exit 1; }
+      - name: Data
+        run: cd reseau42/coq && make -j4 part G=${{ matrix.g }} N=10
