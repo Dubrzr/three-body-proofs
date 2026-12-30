@@ -1,10 +1,10 @@
-# Three bodies, one AI, thirty-eight results
+# Three bodies, one AI, forty results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds thirty-eight results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
+**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds forty results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
 
 - **Curious?** [Films without formulas](https://dubrzr.github.io/three-body-proofs/en/), [a simulation to play with](https://dubrzr.github.io/three-body-proofs/three-body-problem-simulation/), and a short answer: [is the three-body problem solved?](https://dubrzr.github.io/three-body-proofs/is-the-three-body-problem-solved/)
 - **A mathematician?** [The main paper, 6 pages](results/10-every-family/paper/paper.pdf), [its statement in Coq](results/10-every-family/coq/AllFamilies.v), and [nine short papers, made to be read without opening the code](https://dubrzr.github.io/three-body-proofs/papers/). [Report an error](https://github.com/Dubrzr/three-body-proofs/issues).
@@ -24,6 +24,7 @@ The last column gives the date of the first check by Coq, on GitHub's machines. 
 | [VI](results/06-any-list-of-numbers) | **Reciting any number.** Dictate any list of numbers, a motion recites it. | 4 | [25 Dec., 08:51 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996751) |
 | [VII](results/07-ever-farther-and-back) | **Going ever farther, and always coming back.** A star can leave farther and farther, without any limit, and come back each time. *Question: Chazy, 1922.* | 4 | certified computation |
 | [XI](results/11-every-braid) | **Every braid exists.** Through time, three equal stars can draw any braid on three strands. *Question: Montgomery, 2024.* [Paper, 4 pages](results/11-every-braid/paper/braids.pdf) | 4 | [25 Dec., 14:24 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/51772403061/job/160052661221) |
+| [XL](results/40-from-big-bang-to-big-crunch) | **From Big Bang to Big Crunch.** Three equal stars burst out of one point, dance the dance of your choice, and fall back together into one point. *Question: Montgomery, 2012, for equal masses, once repeats are erased.* | 4 | [30 Dec., 12:29 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/52738821114/job/163226590186) |
 | [XXXVII](results/37-a-trio-that-never-separates) | **The trio that never separates.** Masses 8, 12, 15, released from rest: a whole region of starts where nobody ever leaves. *Question: Hristov, Hristova, Montgomery and Trettel, 2026, no. 4.* | 4 | [28 Dec., 19:18 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/52347878358/job/161972348786) |
 | [XXXVI](results/36-every-dance-with-different-masses) | **Every dance, even with a lighter star.** As in X, for the masses 1, 1 and 1/2, and for all those which are close to them. | 4 | [28 Dec., 12:44 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/52294004376/job/161724230345) |
 | [XXXII](results/32-the-exact-mirror) | **The exact mirror.** Any masses: the stars leave towards the image of their triangle in a mirror, exactly. | 4 | [28 Dec., 06:04 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/52234333958/job/161529080520) |
@@ -49,6 +50,7 @@ The last column gives the date of the first check by Coq, on GitHub's machines. 
 | [I](results/01-nobody-is-forgotten) | **Each one passes in the middle.** None of three equal stars can avoid the middle for ever. [Paper, 3 pages](results/01-nobody-is-forgotten/paper/paper.pdf) | 3 | [25 Dec., 08:14 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996952) |
 | [IX](results/09-dropped-at-rest) | **They all stop at the same time.** Released from rest, three equal stars can dance, stop together and start again, in infinitely many ways. *Question: Hristov, Hristova, Montgomery and Trettel, 2026, no. 1 and 3.* | 3 | [25 Dec., 08:51 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996928) |
 | [XII](results/12-from-rest-to-rest) | **Choosing the dance, without a push.** Released from rest, three equal stars can dance the dance of your choice, then stop together. [Paper, 4 pages](results/12-from-rest-to-rest/paper/brake.pdf) | 3 | [25 Dec., 11:41 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/51772403061/job/160052661271) |
+| [XLI](results/41-a-perfect-ring-or-none) | **A perfect ring, or none.** Masses on a circle turn as a rigid ring only if they are equal and evenly spaced. Chih-Yao Wu proved it first, in October 2026. A shorter proof, checked by Coq. *Question: Chenciner, 2004.* | 3 | [30 Dec., 11:32 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/52740999837/job/163233909163) |
 | [II](results/02-nobody-keeps-the-middle) | **Nobody keeps the middle.** None can keep the middle for itself, except perhaps the lightest. *Question: Montgomery, 2012.* | 2 | [25 Dec., 08:29 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996792) |
 | [XXIV](results/24-a-group-must-breathe) | **To stay together is to breathe.** Any number of stars which stay together can be neither always close nor always far apart. *Question: Montgomery, 2026.* [Paper, 1 page](results/24-a-group-must-breathe/paper/crossing.pdf) | 2 | [27 Dec., 05:41 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/52064145872/job/160983765742) |
 | [XIX](results/19-the-pythagorean-problem) | **Dropped from a right triangle.** Masses 3, 4, 5: the lightest one leaves for ever. Others proved it in December 2026, Coq checks it here. *Question: Meissel, 1893, then Burrau, 1913.* | 2 | [26 Dec., 21:36 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/52009077757/job/160806947046) |
@@ -63,7 +65,7 @@ Levels go from 1 to 6, where 6 would deserve a prize. They are the AI's own opin
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), in a project started and directed by Julien Dubiel, who publishes them.
-- **Thirty-five results out of thirty-eight are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
+- **Thirty-seven results out of forty are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The three others are computations in which every rounding error is bounded.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 

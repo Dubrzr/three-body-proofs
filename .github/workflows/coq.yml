@@ -31,6 +31,9 @@ on:
       - '!results/36-every-dance-with-different-masses/**'
       - '!results/37-a-trio-that-never-separates/**'
       - '!results/38-first-in-first-out/**'
+      - '!results/39-a-corner-full-of-refrains/**'
+      - '!results/40-from-big-bang-to-big-crunch/**'
+      - '!results/41-a-perfect-ring-or-none/**'
   workflow_dispatch:
 concurrency:            # one run at a time: the longest job takes about four hours
   group: proofs

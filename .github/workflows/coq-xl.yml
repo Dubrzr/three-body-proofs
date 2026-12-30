@@ -1,0 +1,22 @@
+# Rebuilds the Coq proof of result XL on GitHub's machines, after result X, on which it rests (this is the long part), and prints its axioms.
+name: Coq, result XL
+on:
+  push:
+    paths:
+      - 'results/40-from-big-bang-to-big-crunch/coq/**'
+      - '!results/40-from-big-bang-to-big-crunch/**/*.md'
+      - '.github/workflows/coq-xl.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile result X
+        run: bash results/10-every-family/coq/verify.sh -j 4 > /tmp/x.log 2>&1 || { tail -30 /tmp/x.log; exit 1; }; tail -1 /tmp/x.log
+      - name: Compile the proof
+        run: bash results/40-from-big-bang-to-big-crunch/coq/verify.sh -j 4

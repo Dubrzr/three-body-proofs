@@ -44,6 +44,8 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XXXVII](results/37-a-trio-that-never-separates) | 28 December 2026, 19:18:18 UTC | [`18a3840`](https://github.com/Dubrzr/three-body-proofs/commit/18a3840) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52347878358/job/161972348786) |
 | [XXXVIII](results/38-first-in-first-out) | 29 December 2026, 14:38:57 UTC | [`1e10556`](https://github.com/Dubrzr/three-body-proofs/commit/1e10556) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52527021670/job/162564431586) |
 | [XXXIX](results/39-a-corner-full-of-refrains) | 29 December 2026, 18:52:39 UTC | [`069423d`](https://github.com/Dubrzr/three-body-proofs/commit/069423d) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52589887637/job/162728393148) |
+| [XL](results/40-from-big-bang-to-big-crunch) | 30 December 2026, 12:29:21 UTC | [`96256fb`](https://github.com/Dubrzr/three-body-proofs/commit/96256fb) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52738821114/job/163226590186) |
+| [XLI](results/41-a-perfect-ring-or-none) | 30 December 2026, 11:32:32 UTC | [`9f649a5`](https://github.com/Dubrzr/three-body-proofs/commit/9f649a5) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52740999837/job/163233909163) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 
@@ -93,6 +95,8 @@ flowchart TD
   r37["XXXVII. The trio that never separates"]
   r38["XXXVIII. First in, first out"]
   r39["XXXIX. A corner full of refrains"]
+  r40["XL. From Big Bang to Big Crunch"]
+  r41["XLI. A perfect ring, or none"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -131,6 +135,8 @@ flowchart TD
   r16 --> r38
   r37 --> r39
   r26 -.-> r39
+  r10 --> r40
+  r12 --> r40
 ```
 
 | Result | Rests on | What it takes from there | Coq files |
@@ -173,3 +179,5 @@ flowchart TD
 | [XXXVII](results/37-a-trio-that-never-separates) | [XV](results/15-seven-questions) and, through it: III | the existence of the periodic motion and the calculator, compiled again with twice as many digits | 143, of which 114 are new |
 | [XXXVIII](results/38-first-in-first-out) | [XVI](results/16-next-to-a-triple-collision) and, through it: XV, III | the engine which solves the equations with error bars, and the study of the neighbourhood of the triple collision | 70, of which 28 are new |
 | [XXXIX](results/39-a-corner-full-of-refrains) | [XXXVII](results/37-a-trio-that-never-separates), [XXVI](results/26-any-triangle-in-almost-any-triangle-out) and, through them: XV, III | the whole proof of XXXVII: the KAM theorem, the long computation along the stable motion, and the passage from four numbers to a real motion. From XXVI, the theorem of Poincaré and Miranda in any dimension | 155, of which 11 are new |
+| [XL](results/40-from-big-bang-to-big-crunch) | [X](results/10-every-family), [XII](results/12-from-rest-to-rest) and, through them: IX, VI, III, I | the whole proof of X, with a triple collision at both ends. From XII, the way to find the word which leaves exactly the one that was asked for | 655, of which 165 are new |
+| [XLI](results/41-a-perfect-ring-or-none) | no other result |  | 13 |
