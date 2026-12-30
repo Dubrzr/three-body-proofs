@@ -90,6 +90,7 @@ D_tr_1
 D_tr_2
 D_tr_3
 Theoreme
+Sums
 Reseau2
 D_bz_0
 D_bz_1

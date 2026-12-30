@@ -20,6 +20,7 @@ T=[(F,'the first speed of p is changed by one millionth',ch(('-18912676500','-18
 (F,'one link is skipped before the middle of p',ch(('danse 39 96 31','danse 39 95 31'))),
 (F,'q3 is said to come from K one turn earlier',ch(('(danse 135 60 15 (-1)%bigZ 9)','(danse 135 60 15 (-1)%bigZ 8)'))),
 ('Theoreme','the star is said to turn in the other sense around the suns at one collision',lambda s: s.replace('neg_ (Lb F)) [','neg_ (Lb F)) ['+re.search(r'pos_ \(Lb F\)\) \[([a-z0-9_]+)',s).group(1)+';',1)),
+('Sums','two stars are said to dance q3 together while only one waits, with the suns still turning in the direct sense',ch(('(plus Sc (Lb F) (Lb n_hub_4))','(plus Sc (Lb F) (plus Sc (Lb F) (Lb n_hub_4)))'),('moment F x+moment n_hub_4 y < 0','moment F x+(moment F x+moment n_hub_4 y) < 0'))),
 ('D_p1_9','one step is removed from a link of p',None),('D_b2_5','in one link q3 is said to pass on the other side of K',None),('D_hub_2','the cone of the slow direction is made six times narrower in one link of K',None),('D_bz_5','the separation of two stars which take r together is said to be in the opposite half plane in one link',None)]
 DAT={'D_p1_9':lambda: lien('D_p1_9',re.search(r'Definition (m_p1_\d+)',src('D_p1_9')).group(1),lambda d: re.sub(r'\[(\d+);(\d+);',r'[\2;',d,count=1)),
 'D_b2_5':lambda: lien('D_b2_5','m_b2_30',lambda d: re.sub(r'\(Cod (true|false) 2 ',lambda q:'(Cod %s 3 '%q.group(1),d,count=1)),

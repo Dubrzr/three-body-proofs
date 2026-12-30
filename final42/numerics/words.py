@@ -1,4 +1,5 @@
-"""Reads the braids of the dances p, q3, q4, and checks the words (2) and (3) of the paper, and the one of its last remark.
+"""Reads the braids of the dances p, q3, q4, and checks the loops of Table 2 of the paper, and the words
+of star 1 when it is alone (N = 3).
 
 Input: positions.csv.xz, the points where the steps checked by Coq begin. During each step the differences q-K, q+a, q-a,
 K+a, K-a stay in given half planes, so the polygonal line through these points has the same braid as the exact solution.
@@ -78,7 +79,7 @@ def rest(x, y, fixed, side=1):
     if x == y: return []
     e = np.linspace(min(x, y), max(x, y), int(abs(y-x)/6.28*4000) + 1); K = orbit_K(e); w = braid(positions(e, K if fixed else K + side*2e-3, K, lambda n: 1, fixed)); return w if y > x else inv(w)
 def turns(name):
-    """sense of the turns of the suns when star 1 dances: opposite to its angular momentum"""
+    """sense of the turns of the suns when the star is alone: opposite to its angular momentum"""
     E, q, _ = DANCE[name]; t = {}
     for n in range(-7, 7): j = int(np.argmin(abs(E - np.pi - 2*np.pi*n))); t[n] = -1 if (np.conj(q[j-3])*(q[j+3] - q[j-3])).imag > 0 else 1
     return t
@@ -95,10 +96,10 @@ def drawn(word, fixed, side=1):
     path = np.concatenate([u + (v-u)*np.linspace(0, 1, 40, endpoint=False) for u, v in zip(pts[:-1], pts[1:])] + [[o]])
     return braid([(-1, 1, z) if fixed else (-1, .15, 1, z) for z in path])
 if __name__ == '__main__':
-    tests = [('light star, p at time 1', 'p', 1, 'cBABABababC'), ('light star, q3 at time 0', 'q3', 0, 'cBABAAACBcACBc'), ('light star, q4 at time 0', 'q4', 0, 'cBABAAAACBcACBc')]
+    tests = [('star at the right end, p at time 1', 'p', 1, 'cBABABababC'), ('star at the right end, q3 at time 0', 'q3', 0, 'cBABAAACBcACBc'), ('star at the right end, q4 at time 0', 'q4', 0, 'cBABAAAACBcACBc')]
     for text, name, c, word in tests: print(text, word, 'equal:', handles(dance(name, c, False) + inv(drawn(word, False))) == [])
-    print('light star at the left end, p at time 0', 'A', 'equal:', handles(dance('p', 0, False, -1) + inv(drawn('A', False, -1))) == [])
-    print('star 1, rest of length 4 pi', 'babaabab', 'equal:', handles(rest(0, 4*np.pi, True) + inv(drawn('babaabab', True))) == [])
-    for text, name, c, word in [('star 1, p at time 0', 'p', 0, 'A'), ('star 1, p at time 1', 'p', 1, 'BABABabab'), ('star 1, q3 at time 0', 'q3', 0, 'BABABABAAABABABAB'), ('star 1, q4 at time 0', 'q4', 0, 'BABABABAAAABABABAB')]:
+    print('star at the left end, p at time 0', 'A', 'equal:', handles(dance('p', 0, False, -1) + inv(drawn('A', False, -1))) == [])
+    print('one star alone, rest of length 4 pi', 'babaabab', 'equal:', handles(rest(0, 4*np.pi, True) + inv(drawn('babaabab', True))) == [])
+    for text, name, c, word in [('one star alone, p at time 0', 'p', 0, 'A'), ('one star alone, p at time 1', 'p', 1, 'BABABabab'), ('one star alone, q3 at time 0', 'q3', 0, 'BABABABAAABABABAB'), ('one star alone, q4 at time 0', 'q4', 0, 'BABABABAAAABABABAB')]:
         print(text, word, 'equal:', handles(dance(name, c, True) + inv(drawn(word, True))) == [])
     print('a wrong word is refused:', handles(dance('q3', 0, False) + inv(drawn('cBABAAACBcACB', False))) != [])

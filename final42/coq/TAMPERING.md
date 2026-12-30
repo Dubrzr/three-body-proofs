@@ -1,6 +1,6 @@
 # Altered versions, all rejected
 
-Each line below is one change made to one file, everything else being untouched. Coq rejected all thirteen.
+Each line below is one change made to one file, everything else being untouched. Coq rejected all fourteen.
 
 | File | Change |
 |---|---|
@@ -13,6 +13,7 @@ Each line below is one change made to one file, everything else being untouched.
 | `FiveOrbits.v` | one link is skipped before the middle of p |
 | `FiveOrbits.v` | q3 is said to come from K one turn earlier |
 | `Theoreme.v` | the star is said to turn in the other sense around the suns at one collision |
+| `Sums.v` | two stars are said to dance q3 together while only one waits, with the suns still turning in the direct sense |
 | `D_p1_9.v` | one step is removed from a link of p |
 | `D_b2_5.v` | in one link q3 is said to pass on the other side of K |
 | `D_hub_2.v` | the cone of the slow direction is made six times narrower in one link of K |
