@@ -1,0 +1,19 @@
+# Full verification of result XLI (a perfect ring, or none), from the files that are published.
+name: Verification XLI
+on:
+  push:
+    branches: [calculs]
+    paths: ['final41/**']
+jobs:
+  coq:
+    name: XLI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y coq libcoq-coquelicot
+      - name: Compile the proof
+        run: bash final41/coq/verify.sh
+      - name: Altered versions, which must be rejected
+        run: python3 final41/altered.py final41/coq /tmp/altered
