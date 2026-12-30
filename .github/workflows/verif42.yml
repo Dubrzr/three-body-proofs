@@ -1,0 +1,21 @@
+# Full verification of the computed part of result XLII (every braid of N stars), from the files that would be published.
+name: Verification XLII
+on:
+  push:
+    branches: [calculs]
+    paths: ['final42/**']
+jobs:
+  coq:
+    name: XLII
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums python3-numpy
+      - name: Compile the proof
+        run: bash final42/coq/verify.sh -j 4
+      - name: Altered versions, which must be rejected
+        run: python3 final42/altered.py final42/coq /tmp/altered
+      - name: Words of the dances
+        run: python3 final42/numerics/words.py
