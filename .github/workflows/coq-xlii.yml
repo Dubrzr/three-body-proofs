@@ -1,0 +1,22 @@
+# Rebuilds the Coq part of result XLII (one light star between two suns) on GitHub's machines, prints its axioms, and reads the loops of the dances.
+name: Coq, result XLII
+on:
+  push:
+    paths:
+      - 'results/42-every-braid-of-n-stars/coq/**'
+      - '!results/42-every-braid-of-n-stars/**/*.md'
+      - '.github/workflows/coq-xlii.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XLII
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums python3-numpy
+      - name: Compile the proof
+        run: bash results/42-every-braid-of-n-stars/coq/verify.sh -j 4
+      - name: Read the loops of the dances
+        run: python3 results/42-every-braid-of-n-stars/numerics/words.py

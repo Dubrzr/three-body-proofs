@@ -46,6 +46,7 @@ Les machines de GitHub ont reconstruit chaque preuve Coq ci-dessous à partir de
 | [XXXIX](results/39-a-corner-full-of-refrains) | 29 décembre 2026, 19 h 52 min 39 s | [`069423d`](https://github.com/Dubrzr/three-body-proofs/commit/069423d) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52589887637/job/162728393148) |
 | [XL](results/40-from-big-bang-to-big-crunch) | 30 décembre 2026, 13 h 29 min 21 s | [`96256fb`](https://github.com/Dubrzr/three-body-proofs/commit/96256fb) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52738821114/job/163226590186) |
 | [XLI](results/41-a-perfect-ring-or-none) | 30 décembre 2026, 12 h 32 min 32 s | [`9f649a5`](https://github.com/Dubrzr/three-body-proofs/commit/9f649a5) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52740999837/job/163233909163) |
+| [XLII, le mouvement d'une étoile](results/42-every-braid-of-n-stars) | 30 décembre 2026, 22 h 40 min 31 s | [`99b8f08`](https://github.com/Dubrzr/three-body-proofs/commit/99b8f08) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52829920079/job/163536728705) |
 
 Les mêmes contrôles sont relancés chaque fois qu'une preuve change : voir l'onglet [Actions](https://github.com/Dubrzr/three-body-proofs/actions). Les résultats V, VII et VIII ne sont pas dans ce tableau, car ils reposent sur des calculs certifiés et non sur Coq.
 
@@ -97,6 +98,7 @@ flowchart TD
   r39["XXXIX. Un coin rempli de refrains"]
   r40["XL. Du Big Bang au Big Crunch"]
   r41["XLI. Un anneau parfait, ou rien"]
+  r42["XLII. N'importe quel nœud,<br/>avec assez d'étoiles"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -137,6 +139,7 @@ flowchart TD
   r26 -.-> r39
   r10 --> r40
   r12 --> r40
+  r03 -.-> r42
 ```
 
 | Résultat | S'appuie sur | Ce qu'il y prend | Fichiers Coq |
@@ -181,3 +184,4 @@ flowchart TD
 | [XXXIX](results/39-a-corner-full-of-refrains) | [XXXVII](results/37-a-trio-that-never-separates), [XXVI](results/26-any-triangle-in-almost-any-triangle-out) et, à travers eux : XV, III | toute la preuve du XXXVII : le théorème KAM, le long calcul le long du mouvement stable, et le passage de quatre nombres à un vrai mouvement. Du XXVI, le théorème de Poincaré et Miranda en toute dimension | 155, dont 11 nouveaux |
 | [XL](results/40-from-big-bang-to-big-crunch) | [X](results/10-every-family), [XII](results/12-from-rest-to-rest) et, à travers eux : IX, VI, III, I | toute la preuve du X, avec une collision des trois astres aux deux bouts. Du XII, la façon de trouver le mot qui laisse exactement celui qu'on a demandé | 655, dont 165 nouveaux |
 | [XLI](results/41-a-perfect-ring-or-none) | aucun autre résultat |  | 13 |
+| [XLII](results/42-every-braid-of-n-stars) | [III](results/03-a-refuted-conjecture) | des nombres accompagnés d'une marge d'erreur | 105, dont 103 nouveaux |

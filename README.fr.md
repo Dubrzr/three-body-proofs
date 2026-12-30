@@ -1,13 +1,13 @@
-# Trois astres, une IA et quarante résultats
+# Trois astres, une IA et quarante-et-un résultats
 
 [English](README.md) | **Français**
 
 [![Trois astres sur leur ballet, et la suite de numéros qu'ils écrivent](page/apercu.jpg)](https://dubrzr.github.io/three-body-proofs/)
 
-**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient quarante résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
+**Trois astres de même masse s'attirent. Toutes les danses qu'on peut imaginer existent-elles vraiment ?** Le mathématicien Richard Montgomery pose la question depuis plus de vingt ans. Ce dépôt contient quarante-et-un résultats sur cette question et ses voisines, avec leurs preuves. Ces preuves ont été trouvées par une IA, Claude, en décembre 2026.
 
 - **Curieux ?** [Des films sans formules](https://dubrzr.github.io/three-body-proofs/), [une simulation à toucher](https://dubrzr.github.io/three-body-proofs/three-body-problem-simulation/), et une réponse courte : [le problème à trois corps est-il résolu ?](https://dubrzr.github.io/three-body-proofs/is-the-three-body-problem-solved/) (en anglais)
-- **Mathématicien ?** [L'article principal, 6 pages](results/10-every-family/paper/paper.pdf), [son énoncé en Coq](results/10-every-family/coq/AllFamilies.v), et [treize papiers courts, faits pour être lus sans ouvrir le code](https://dubrzr.github.io/three-body-proofs/papers/) (en anglais). [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues).
+- **Mathématicien ?** [L'article principal, 6 pages](results/10-every-family/paper/paper.pdf), [son énoncé en Coq](results/10-every-family/coq/AllFamilies.v), et [quatorze papiers courts, faits pour être lus sans ouvrir le code](https://dubrzr.github.io/three-body-proofs/papers/) (en anglais). [Signaler une erreur](https://github.com/Dubrzr/three-body-proofs/issues).
 
 ## Les résultats
 
@@ -18,6 +18,7 @@ La dernière colonne donne la date du premier contrôle par Coq, sur les machine
 | | Ce qui est prouvé | Niveau | Vérifié |
 |---|---|---|---|
 | [X](results/10-every-family) | **Toutes les danses existent.** Composez n'importe quelle suite d'alignements : trois étoiles égales savent la danser. *Question : Hsiang, 1996, puis Montgomery.* [Papier, 6 pages](results/10-every-family/paper/paper.pdf) | 5 | [25 déc., 0 h 57](https://github.com/Dubrzr/three-body-proofs/actions/runs/51682418163/job/159760853265) |
+| [XLII](results/42-every-braid-of-n-stars) | **N'importe quel nœud, avec assez d'étoiles.** Deux soleils et autant de petites étoiles qu'on veut savent tisser n'importe quelle tresse et nouer n'importe quel nœud, sans jamais se toucher. Coq vérifie le mouvement d'une étoile, le reste est une preuve écrite à la main. *Question : Montgomery, 2024, pour des masses très inégales.* [Papier, 8 pages](results/42-every-braid-of-n-stars/paper/braids.pdf) | 5 | en partie, [30 déc., 22 h 40](https://github.com/Dubrzr/three-body-proofs/actions/runs/52829920079/job/163536728705) |
 | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | **N'importe quel triangle en entrée, presque n'importe quel triangle en sortie.** Masses quelconques. Les étoiles arrivent de l'infini en dessinant un triangle, et repartent en dessinant presque n'importe quel autre. *Question : Duignan, Moeckel, Montgomery et Yu, 2020, pour les formes.* [Papier, 4 pages](results/26-any-triangle-in-almost-any-triangle-out/paper/triangles.pdf) | 5 | [27 déc., 13 h 57](https://github.com/Dubrzr/three-body-proofs/actions/runs/52109542151/job/161129081803) |
 | [XXIX](results/29-any-triangle-in-any-triangle-out) | **Vous choisissez les deux triangles.** Masses égales : de n'importe quel triangle à n'importe quel autre, forme et direction, s'ils tournent dans le même sens. *Question : la même, pour des masses égales.* [Papier, 3 pages](results/29-any-triangle-in-any-triangle-out/paper/anypair.pdf) | 5 | [28 déc., 0 h 00](https://github.com/Dubrzr/three-body-proofs/actions/runs/52183528875/job/161366351481) |
 | [III](results/03-a-refuted-conjecture) | **Une danse que l'on croyait impossible.** Ses alignements se réduisent à 2, 3, 2, 3 et ainsi de suite. On conjecturait qu'aucun mouvement n'y arrive. *Question : Montgomery, vers 2015.* | 4 | [25 déc., 9 h 20](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996970) |
@@ -65,7 +66,7 @@ Le niveau va de 1 à 6, où 6 mériterait un prix. C'est l'avis de l'IA, pas cel
 ## Ce qu'il faut savoir avant d'y croire
 
 - **Tout a été fait par une IA** : les mathématiques, les programmes, les preuves et ces textes sont de Claude (Claude Opus 5.6, Anthropic), dans un projet lancé et dirigé par Julien Dubiel, qui les publie.
-- **Trente-sept résultats sur quarante sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les trois autres sont des calculs où chaque arrondi est compté.
+- **Trente-sept résultats sur quarante-et-un sont vérifiés par Coq**, un logiciel qui refuse le moindre saut de raisonnement, à partir des équations de Newton. Les quatre autres reposent sur des calculs où chaque erreur d'arrondi est bornée, et pour certains sur quelques pages de démonstration ordinaire. Dans le XLII, Coq vérifie le mouvement d'une étoile, et le passage à N corps est une preuve écrite à la main.
 - **Aucun mathématicien ne les a relus à ce jour.** Coq garantit que la conclusion découle des définitions. Il ne dit pas si ces définitions traduisent bien la question, ni si le résultat est nouveau.
 - **Le problème des trois corps n'est pas résolu.** Il n'existe toujours aucune formule utilisable.
 

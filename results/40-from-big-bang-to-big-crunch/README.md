@@ -53,7 +53,6 @@ Each flight sends a small box of motions across the next one. So does each step 
 |---|---|
 | Checked by Coq | yes: `from_big_bang_to_big_crunch`, at the end of [`coq/BigBang.v`](coq/BigBang.v), from Newton's equations. Twelve [altered versions](coq/TAMPERING.md) were rejected, as they should be |
 | Rests on | [X](../10-every-family), [XII](../12-from-rest-to-rest): the whole proof of X, with a triple collision at both ends. From XII, the way to find the word which leaves exactly the one that was asked for ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
-| Rests on | [X](../10-every-family): the whole proof of X, with a triple collision at both ends. [XII](../12-from-rest-to-rest): how to find the word which leaves exactly the one that was asked for ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
 | What must be trusted | Coq 8.18 and its usual axioms: real numbers, classical logic, functional extensionality, machine integers |
 | Reviewed by a specialist | no |
 | New | as far as we know |
