@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every reduced syzygy sequence, from triple collision to triple collision</title>
+<meta name="description" content="Three equal masses, zero angular momentum: every finite reduced syzygy sequence is realized by a collision-free solution that begins and ends at an equilateral triple collision. Third question of Montgomery&#x27;s Problem 4. Checked by Coq.">
+<meta name="author" content="Julien Dubiel">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/results/40-from-big-bang-to-big-crunch/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/results/40-from-big-bang-to-big-crunch/">
+<meta property="og:title" content="Every reduced syzygy sequence, from triple collision to triple collision">
+<meta property="og:description" content="Three equal masses, zero angular momentum: every finite reduced syzygy sequence is realized by a collision-free solution that begins and ends at an equilateral triple collision. Third question of Montgomery&#x27;s Problem 4. Checked by Coq.">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Every reduced syzygy sequence, from triple collision to triple collision", "alternativeHeadline": "XL. From Big Bang to Big Crunch", "abstract": "Three equal masses, zero angular momentum: every finite reduced syzygy sequence is realized by a collision-free solution that begins and ends at an equilateral triple collision. Third question of Montgomery's Problem 4. Checked by Coq.", "url": "https://dubrzr.github.io/three-body-proofs/results/40-from-big-bang-to-big-crunch/", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/1305.3191", "https://arxiv.org/abs/1412.2263"]}</script>
+<style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html{background:#000;color:#dcd6c8;font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:22px 20px 60px;max-width:44rem;overflow-wrap:break-word}
+a{color:#fff;text-decoration-color:#8b8272;text-underline-offset:4px;text-decoration-thickness:1.2px}a:hover{text-decoration-color:currentColor}a:focus-visible{outline:2px solid #f2a010;outline-offset:3px}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;font-weight:400;color:#fff;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(31px,7.4vw,46px);margin:26px 0 14px}h2{font-size:29px;margin:44px 0 10px}h3{font-size:23px;margin:28px 0 6px}
+.resume{font-size:21px;color:#fff}.nav{font-size:17px;color:#a49b8a}.franc{border-left:3px solid #f2a010;padding:2px 0 2px 14px;margin:24px 0;color:#dcd6c8}
+img{max-width:100%;height:auto;background:#fff;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;background:#14120f;padding:12px 14px}code{font-size:.86em;color:#f0e9d8}
+.tab{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;min-width:100%}th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid #3a352c}th{color:#fff}
+blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{list-style:none;padding:0}.liste li{margin:0 0 20px}.liste a{font-size:21px}.liste span{display:block}footer{margin-top:56px;border-top:1px solid #3a352c;padding-top:16px;font-size:17px;color:#a49b8a}
+</style>
+</head>
+<body>
+<p class="nav"><a href="../../en/">Three bodies, the films</a>, <a href="../">all the results</a></p>
+<h1>Every reduced syzygy sequence, from triple collision to triple collision</h1>
+<div class="resume"><p>Three equal stars burst out of one point, all three at the same instant. They dance any finite dance that you choose, without ever touching. Then all three fall back together into one point.</p></div>
+<p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in December 2026. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/40-from-big-bang-to-big-crunch/README.md">the folder of result XL</a> on GitHub.</p>
+<main><p><img loading="lazy" alt="Eight short motions which start and end at one point" src="https://github.com/Dubrzr/three-body-proofs/raw/main/results/40-from-big-bang-to-big-crunch/numerics/short.png" /></p>
+<p>A dance is what remains of the sequence of alignments (syzygies) once pairs of equal neighbours are erased, as in result <a href="../10-every-family/">X</a>.</p>
+<h2>Statement</h2>
+<p>Three equal masses in the plane, without overall rotation (zero angular momentum), with negative energy.</p>
+<p>For every finite word u in the letters 1, 2, 3, even the empty word, there is a motion on a finite interval of time (0, T), without any collision in between, such that</p>
+<ul>
+<li>when t tends to 0, and again when t tends to T, the three bodies fall on one point and their triangle becomes equilateral: the three distances tend to 0, and their ratios tend to 1. This is an <em>equilateral triple collision</em>, at both ends;</li>
+<li>the three bodies are aligned finitely many times between 0 and T, and the triangle turns over at each alignment, with a non-zero speed. The word written by the body in the middle becomes u when pairs of equal neighbours are erased.</li>
+</ul>
+<p>The orientation of the triangle just after the explosion can be chosen too, and there are such motions with as many alignments as one likes.</p>
+<h2>The question</h2>
+<p>It is the last part of Problem 4 in the list of <a href="https://arxiv.org/abs/1305.3191">Albouy, Cabral and Santos</a> (<em>Some problems on the classical n-body problem</em>, 2012), a problem posed by Richard Montgomery. The problem is about zero angular momentum and negative energy, and it has three parts. For three equal masses, here is where they stand:</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Which sequences of alignments can be realized?</th>
+<th>Every repeat counts</th>
+<th>Pairs of equal neighbours are erased</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Infinite in both directions, without collision</td>
+<td>not all: <a href="../02-nobody-keeps-the-middle/">II</a></td>
+<td>all: <a href="../10-every-family/">X</a></td>
+</tr>
+<tr>
+<td>Periodic, by a periodic motion</td>
+<td>not all: <a href="../01-nobody-is-forgotten/">I</a></td>
+<td>all: <a href="../10-every-family/">X</a></td>
+</tr>
+<tr>
+<td>Finite, from one equilateral triple collision to another</td>
+<td>open</td>
+<td><strong>all: this result</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>What was known</h2>
+<ul>
+<li>The empty word: in the motion of Lagrange (1772), an equilateral triangle comes out of one point, grows, and falls back, without any alignment.</li>
+<li>Infinitely many other motions begin and end at a triple collision: in the symmetric (isosceles) problem for some masses (<a href="https://doi.org/10.1007/BF01230657">Devaney, 1982</a>), and in the plane for almost all masses (Moeckel, 1989).</li>
+<li>For three equal masses, <a href="https://arxiv.org/abs/1412.2263">Moeckel and Montgomery</a> (2015) describe such motions where the same body is in the middle n times in a row, for every large n. Once the pairs are erased, nothing or a single letter remains.</li>
+<li>We searched on 30 December 2026, and found no theorem which prescribes the word between two triple collisions.</li>
+</ul>
+<h2>How it works</h2>
+<ol>
+<li><strong>A zoom that never ends.</strong> Close to the triple collision, the picture is the same at every scale, except for the energy, which counts less and less. So we check one step of the way down, from one size to a size four times smaller, for a whole range of energies at once. This single check is valid for the infinitely many steps which follow.</li>
+<li><strong>From the explosion to the merry-go-round.</strong> One path, cut into 134 short flights, goes from the triple collision to the merry-go-round of result X.</li>
+<li><strong>The dance.</strong> Around the merry-go-round, the figures of result X write any word: one solves for the word which, with the way in and the way out, leaves exactly u.</li>
+<li><strong>The way back.</strong> The equations do not see the direction of time, so the first path can be taken backwards, down to the final collapse.</li>
+</ol>
+<p>Each flight sends a small box of motions across the next one. So does each step of the two infinite falls. Exactly one motion goes through the whole chain, which is infinite at both ends, and its triangle becomes equilateral there.</p>
+<h2>Status</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked by Coq</td>
+<td>yes: <code>from_big_bang_to_big_crunch</code>, at the end of <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/40-from-big-bang-to-big-crunch/coq/BigBang.v"><code>coq/BigBang.v</code></a>, from Newton's equations. Twelve <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/40-from-big-bang-to-big-crunch/coq/TAMPERING.md">altered versions</a> were rejected, as they should be</td>
+</tr>
+<tr>
+<td>Rests on</td>
+<td><a href="../10-every-family/">X</a>, <a href="../12-from-rest-to-rest/">XII</a>: the whole proof of X, with a triple collision at both ends. From XII, the way to find the word which leaves exactly the one that was asked for (<a href="https://github.com/Dubrzr/three-body-proofs/blob/main/CHECKS.md">the whole picture</a>)</td>
+</tr>
+<tr>
+<td>Rests on</td>
+<td><a href="../10-every-family/">X</a>: the whole proof of X, with a triple collision at both ends. <a href="../12-from-rest-to-rest/">XII</a>: how to find the word which leaves exactly the one that was asked for (<a href="https://github.com/Dubrzr/three-body-proofs/blob/main/CHECKS.md">the whole picture</a>)</td>
+</tr>
+<tr>
+<td>What must be trusted</td>
+<td>Coq 8.18 and its usual axioms: real numbers, classical logic, functional extensionality, machine integers</td>
+</tr>
+<tr>
+<td>Reviewed by a specialist</td>
+<td>no</td>
+</tr>
+<tr>
+<td>New</td>
+<td>as far as we know</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/40-from-big-bang-to-big-crunch/coq/BigBang.v"><code>coq/BigBang.v</code></a>: the statement. Its definitions are there and in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/10-every-family/coq/AllFamilies.v"><code>AllFamilies.v</code></a>.</li>
+<li><code>coq/DepE.v</code>, <code>ArrE.v</code>, <code>TrajE.v</code>, <code>ContrE.v</code>, <code>NormE.v</code>, <code>LienE.v</code>: one step near the triple collision. <code>coq/VE0.v</code> to <code>VE10.v</code>: the first eleven steps. <code>coq/VEt.v</code>: all the following ones at once.</li>
+<li><code>coq/Suivi.v</code>, <code>Queue.v</code>, <code>ChaineG.v</code>, <code>Crunch.v</code>, <code>Tout.v</code>: the infinite chain, and why it ends in a triple collision after a finite time.</li>
+<li><code>coq/VC0.v</code> to <code>VC133.v</code>, <code>VA.v</code>, <code>AtlasC.v</code>: the path between the merry-go-round and the triple collision. <code>coq/MotsC.v</code>, <code>Mot.v</code>: the words.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/40-from-big-bang-to-big-crunch/numerics"><code>numerics/</code></a>: short motions of the same kind, for the drawing above and for the web page. They come from an ordinary computation, without error bounds. The proof does not use them.</li>
+</ul>
+<pre><code>bash coq/verify.sh -j 4    # after ../10-every-family/coq/verify.sh ; about 25 minutes of processor time
+</code></pre>
+<h2>Limits</h2>
+<p>The masses are equal. The theorem speaks of what remains after erasing. It does not say that each word is realized without any repeat: for finite words, that question is open. The motions given by the proof are extremely long and unstable.</p></main>
+<footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
+</body>
+</html>
