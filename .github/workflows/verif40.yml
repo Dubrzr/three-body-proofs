@@ -1,0 +1,23 @@
+# Full verification of result XL (from Big Bang to Big Crunch), from the files that are published, after result X, on which it rests.
+name: Verification XL
+on:
+  push:
+    branches: [calculs]
+    paths: ['final40/**']
+jobs:
+  coq:
+    name: XL
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: main, path: depot}
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot libcoq-bignums
+      - name: Compile result X
+        run: bash depot/results/10-every-family/coq/verify.sh -j 4 > /tmp/x.log 2>&1 || { tail -30 /tmp/x.log; exit 1; }; tail -1 /tmp/x.log
+      - name: Compile the proof
+        run: mkdir -p depot/results/40-from-big-bang-to-big-crunch && cp -r final40/coq depot/results/40-from-big-bang-to-big-crunch/ && bash depot/results/40-from-big-bang-to-big-crunch/coq/verify.sh -j 4
+      - name: Altered versions, which must be rejected
+        run: python3 final40/altered.py depot/results/40-from-big-bang-to-big-crunch/coq /tmp/altered
