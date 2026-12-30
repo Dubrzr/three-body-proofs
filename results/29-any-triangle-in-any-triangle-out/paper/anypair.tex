@@ -1,0 +1,96 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor,graphicx}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Scattering of three equal masses: shape and direction},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, scattering, hyperbolic motions, action minimization, Coq}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\sca}[2]{\langle #1,#2\rangle}
+\title[Scattering of three equal masses]{Scattering of three equal masses:\\ shape and direction}
+\author{}
+\date{}
+\dedicatory{\upshape\small Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt] 30 December 2026. Not peer reviewed.}
+\pagestyle{plain}
+\subjclass[2020]{70F07, 70F16, 49J15, 68V15}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+Three equal masses come from infinity in the plane with given limit velocities, and return to infinity with other ones. We show that, for any two triangles of velocities with the same energy and the same orientation, there is a collision-free motion from the first one to the second one, both up to an arbitrarily small error. The shape and the direction of both triangles are prescribed. If the masses are not told apart, the orientation does not matter. The motions minimize the action in a well-chosen class of paths. The proof is checked by the Coq proof assistant.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Three bodies of mass $1$ attract each other in the plane, with their centre of mass at rest and an energy $h>0$. We consider collision-free motions, defined for all times, such that the velocities have limits $v^-=(v_1^-,v_2^-,v_3^-)$ in the past and $v^+$ in the future. A \emph{triangle of energy $h$} is a triple $v$ of pairwise distinct vectors with $\sum v_i=0$ and $\frac12\sum|v_i|^2=h$. It may be flat.
+
+\begin{theorem}\label{main}
+Let $A$ and $B$ be two triangles of energy $h$ which are not of opposite orientations, and let $\eta>0$. There is a collision-free motion of energy $h$, defined for all times, with $|v^--A|<\eta$ and $|v^+-B|<\eta$.
+\end{theorem}
+
+\begin{theorem}
+Let $A$ and $B$ be any two triangles of energy $h$. The conclusion of Theorem~\ref{main} holds for $A$ and $B$, or for $A$ and the triangle obtained from $B$ by exchanging the bodies $2$ and $3$.
+\end{theorem}
+
+The second theorem follows from the first one, since this exchange reverses the orientation of $B$.
+
+\begin{figure}[h]
+\includegraphics[width=\textwidth]{pairs.pdf}
+\caption{Eight computed solutions with the same $v^-$ (the dotted triangle) and eight different $v^+$. The scale changes with the size of the triangle, so that both ends can be seen.}
+\end{figure}
+
+\subsection*{The question} Which final velocities can follow given initial ones? Duignan, Moeckel, Montgomery and Yu \cite{DMMY} call this the main problem of scattering, and Montgomery asks whether the possible ones are dense \cite[Open Question~4.1]{Mo}. Theorem~\ref{main} does not quite answer this for equal masses, because $v^-$ too is only prescribed up to $\eta$. For attractions at least as strong as $1/d^3$, Lie and Yu \cite{LY} join all pairs of triangles, by minimizing the action. For Newton's law, minimizers may have collisions, and they may have the wrong velocities. A previous note \cite{XXVI} chooses the shapes, for all masses, but not the direction.
+
+\section{The cheapest path}
+
+Use the scalar product $\sca qv=\sum_iq_i\cdot v_i$, so that $|A|^2=|B|^2=2h$. Fix a large $n$, and look for the path from the position $-nA$ to the position $nB$, in a free time, which minimizes the cost $\int(\frac12|\dot q|^2+U(q)+h)\,dt$, where $U$ is the sum of the inverse distances. A minimizer without collision is a solution of energy $h$. To avoid collisions, a small multiple $\delta$ of a stronger potential, of order $1/d^2$, is first added to $U$. Then minimizers exist in every homotopy class of paths, and have no collision.
+
+The path which goes straight to the triple collision and leaves straight from it costs $4nh+O(\log n)$. Suppose that, in some class, \emph{every} path costs at least $4nh$. Then the cheapest path must start almost with the velocity $A$ and end almost with the velocity $B$: otherwise it would lose an amount proportional to $n$. For a badly chosen class this is false: there are short cuts, and the minimizer has other velocities at its ends. So everything depends on the choice of the class.
+
+\section{Sixteen classes, and an octahedron}
+
+Let $e_1,e_2,e_3\in\C$ be the sides of a triangle, with signs such that $e_1=e_2+e_3$. The identity
+\[ \Bigl(\frac{u^2+v^2}2\Bigr)^2=\Bigl(\frac{u^2-v^2}2\Bigr)^2+(uv)^2 \]
+gives a map $(u,v)\mapsto(e_1,e_2,e_3)$ from $\C^2$ to the space of triangles. Outside of the binary collisions, it is a covering with $16$ sheets. Its group is generated by the matrices $\bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)$, $\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$ and $\bigl(\begin{smallmatrix}i&0\\0&i\end{smallmatrix}\bigr)$: it is the Pauli group. On the sphere of the ratios $[u:v]$, the binary collisions are the six points $0,\infty,\pm1,\pm i$, that is the vertices of an octahedron. The edges are the flat triangles, the centres of the eight faces are the equilateral ones, and two faces with a common edge correspond to opposite orientations.
+
+Fix a point $X$ above $-A$. The paths from $-nA$ to $nB$ fall into $16$ classes, according to the point $Y$ above $B$ at which they arrive when they are lifted from $nX$. When $A$ and $B$ have the same orientation, $Y$ can be in the same face as $X$, or in one of the three faces which touch it only by a vertex.
+
+\section{A gate which every path goes through}
+
+Let $\Delta=B-A$ be the change of velocities, and $\Delta_k$ that of the body $k$. For a pair $\{i,j\}$, with the third body $k$, let the \emph{cut} $C_k$ be the set of positions $q$ for which $q_i-q_j$ is perpendicular to $\Delta_k$, on a prescribed side: this is half of a hyperplane, bounded by the binary collision of $i$ and $j$. The sides are chosen according to the orientation of the triangle $\Delta$, so that the three cuts do not meet in the region $\sca q\Delta>0$. Moreover $-nA$ and $nB$ are in this region. A path which stays there is then described, up to homotopy, by the word of the cuts that it crosses.
+
+\begin{proposition}\label{gate}
+\textup{(a)} A path from $-nA$ to $nB$ which leaves the region $\sca q\Delta>0$ costs at least $4nh$.
+
+\textup{(b)} Let $|\Delta_k|^2\leq\frac12\sum_l|\Delta_l|^2$. A path from $-nA$ to $nB$ which crosses the cut $C_k$, then another one, then $C_k$ again, costs at least $4nh$.
+\end{proposition}
+\begin{proof}
+If $V$ is a constant velocity with $|V|^2\leq2h$, then $\frac12|\dot q|^2+h\geq\sca V{\dot q}$. So a piece of path from $q$ to $q'$ costs at least $\sca V{q'-q}$. For (a), use $V=A$ up to a point $q$ where $\sca q\Delta\leq0$, and then $V=B$: the cost is at least $\sca A{q+nA}+\sca B{nB-q}=4nh-\sca q\Delta$. For (b), let $q_1,q_2,q_3$ be the three crossing points, and use the velocities $A$, $V_1$, $V_2$, $B$ on the four pieces. The cost is at least
+\[ 4nh+\sca{q_1}{A-V_1}+\sca{q_2}{V_1-V_2}+\sca{q_3}{V_2-B}. \]
+Go from $A$ to $B$ by three exchanges of momentum: between the two bodies of the first pair, then between those of the second pair, then again between those of the first pair. The body $k$ gets its whole change $\Delta_k$ in the second exchange. It remains to choose how the first pair divides its own exchange between the first step and the last one. A computation with the squares of the velocities shows that, under the condition on $\Delta_k$, this can be done so that the energies of $V_1$ and $V_2$ are at most $h$ and the three scalar products are not negative.
+\end{proof}
+
+At least two of the three indices $k$ satisfy the condition in (b); let $m$ be the third one. Consider the four points $Y$ which are reached by crossing each of the two cuts $C_k$, $k\neq m$, an even number of times. If a path arrives at one of them, stays in the region, and never makes the figure of (b), then it can only arrive at the most direct one, $Y_0$, or at the image $Y_1$ of $Y_0$ after one crossing of $C_m$. So \emph{all the paths which arrive at the two others cost at least $4nh$}. These two others are $-Y_0$ and $-Y_1$. The points $Y_0$ and $Y_1$ are in two different faces, so one of them at least is not in the face of $X$. We take its opposite for $Y$.
+
+\section{No collision}
+
+\subsection*{Triple collision} The points $X$ and $Y$ are in two different faces. If the cheapest path came too close to the triple collision, it would nearly go down to it as an equilateral triangle, and go up again as another one, in another face of the octahedron, turned by some angle. One can do better: go down to a small equilateral triangle, turn around the collision, and go up. Six polygonal paths, found by computer, cover all the angles, and each of them is cheaper than the way through the collision, by at least $5$ parts in $10{,}000$. Coq checks this with exact integers. The three possible faces are equivalent by symmetry.
+
+\subsection*{Binary collisions} When $\delta\to0$, two bodies may pass closer and closer to each other. The path stays close to a solution of Newton's equations, and a collision which would remain in the limit is avoided by a hair, with almost the same velocities before and after. This part is common with the case where $B$ is $A$ turned by any angle, for all masses: see \cite{XXVIII}. At both ends the three bodies are far from one another, and they go on for ever, with velocities which hardly change. For a finite $n$ these velocities are only close to $A$ and $B$: hence the error $\eta$.
+
+Finally, if $A$ or $B$ is flat, or if $\Delta$ is, one first moves $A$ and $B$ by less than $\eta$.
+
+\section{What is checked, and by whom}
+
+The two theorems are the statements \code{any\_pair\_statement} and \code{identical\_stars\_statement} of the file \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/29-any-triangle-in-any-triangle-out/coq}{\code{AnyPair.v}}. Coq checks the whole proof from Newton's equations, with the usual axioms of the real numbers. $30$ altered versions were rejected, as they should be. This note only gives the main ideas. No specialist has reviewed it. Corrections are welcome.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{DMMY} N.~Duignan, R.~Moeckel, R.~Montgomery, G.~Yu, \emph{Chazy-type asymptotics and hyperbolic scattering for the $n$-body problem}, Arch. Rational Mech. Anal. \textbf{238} (2020), 255--297. \href{https://arxiv.org/abs/1910.05871}{arXiv:1910.05871}.
+\bibitem{LY} J.~Lie, G.~Yu, \emph{Hyperbolic scattering in the planar $n$-body problem with homogeneous strong force potentials}, 2026, \href{https://arxiv.org/abs/2611.02781}{arXiv:2611.02781}.
+\bibitem{Mo} R.~Montgomery, \emph{Four open questions for the $N$-body problem}, \href{https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf}{public draft}.
+\bibitem{XXVI} \emph{Scattering of three bodies: from any triangle to almost any triangle}, same project, 2026, \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/26-any-triangle-in-almost-any-triangle-out}{result XXVI}.
+\bibitem{XXVIII} \emph{The same triangle, turned as you like}, same project, 2026, \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/28-the-same-triangle-turned-as-you-like}{result XXVIII}.
+\end{thebibliography}
+\end{document}

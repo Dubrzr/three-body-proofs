@@ -4,6 +4,8 @@
 
 **Three stars come from infinitely far away, in a plane, and they draw a triangle. Somebody chooses this triangle, whatever it is. They meet, then they go away for ever, drawing another triangle. Which ones are possible? Almost all of them, whatever the three masses: as close as you like to any triangle, there is one which is reached exactly, together with all its neighbours. And it is simple: the stars graze one another, two by two. Two encounters are enough when the masses are comparable. When one star is light, it plays ping-pong between the two others.**
 
+**Read the paper: [Scattering of three bodies: from any triangle to almost any triangle](paper/triangles.pdf)** (4 pages).
+
 ## Statement
 
 When three stars have a positive energy, they can fly apart for good, each with its own limit velocity. Seen from farther and farther away, they draw a fixed triangle, bigger and bigger: the positions divided by the time have a limit. The same is true in the distant past. The two triangles have the same energy, since energy is conserved.

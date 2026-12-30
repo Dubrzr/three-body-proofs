@@ -1,0 +1,96 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor,graphicx}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Every reduced syzygy sequence from triple collision to triple collision},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, triple collision, syzygy sequence, ejection-collision orbit, symbolic dynamics, computer-assisted proof, Coq}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[From triple collision to triple collision]{Every reduced syzygy sequence\\ from triple collision to triple collision}
+\author{}
+\date{}
+\dedicatory{\upshape\small Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt] 30 December 2026. Not peer reviewed.}
+\pagestyle{plain}
+\subjclass[2020]{70F07, 70F16, 37B10, 65G20, 68V15}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+Three equal masses move in the plane under Newton's law, with zero angular momentum and negative energy. We show that every finite reduced syzygy sequence is realized by a collision-free solution which begins and ends at an equilateral triple collision. With an earlier note on periodic and bi-infinite sequences, this answers the three questions of Montgomery's Problem~4 in the list of Albouy, Cabral and Santos, for equal masses and up to cancelling equal neighbours. The proof is computer assisted, and checked by the Coq proof assistant.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Three bodies of mass $1$ attract each other in the plane, with their centre of mass at rest. A \emph{syzygy} of type $k$ is an instant at which they are on a line, with body $k$ strictly between the two others. The successive types write a word in the letters $1,2,3$. Two equal neighbours in this word can be undone by a deformation without collision, so one erases them. What remains in the end is the \emph{reduced} word.
+
+\begin{theorem}\label{main}
+Let $u$ be a finite word in the letters $1,2,3$, possibly empty, and let $N\geq0$. There are $T>0$ and a collision-free solution on the interval $(0,T)$, with zero angular momentum and energy $-1$, such that:
+\begin{enumerate}
+\item when $t\to0$, and when $t\to T$, the three mutual distances tend to $0$ and their ratios tend to $1$;
+\item there are finitely many syzygies, and at least $N$; at each of them the signed area of the triangle vanishes with a non-zero derivative; the word that they write becomes $u$ by erasing pairs of equal neighbours.
+\end{enumerate}
+The sign of the area just after the time $0$ can be prescribed.
+\end{theorem}
+
+\begin{figure}[h]
+\includegraphics[width=.97\textwidth]{short.pdf}
+\caption{Eight short solutions which begin and end at a triple collision (the black dot), with the word of their syzygies. They were found by an ordinary computation, and each of them is symmetric in time. The proof does not use them: the solutions that it gives are much longer, and very unstable.}
+\end{figure}
+
+\subsection*{The question} Problem~4 of \cite{ACS} was posed by Montgomery. For zero angular momentum and negative energy, it asks whether every bi-infinite syzygy sequence is realized by a collision-free solution, whether every periodic one is realized by a periodic solution, and whether every finite one is realized by a solution asymptotic to an equilateral triple collision in both directions of time. Taken literally, with every repetition counted, the first two answers are no \cite{I}. Up to erasing, for equal masses, they are yes \cite{X}, and Theorem~\ref{main} is a yes to the third question. We do not know which finite words are realized literally.
+
+\subsection*{What was known} The empty word is realized by the homothetic solution of Lagrange. Infinitely many other solutions begin and end at a triple collision: see Devaney \cite{D} for the isosceles problem with some masses, and Moeckel \cite{M} for the planar problem with generic masses. For equal masses, Moeckel and Montgomery \cite{MM} describe isosceles ones whose word is $k^n$, for every large $n$; the reduced word is then empty or a single letter. We found no result which prescribes the word (search of 30 December 2026).
+
+\section{The endless fall}
+
+Put $\omega=e^{2\pi i/3}$. The three sides of a triangle, seen as complex numbers $e_1,e_2,e_3$ with sum $0$, can be written in a unique way $e_j=c\,(\omega^j+\omega^{-j}z)$. The number $c$ gives the size and the direction, and $z$ gives the shape: the triangle is equilateral when $z=0$, and flat when $|z|=1$. In the same way $\dot e_j=\omega^j\alpha+\omega^{-j}c\,\eta$. Zero angular momentum and the value $h$ of the energy give $\alpha$, for a triangle which shrinks. So $(z,\eta)\in\C^2$ are coordinates, near the homothetic fall, on the set of the states of energy $h$ with $|c|=1$, up to rotations.
+
+Start from such a state, wait until $|c|=1/4$, then magnify lengths by $4$ and times by $8$. This gives again a state with $|c|=1$, now with energy $h/4$. Call this step the link $E_h$. The fall from the size $|c|=4^{-3}$ to the triple collision, at energy $-1$, becomes an infinite chain of links
+\[ E_{h_0},\,E_{h_1},\,E_{h_2},\,\dots,\qquad h_k=-4^{-k-3}. \]
+The energies tend to $0$, so the links tend to $E_0$, for which the homothetic fall is parabolic. A small perturbation $\zeta$ of its shape, with $\delta e_j=\omega^{-j}\zeta$, satisfies $\ddot\zeta=\frac32\zeta/\rho^3$ along the fall $\ddot\rho=-3/\rho^2$. Hence the derivative of $E_0$ at the origin has the eigenvalues
+\[ 4^{(1+\sqrt{13})/4}\approx4.93\qquad\text{and}\qquad 4^{(1-\sqrt{13})/4}\approx0.41, \]
+each of them twice: two directions expand and two contract, exactly as around the periodic orbit which carries the symbolic dynamics of \cite{X}. This is what makes the two pieces fit together.
+
+In \cite{X}, a \emph{link} is a flight from one syzygy to the next, with a box of initial states and a box of final states. A computation with rigorous error bounds shows that its equations, solved for the two contracting coordinates at the arrival, the two expanding ones at the start and the flight time, define a map which contracts distances by the factor $63/64$. The same definition applies to $E_h$.
+
+\begin{lemma}\label{fall}
+For every $h\in[-2^{-15},0]$, the link $E_h$ satisfies this contraction property, from the box of the points whose four coordinates, in a suitable basis, are at most $3\cdot10^{-4}$, to the same box. A single computation is valid for all these $h$ at once. The links $E_{h_0},\dots,E_{h_{10}}$ satisfy it too, for boxes of sizes $2^{-33}\cdot4^k$.
+\end{lemma}
+
+\begin{lemma}\label{end}
+Consider a chain of links, infinite to the right, which ends with $E_{h_0},E_{h_1},\dots$ There is a unique sequence of states and flight times which solves the equations of all its links. The solution which follows it reaches an equilateral triple collision after a finite time.
+\end{lemma}
+\begin{proof}
+The first statement is \cite[Lemma~6]{X}: its proof only uses that all the links contract by the same factor. For $k\geq11$, the sequence $z=\eta=0$ also solves the equations of the links $E_{h_k}$, since the homothetic fall does. Two solutions of these equations, measured at the link $k$, differ by at most a constant times $(63/64)^{k}$: so the coordinates $(z_k,\eta_k)$ of our solution tend to $0$. In the original units, the link $E_{h_k}$ lasts less than a constant times $8^{-k}$, and it divides the size by $4$. Hence the total time is finite and the size tends to $0$. During each link, the magnified motion stays close to the homothetic fall which starts with the same energy, by continuous dependence on the initial state, uniformly in $h$. So the ratios of the sides tend to $1$ for all times, and not only at the ends of the links.
+\end{proof}
+
+\section{The way in, and the words}
+
+The network of \cite{X} is made of $414$ links around a state $p$ of a periodic orbit, the merry-go-round. It is invariant under time reversal, and it contains, for $a=1,2,3$, a path $X_a$ which starts at $p$. When one follows it, the word of the syzygies is multiplied by $g\,a\,g^{-1}$, for a fixed word $g$, in the group generated by the letters $1,2,3$ with the relations $aa=\emptyset$.
+
+We add one path $\varphi$, of $134$ links, which leads from $p$ to a syzygy after which the triangle falls, and one link $A$, which goes from this syzygy to the size $4^{-3}$. The path was found numerically, as an intersection of the unstable manifold of the merry-go-round with the stable manifold of the triple collision. Both have dimension $2$ in the space of the syzygies of energy $-1$, up to rotations, which has dimension $4$. Each of the $135$ new links was then checked with rigorous error bounds.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a path $W$ from $p$ to $p$, consider the chain
+\[ \cdots\,\bar E_{h_1}\,\bar E_{h_0}\,\bar A\,\bar\varphi\;W\;\varphi\,A\,E_{h_0}\,E_{h_1}\,\cdots \]
+where the bar denotes the same link, or path, followed backwards. By Lemma~\ref{end}, applied in both directions of time, a solution follows it, and it satisfies~(1). Its syzygies are those of $\bar\varphi\,W\,\varphi$. Let $d$ and $d'$ be the reduced words such that $\bar\varphi\,g\,d$ and $d'g^{-1}\varphi$ reduce to the empty word, where the paths stand for the words of their syzygies. For $W=X_{v_1}\cdots X_{v_l}$, with $v_1\cdots v_l=d\,u\,d'$, the syzygies write $\bar\varphi\,g\,d\,u\,d'g^{-1}\varphi$, which becomes $u$. We have left aside the relabellings of the bodies along the paths, and the correction needed when $l$ is odd: they are treated in \cite[Section~3]{XII}, for motions which start and end at rest. To get at least $N$ syzygies, one starts $W$ with enough laps of the merry-go-round and a detour which erases itself. A reflection of the plane changes the sign of the area.
+\end{proof}
+
+\section{What is checked, and by whom}
+
+Theorem~\ref{main} is the statement \code{from\_big\_bang\_to\_big\_crunch} at the end of the file \code{BigBang.v}. With \code{AllFamilies.v} from \cite{X}, this file defines every notion from the real numbers and the derivative. Coq checks the whole proof from Newton's equations: the error bounds of the $135$ new links and of the falls, the infinite chain, the finite time, the limit shape and the words. Twelve altered versions were rejected, as they should be. The axioms are those of \cite{X}: real numbers, classical logic, functional extensionality and machine integers. The eigenvalues and the figure are only comments. No specialist has reviewed this note. Corrections are welcome.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{ACS} A.~Albouy, H.~E.~Cabral, A.~A.~Santos, \emph{Some problems on the classical $n$-body problem}, Celest. Mech. Dyn. Astron. \textbf{113} (2012), 369--375. \href{https://arxiv.org/abs/1305.3191}{arXiv:1305.3191}.
+\bibitem{D} R.~L.~Devaney, \emph{Motion near total collapse in the planar isosceles three-body problem}, Celestial Mechanics \textbf{28} (1982), 25--36.
+\bibitem{M} R.~Moeckel, \emph{Chaotic dynamics near triple collision}, Arch. Rational Mech. Anal. \textbf{107} (1989), 37--69.
+\bibitem{MM} R.~Moeckel, R.~Montgomery, \emph{Realizing all reduced syzygy sequences in the planar three-body problem}, Nonlinearity \textbf{28} (2015), 1919--1935. \href{https://arxiv.org/abs/1412.2263}{arXiv:1412.2263}.
+\bibitem{I} \emph{Nobody is forgotten} and \emph{Nobody keeps the middle}, same project, 2026, results \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/01-nobody-is-forgotten}{I} and \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/02-nobody-keeps-the-middle}{II}.
+\bibitem{X} \emph{Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum}, same project, 2026, \href{https://github.com/Dubrzr/three-body-proofs/blob/main/results/10-every-family/paper/paper.pdf}{result X}.
+\bibitem{XII} \emph{Brake orbits of three equal masses realizing every reduced syzygy word}, same project, 2026, \href{https://github.com/Dubrzr/three-body-proofs/blob/main/results/12-from-rest-to-rest/paper/brake.pdf}{result XII}.
+\end{thebibliography}
+\end{document}

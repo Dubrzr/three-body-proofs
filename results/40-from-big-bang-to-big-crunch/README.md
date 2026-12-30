@@ -4,6 +4,8 @@
 
 **Three equal stars burst out of one point, all three at the same instant. They dance any finite dance that you choose, without ever touching. Then all three fall back together into one point.**
 
+**Read the paper: [Every reduced syzygy sequence from triple collision to triple collision](paper/bigbang.pdf)** (3 pages).
+
 ![Eight short motions which start and end at one point](numerics/short.png)
 
 A dance is what remains of the sequence of alignments (syzygies) once pairs of equal neighbours are erased, as in result [X](../10-every-family).

@@ -1,0 +1,87 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Centred co-circular central configurations are regular polygons: a short proof},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={n-body problem, central configuration, co-circular, regular polygon, Coq}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[Centred co-circular central configurations]{Centred co-circular central configurations\\ are regular polygons: a short proof}
+\author{}
+\date{}
+\dedicatory{\upshape\small Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt] 30 December 2026. Not peer reviewed.}
+\pagestyle{plain}
+\subjclass[2020]{70F10, 70F15, 68V15}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+Positive masses lie on a circle whose centre is their centre of mass, and form a central configuration for the potential $1/r^\alpha$. We give a short proof that, for $0<\alpha\leq1$, the masses are equal and are the vertices of a regular polygon, whatever their number. For Newton's law, $\alpha=1$, this answers a question of Chenciner, first settled by Chih-Yao Wu in October 2026 by another method. In this case the proof is checked by the Coq proof assistant.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+A configuration of $n$ masses is \emph{central} when the attraction felt by each of them is directed to the centre of mass and proportional to its distance to it. Then the configuration can rotate as a rigid body.
+
+\begin{theorem}
+Let $0<\alpha\leq1$ and $n\geq2$. Let $n$ positive masses, at different points of a circle whose centre is their centre of mass, form a central configuration for the potential $\sum_{i<j}m_im_j/r_{ij}^{\alpha}$. Then the masses are equal, and the points are the vertices of a regular polygon.
+\end{theorem}
+
+Chenciner \cite{Ch} asked this for Newton's law, in his study of choreographies with unequal masses. It is also Problem~12 of \cite{ACS}, for all exponents. Cors, Hall and Roberts \cite{CHR} solved the case of vortices, $\alpha=0$, for every $n$. Wang \cite{W} treated $n\leq4$ for all $\alpha$, and $n\leq6$ for Newton's law. Wu \cite{Wu} settled Newton's law for every $n$ in October 2026. We found the proof below in December 2026, before we knew of \cite{Wu}. It follows a different path, and we know of no earlier proof for all $n$ when $0<\alpha<1$.
+
+\section{The proof}
+
+\subsection*{The equations} Take a circle of radius $1$, and put $f(x)=(2\sin\frac x2)^{-\alpha}$ for $0<x<2\pi$. For two bodies $k$ and $j$, let $x_{kj}\in(0,2\pi)$ be the angle from $k$ to $j$, counted in the positive direction. The radial and tangential parts of the equation of body $k$ are
+\begin{equation}\label{eq}
+\sum_{j\neq k}m_j\,f(x_{kj})=C,\qquad \sum_{j\neq k}m_j\,f'(x_{kj})=0,
+\end{equation}
+where $C$ does not depend on $k$.
+
+\subsection*{The least dense place} Divide each mass by each of the two gaps between this body and its neighbours, and consider the smallest of these $2n$ numbers. We may multiply all the masses by a constant, so let it be $1$. It is reached by a body $A$, of mass $l$, next to a gap $l$. \emph{Every mass is at least as large as its two adjacent gaps.} By symmetry, let this gap lie after $A$, and let $B$ be the next body. Call $a$ the gap before $A$ and $b$ the gap after $B$; so $a\leq l$ and $m_B\geq\max(l,b)$. Let $0<y_1<\dots<y_{n-2}<\Lambda=2\pi-l$ be the angles from $B$ to the other bodies, and $w_1,\dots,w_{n-2}$ their masses. Subtract from the first equation of $A$ the first equation of $B$, then $l$ times the second equation of $B$:
+\begin{equation}\label{E}
+\sum_{k=1}^{n-2}w_k\bigl[f(y_k+l)-f(y_k)-l\,f'(y_k)\bigr]+l^2f'(l)+(m_B-l)\,f(l)=0.
+\end{equation}
+We show that the left-hand side is positive, unless all the gaps are equal to $l$ and all the masses too.
+
+\subsection*{One exponential} Since $\int_{\mathbb R}|\Gamma(\frac\alpha2+is)|^2e^{2\theta s}ds=2\pi\,\Gamma(\alpha)(2\cos\theta)^{-\alpha}$ for $|\theta|<\frac\pi2$, we have
+\[ f(x)=\int_0^\infty N(s)\,\bigl(e^{-sx}+e^{-s(2\pi-x)}\bigr)\,ds,\qquad N(s)=\frac{e^{\pi s}\,|\Gamma(\frac\alpha2+is)|^2}{2\pi\,\Gamma(\alpha)}, \]
+and $N(s)=\nu(s):=1/(1+e^{-2\pi s})$ for Newton's law. Fix $s>0$, and let $S$ be the left-hand side of \eqref{E} for the function $e^{-sx}+e^{-s(2\pi-x)}$. Put $X=sl$, and
+\[ \varphi(x)=\frac{x}{e^x-1},\quad \psi(x)=\varphi(x)\,e^{x}=\varphi(x)+x,\quad p=e^{-X}-1+X\geq0,\quad q=1-e^{-X}(1+X)\geq0. \]
+The brackets in \eqref{E} become $p\,e^{-sy_k}+q\,e^{-s(\Lambda-y_k)}$. The function $\varphi$ is convex and decreasing, with slopes between $-\frac12$ and $0$. Hence, if a mass $w$ is at least its two adjacent gaps $d$ and $d'$,
+\begin{equation}\label{w}
+s\,w\geq\psi(sd)-\varphi(sd'),\qquad\text{with equality only if }w=d=d':
+\end{equation}
+the right-hand side is $sd+\varphi(sd)-\varphi(sd')$, which is at most $sd$ if $d'\leq d$, and at most $sd+\frac s2(d'-d)<sd'$ if $d'>d$. Multiply \eqref{w} by $e^{-sy_k}$, with $d$ the gap before the $k$-th body and $d'$ the gap after it. Since $\psi(x)e^{-x}=\varphi(x)$, the sum telescopes. The same can be done from the other side:
+\[ \sum_k s\,w_ke^{-sy_k}\geq\varphi(sb)-\psi(sa)\,e^{-s\Lambda},\qquad \sum_k s\,w_ke^{-s(\Lambda-y_k)}\geq\varphi(sa)-\psi(sb)\,e^{-s\Lambda}. \]
+Now $p+q=X(1-e^{-X})$, so $(p+q)\varphi(X)=X^2e^{-X}$ and $(p+q)\psi(X)=X^2$. These two numbers are exactly what the term $l^2f'(l)$ removes, and there remains
+\begin{equation}\label{D}
+\begin{aligned}
+s\,S\geq{}&p\,[\varphi(sb)-\varphi(X)]+q\,[\varphi(sa)-\varphi(X)]+e^{-s\Lambda}\bigl(p\,[\psi(X)-\psi(sa)]+q\,[\psi(X)-\psi(sb)]\bigr)\\
+&+s\,(m_B-l)\,(e^{-X}+e^{-s\Lambda}).
+\end{aligned}
+\end{equation}
+
+\subsection*{First case: $b\leq l$} As $a\leq l$, $\varphi$ is decreasing and $\psi$ is increasing, all the terms of \eqref{D} are non-negative. By \eqref{E} they all vanish, and \eqref{w} is an equality for all the bodies: all the gaps are equal to $l$, and so are the masses.
+
+\subsection*{Second case: $b>l$} We look for a contradiction. By convexity $\varphi(sb)-\varphi(X)\geq s(b-l)\varphi'(X)$, also $\psi(sb)-\psi(X)\leq s(b-l)$, and $m_B-l\geq b-l$. The other terms of \eqref{D} are non-negative, so
+\[ S\geq(b-l)\bigl[\,p\,\varphi'(X)+e^{-X}+(1-q)\,e^{-s\Lambda}\bigr]=(b-l)\bigl[F'(X)+e^{-2\pi s}(1+X)\bigr],\qquad F(x)=\frac{x^2}{e^x-1}; \]
+the last equality is a direct computation. It remains to see that
+\[ I=\int_0^\infty N(s)\bigl[F'(sl)+e^{-2\pi s}(1+sl)\bigr]\,ds>0. \]
+Write $N=\nu h$. For Newton's law $h=1$. For $0<\alpha<1$, $h$ is decreasing: $h'/h=2\,\mathrm{Im}\,\bigl(\Psi(\tfrac12+is)-\Psi(\tfrac\alpha2+is)\bigr)$, where $\Psi=\Gamma'/\Gamma$, and $\mathrm{Im}\,\Psi(c+is)=\sum_{k\geq0}s/((c+k)^2+s^2)$ decreases with $c$. Integrate the first term by parts. As $F$ vanishes at $0$ and at infinity, $0<F(x)<x$ and $N'\leq h\,\nu'$, we get $\int N(s)F'(sl)\,ds\geq-\int h\,\nu'(s)\,s\,ds$. Since $\nu'=2\pi e^{-2\pi s}\nu^2$, this gives
+\[ I>\int_0^\infty h(s)\,k(s)\,ds,\qquad k(s)=\nu(s)\,e^{-2\pi s}\bigl(1-2\pi s\,\nu(s)\bigr). \]
+Finally $\int_0^\infty k\,ds=\int_0^\infty(1-\nu)\,ds-\int_0^\infty s\,\nu'\,ds=0$, and $k$ is positive, then negative, because $s\,\nu(s)$ increases. As $h$ does not increase, $\int hk\geq0$. So $I>0$, which contradicts \eqref{E}.\qed
+
+\subsection*{Why the proof stops at Newton's law} On a line instead of a circle, $N(s)$ is proportional to $s^{\alpha-1}$ and the terms in $e^{-2\pi s}$ disappear. Then $\int N(s)F'(sl)\,ds$ is positive for $\alpha<1$, zero for $\alpha=1$ and negative for $\alpha>1$. For $\alpha>1$ the problem is open in general.
+
+\section{What is checked, and by whom}
+
+Coq checks the whole proof for Newton's law, from the definition of the attraction: it is the statement \code{centred\_circle\_rigidity} of the file \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/41-a-perfect-ring-or-none/coq}{\code{Statement41.v}}. The integrals are replaced there by the monotonicity of a function of $s$. The case $0<\alpha<1$ is proved by hand only. No specialist has reviewed this note. Corrections are welcome.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{ACS} A.~Albouy, H.~E.~Cabral, A.~A.~Santos, \emph{Some problems on the classical $n$-body problem}, Celest. Mech. Dyn. Astron. \textbf{113} (2012), 369--375. \href{https://arxiv.org/abs/1305.3191}{arXiv:1305.3191}.
+\bibitem{Ch} A.~Chenciner, \emph{Are there perverse choreographies?}, in New Advances in Celestial Mechanics and Hamiltonian Systems, Kluwer/Plenum, New York, 2004, 63--76.
+\bibitem{CHR} J.~M.~Cors, G.~R.~Hall, G.~E.~Roberts, \emph{Uniqueness results for co-circular central configurations for power-law potentials}, Physica D \textbf{280--281} (2014), 44--47.
+\bibitem{W} Z.~Wang, \emph{On the centered co-circular central configurations for the $n$-body problem}, 2022, \href{https://arxiv.org/abs/2211.14820}{arXiv:2211.14820}.
+\bibitem{Wu} C.-Y.~Wu, \emph{Rigidity of Newtonian centered co-circular central configurations}, 26 October 2026, \href{https://hexagonmath.org/2610.00526v1}{hexagonmath.org/2610.00526v1}.
+\end{thebibliography}
+\end{document}

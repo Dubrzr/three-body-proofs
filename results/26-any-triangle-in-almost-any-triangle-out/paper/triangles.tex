@@ -1,0 +1,107 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor,graphicx}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Scattering of three bodies: from any triangle to almost any triangle},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, scattering, hyperbolic motions, near-collisions, shape sphere, Coq}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[From any triangle to almost any triangle]{Scattering of three bodies:\\ from any triangle to almost any triangle}
+\author{}
+\date{}
+\dedicatory{\upshape\small Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt] 30 December 2026. Not peer reviewed.}
+\pagestyle{plain}
+\subjclass[2020]{70F07, 70F16, 37N05, 68V15}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+Three bodies of positive energy come from infinity and return to infinity, each with its own limit velocities. In the far past and in the far future they draw two triangles of the same energy. We show that, for any three masses in the plane, the triangles which can follow a given one, up to rotation, contain an open and dense set. For equal masses, every equilateral triangle can be followed by every configuration with one body at the midpoint of the two others. The motions are chains of near-collisions, as in the solutions of the second species of Poincar\'e. The proof is checked by the Coq proof assistant.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Three bodies of masses $m_0,m_1,m_2>0$ attract each other in the plane by Newton's law, with their centre of mass at rest and an energy $h>0$. We consider collision-free motions, defined for all times, such that the velocity of each body $i$ has a limit $v_i^-$ in the past and a limit $v_i^+$ in the future. Then $q_i(t)/t\to v_i^\pm$: seen from farther and farther away, the bodies draw the triangle $v^\pm=(v_0^\pm,v_1^\pm,v_2^\pm)$, bigger and bigger. A \emph{triangle of energy $h$} is a triple $v$ of pairwise distinct vectors with $\sum m_iv_i=0$ and $\frac12\sum m_i|v_i|^2=h$. It may be flat. We write $A\to B$ if there is a motion as above with $v^-=A$, and $v^+=B$ up to a rotation.
+
+\begin{theorem}\label{dense}
+Let $A$ and $B$ be two triangles of energy $h$, and $\eta>0$. There is a triangle $B'$ of energy $h$, at a distance less than $\eta$ from $B$, such that $A\to C$ for every triangle $C$ of energy $h$ close enough to $B'$. In other words, the triangles $C$ with $A\to C$ contain an open and dense set.
+\end{theorem}
+
+\begin{theorem}\label{line}
+Let the masses be equal. Then $A\to B$ for every equilateral triangle $A$ and every $B$ in which one body is at the midpoint of the two others.
+\end{theorem}
+
+\begin{figure}[h]
+\includegraphics[width=.92\textwidth]{paths.pdf}
+\caption{From an equilateral triangle to a straight line, by two encounters (a computed solution of Newton's equations). Left: long before. Right: long after.}
+\end{figure}
+
+\subsection*{The question} Duignan, Moeckel, Montgomery and Yu \cite{DMMY} call this the main problem of scattering: which final velocities can follow given initial ones? They show that the possible ends contain an open set, near motions which are almost not deflected. Montgomery asks whether they are dense \cite[Open Question~4.1]{Mo}. Theorem~\ref{dense} says yes for the triangles, but not for the direction in which they point, which the question also includes. Maderna and Venturelli \cite[Question~3]{MV} ask whether three equal masses can go from an equilateral triangle to a straight line, with all directions prescribed. Theorem~\ref{line} says yes for the shapes. For isosceles motions, see Moeckel \cite{Mk}. For stronger attractions, Lie and Yu \cite{LY} join all pairs of shapes.
+
+\section{Billiards on the sphere of shapes}
+
+By scaling, large triangles amount to a weak attraction $\ddot q=\varepsilon\nabla U$, with small $\varepsilon$. In the limit, the bodies go straight ahead, except when two of them, $i$ and $j$, pass at a distance of order $\varepsilon$. Such an \emph{encounter} takes almost no time. The third body and the centre of mass of the pair do not feel it. The relative velocity $P$ of the pair keeps its length and turns: it becomes
+\begin{equation}\label{rebound}
+\frac{i\tau-1}{i\tau+1}\,P,\qquad \tau=\frac{\lambda|P|}{m_i+m_j},
+\end{equation}
+where $\varepsilon\lambda$ is the angular momentum of the pair. As $\lambda$ runs over the non-zero real numbers, one gets all the angles, except $0$ and $\pi$; the value $\lambda=0$ is a collision.
+
+The triangles of energy $h$, up to rotation, form a sphere, on which each pair $p$ of bodies has its point $b_p$, where $v_i=v_j$. The distance from a triangle to $b_p$ is a function of $|v_i-v_j|$ only. So \emph{an encounter of the pair $p$ moves the triangle along a circle centred at $b_p$, to any point of this circle except two.} The question becomes: go from $A$ to $B$ along such circles. For two pairs with a common body $j$, the distance $D$ between their points is given by
+\[ \cos^2\tfrac D2=\frac{m_im_k}{(m_i+m_j)(m_j+m_k)}. \]
+
+\begin{lemma}\label{two}
+If the three points $b_p$ are at least $90^\circ$ apart from one another, then for all $A$ and $B$ there are two different pairs $p$ and $p'$ such that the circle centred at $b_p$ through $A$ meets the circle centred at $b_{p'}$ through $B$.
+\end{lemma}
+\begin{proof}
+The condition means $m_im_j\leq m_kM$ for the three choices of $k$, with $M=m_0+m_1+m_2$. Let $s_i=m_i^2|A_i|^2$ and $t_i=m_i^2|B_i|^2$: they are the squares of the sides of the triangles formed by the momenta. Let $H(s)=2(s_0s_1+s_1s_2+s_2s_0)-s_0^2-s_1^2-s_2^2$. By Heron's formula, a triangle with these squared sides exists if and only if $H\geq0$. For $i\neq j$ let $w$ be the point of the plane of energy $h$ with $w_i=t_i$ and $w_j=s_j$, and $w'$ the point with $w'_i=s_i$ and $w'_j=t_j$. If $H(w)\geq0$, there is a triangle which shares the velocity of $j$ with $A$ and that of $i$ with $B$, up to rotations: it is on both circles, for the pairs opposite to $j$ and to $i$. One checks that
+\[ H(w)+H(w')=H(s)+H(t)+2(t_i-s_i)(t_j-s_j)\,\frac{m_kM-m_im_j}{m_im_j}. \]
+Since $\sum(t_i-s_i)/m_i=0$, two of the three differences $t_i-s_i$ have the same sign, in the wide sense. For these two indices the right-hand side is not negative, so $H(w)$ or $H(w')$ is not negative.
+\end{proof}
+
+This applies in particular when no mass is less than $42\%$ of another one.
+
+\section{When a body is light, it plays ping-pong}
+
+Suppose now that $m_0m_2>m_1M$, so that the points $b_{01}$ and $b_{12}$ are at a distance $D<90^\circ$. Two encounters may not be enough. But the light body $1$ can go back and forth between the two others. This constrains the angles: to meet body $0$ again after an encounter with $2$, body $1$ must leave in the right direction.
+
+Let $w=v_0-v_1$ and $u=v_2-v_1$. Bodies $0$ and $1$ have just met, and bodies $1$ and $2$ are going to meet. Then $0$ and $1$ meet once more if and only if the encounter changes $u$ into its mirror image:
+\[ u\mapsto u-2\,\frac{u\cdot w}{|w|^2}\,w,\qquad\text{and then}\quad w\mapsto-\varrho\,w,\quad \varrho=\frac{2m_2}{m_1+m_2}\,\frac{u\cdot w}{|w|^2}-1, \]
+where $\varrho$ must be positive. The angle $\omega$ between $u$ and $w$ is preserved. Let $\ell_j=\sin(r_j/2)$, where $r_j$ is the radius of the circle of the encounter number $j+1$: this is proportional to the relative speed of the pair. One finds
+\[ \ell_{j+1}=2c\,\ell_j-\ell_{j-1},\qquad c=\cos\tfrac D2\cos\omega, \]
+so $\ell_j$ is proportional to $\sin(\theta+j\gamma)$ with $\cos\gamma=c$. The whole game depends on one number, the angle of the first throw, which gives $\gamma\geq\frac D2$. The first radius is given by $A$, and the last one by $B$. This leads to:
+
+\begin{lemma}\label{pong}
+Let $r$ be the distance from $A$ to the point of the first pair, and $s$ the distance from $B$ to the point of the last one, which is the same pair if $n$ is even, and the other one if $n$ is odd. A game of $n+1$ encounters goes from $A$ to $B$ if $|r-s|<nD<2\pi-r-s$, and also $r+s>D$ when $n=1$. For all $A$ and $B$, after an arbitrarily small change of $B$, there is a first pair and a number $n$ which satisfy these conditions.
+\end{lemma}
+\begin{proof}[Proof of the last point]
+Let $a$ be the smallest of the four distances from $A$ and $B$ to the two points; say that it is the distance from $A$ to the point of the pair $p$, and let $p$ be the first pair. Let $s_n$ be the distance $s$ for the number $n$. Take the first $n\geq1$ with $nD\geq s_n-a$. If $n\geq2$, then $(n-1)D<s_{n-1}-a$, and $s_{n-1}+s_n+D\leq2\pi$ because it is the perimeter of a spherical triangle. So $nD<2\pi-s_n-a$. If $n=1$ and $a+s_1<D$, take $n=2$. The other cases are symmetric, by reversing time. The equalities are avoided by moving $B$.
+\end{proof}
+
+\begin{figure}[h]
+\includegraphics[width=.72\textwidth]{pingpong.pdf}
+\caption{Two equal bodies and a third one, ten times lighter, which goes back and forth between them (a computed solution of Newton's equations).}
+\end{figure}
+
+\section{The real motions}
+
+The bodies do not go exactly straight ahead, and an encounter is not instantaneous. One must correct the aim, and reach $A$ and $B$ exactly. Four numbers are free: the shape of the triangle between the first two encounters, and the angular momenta $\lambda_1$, $\lambda_2$ of these encounters. Four numbers must be right at the end: two for the shape in the past, two for the shape in the future. For $\varepsilon=0$, when each of the free numbers goes from one end of a small interval to the other, one of the four errors changes its sign, whatever the values of the three others. For the last one this comes from the fact that $\ell_n$ is an increasing function of $\ell_1$ when $\ell_0$ and the energy are fixed. For small $\varepsilon>0$ the signs on the faces of the box are the same, since the real limit velocities converge uniformly to those of the billiard. By the theorem of Poincar\'e and Miranda, the four errors vanish together somewhere in the box. The size of the triangles is right too, because the energy is the same in the past and in the future.
+
+The estimates for one encounter use the energy of the pair, its angular momentum, its Laplace vector and the convexity of the square of its distance, with explicit constants. After the last encounter the three distances grow at least linearly, and the velocities converge like $1/t$, uniformly. This requires that no accident happens: a flat triangle between two encounters, a deflection of $0$ or $\pi$, or a third body in the way after the last encounter. All these conditions say that some directions are not parallel, and a small change of $B$ satisfies them. They hold for the triangles of Theorem~\ref{line}, for a suitable order of the encounters. When $B'$ is reached, so are its neighbours, by the same box.
+
+\section{What is checked, and by whom}
+
+Theorems~\ref{dense} and~\ref{line} are the statements \code{any\_triangle\_statement} and\\ \code{equilateral\_to\_line\_statement} of the file \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/26-any-triangle-in-almost-any-triangle-out/coq}{\code{Triangles.v}}, which contains all the definitions. Coq checks the whole proof from Newton's equations, including the estimates, without any numerical computation. $33$ altered versions were rejected, as they should be. No specialist has reviewed this note. Corrections are welcome.
+
+The method cannot choose the direction of the last triangle: for weak attraction, a chain of encounters leaves only two free numbers, just enough for a shape. Another method chooses it, for equal masses \cite{XXIX}.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{DMMY} N.~Duignan, R.~Moeckel, R.~Montgomery, G.~Yu, \emph{Chazy-type asymptotics and hyperbolic scattering for the $n$-body problem}, Arch. Rational Mech. Anal. \textbf{238} (2020), 255--297. \href{https://arxiv.org/abs/1910.05871}{arXiv:1910.05871}.
+\bibitem{LY} J.~Lie, G.~Yu, \emph{Hyperbolic scattering in the planar $n$-body problem with homogeneous strong force potentials}, 2026, \href{https://arxiv.org/abs/2611.02781}{arXiv:2611.02781}.
+\bibitem{MV} E.~Maderna, A.~Venturelli, \emph{Viscosity solutions and hyperbolic motions: a new PDE method for the $N$-body problem}, Annals of Math. \textbf{192} (2020), 499--550. \href{https://arxiv.org/abs/1908.09252}{arXiv:1908.09252}.
+\bibitem{Mk} R.~Moeckel, \emph{Scattering in the positive energy isosceles three-body problem}, 2026, \href{https://arxiv.org/abs/2602.17506}{arXiv:2602.17506}.
+\bibitem{Mo} R.~Montgomery, \emph{Four open questions for the $N$-body problem}, \href{https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf}{public draft}.
+\bibitem{XXIX} \emph{From any triangle to any triangle}, same project, 2026, \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/29-any-triangle-in-any-triangle-out}{result XXIX}.
+\end{thebibliography}
+\end{document}

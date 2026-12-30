@@ -4,6 +4,8 @@
 
 **Stars placed around a circle can turn together, like a rigid ring, without ever changing their distances. If the centre of the circle is their centre of mass, this is possible in one way only: all the stars have the same mass, and they are evenly spaced. It is true for any number of stars.**
 
+**Read the paper: [Centred co-circular central configurations are regular polygons: a short proof](paper/ring.pdf)** (3 pages).
+
 This is not the first proof for Newton's law: see [what was known](#what-was-known).
 
 ## Statement

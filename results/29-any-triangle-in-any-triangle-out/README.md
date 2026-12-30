@@ -4,6 +4,8 @@
 
 **Three equal stars come from infinity, in a plane. They meet, and they go away for ever. You choose the three velocities with which they come. You also choose the three velocities with which they will leave. If the energy is the same, and if the two triangles of velocities go round in the same sense, then there is such a meeting: as closely as you like, and without any collision.**
 
+**Read the paper: [Scattering of three equal masses: shape and direction](paper/anypair.pdf)** (3 pages).
+
 ![Eight pictures. In each of them, three stars come from the three corners of the same dotted triangle, meet in the middle, and go to the three corners of a golden triangle, which is different each time: equilateral, right-angled, very thin, flat.](numerics/pairs.png)
 
 *Eight motions of three equal stars, computed with Newton's equations. They come from the dotted triangle, which is the same in the eight pictures. They go to the golden one. The camera moves back when the stars are far apart, so that each path can be seen from one end to the other.*
