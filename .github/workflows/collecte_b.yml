@@ -14,7 +14,7 @@ jobs:
       - env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           mkdir -p boites_res
-          for r in $(cat collecte_b/runs.txt); do gh run download $r -D /tmp/a$r || exit 1; cat $(find /tmp/a$r -name 's_*.txt' | sort) | xz -9 > boites_res/$r.txt.xz; done
+          for r in $(cat collecte_b/runs.txt); do gh run download $r -D /tmp/a$r || exit 1; cat $(find /tmp/a$r -name 's_*.txt' | sort) | xz -9 > boites_res/$r.txt.xz; if [ -n "$(find /tmp/a$r -name 'z_*.txt')" ]; then cat $(find /tmp/a$r -name 'z_*.txt' | sort) | xz -9 > boites_res/$r.z.txt.xz; fi; done
           ls -la boites_res
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add boites_res; git commit -q -m "Outputs of the workshop runs $(cat collecte_b/runs.txt | tr '\n' ' ')" || exit 0
