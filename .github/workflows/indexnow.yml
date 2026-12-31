@@ -1,0 +1,45 @@
+# Tells the search engines that follow the IndexNow protocol (Bing, Yandex, Seznam, Naver...) which pages of the site have just changed.
+# Runs after each publication of the site. The key is public by design: it is the name and the content of a file of the site.
+name: Search engines
+on:
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Announce every page, not only the ones that changed last
+        type: boolean
+        default: false
+permissions: {}
+jobs:
+  announce:
+    name: IndexNow
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Announce the pages that changed
+        env:
+          SITE: https://dubrzr.github.io/three-body-proofs/
+          KEY: d859b09616634c02865d7236e1f1820a
+          ALL: ${{ inputs.all }}
+        run: |
+          curl -sSf --retry 5 --retry-all-errors --retry-delay 10 "${SITE}${KEY}.txt" | grep -qx "$KEY"
+          curl -sSf --retry 5 --retry-all-errors --retry-delay 10 -o sitemap.xml "${SITE}sitemap.xml"
+          python3 - <<'EOF'
+          import json, os, urllib.error, urllib.request, xml.etree.ElementTree as T
+          site, key = os.environ['SITE'], os.environ['KEY']
+          n = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+          pages = [(u.findtext(n + 'lastmod'), u.findtext(n + 'loc')) for u in T.parse('sitemap.xml').getroot()]
+          last = max(d for d, _ in pages)
+          urls = [u for d, u in pages if d == last or os.environ['ALL'] == 'true']
+          assert urls and all(u.startswith(site) for u in urls)
+          body = json.dumps({'host': site.split('/')[2], 'key': key, 'keyLocation': f'{site}{key}.txt', 'urlList': urls}).encode()
+          ask = urllib.request.Request('https://api.indexnow.org/indexnow', body, {'Content-Type': 'application/json; charset=utf-8'})
+          try:
+              with urllib.request.urlopen(ask, timeout=60) as r: code, text = r.status, r.read().decode()
+          except urllib.error.HTTPError as e: code, text = e.code, e.read().decode()
+          print(len(urls), 'pages of', len(pages), 'announced, last change', last, '; answer', code, text[:300])
+          assert code in (200, 202)
+          EOF
