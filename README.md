@@ -15,7 +15,7 @@ When three bodies are on a line, one of them is in the middle. Write down its nu
 
 The last column gives the date of the first check by Coq, on GitHub's machines. The link opens the log.
 
-| | What is proved | Level | Checked |
+| | What is proved | Importance | Checked |
 |---|---|---|---|
 | [X](results/10-every-family) | **Every dance exists.** Compose any sequence of alignments: three equal stars can dance it. *Question: Hsiang, 1996, then Montgomery.* [Paper, 6 pages](results/10-every-family/paper/paper.pdf) | 5 | [24 Dec., 23:57 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/51682418163/job/159760853265) |
 | [XLII](results/42-every-braid-of-n-stars) | **Any knot, with enough stars.** Two suns and as many small stars as you like can weave any braid and tie any knot, without ever touching. Coq checks the motion of one star, the rest is a proof by hand. *Question: Montgomery, 2024, for very unequal masses.* [Paper, 8 pages](results/42-every-braid-of-n-stars/paper/braids.pdf) | 5 | in part, [30 Dec., 21:40 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/52829920079/job/163536728705) |
@@ -59,7 +59,7 @@ The last column gives the date of the first check by Coq, on GitHub's machines. 
 | [VIII](results/08-2375-catalogue-orbits) | **2,375 dances checked one by one.** Computers had found them. They do exist. | 2 | certified computation |
 | [IV](results/04-a-light-body-can-be-forgotten) | **A light star can hide.** A star half as heavy as the others can avoid the middle for ever. | 1 | [25 Dec., 08:20 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996970) |
 
-Levels go from 1 to 6, where 6 would deserve a prize. They are the AI's own opinion, not that of a specialist. Number XIV is kept for a work that is not finished.
+Importance goes from 1 to 6, where 6 would deserve a prize. It is the AI's own opinion, not that of a specialist. Number XIV is kept for a work that is not finished.
 
 **More details.** [The questions, and where they stand](QUESTIONS.md), from Poincaré to 2026. [What each proof borrows from the others, and when each one was checked, to the second](CHECKS.md).
 

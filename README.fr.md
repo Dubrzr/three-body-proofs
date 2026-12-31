@@ -15,7 +15,7 @@ Quand trois astres s'alignent, l'un d'eux est au milieu. En notant son numéro �
 
 La dernière colonne donne la date du premier contrôle par Coq, sur les machines de GitHub, à l'heure de Paris. Le lien ouvre le journal.
 
-| | Ce qui est prouvé | Niveau | Vérifié |
+| | Ce qui est prouvé | Importance | Vérifié |
 |---|---|---|---|
 | [X](results/10-every-family) | **Toutes les danses existent.** Composez n'importe quelle suite d'alignements : trois étoiles égales savent la danser. *Question : Hsiang, 1996, puis Montgomery.* [Papier, 6 pages](results/10-every-family/paper/paper.pdf) | 5 | [25 déc., 0 h 57](https://github.com/Dubrzr/three-body-proofs/actions/runs/51682418163/job/159760853265) |
 | [XLII](results/42-every-braid-of-n-stars) | **N'importe quel nœud, avec assez d'étoiles.** Deux soleils et autant de petites étoiles qu'on veut savent tisser n'importe quelle tresse et nouer n'importe quel nœud, sans jamais se toucher. Coq vérifie le mouvement d'une étoile, le reste est une preuve écrite à la main. *Question : Montgomery, 2024, pour des masses très inégales.* [Papier, 8 pages](results/42-every-braid-of-n-stars/paper/braids.pdf) | 5 | en partie, [30 déc., 22 h 40](https://github.com/Dubrzr/three-body-proofs/actions/runs/52829920079/job/163536728705) |
@@ -59,7 +59,7 @@ La dernière colonne donne la date du premier contrôle par Coq, sur les machine
 | [VIII](results/08-2375-catalogue-orbits) | **2 375 danses vérifiées une par une.** Des ordinateurs les avaient trouvées. Elles existent bel et bien. | 2 | calcul certifié |
 | [IV](results/04-a-light-body-can-be-forgotten) | **Une étoile légère peut se cacher.** Une étoile deux fois plus légère que les autres peut éviter le milieu pour toujours. | 1 | [25 déc., 9 h 20](https://github.com/Dubrzr/three-body-proofs/actions/runs/51751414561/job/159984996970) |
 
-Le niveau va de 1 à 6, où 6 mériterait un prix. C'est l'avis de l'IA, pas celui d'un spécialiste. Le numéro XIV est gardé pour un travail qui n'est pas fini.
+L'importance va de 1 à 6, où 6 mériterait un prix. C'est l'avis de l'IA, pas celui d'un spécialiste. Le numéro XIV est gardé pour un travail qui n'est pas fini.
 
 **Pour aller plus loin.** [Les questions, et où elles en sont](QUESTIONS.fr.md), de Poincaré à 2026. [Ce que chaque preuve emprunte aux autres, et quand chacune a été vérifiée, à la seconde près](CHECKS.fr.md).
 
