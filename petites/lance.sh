@@ -1,3 +1,4 @@
 #!/bin/bash
-# lance.sh I N : la part I sur N des cellules, quatre processus
-set -e; I=$1; N=$2; g++ -O3 -march=native -frounding-math -DDEG=5 -DKT=16 pet.cpp -o pet; mkdir -p sortie; P=$(nproc); for p in $(seq 0 $((P-1))); do awk -v i=$I -v n=$N -v p=$p -v q=$P 'NR%n==i && int(NR/n)%q==p' ${3:-cellules.txt} > l_$p.txt; (timeout 20500 ./pet n=16 h=4 < l_$p.txt > sortie/s_${I}_$p.txt 2> sortie/e_${I}_$p.txt || echo "fin $?" >> sortie/s_${I}_$p.txt) & done; wait; grep -h CELLULE sortie/s_${I}_*.txt | wc -l
+# lance.sh I N : la part I sur N des cellules, quatre processus ; puis la part I des masses presque nulles
+set -e; I=$1; N=$2; for f in pet pet0; do g++ -O3 -march=native -frounding-math -DDEG=5 -DKT=16 $f.cpp -o $f; done; mkdir -p sortie; P=$(nproc)
+for p in $(seq 0 $((P-1))); do awk -v i=$I -v n=$N -v p=$p -v q=$P 'NR%n==i && int(NR/n)%q==p' cellules.txt > l_$p.txt; awk -v i=$I -v n=$N -v p=$p -v q=$P 'NR%n==i && int(NR/n)%q==p' cellules0.txt > k_$p.txt; (timeout 20500 ./pet n=8 h=5 < l_$p.txt > sortie/s_${I}_$p.txt 2> sortie/e_${I}_$p.txt || echo "fin $?" >> sortie/s_${I}_$p.txt; timeout 20500 ./pet0 n=4 h=3 T=15.5 m=0.0001220703125 < k_$p.txt > sortie/z_${I}_$p.txt 2>> sortie/e_${I}_$p.txt || echo "fin $?" >> sortie/z_${I}_$p.txt) & done; wait; grep -h CELLULE sortie/s_${I}_*.txt | wc -l; grep -h CELLULE sortie/z_${I}_*.txt | wc -l
