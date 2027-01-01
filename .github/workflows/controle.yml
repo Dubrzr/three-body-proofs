@@ -1,0 +1,17 @@
+# Workshop: an independent test on random parameters, with the library CAPD. Nothing here is a published result.
+name: Workshop, check
+on:
+  push:
+    branches: [calculs]
+    paths: ['controle/**']
+concurrency: {group: controle, cancel-in-progress: true}
+jobs:
+  controle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd controle && bash lance.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'controle', path: controle/sortie, retention-days: 30, if-no-files-found: ignore}
