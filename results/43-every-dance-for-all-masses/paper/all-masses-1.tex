@@ -31,7 +31,7 @@
 \emergencystretch=2em
 \begin{document}
 \begin{abstract}
-For every choice of three positive masses, every negative energy and every small enough nonzero angular momentum, every free homotopy class of the planar three-body problem, up to rotations, contains a periodic solution. Moeckel and Montgomery proved this in 2015 for masses close to equal. Their solutions use the three collinear central configurations of Euler; here one of them is enough, thanks to a family of orbits which passes close to a collinear rebound. The proof is made by hand and rests on published results of Moeckel on the dynamics near triple collision. An explicit inequality, in which the first zero of Airy's function appears, keeps the orbits that we use away from double collisions, and a short argument of positivity leaves no exceptional masses.
+For every choice of three positive masses, every negative energy and every small enough nonzero angular momentum, every free homotopy class of the planar three-body problem, up to rotations, contains a periodic solution. Moeckel and Montgomery proved this in 2015 for masses close to equal. Their solutions use the three collinear central configurations of Euler; here one of them is enough, thanks to a family of orbits which passes close to a collinear rebound. The proof is made by hand and rests on published results of Moeckel on the dynamics near triple collision. An explicit inequality, in which the first zero of Airy's function appears, keeps the orbits that we use away from double collisions, and a positivity result of Hu, Long and Sun leaves no exceptional masses.
 \end{abstract}
 \maketitle
 
@@ -224,7 +224,7 @@ Hence the number modulo $2$ of the passages of $\Theta_a$ from one side of $W^s(
 For all masses the turn is transverse.
 \end{lemma}
 
-Moeckel proved this for almost all masses \cite{Mo2,Mo3}.
+Moeckel proved this for almost all masses \cite{Mo2,Mo3}. For all masses it follows from the positivity of the form $Q_\beta$ below, which is proved in \cite[Section~5]{HLS}. We give a short direct proof; a very similar one was found independently in \cite[Proposition~11.2]{OAI}.
 
 \begin{proof}
 In coordinates which rotate and grow with the triangle, with the true anomaly $f\in(-\pi,\pi)$ as time, the linearized equation along the turn splits. A first part is the variation of the energy, the angular momentum, the direction and the origin of time. The second part is \cite{MS,HLS}
@@ -254,6 +254,8 @@ By Lemma~\ref{turn} we can apply Fact~\ref{window} to these six pairs. Take a fr
 
 \subsection*{Angular momentum zero} For $J=0$ there is no turn. The second part of this work \cite{II} replaces it by another passage: the triangle goes from $L_\pm^*$ to an alignment $E_j$, comes out of the triple collision with this shape, and goes back from $E_j^*$ to $L_\pm$. The words of the two halves are inverse, so they cancel each other. This needs an orbit of $W^u(L_+^*)\cap W^s(E_j)$ in $\Col$ without double collision, for each choice of the masses. We find it with the help of a computer, and Theorem~\ref{main} is then true for $J=0$ also.
 
+\subsection*{A related preprint} The day before this note was finished, OpenAI released a preprint \cite{OAI}, also written by an AI, on three bodies of any masses with a small nonzero angular momentum. It proves, with the help of a computer, that the return maps of the flow can imitate any symplectic map on a ball. This says much more than the present work about the dynamics. It does not speak of homotopy classes, nor of double collisions on the way from $L_\pm$ to $E_j$, which are the subject of Section~\ref{airy}.
+
 \subsection*{What this does not say} The solutions pass very close to a triple collision, they are unstable, and they have many more syzygies than their class needs. We do not know whether there are solutions without superfluous syzygies.
 
 \begin{thebibliography}{99}\small
@@ -265,6 +267,7 @@ By Lemma~\ref{turn} we can apply Fact~\ref{window} to these six pairs. Take a fr
 \bibitem{Mo2} R. Moeckel, \emph{Chaotic dynamics near triple collision}, Arch. Ration. Mech. Anal. 107 (1989), 37--69.
 \bibitem{Mo3} R. Moeckel, \emph{Symbolic dynamics in the planar three-body problem}, Regul. Chaotic Dyn. 12 (2007), 449--475.
 \bibitem{MM} R. Moeckel, R. Montgomery, \emph{Realizing all reduced syzygy sequences in the planar three-body problem}, Nonlinearity 28 (2015), 1919--1935.
+\bibitem{OAI} OpenAI, \emph{Symplectic approximation and scattering in the Newtonian three-body problem}, preprint, released on 31 December 2026, \url{https://github.com/openai/math}.
 \bibitem{II} \emph{Every free homotopy class, for all masses, II: angular momentum zero}, second part of this work.
 \end{thebibliography}
 \end{document}
