@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every free homotopy class of the planar three-body problem, for all masses</title>
+<meta name="description" content="For all masses, every negative energy and every small angular momentum, zero included, each free homotopy class contains a periodic solution. Two papers. Coq checks the algebra.">
+<meta name="author" content="Julien Dubiel">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/results/43-every-dance-for-all-masses/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/results/43-every-dance-for-all-masses/">
+<meta property="og:title" content="Every free homotopy class of the planar three-body problem, for all masses">
+<meta property="og:description" content="For all masses, every negative energy and every small angular momentum, zero included, each free homotopy class contains a periodic solution. Two papers. Coq checks the algebra.">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Every free homotopy class of the planar three-body problem, for all masses", "alternativeHeadline": "XLIII. Every dance, whatever the weights", "abstract": "For all masses, every negative energy and every small angular momentum, zero included, each free homotopy class contains a periodic solution. Two papers. Coq checks the algebra.", "url": "https://dubrzr.github.io/three-body-proofs/results/43-every-dance-for-all-masses/", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/1412.2263"]}</script>
+<style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html{background:#000;color:#dcd6c8;font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:22px 20px 60px;max-width:44rem;overflow-wrap:break-word}
+a{color:#fff;text-decoration-color:#8b8272;text-underline-offset:4px;text-decoration-thickness:1.2px}a:hover{text-decoration-color:currentColor}a:focus-visible{outline:2px solid #f2a010;outline-offset:3px}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;font-weight:400;color:#fff;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(31px,7.4vw,46px);margin:26px 0 14px}h2{font-size:29px;margin:44px 0 10px}h3{font-size:23px;margin:28px 0 6px}
+.resume{font-size:21px;color:#fff}.nav{font-size:17px;color:#a49b8a}.franc{border-left:3px solid #f2a010;padding:2px 0 2px 14px;margin:24px 0;color:#dcd6c8}
+img{max-width:100%;height:auto;background:#fff;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;background:#14120f;padding:12px 14px}code{font-size:.86em;color:#f0e9d8}
+.tab{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;min-width:100%}th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid #3a352c}th{color:#fff}
+blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{list-style:none;padding:0}.liste li{margin:0 0 20px}.liste a{font-size:21px}.liste span{display:block}footer{margin-top:56px;border-top:1px solid #3a352c;padding-top:16px;font-size:17px;color:#a49b8a}
+</style>
+</head>
+<body>
+<p class="nav"><a href="../../en/">Three bodies, the films</a>, <a href="../">all the results</a></p>
+<h1>Every free homotopy class of the planar three-body problem, for all masses</h1>
+<div class="resume"><p>Take three stars. Choose their masses, as you like. Choose a dance, that is any order in which they line up again and again. There is a motion, under gravity alone, which makes exactly this dance, without a collision, and which then starts again.</p></div>
+<p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in January 2027. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/43-every-dance-for-all-masses/README.md">the folder of result XLIII</a> on GitHub.</p>
+<main><p><strong>Read the papers:</strong>
+<a href="../../papers/every-homotopy-class-for-all-masses/">Part I, with a small rotation</a> (8 pages, no computer in the proof) and
+<a href="../../papers/every-homotopy-class-for-all-masses-zero-angular-momentum/">Part II, without any rotation</a> (9 pages, with a computer).</p>
+<h2>Statement</h2>
+<p>Let m₁, m₂, m₃ &gt; 0 be any masses and let h &lt; 0. There is J₀ &gt; 0 such that, for every angular momentum J with |J| &lt; J₀, zero included, every free homotopy class of the planar three-body problem contains a solution with energy h and angular momentum J, without collision and periodic up to a rotation.</p>
+<p>In other words: each time the three bodies are on a line, write the number of the body in the middle, and erase two equal neighbours. Every cyclic word which can remain at the end is the word of some motion, for all masses. The detours which are erased are part of the motion; the theorem does not say that they can be avoided.</p>
+<h2>The question</h2>
+<p>Wu-Yi Hsiang asked if every free homotopy class contains a solution. See the paper of Richard Moeckel and Richard Montgomery, <a href="https://arxiv.org/abs/1412.2263">Realizing all reduced syzygy sequences in the planar three-body problem</a> (2015).</p>
+<h2>What was known</h2>
+<ul>
+<li>Masses equal or close to equal, and J small but not zero: Moeckel and Montgomery (2015).</li>
+<li>J = 0 and equal masses: <a href="../10-every-family/">result X</a> of this project. Masses close to 1, 1, 1/2: <a href="../36-every-dance-with-different-masses/">result XXXVI</a>.</li>
+<li>All the other masses: we have found no answer.</li>
+</ul>
+<h2>How it works</h2>
+<ol>
+<li><strong>The letters.</strong> The three stars come out of a near triple collision with the shape of an equilateral triangle, and take for a while the shape of an alignment. They oscillate around it, and fall back to an equilateral triangle. This writes one letter of the dance, the number of the star in the middle. One alignment is enough for the three letters, and this is what makes the proof work for all masses.</li>
+<li><strong>From one letter to the next, with a small rotation.</strong> Near the triple collision the triangle turns by 360 degrees without changing its shape, and comes out again. This is part I. No computer is needed.</li>
+<li><strong>From one letter to the next, without rotation.</strong> The triangle cannot turn. It takes another way: it becomes an alignment, comes out of the near collision with this shape, falls back with the same shape, and does everything again backwards. The second half of the film is the first half seen in reverse, so it erases what the first half has written. This is part II.</li>
+<li><strong>One orbit for each choice of masses.</strong> The way of part II needs one very special orbit, from the equilateral triangle to an alignment. When two stars are light, this orbit is caught between two walls, which we give by simple formulas. For the other masses a computer finds it, with interval arithmetic, in 94,570 rectangles which cover all the masses.</li>
+</ol>
+<h2>Status</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked by Coq</td>
+<td>in part: the algebra of the two papers, <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/43-every-dance-for-all-masses/coq/AllMasses.v"><code>coq/AllMasses.v</code></a> (31 statements) and <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/43-every-dance-for-all-masses/coq/AllMassesJ0.v"><code>coq/AllMassesJ0.v</code></a> (26 statements). Coq does not check the reasoning on the orbits, nor the long computations</td>
+</tr>
+<tr>
+<td>Rests on</td>
+<td>no other result of this repository (<a href="https://github.com/Dubrzr/three-body-proofs/blob/main/CHECKS.md">the whole picture</a>)</td>
+</tr>
+<tr>
+<td>Part I</td>
+<td>a proof on paper, without computer. It uses two facts published by Moeckel</td>
+</tr>
+<tr>
+<td>Part II</td>
+<td>a proof on paper, and C++ programs in which every rounding error is bounded (<a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/43-every-dance-for-all-masses/numerics"><code>numerics</code></a>)</td>
+</tr>
+<tr>
+<td>The long computation</td>
+<td>94,570 rectangles of masses, certified by one single program on GitHub's machines: <a href="https://github.com/Dubrzr/three-body-proofs/actions/runs/53094313744">log</a>. Another program checks with exact fractions that they cover everything</td>
+</tr>
+<tr>
+<td>Second opinion</td>
+<td>another program, with other coordinates and the library CAPD, found the orbit again for 254 pairs of masses out of 512 taken at random. It is not precise enough to conclude for the others</td>
+</tr>
+<tr>
+<td>Tests, not used in the proof</td>
+<td>a dance without rotation for the masses 1, 0.6 and 0.35, built as in part II and closed with more than 20 digits (<a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/43-every-dance-for-all-masses/numerics/tests/closed_dance.cpp"><code>numerics/tests/closed_dance.cpp</code></a>); the printed formulas at millions of random points</td>
+</tr>
+<tr>
+<td>Altered versions</td>
+<td>twelve, all rejected by Coq (<a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/43-every-dance-for-all-masses/coq/TAMPERING.md"><code>coq/TAMPERING.md</code></a>)</td>
+</tr>
+<tr>
+<td>What must be trusted</td>
+<td>the written proofs, the C++ programs, and Coq 8.18 with its usual axioms (real numbers, classical logic, functional extensionality)</td>
+</tr>
+<tr>
+<td>Reviewed by a specialist</td>
+<td>no</td>
+</tr>
+<tr>
+<td>New</td>
+<td>as far as we know</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/43-every-dance-for-all-masses/paper"><code>paper</code></a>: the two papers and their sources.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/43-every-dance-for-all-masses/coq"><code>coq</code></a>: the algebra. <code>bash verify.sh</code> takes less than a minute, with Coq 8.18 and Coquelicot.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/43-every-dance-for-all-masses/numerics"><code>numerics</code></a>: the programs of part II, the certified rectangles, the program which checks that they cover all the masses, and the tests.</li>
+</ul>
+<h2>Where to look for a mistake</h2>
+<p>Part I: Proposition 5. Part II: Section 2, then the definition of a good start with Lemmas 6 and 9, then the program <code>heavy.cpp</code>.</p></main>
+<footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
+</body>
+</html>
