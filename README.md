@@ -1,13 +1,13 @@
-# Three bodies, one AI, forty-one results
+# Three bodies, one AI, forty-two results
 
 **English** | [Français](README.fr.md)
 
 [![Three bodies on their orbit, and the sequence of numbers that they write](page/preview.jpg)](https://dubrzr.github.io/three-body-proofs/en/)
 
-**Three bodies of equal mass attract each other. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. This repository holds forty-one results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026.
+**Three bodies attract one another. Does every dance that one can imagine really exist?** The mathematician Richard Montgomery has been asking this for more than twenty years. The answer seems to be yes, whatever the masses: this is result [XLIII](results/43-every-dance-for-all-masses), which no specialist has read yet. For three equal masses, Coq has checked the whole proof: this is result [X](results/10-every-family). This repository holds forty-two results on this question and its neighbours, with their proofs. These proofs were found by an AI, Claude, in December 2026 and January 2027.
 
 - **Curious?** [Films without formulas](https://dubrzr.github.io/three-body-proofs/en/), [a simulation to play with](https://dubrzr.github.io/three-body-proofs/three-body-problem-simulation/), and a short answer: [is the three-body problem solved?](https://dubrzr.github.io/three-body-proofs/is-the-three-body-problem-solved/)
-- **A mathematician?** [The main paper, 6 pages](results/10-every-family/paper/paper.pdf), [its statement in Coq](results/10-every-family/coq/AllFamilies.v), and [fourteen short papers, made to be read without opening the code](https://dubrzr.github.io/three-body-proofs/papers/). [Report an error](https://github.com/Dubrzr/three-body-proofs/issues).
+- **A mathematician?** Every dance for all masses: [part I, 8 pages](results/43-every-dance-for-all-masses/paper/all-masses-1.pdf), and [part II, without rotation](results/43-every-dance-for-all-masses/paper/all-masses-2.pdf). For equal masses, entirely checked by Coq: [the paper, 6 pages](results/10-every-family/paper/paper.pdf), and [its statement](results/10-every-family/coq/AllFamilies.v). Also [sixteen short papers, made to be read without opening the code](https://dubrzr.github.io/three-body-proofs/papers/). [Report an error](https://github.com/Dubrzr/three-body-proofs/issues).
 
 ## The results
 
@@ -17,6 +17,7 @@ The last column gives the date of the first check by Coq, on GitHub's machines. 
 
 | | What is proved | Importance | Checked |
 |---|---|---|---|
+| [XLIII](results/43-every-dance-for-all-masses) | **Every dance, whatever the weights.** Three stars of any weights can dance any sequence of alignments. Coq checks the algebra, the rest is a proof by hand with a computation. *Question: Hsiang, 1996, then Montgomery, for all masses.* [Papers, 8 and 9 pages](results/43-every-dance-for-all-masses/paper/) | 6 | in part, [1 Jan., 12:23 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/53137670873/job/164548094426) |
 | [X](results/10-every-family) | **Every dance exists.** Compose any sequence of alignments: three equal stars can dance it. *Question: Hsiang, 1996, then Montgomery.* [Paper, 6 pages](results/10-every-family/paper/paper.pdf) | 5 | [24 Dec., 23:57 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/51682418163/job/159760853265) |
 | [XLII](results/42-every-braid-of-n-stars) | **Any knot, with enough stars.** Two suns and as many small stars as you like can weave any braid and tie any knot, without ever touching. Coq checks the motion of one star, the rest is a proof by hand. *Question: Montgomery, 2024, for very unequal masses.* [Paper, 8 pages](results/42-every-braid-of-n-stars/paper/braids.pdf) | 5 | in part, [30 Dec., 21:40 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/52829920079/job/163536728705) |
 | [XXVI](results/26-any-triangle-in-almost-any-triangle-out) | **Any triangle in, almost any triangle out.** Any masses. The stars come from infinity drawing a triangle, and leave drawing almost any other one. *Question: Duignan, Moeckel, Montgomery and Yu, 2020, for the shapes.* [Paper, 4 pages](results/26-any-triangle-in-almost-any-triangle-out/paper/triangles.pdf) | 5 | [27 Dec., 12:57 UTC](https://github.com/Dubrzr/three-body-proofs/actions/runs/52109542151/job/161129081803) |
@@ -66,7 +67,7 @@ Importance goes from 1 to 6, where 6 would deserve a prize. It is the AI's own o
 ## Before you believe it
 
 - **Everything was made by an AI.** The mathematics, the programs, the proofs and these texts come from Claude (Claude Opus 5.6, Anthropic), in a project started and directed by Julien Dubiel, who publishes them.
-- **Thirty-seven results out of forty-one are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The four others rest on computations in which every rounding error is bounded, and for some of them on a few pages of ordinary proof. In XLII, Coq checks the motion of one star, and the step to N bodies is a proof by hand.
+- **Thirty-seven results out of forty-two are checked by Coq**, a program that refuses the slightest gap in a proof, starting from Newton's equations. The five others rest on computations in which every rounding error is bounded, and for some of them on a few pages of ordinary proof. In XLII, Coq checks the motion of one star, and the step to N bodies is a proof by hand. In XLIII, Coq checks only the algebra; the reasoning is a proof by hand, and the long computations come from a C++ program.
 - **No mathematician has reviewed them yet.** Coq guarantees that the conclusion follows from the definitions. It cannot tell whether these definitions express the question well, nor whether the result is new.
 - **The three-body problem is not solved.** There is still no usable formula.
 

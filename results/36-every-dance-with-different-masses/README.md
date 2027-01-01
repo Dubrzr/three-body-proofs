@@ -4,6 +4,8 @@
 
 **Result [X](../10-every-family) says that three equal stars can dance every dance. Is this a privilege of equal stars? No. It is still true when the third star is half as heavy as the two others, and it is still true for three stars of three different masses, when these masses are close enough to 1, 1 and 1/2.**
 
+Result [XLIII](../43-every-dance-for-all-masses) gives the same answer for all masses, by another road. Coq has checked the whole proof here, and only the algebra there.
+
 ## Statement
 
 Three bodies in the plane, with masses m₁, m₂, m₃ (G = 1), zero angular momentum. The word of a motion is the list of the bodies which pass in the middle, each time the three bodies are on a line (a *syzygy*).

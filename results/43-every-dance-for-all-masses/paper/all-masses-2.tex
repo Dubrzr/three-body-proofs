@@ -1,0 +1,319 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor,graphicx,booktabs,tikz,array,enumitem}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Every free homotopy class, for all masses, II: angular momentum zero},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, free homotopy class, syzygy sequence, triple collision, zero angular momentum, computer-assisted proof}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sh}{\mathbb S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lp}{L_{+}}
+\newcommand{\Col}{\mathcal C}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=1.5pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=1.5pt,topsep=3pt}
+\title[Every free homotopy class, for all masses, II]{Every free homotopy class, for all masses, II:\\ angular momentum zero}
+\author{}
+\date{}
+\dedicatory{\upshape\small Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt] 1 January 2027. Not peer reviewed.}
+\pagestyle{plain}
+\subjclass[2020]{70F07, 70F16, 37B10, 65G30}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+For every choice of three positive masses and every negative energy, every free homotopy class of the planar three-body problem, up to rotations, contains a periodic solution whose angular momentum is zero. For small nonzero angular momentum this is the first part of this work. The proof reduces the statement to the existence of one orbit on the triple collision manifold, which goes from an equilateral triangle to an alignment. When two of the bodies are light, this orbit is caught between two explicit walls. For the other masses it is found by a computer, with interval arithmetic, in finitely many boxes which cover all the masses.
+\end{abstract}
+\maketitle
+
+\section{The theorem}
+
+We keep the notation of the first part \cite{I}. Up to rotation and size, a triangle is a point of the shape sphere $\Sh$. A solution of the planar three-body problem without collision which is periodic up to a rotation draws a loop on $\Sh$ minus the three double collisions, and it has a free homotopy class. The class is read from the list of the syzygies, that is of the instants when the bodies are aligned; the letter is the body in the middle, and two equal neighbours cancel. Wu-Yi Hsiang asked if every class contains a solution, see \cite{MM}.
+
+\begin{theorem}\label{main}
+Let $m_1,m_2,m_3>0$ and $h<0$. Every free homotopy class contains a solution of the planar three-body problem, without collision and periodic up to a rotation, with energy $h$ and angular momentum $0$.
+\end{theorem}
+
+With \cite{I}, the same is true for every angular momentum $J$ with $|J|<J_0$, where $J_0>0$ depends on the masses and on $h$ but not on the class. For equal masses and $J\ne0$ small this is the theorem of Moeckel and Montgomery \cite{MM}. For $J=0$ we knew it only for equal masses and for masses close to $1,1,\frac12$, by earlier computer-assisted proofs of this project \cite{X}. The proof is computer-assisted. Nobody has reviewed it yet; Section~\ref{check} says what is checked, and how.
+
+\subsection*{The idea} In \cite{I} the solutions come out of a near triple collision close to an equilateral triangle $L_\pm$, follow a collinear rebound, which gives one letter, and fall back to a near triple collision close to an equilateral triangle. When $J\ne0$ the triangle then turns quickly by $360^\circ$ without changing its shape, and comes out again. When $J=0$ it cannot turn. But another passage may exist (Figure~\ref{fig}): the triangle leaves the equilateral shape, becomes the alignment $E_j$, comes out of the near collision with this shape, falls back with the same shape, and does everything again backwards, until it is equilateral. The film of the second half is the film of the first half, seen in the other direction. So the second half cancels the syzygies of the first one: this passage adds nothing to the word. What we need is one orbit, for each choice of the masses.
+
+\begin{proposition}\label{orbit}
+Let $m_1\ge m_2\ge m_3>0$. On the triple collision manifold $\Col$ of angular momentum zero, for $j=2$ or for $j=3$, the unstable manifold of $\Lp^*$ crosses the stable manifold of $E_j$ along an orbit without double collision.
+\end{proposition}
+
+Here $v<0$ at $\Lp^*$, where the bodies fall together, and $v>0$ at $E_j$, where they go away from each other. We prove in Section~\ref{enough} that the proposition implies the theorem, in Section~\ref{light} that it is true when $m_2\le\frac3{64}m_1$, and in Section~\ref{heavy} that it is true otherwise. Sections~\ref{light} and~\ref{heavy} use a computer.
+
+\begin{figure}[t]
+\begin{tikzpicture}[baseline=(current bounding box.north)]
+\begin{scope}[x=5.9cm,y=12.4cm]
+\draw[gray!55,-{Stealth[length=4pt]}] (-.20,0)--(1.13,0) node[below,black]{\scriptsize$\varphi$};
+\draw[gray!55,-{Stealth[length=4pt]}] (0,-.10)--(0,.40) node[left,black]{\scriptsize$p$};
+\fill[blue!6] plot coordinates {(0.0000,0.3499) (0.0177,0.3494) (0.0355,0.3480) (0.0532,0.3455) (0.0710,0.3422) (0.0887,0.3380) (0.1065,0.3330) (0.1242,0.3273) (0.1420,0.3209) (0.1597,0.3140) (0.1775,0.3066) (0.1952,0.2988) (0.2130,0.2908) (0.2307,0.2825) (0.2485,0.2740) (0.2662,0.2655) (0.2840,0.2570) (0.3017,0.2484) (0.3195,0.2400) (0.3372,0.2317) (0.3550,0.2235) (0.3727,0.2156) (0.3905,0.2078) (0.4082,0.2002) (0.4260,0.1929) (0.4437,0.1858) (0.4615,0.1790) (0.4792,0.1724) (0.4970,0.1660) (0.5147,0.1599) (0.5325,0.1540) (0.5502,0.1484) (0.5680,0.1430) (0.5857,0.1378) (0.6035,0.1329) (0.6212,0.1281) (0.6390,0.1236) (0.6567,0.1192) (0.6745,0.1151) (0.6922,0.1111) (0.7100,0.1073) (0.7277,0.1037) (0.7455,0.1002) (0.7632,0.0968) (0.7810,0.0937) (0.7987,0.0906) (0.8165,0.0877) (0.8342,0.0849) (0.8520,0.0822) (0.8697,0.0796) (0.8875,0.0772) (0.9052,0.0748) (0.9230,0.0726) (0.9407,0.0704) (0.9585,0.0683) (0.9762,0.0663) (0.9940,0.0644) (1.0117,0.0626) (1.0295,0.0608) (1.0472,0.0591)} -- plot coordinates {(1.0472,-0.0607) (1.0263,-0.0603) (1.0054,-0.0599) (0.9846,-0.0596) (0.9637,-0.0595) (0.9428,-0.0593) (0.9219,-0.0593) (0.9010,-0.0594) (0.8801,-0.0595) (0.8593,-0.0597) (0.8384,-0.0601) (0.8175,-0.0605) (0.7966,-0.0611) (0.7757,-0.0617) (0.7549,-0.0625) (0.7340,-0.0633) (0.7131,-0.0643) (0.6922,-0.0654) (0.6713,-0.0666) (0.6504,-0.0679) (0.6296,-0.0692) (0.6087,-0.0707) (0.5878,-0.0723) (0.5669,-0.0739) (0.5460,-0.0756) (0.5252,-0.0772) (0.5043,-0.0789) (0.4834,-0.0804) (0.4625,-0.0819) (0.4416,-0.0831) (0.4208,-0.0840) (0.3999,-0.0845) (0.3790,-0.0845) (0.3581,-0.0840) (0.3372,-0.0827) (0.3163,-0.0806) (0.2955,-0.0775) (0.2746,-0.0735) (0.2537,-0.0684) (0.2328,-0.0623) (0.2119,-0.0552) (0.1911,-0.0473) (0.1702,-0.0386) (0.1493,-0.0293) (0.1284,-0.0197) (0.1075,-0.0100) (0.0866,-0.0004) (0.0658,0.0087) (0.0449,0.0169) (0.0240,0.0232) (0.0200,0.0239) (0.0182,0.0241) (0.0164,0.0243) (0.0145,0.0244) (0.0127,0.0244) (0.0109,0.0243) (0.0091,0.0240) (0.0073,0.0235) (0.0055,0.0227) (0.0036,0.0213) (0.0018,0.0186) (0.0000,0.0030)} -- cycle;
+\draw[thick,red!65!black] plot coordinates {(0.0000,0.3499) (0.0177,0.3494) (0.0355,0.3480) (0.0532,0.3455) (0.0710,0.3422) (0.0887,0.3380) (0.1065,0.3330) (0.1242,0.3273) (0.1420,0.3209) (0.1597,0.3140) (0.1775,0.3066) (0.1952,0.2988) (0.2130,0.2908) (0.2307,0.2825) (0.2485,0.2740) (0.2662,0.2655) (0.2840,0.2570) (0.3017,0.2484) (0.3195,0.2400) (0.3372,0.2317) (0.3550,0.2235) (0.3727,0.2156) (0.3905,0.2078) (0.4082,0.2002) (0.4260,0.1929) (0.4437,0.1858) (0.4615,0.1790) (0.4792,0.1724) (0.4970,0.1660) (0.5147,0.1599) (0.5325,0.1540) (0.5502,0.1484) (0.5680,0.1430) (0.5857,0.1378) (0.6035,0.1329) (0.6212,0.1281) (0.6390,0.1236) (0.6567,0.1192) (0.6745,0.1151) (0.6922,0.1111) (0.7100,0.1073) (0.7277,0.1037) (0.7455,0.1002) (0.7632,0.0968) (0.7810,0.0937) (0.7987,0.0906) (0.8165,0.0877) (0.8342,0.0849) (0.8520,0.0822) (0.8697,0.0796) (0.8875,0.0772) (0.9052,0.0748) (0.9230,0.0726) (0.9407,0.0704) (0.9585,0.0683) (0.9762,0.0663) (0.9940,0.0644) (1.0117,0.0626) (1.0295,0.0608) (1.0472,0.0591)};
+\draw[thick,red!65!black] plot coordinates {(0.0000,0.0030) (0.0018,0.0186) (0.0036,0.0213) (0.0055,0.0227) (0.0073,0.0235) (0.0091,0.0240) (0.0109,0.0243) (0.0127,0.0244) (0.0145,0.0244) (0.0164,0.0243) (0.0182,0.0241) (0.0200,0.0239) (0.0240,0.0232) (0.0449,0.0169) (0.0658,0.0087) (0.0866,-0.0004) (0.1075,-0.0100) (0.1284,-0.0197) (0.1493,-0.0293) (0.1702,-0.0386) (0.1911,-0.0473) (0.2119,-0.0552) (0.2328,-0.0623) (0.2537,-0.0684) (0.2746,-0.0735) (0.2955,-0.0775) (0.3163,-0.0806) (0.3372,-0.0827) (0.3581,-0.0840) (0.3790,-0.0845) (0.3999,-0.0845) (0.4208,-0.0840) (0.4416,-0.0831) (0.4625,-0.0819) (0.4834,-0.0804) (0.5043,-0.0789) (0.5252,-0.0772) (0.5460,-0.0756) (0.5669,-0.0739) (0.5878,-0.0723) (0.6087,-0.0707) (0.6296,-0.0692) (0.6504,-0.0679) (0.6713,-0.0666) (0.6922,-0.0654) (0.7131,-0.0643) (0.7340,-0.0633) (0.7549,-0.0625) (0.7757,-0.0617) (0.7966,-0.0611) (0.8175,-0.0605) (0.8384,-0.0601) (0.8593,-0.0597) (0.8801,-0.0595) (0.9010,-0.0594) (0.9219,-0.0593) (0.9428,-0.0593) (0.9637,-0.0595) (0.9846,-0.0596) (1.0054,-0.0599) (1.0263,-0.0603) (1.0472,-0.0607)};
+\draw[red!65!black,densely dotted] plot coordinates {(-0.0000,0.3499) (-0.0177,0.3494) (-0.0355,0.3480) (-0.0532,0.3455) (-0.0710,0.3422) (-0.0887,0.3380) (-0.1065,0.3330) (-0.1242,0.3273) (-0.1420,0.3209) (-0.1597,0.3140) (-0.1775,0.3066) (-0.1952,0.2988)};
+\draw[red!65!black,densely dotted] plot coordinates {(-0.0000,0.0030) (-0.0018,0.0186) (-0.0036,0.0213) (-0.0055,0.0227) (-0.0073,0.0235) (-0.0091,0.0240) (-0.0109,0.0243) (-0.0127,0.0244) (-0.0145,0.0244) (-0.0164,0.0243) (-0.0182,0.0241) (-0.0200,0.0239) (-0.0240,0.0232) (-0.0449,0.0169) (-0.0658,0.0087) (-0.0866,-0.0004) (-0.1075,-0.0100) (-0.1284,-0.0197) (-0.1493,-0.0293) (-0.1702,-0.0386) (-0.1911,-0.0473)};
+\draw[blue!55!black] plot coordinates {(0.6534,0.0121) (0.6467,0.0117) (0.6398,0.0117) (0.6330,0.0119) (0.6265,0.0123) (0.6195,0.0128) (0.6131,0.0134) (0.6064,0.0142) (0.5994,0.0150) (0.5932,0.0159) (0.5869,0.0168) (0.5802,0.0178) (0.5733,0.0190) (0.5662,0.0203) (0.5603,0.0214) (0.5542,0.0226) (0.5479,0.0240) (0.5415,0.0254) (0.5349,0.0269) (0.5281,0.0286) (0.5210,0.0304) (0.5157,0.0319) (0.5101,0.0334) (0.5045,0.0350) (0.4988,0.0367) (0.4929,0.0385) (0.4869,0.0404) (0.4807,0.0424) (0.4744,0.0445) (0.4680,0.0467) (0.4614,0.0490) (0.4547,0.0515) (0.4478,0.0541) (0.4407,0.0568) (0.4359,0.0587) (0.4310,0.0607) (0.4261,0.0627) (0.4210,0.0648) (0.4159,0.0670) (0.4107,0.0692) (0.4054,0.0715) (0.4000,0.0739) (0.3945,0.0763) (0.3889,0.0789) (0.3832,0.0815) (0.3774,0.0842) (0.3714,0.0870) (0.3654,0.0898) (0.3593,0.0928) (0.3530,0.0958) (0.3467,0.0989) (0.3402,0.1021) (0.3335,0.1053) (0.3268,0.1087) (0.3199,0.1121) (0.3128,0.1157) (0.3056,0.1192) (0.2983,0.1229) (0.2908,0.1267) (0.2831,0.1305) (0.2753,0.1343) (0.2673,0.1383) (0.2591,0.1423) (0.2508,0.1463) (0.2422,0.1504) (0.2379,0.1524) (0.2335,0.1545) (0.2291,0.1565) (0.2246,0.1586) (0.2201,0.1607) (0.2156,0.1627) (0.2110,0.1648) (0.2063,0.1669) (0.2016,0.1689) (0.1968,0.1710) (0.1921,0.1730) (0.1872,0.1750) (0.1823,0.1770) (0.1774,0.1790) (0.1724,0.1810) (0.1674,0.1830) (0.1624,0.1849) (0.1573,0.1868) (0.1521,0.1887) (0.1470,0.1906) (0.1418,0.1924) (0.1365,0.1942) (0.1313,0.1960) (0.1260,0.1977) (0.1206,0.1994) (0.1153,0.2011) (0.1099,0.2027) (0.1045,0.2042) (0.0991,0.2057) (0.0937,0.2072) (0.0883,0.2086) (0.0774,0.2113) (0.0666,0.2137) (0.0557,0.2159) (0.0450,0.2179) (0.0343,0.2196) (0.0238,0.2211) (0.0135,0.2224) (0.0033,0.2235) (-0.0067,0.2243) (-0.0164,0.2250) (-0.0258,0.2254) (-0.0349,0.2257) (-0.0438,0.2259) (-0.0523,0.2259) (-0.0604,0.2258) (-0.0682,0.2255) (-0.0757,0.2252) (-0.0828,0.2248) (-0.0895,0.2244) (-0.0958,0.2239) (-0.1046,0.2231) (-0.1125,0.2223) (-0.1196,0.2215) (-0.1258,0.2208) (-0.1329,0.2199) (-0.1397,0.2190) (-0.1462,0.2184) (-0.1423,0.2209) (-0.1362,0.2228) (-0.1295,0.2246) (-0.1232,0.2263) (-0.1162,0.2280) (-0.1106,0.2293) (-0.1045,0.2307) (-0.0982,0.2320) (-0.0916,0.2334) (-0.0847,0.2347) (-0.0776,0.2359) (-0.0704,0.2371) (-0.0630,0.2383) (-0.0556,0.2393) (-0.0481,0.2403) (-0.0406,0.2412) (-0.0331,0.2420) (-0.0257,0.2426) (-0.0184,0.2432) (-0.0113,0.2437) (-0.0043,0.2440) (0.0024,0.2443) (0.0089,0.2445) (0.0152,0.2446) (0.0231,0.2447) (0.0304,0.2446) (0.0371,0.2445) (0.0445,0.2443) (0.0509,0.2440) (0.0572,0.2437) (0.0637,0.2433) (0.0576,0.2446) (0.0509,0.2453) (0.0441,0.2460) (0.0377,0.2465) (0.0309,0.2470) (0.0240,0.2475) (0.0170,0.2478) (0.0102,0.2481) (0.0036,0.2483) (-0.0037,0.2484) (-0.0103,0.2485) (-0.0168,0.2485) (-0.0234,0.2483) (-0.0297,0.2482) (-0.0231,0.2486) (-0.0168,0.2489) (-0.0104,0.2490) (-0.0040,0.2491) (0.0024,0.2492) (0.0086,0.2490)};
+\draw[blue!55!black,-{Stealth[length=4pt]}] (0.455,0.0498)--(0.44,0.0555);
+\fill (0,0) circle (1.6pt); \fill (1.0472,0) circle (1.6pt) node[above right]{\scriptsize$\Lp$}; \fill (0,.2482) circle (1.6pt) node[above right,xshift=1pt]{\scriptsize$E_2$};
+\fill[blue!55!black] (.6534,.0121) circle (1.4pt) node[above]{\scriptsize start};
+\node[red!65!black] at (.56,.19){\scriptsize$\theta_+$}; \node[red!65!black] at (.80,-.075){\scriptsize$\theta_-$};
+\draw (.5,.006)--(.5,-.006) node[below]{\scriptsize$0.5$}; \draw (.012,.2)--(-.012,.2) node[left]{\scriptsize$0.2$};
+\end{scope}
+\begin{scope}[xshift=8.55cm,yshift=2.25cm]
+\newcommand{\bodies}[6]{\fill[blue!60!black] (#1,#2) circle (1.7pt);\fill[orange!85!black] (#3,#4) circle (1.7pt);\fill[green!45!black] (#5,#6) circle (1.7pt);}
+\bodies{-.18}{-.10}{.18}{-.10}{0}{.21}\node at (0,-.42){\scriptsize$L_\sigma^*$};
+\draw[-{Stealth[length=4pt]}] (.38,0)--(1.02,0) node[midway,above]{\scriptsize$\gamma_\sigma$};
+\bodies{1.2}{0}{1.42}{0}{1.64}{0}\node at (1.42,-.42){\scriptsize$E_j$};
+\draw[-{Stealth[length=4pt]}] (1.42,-.68) .. controls (1.42,-1.5) .. (1.9,-1.62);
+\bodies{2.1}{-1.65}{2.75}{-1.65}{3.4}{-1.65}\node at (2.75,-1.98){\scriptsize$\delta_j$, large and at rest};
+\draw[-{Stealth[length=4pt]}] (3.55,-1.62) .. controls (4.08,-1.5) .. (4.08,-.68);
+\bodies{3.86}{0}{4.08}{0}{4.30}{0}\node at (4.08,-.42){\scriptsize$E_j^*$};
+\draw[-{Stealth[length=4pt]}] (4.48,0)--(5.12,0) node[midway,above]{\scriptsize$T_0\gamma_\sigma$};
+\bodies{5.32}{-.10}{5.68}{-.10}{5.5}{.21}\node at (5.5,-.42){\scriptsize$L_\sigma$};
+\node at (.7,-.85){\scriptsize word $c$}; \node at (4.95,-.85){\scriptsize word $c^{-1}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the masses $1$, $0.04$, $0.012$. The angle $\varphi$ between the bodies $2$ and $3$, seen from the heavy body, against $p=\log(r_3/r_2)$. The orbit is caught between the two walls and has no other issue than the alignment $E_2$. The dot at the origin is the collision of $2$ and $3$. Right: the passage near a triple collision for $J=0$.}\label{fig}
+\end{figure}
+
+\section{One orbit is enough}\label{enough}
+
+Let $r$ be the size of the triangle and $M(h)$ the $5$-dimensional manifold of the states with energy $h$ and $J=0$, with its boundary $\Col=\{r=0\}$; double collisions are regularized. The rest points $L_\pm,E_1,E_2,E_3$ have $v>0$ and the rest points $L_\pm^*,E_j^*$ have $v<0$, and $v$ increases on $\Col$. Let $-\beta_jU(E_j)$ be the second derivative of the potential $U$ at $E_j$, normal to the equator of $\Sh$. If $\beta_j>\frac18$ the solutions oscillate around $E_j$.
+
+\begin{lemma}\label{beta}
+If one of the two other bodies is at least as heavy as the body $j$, then $\beta_j\ge\frac7{18}$.
+\end{lemma}
+\begin{proof}
+Let $a$ be the heavier of the two other bodies and $b$ the lighter one, and $r+s=1$ the distances from $j$ to $a$ and $b$. The proof of \cite[Lemma~2]{I} uses only $m_b\le m_a$ and $m_j\le m_a$.
+\end{proof}
+
+Let $T_0(q)(t)=q(-t)$. This symmetry of $M(h)$ keeps the shapes; it exchanges $W^u(L_\sigma^*)$ and $W^s(L_\sigma)$, and $W^u(E_j)$ and $W^s(E_j^*)$.
+
+\begin{proof}[Proof that Proposition~\ref{orbit} implies Theorem~\ref{main}]
+A mirror gives the orbit of the proposition for $L_-^*$ also. Let $\gamma_\sigma$ be this orbit, from $L_\sigma^*$ to $E_j$, and let $c$ be the list of its syzygies before it stays close to $E_j$.
+
+\emph{Boxes.} A box $N$ in a cross-section of $M(h)$ is a product $N^u\times N^s$ of two closed discs of dimension $2$. Let $N'$ be another box and $f$ a continuous map from an open part of $N$ to the cross-section of $N'$. It \emph{stretches} $N$ across $N'$ if three things are true: the points $x$ such that $f(x)$ has its coordinate $u$ in $N'^u$ form a compact set, which does not meet $\partial N^u\times N^s$; for these points the coordinate $s$ of $f(x)$ is in the interior of $N'^s$; and for each $s$ the coordinate $u$ of $f(\cdot,s)$ has the degree $1$ modulo $2$ over $N'^u$. If a cyclic sequence of boxes is given, and if from each box to the next one either a map $f$ stretches the first across the second, or $f^{-1}$ stretches the second across the first with the roles of $u$ and $s$ exchanged, there is a periodic orbit which passes through all the boxes in this order \cite{ZG}. Indeed, one can shrink to $0$ the coordinates $s$ in the maps $f$, and the coordinates $u$ in the maps $f^{-1}$, and during this homotopy no solution comes to the boundary of the boxes; at the end the number of solutions is a product of degrees. This is the method of windows of \cite{Mo2,Mo3}.
+
+\emph{The letters.} For $x\in\{1,2,3\}$ and $\sigma=\pm$, Proposition~5 of \cite{I} gives in a cross-section $\Sigma_x$ two compact surfaces, $D\subset W^u(L_\sigma)$ and $D'\subset W^s(L_{-\sigma}^*)$, which cross: their intersection is a compact set inside both of them, and their intersection number is $1$ modulo $2$. The solutions through this intersection have no collision and their word is $x$ after cancellation. The orbits of $W^u(L_\sigma)$ with $r>0$ form a disc, so $D$ is a part of a closed disc of orbits, and $D'$ also. We take two boxes around these discs, $N_x^{\mathrm{in}}$ and $N_x^{\mathrm{out}}$; here a point stands for its orbit, and the cross-sections are not $\Sigma_x$. In the first one $s=0$ is the disc of $D$ and $s$ is a coordinate normal to $W^u(L_\sigma)$. In the second one $u=0$ is the disc of $D'$ and $u$ is a coordinate normal to $W^s(L_{-\sigma}^*)$. If the second box is thin and the first one much thinner, the flow, restricted to the orbits which are close to $D\cap D'$, stretches $N_x^{\mathrm{in}}$ across $N_x^{\mathrm{out}}$.
+
+\emph{The passage.} Let $\delta_j$ be the homothetic solution of shape $E_j$, which goes from $E_j$ to $E_j^*$, and $\Sigma=\{\dot r=0\}$ the cross-section at its middle. There $W^u(E_j)$ and $W^s(E_j^*)$ are two curves $K$ and $T_0(K)$ in the surface of the collinear states, and they are transverse at $\delta_j$, because $U$ has a nondegenerate minimum at $E_j$ on its arc \cite{De}. Let $k$ and $\bar k$ be coordinates on this surface, exchanged by $T_0$, such that $K=\{\bar k=0\}$, and let $Z\in\C$ be a coordinate normal to it. We take for $\re Z$ the position and for $\im Z$ the velocity, so $T_0$ is $Z\mapsto\bar Z$. Consider the orbits which leave a neighbourhood of $L_\sigma^*$ close to $\gamma_\sigma$, with a small size $r$. The unstable directions at $E_j$ are $r$ and one direction in $\Col$, normal to $W^s(E_j)$, and $\gamma_\sigma$ is an orbit where $W^u(L_\sigma^*)$ goes from one side of $W^s(E_j)$ to the other. So these orbits arrive in $\Sigma$, their coordinate $k$ is free, and when $r\to0$ they make the spiral of \cite[Fact~1]{I}: if $Z=\rho e^{\pm i\theta}$,
+\[
+\bar k\to0,\qquad\theta\to\infty,\qquad \log\rho+\frac\theta{4\Omega}-g(k,\theta)\to0,\qquad \Omega=\tfrac14\sqrt{8\beta_j-1},
+\]
+where $g$ is continuous and has the period $\pi$ in $\theta$. For a large integer $n$ let $A_n$ be the disc
+\[
+\bar k=0,\qquad |k|\le\kappa,\qquad \log\rho=-\frac\theta{4\Omega}+g(k,\theta),\qquad |\theta-n\pi|\le\frac\pi2 .
+\]
+For $\kappa$ small, $A_n$ and $T_0(A_n)$ cross, and $|\theta-n\pi|<\frac\pi2$ at their common points: the proof is the one of \cite[Proposition~5]{I}. Let $N_n$ be a thin box around $A_n$, with the directions $u=(k,\theta)$, and $N'_n=T_0(N_n)$ the box around $T_0(A_n)$ with the directions $s$ and $u$ exchanged. Then the identity stretches $N_n$ across $N'_n$, and $\re Z\ne0$ at the points of both boxes. We measure the thickness with $\bar k$ and $\log\rho$, so that it does not depend on $n$.
+
+\emph{The chain.} Let $N_x^{\mathrm{out}}$ be a box whose surface $D'$ is in $W^s(L_\sigma^*)$. A point of this box with $u\ne0$ small passes near $L_\sigma^*$, and leaves close to $W^u(L_\sigma^*)$, with a small size $r$. The place where it leaves, on a circle around $L_\sigma^*$ in $W^u(L_\sigma^*)$, and $r$ are like polar coordinates in the plane of $u$. So for $n$ large the flow, restricted to the points which leave close to $\gamma_\sigma$, stretches $N_x^{\mathrm{out}}$ across $N_n$. By the symmetry $T_0$ the inverse of the flow stretches each $N_{x'}^{\mathrm{in}}$ with $D\subset W^u(L_\sigma)$ across $N'_n$, with $u$ and $s$ exchanged. There are finitely many letters, so one $n$ is good for all.
+
+Take a free homotopy class. It is given by a hemisphere and by a cyclic word $x_1x_2\cdots x_{2l}$; for the trivial class we take $22$. The boxes $N_{x_1}^{\mathrm{in}},N_{x_1}^{\mathrm{out}},N_n,N'_n,N_{x_2}^{\mathrm{in}},N_{x_2}^{\mathrm{out}},N_n,N'_n,\dots$, with alternating signs, form a cyclic sequence, and there is a periodic orbit which passes through them. It has no collision. After $N_{x_i}^{\mathrm{out}}$ it follows $\gamma_\sigma$ and oscillates around $E_j$, then around $\delta_j$, until it passes through $N_n$ and $N'_n$; its word is $c\,j^b$. At this instant $\re Z\ne0$, so there is no syzygy. The second half, until $N_{x_{i+1}}^{\mathrm{in}}$, has the word of a solution of the same kind, read backwards, that is $j^b\,c^{-1}$, with the same $b$ because $n$ is the same. The syzygies are transverse, since a solution of angular momentum $0$ which is tangent to the collinear shapes is collinear, so these words do not change in the boxes. After cancellation the word is $x_1x_2\cdots x_{2l}$.
+\end{proof}
+
+\section{The orbit, for two light bodies}\label{light}
+
+In this section $m_1=1$, $m_2=m\le\frac3{64}$ and $m_3=\rho m$ with $0<\rho\le1$. We put $\eps=m_2+m_3$ and $M=1+\eps$. We prove Proposition~\ref{orbit} with $j=2$.
+
+\subsection*{Coordinates} An orbit of $\Col$ is a solution of energy $0$ and angular momentum $0$, up to a rotation and a change of scale. We put the heavy body at the origin. Let $x_2,x_3\in\C$ be the places of the two others,
+\[
+\frac{x_3}{x_2}=d=e^{p+i\varphi},\qquad dt=|x_2|^{3/2}ds,\qquad (p+i\varphi)'=\alpha+i\beta,\qquad (\log x_2)'=\varsigma+i\omega .
+\]
+So $p$ compares the two distances and $\varphi$ is the angle between the light bodies, seen from the heavy one. The shape $\Lp$ is $p=0$, $\varphi=\frac\pi3$; the shape $E_2$ is on the half-line $\varphi=0$, $p>0$; the collision of $2$ and $3$ is $p=\varphi=0$. Newton's equations are
+\begin{gather}\label{newton}
+(\alpha+i\beta)'=\Gamma-\big(\tfrac12\varsigma+2i\omega\big)(\alpha+i\beta)-(\alpha+i\beta)^2,\\
+\Gamma=M(1-e^{-3p})-\Big(\frac{m_2}d+m_3\Big)\Big(\frac{d-1}{|d-1|^3}-d\,e^{-3p}+1\Big).\notag
+\end{gather}
+The angular momentum $0$ gives $\omega$ as a linear function of $\alpha$ and $\beta$, and the energy $0$ gives $\varsigma$. We measure the potential and the level by
+\[
+e=\frac{U-U(\Lp)}{\eps\,m_3\sqrt{m_2/M}},\qquad \lambda=\frac{\frac12v^2-U(\Lp)}{\eps\,m_3\sqrt{m_2/M}} .
+\]
+Then $e$ is a function of $(p,\varphi)$ which stays bounded when $m\to0$ or $\rho\to0$, for $p$ of the order of $\eps$; we have $\lambda\le e$, with equality only at rest, and $\lambda$ increases on every orbit with $v>0$. More precisely, with a positive coefficient $\varsigma_0$ close to $\sqrt2$,
+\begin{equation}\label{niveau}
+\lambda'=\varsigma_0\,(e-\lambda),\qquad \alpha^2+\beta^2=2\eps\,e^{-2p}\sqrt{\tfrac{MK}{1+m}}\;(e-\lambda),\qquad K=1+\tfrac{\rho(1+m)^2}M\Big|d-\tfrac m{1+m}\Big|^2 .
+\end{equation}
+
+\subsection*{The walls} They are the curves $p=\theta_+(\varphi)$ and $p=\theta_-(\varphi)$, extended to $\varphi<0$ by symmetry, where for $0\le\varphi\le\frac\pi3$
+\[
+\theta_+(\varphi)=\frac{\frac32\,\eps}{\varphi^2+\frac85\eps^{2/3}},\qquad
+-\theta_-(\varphi)=\frac{\frac35\varphi-\frac15(\eps\varphi)^{1/4}}{1+\varphi^3/(1.05^3\,\eps)}+\frac35\,\eps\,\varphi^2 .
+\]
+They were found by trial. The first is above $E_2$, and the second goes through the collision $p=\varphi=0$.
+
+\begin{lemma}[checked by computer]\label{walls}
+Let $\lambda\ge-\frac9{10}$ and $|\varphi|\le\frac\pi3$. If an orbit touches the upper wall, $(p-\theta_+(\varphi))''>0$ at this instant. If it touches the lower wall at a place where $|d-1|\ge\frac1{10}\eps^{1/3}$, $(p-\theta_-(\varphi))''<0$.
+\end{lemma}
+\begin{proof}
+At such an instant $\alpha=\theta'\beta$, and \eqref{newton} gives
+\[
+(p-\theta(\varphi))''=\re\Gamma-\theta'\im\Gamma+\beta^2\big((1+\theta'^2)(1-2\bar\omega)-\theta''\big),\qquad \bar\omega=-\omega/\beta .
+\]
+This is an affine function of $\beta^2$, and $\beta^2$ is between $0$ and the value given by \eqref{niveau} for $\lambda=-\frac9{10}$. So there are two functions of three variables to study for each wall. We write $\varphi=\eps^{1/3}y$. After division by $\eps^{1/3}$, respectively by $\eps/\varphi^2$, they are regular in $(\eps^{1/3},\rho,y)$ for $y\le3$ and in $(\varphi,\rho,1/y)$ for $y\ge3$, also at the limits $\eps=0$ and $\rho=0$. The computer finds the four signs with interval arithmetic, in $6\,317$ boxes.
+\end{proof}
+
+So an orbit which is between the walls cannot touch a wall without crossing it, except close to the collision of $2$ and $3$.
+
+\begin{lemma}[checked by computer]\label{encounter}
+Suppose that at some instant $|d-1|$ has a local minimum equal to $\frac1{10}\eps^{1/3}$, between the walls, with $\lambda\ge-\frac9{10}$. Then, either in the past or in the future, the orbit goes strictly below the lower wall, and until then $|d-1|<0.36\,\eps^{1/3}$.
+\end{lemma}
+\begin{proof}
+The body $3$ turns around the body $2$, and the region between the walls is narrow there. In units where $|x_2|=1$ and $\zeta=\eps^{-1/3}(x_3-x_2)$, we have $\ddot\zeta=-\zeta/|\zeta|^3+\tau$ with a tidal term $|\tau|\le2|\zeta|/\min(|x_2|,|x_3|)^3$. So $\zeta$ follows a conic of Kepler up to a small error, which Gronwall's inequality controls, while the centre of mass of $2$ and $3$ moves almost uniformly. By symmetry we can follow the time in the sense where $\arg\zeta$ goes away from $0$, on the side where it is. After at most a third of a turn the orbit is below the wall. The computer checks this for all the values of $\eps^{1/3}$, of $m_3/\eps$, of the direction and of the velocity, in $4.7$ million boxes.
+\end{proof}
+
+\subsection*{The start} Let $L_i=x_i\times\dot x_i$, let $\hat x_i=x_i/|x_i|$ and
+\[
+A_i=\Big(M-\frac{L_i^2}{|x_i|}+i\,L_i\frac{d|x_i|}{dt}\Big)\hat x_i\qquad(i=2,3).
+\]
+If each light body only felt a mass $M$ at the origin, $A_i$ would be constant; and if it described a parabola, $\arg A_i$ would be its direction at infinity. Let $\Phi=\arg(A_3/A_2)$. We say that an orbit is \emph{well started} at an instant $S$ if the distances $|x_2|$ and $|x_3|$ increase, if
+\[
+\tfrac9{20}\le\varphi\le\tfrac\pi3-\tfrac{16}5\eps,\qquad \lambda\ge-\tfrac9{10},
+\]
+if either $\beta<0$, or $L_3>0>L_2$, $\re(A_i\hat x_i^{-1})>0$ and $\Phi\le\frac\pi3-\frac{16}5\eps$, and if finally $p\ge\theta_+$ implies $\alpha>\theta_+'\beta$, and $p\le\theta_-$ implies $\alpha<\theta_-'\beta$. Between the walls this implies $v>0$: with $r_i=|x_i|$, the computer checks that for $\varphi\ge\frac9{20}$ and $\lambda\ge-\frac9{10}$ we have $r_i|\dot r_i|>\frac35\sqrt{Mr_i}$, and that $\dot r_i$ has the sign of $v$.
+
+\begin{lemma}\label{angle}
+Let an orbit be well started at $S$. As long as it stays between the walls, and until $\varphi$ is $0$ for the first time, $\varphi\le\frac\pi3-2.28\,\eps$. If it stays between the walls and $|d-1|\ge\frac1{10}\eps^{1/3}$ for all times, then either $\varphi$ is $0$ at some time, or the orbit tends to $E_2$.
+\end{lemma}
+\begin{proof}
+The computer checks that between the walls, for $0\le\varphi\le\frac\pi3-2.28\,\eps$, the distance $|x_3-x_2|$ is smaller than $|x_2|$ and $|x_3|$. We use this several times.
+
+(a) If $0<\varphi\le\frac\pi3-2.28\,\eps$ and $\beta=0$, then $\beta'<0$. Indeed, for $\beta=0$ the angular momentum $0$ gives to $\omega$ the sign of $\alpha$, so by \eqref{newton}
+\[
+\beta'=\im\Gamma-2\omega\alpha\le\im\Gamma=-\sin\varphi\Big(m_2e^{-p}\big(|d-1|^{-3}-1\big)+m_3e^{p}\big(|d-1|^{-3}-e^{-3p}\big)\Big)<0 .
+\]
+So $\beta$ changes its sign at most once, from $+$ to $-$. If $\beta<0$ at $S$, the angle decreases.
+
+(b) Let now $\beta\ge0$ at $S$, so $L_3>0>L_2$. With $r_{23}=|x_3-x_2|$, the torques are
+\[
+\dot L_3=-m_2r_2r_3\sin\varphi\,\big(r_{23}^{-3}-r_2^{-3}\big)<0,\qquad \dot L_2=m_3r_2r_3\sin\varphi\,\big(r_{23}^{-3}-r_3^{-3}\big)>0 .
+\]
+Let $F_i$ be the force on the body $i$ divided by its mass, without the attraction of a mass $M$ at the origin, and $F_i^r$ its radial part. From the definition of $A_i$ one finds
+\[
+|A_i|^2\,\frac{d\arg A_i}{dt}=\dot L_i\,\dot r_i\Big(c_i+\frac{2L_i^2}{r_i}\Big)+c_iL_iF_i^r,\qquad c_i=M-\frac{L_i^2}{r_i} .
+\]
+The computer checks that $F_i^r\le\frac35|\dot L_i|/r_i$ for $\frac9{20}\le\varphi\le\frac\pi3-\frac{16}5\eps$ between the walls, and there $r_i\dot r_i>\frac35\sqrt{Mr_i}$. As long as $L_3>0>L_2$ we have $\beta>0$, and the numbers $c_i$ stay positive, so $|L_i|<\sqrt{Mr_i}$, and the first term wins: $\arg A_3$ decreases, $\arg A_2$ increases, and $\Phi$ decreases. Moreover $\arg A_3>\arg x_3$ and $\arg A_2<\arg x_2$, so $\varphi<\Phi\le\frac\pi3-\frac{16}5\eps$.
+
+(c) When $L_2$ or $L_3$ has changed its sign and $\beta$ is still positive, $L_2$ and $L_3$ have the same sign, and the angular momentum $0$ gives $0<\beta\le\frac75m|\alpha|$ with a constant sign for $\alpha$. So from this moment $\varphi$ increases by less than $\frac75m$ times the distance between the walls, which is smaller than $0.65$. This is less than $0.92\,\eps$.
+
+So $\varphi\le\frac\pi3-2.28\,\eps$ in all cases. If the orbit stays between the walls and $|d-1|\ge\frac1{10}\eps^{1/3}$, it stays in a compact part of $\Col$ without collision. As $v$ increases, it tends to a rest point if $\varphi$ is never $0$. The only one with $0\le\varphi\le\frac\pi3-2.28\,\eps$ in this region is $E_2$.
+\end{proof}
+
+\begin{lemma}\label{level}
+In Lemma~\ref{angle}, at the first instant when $\varphi=0$ the level $\lambda$ is larger than all the values of $e$ on the segments $|\varphi|=\frac\pi3$ between the walls, in particular larger than $e(L_\pm)=0$. So after this instant, as long as the orbit stays between the walls, $|\varphi|<\frac\pi3$.
+\end{lemma}
+\begin{proof}
+By \eqref{niveau}, while $\varphi$ decreases to $0$,
+\[
+\Big|\frac{d\lambda}{d\varphi}\Big|\ \ge\ \frac{\lambda'}{\sqrt{\alpha^2+\beta^2}}\ =\ g\sqrt{\frac{e-\lambda}\eps}\ \ge\ g_{\min}(\varphi)\sqrt{\frac{(e_{\min}(\varphi)-\lambda)_+}\eps},
+\]
+where $g$ is an explicit function close to $(1+\rho)^{-1/4}$, and the minima are taken between the walls. For small $\varphi$ the potential $e$ is large, because $2$ and $3$ are close. The computer integrates this inequality step by step, with interval arithmetic, from the smaller of the numbers $\frac9{20}$ and $\eps^{1/3}$ to $0$, with the initial level $-\frac9{10}$, for all masses. The last sentence follows from $e\ge\lambda$.
+\end{proof}
+
+\begin{lemma}[checked by computer]\label{start}
+Let $2^{-13}\le m\le\frac3{64}$. There is an arc of $W^u(\Lp^*)\cap\Col$ without collision before some instant $S$, all of whose orbits are well started at $S$; at this instant one end of the arc is above the upper wall, and the other end is below the lower wall.
+\end{lemma}
+
+The orbits of this arc arrive from $\Lp^*$, the light bodies pass near the heavy one, each in its own sense, and go away again (Section~\ref{check}). For $m\to0$ the arc can be followed only until a fixed instant, because the instant $S$ goes to infinity like $\log(1/m)$. We treat this case separately.
+
+\begin{lemma}\label{tiny}
+Lemma~\ref{start} is true for $0<m\le2^{-13}$.
+\end{lemma}
+\begin{proof}
+When $m=0$ each light body describes a parabola, and goes back to infinity in the direction where it came from. So the energies $e_2,e_3$ of the two bodies (per unit of mass, with the central mass $M$) are $0$, and $\Phi=\frac\pi3$. All the enclosures of the computer hold for complex values of $m$ in the disc $|m|\le2^{-13}$, and the exact quantities are analytic there. If a quantity which vanishes at $m=0$ is known on this disc up to an error $\delta$, as a polynomial in $m$ without constant term, then by Schwarz's lemma the error is at most $\delta\,2^{13}|m|$. In this way the computer proves, for $0<m\le2^{-13}$ and $0<\rho\le1$, that there is an arc without collision before a certain instant $S_0$, where $|x_2|$ and $|x_3|$ increase and, in the scale $|x_2|=1$,
+\begin{equation}\label{szero}
+|p|\le\tfrac1{2000},\quad L_3\ge\tfrac1{75},\quad |L_2|+L_3\le\tfrac3{100},\quad |e_2|,|e_3|\le2\,\eps,\quad 3.9\,\eps\le\tfrac\pi3-\Phi\le9.3\,\eps,
+\end{equation}
+with $e_3-e_2\ge\frac35\eps$ at one end and $e_3-e_2\le-\frac35\eps$ at the other. We keep a part of the arc where $|e_3-e_2|\le\frac35\eps$, with equality and opposite signs at the ends.
+
+From $S_0$ we follow the orbits until $\varrho=|x_2|$ is equal to $R=\frac3{100\,\eps}$. We put $\eta=e_3-e_2$ and $w=|p|+|\varphi-\frac\pi3|$. The computer checks that $|F_3|\le3\,m_2w/\varrho^2$ and $|F_2|\le3\,m_3w/\varrho^2$ as long as $|p|\le\frac1{50}$ and $0\le\frac\pi3-\varphi\le\frac1{10}$. Then
+\[
+|\eta'|\le4.6\,\frac{\eps w}\varrho,\qquad |L_i'|\le3.4\,\eps w\sqrt\varrho,\qquad |\Phi'|\le5.4\,\eps w,\qquad \Big|\varphi-\frac\pi3\Big|\le\Big|\Phi-\frac\pi3\Big|+1.6\,\frac{|L_2|+|L_3|}{\sqrt\varrho} .
+\]
+Moreover $\varrho'=\varsigma\varrho$, and the definition of the energies gives $\alpha$ as a function of $p$, $e_i$, $L_i$ and $\varrho$:
+\begin{equation}\label{p}
+p'=\alpha=-a\,p+b\,\eta\varrho-c\,\frac{L_3^2-L_2^2}\varrho,
+\end{equation}
+with $2.05\le a\le2.2$, $.66\le b\le.75$, $.33\le c\le.39$ and $1.34\le\varsigma\le1.49$.
+By simple integrations, until $\varrho=R$: $w$ stays below $0.07$; $\eta$ changes by less than $\frac15\eps$; $\Phi$ changes by less than $\frac35\eps$; $L_3$ changes by less than $\frac1{1000}$. So $L_3>0$. Then $L_2<0$, because the angular momentum $0$ says that $L_2+\rho L_3=-m_3(x_3-x_2)\times(\dot x_3-\dot x_2)$, which is smaller than $\frac1{1000}\rho$ since $|\alpha|<\frac1{25}$. So $\varphi<\Phi<\frac\pi3$ as in the proof of Lemma~\ref{angle}. Since $\eta\varrho$ grows like $\varrho$, the second term of \eqref{p} wins: at $\varrho=R$ we have $p=q\,\eta R$ with $.178\le q\le.222$, up to an error smaller than $0.06\,\eps$. At the two ends of the arc $|\eta R|\ge\frac25\eps R=0.012$, so $|p|>0.002-0.06\,\eps>2\eps$, with opposite signs.
+
+We keep a part of the arc where $|p|\le2\eps$ at $\varrho=R$, with $p=\pm2\eps$ at its ends. As $1.2\,\eps<-\theta_-<2\eps$ and $1.3\,\eps<\theta_+<2\eps$ for these angles, the ends are outside the walls. On the arc $|\eta R|\le12\,\eps$. If $|p|\ge1.2\,\eps$, \eqref{p} gives to $\alpha$ the sign of $p$ and $|\alpha|\ge\frac12\eps$, while $0<\beta<0.004$ and $|\theta_\pm'(\varphi)|\le3\,\eps$; so the last condition of a good start is true. Finally $\alpha^2+\beta^2\le\frac1{10}\eps$ gives $\lambda\ge-\frac1{10}$, and $\Phi\le\frac\pi3-3.3\,\eps$. So these orbits are well started when $\varrho=R$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{orbit} when $m_2\le\frac3{64}m_1$]
+Take the arc of Lemmas~\ref{start} and~\ref{tiny}. For each of its orbits, look at the first thing which happens after $S$: either (A) the orbit is above the upper wall, or (B) it is below the lower wall or has $|d-1|<\frac1{10}\eps^{1/3}$. By Lemmas~\ref{walls} and~\ref{encounter} an orbit which touches the boundary of one of these sets enters it, at once or soon after, and it does not enter the other one before. In the second lemma the past is excluded, since the orbits start at $\varphi\ge\frac9{20}$, far from the collision; and the upper wall is farther from the collision than $0.36\,\eps^{1/3}$. By Lemmas~\ref{angle} and~\ref{level} they do not leave the region $|\varphi|<\frac\pi3$ before that. So (A) and (B) are two open conditions, which exclude each other. One end of the arc satisfies (A) and the other satisfies (B). The arc is connected, so there are orbits for which nothing happens. Such an orbit stays between the walls and away from collisions, and by Lemmas~\ref{angle} and~\ref{level} it tends to $E_2$: the other rest points of this region are $L_\pm$, and their level is smaller.
+
+The arc is analytic and $W^s(E_2)$ is an analytic hypersurface of $\Col$. The unstable manifold of $E_2$ in $\Col$ is made of two collinear orbits, $\varphi=0$. On this line $p''$ has the sign of $p-p(E_2)$ when $p'=0$, so $p$ is monotone on both; one of them crosses the upper wall and the other enters $|d-1|<\frac1{10}\eps^{1/3}$. So the orbits which are close to $W^s(E_2)$, on one side of it, satisfy (A), and on the other side (B). As the arc goes from (B) to (A) and is not contained in $W^s(E_2)$, there is a point where it goes from one side to the other. The orbit of this point has no double collision, and this is what we wanted.
+\end{proof}
+
+\section{The orbit, for the other masses}\label{heavy}
+
+\begin{lemma}[checked by computer]\label{big}
+Proposition~\ref{orbit} is true for $m_1=1$, $\frac3{64}\le m_2\le1$, $0<m_3\le m_2$.
+\end{lemma}
+
+The method is the same, with a simpler region around $E_j$. Let $z\in\C$ be the place of the body $j$ in the similar triangle where the two others are at $0$ and $1$: $z=(x_3-x_1)/(x_2-x_1)$ for $j=3$ and $z=(x_2-x_1)/(x_3-x_1)$ for $j=2$. Take a rectangle $Q=\{z_-\le\re z\le z_+,\ |\im z|\le z_0\}$ around the place of $E_j$, and a number $\nu$ between $U(\Lp)$ and $U(E_j)$. The \emph{neck} is the set of the states of $\Col$ with $v>0$, $\frac12v^2\ge\nu$ and $z\in Q$. The computer checks, for all masses of a small rectangle of the plane $(m_2,m_3/m_2)$:
+\begin{enumerate}
+\item $U<\nu$ on the horizontal sides of $Q$, so no state of the neck is there;
+\item on the vertical sides, where $U\ge\nu$, if $(\re z)'=0$ then $(\re z)''$ has the sign which points out of $Q$. So an orbit can leave the neck only through one of these two doors, and it cannot touch a door from inside without leaving;
+\item there is an arc of $W^u(\Lp^*)\cap\Col$, whose orbits have no double collision before some instant $S$, are all in the neck at $S$, and such that the two orbits at its ends leave the neck by the two opposite doors.
+\end{enumerate}
+As in the proof above, some orbit of the arc never leaves the neck, and it tends to $E_j$, which is the only rest point there; the two collinear orbits of $W^u(E_j)$ leave by the two doors; so the arc goes from one side of $W^s(E_j)$ to the other. The orbit which we get has no double collision, since in the neck $z$ is not close to $0$, $1$ or $\infty$. The computer has done this for all masses of the lemma, with 77\,537 rectangles. When an arc is too long for one computation, it is cut into at most $120$ pieces, which are followed until the same instant $S$. The connection is not the same everywhere: it arrives at $E_2$ for 44\,243 rectangles and at $E_3$ for 33\,294. For masses on some curves of the plane, a given connection meets a double collision, and then the program uses another one. See Figure~\ref{map}.
+
+\begin{figure}[t]
+\begin{tikzpicture}[x=8.1cm,y=5.4cm]
+\node[inner sep=0,anchor=south west] at (0,0) {\includegraphics[width=8.1cm,height=5.4cm]{masses.png}};
+\draw (0,0) rectangle (1,1);
+\foreach \t in {0,.2,.4,.6,.8,1}{\draw (\t,0)--(\t,-.012) node[below]{\scriptsize$\t$};\draw (0,\t)--(-.008,\t) node[left]{\scriptsize$\t$};}
+\node[below] at (.5,-.07){\scriptsize$m_2/m_1$}; \node[rotate=90] at (-.085,.5){\scriptsize$m_3/m_2$};
+\definecolor{deux}{RGB}{143,170,212}\definecolor{trois}{RGB}{242,193,148}\fill[deux] (1.04,.80) rectangle (1.08,.86); \node[right] at (1.085,.83){\scriptsize the orbit goes to $E_2$};
+\fill[trois] (1.04,.69) rectangle (1.08,.75); \node[right] at (1.085,.72){\scriptsize the orbit goes to $E_3$};
+\fill[gray!33] (1.04,.58) rectangle (1.08,.64); \node[right] at (1.085,.61){\scriptsize two light bodies};
+\node[right,align=left] at (1.03,.45){\scriptsize Dark: the rectangles\\[-3pt]\scriptsize are small there.};
+\end{tikzpicture}
+\caption{All the masses. In the grey band the orbit is caught between the walls of Section~\ref{light}. Elsewhere it is found by the computer, in rectangles which cover the square. The top of the square is $m_2=m_3$, its upper right corner is the case of equal masses.}\label{map}
+\end{figure}
+
+\section{What the computer does, and how to check it}\label{check}
+
+The programs, the lists of certified rectangles and the Coq files are in the folder of result XLIII of \cite{X}.
+
+\subsection*{The integration} A program in C++ integrates Newton's equations for a whole arc of initial conditions and a whole rectangle of masses at once. It uses coordinates which are regular at the collisions $1$-$2$ and $1$-$3$ and when $m_2$ or $m_3$ tends to $0$: $x_2=Ru^2$, $x_3=Rz^2$ with $|u|^2+|z|^2=1$, the corresponding momenta, and the energy of the body $3$ multiplied by $R$. The local unstable manifold of $\Lp^*$ is given by its Taylor series of degree $14$, with an error proved by a cone condition. On each time step the solution is approximated by a polynomial of degree $16$ in the time and of total degree $5$ in three variables: the place on the arc and the two masses. The program bounds the defect of this polynomial in the differential equation, and then the distance to the true solution, by an argument of Gronwall's type which keeps the directions (the method of Lohner). All operations are done with directed rounding, and each remainder is bounded by sums of absolute values of coefficients, so the bounds are also true for complex values of the variables; this is used in Lemma~\ref{tiny}.
+
+\subsection*{The numbers} \begin{center}\small\begin{tabular}{lll}\toprule
+statement & program & number of boxes\\\midrule
+Lemma~\ref{walls}, the walls & \code{walls} & $6\,317$ in $(\eps,\rho,\varphi)$\\
+Lemma~\ref{encounter}, close encounter & \code{encounter} & $4\,694\,784$\\
+Lemma~\ref{angle} and \eqref{p}, small inequalities & \code{inequalities} & $7\,173$\\
+Lemma~\ref{level}, the level & \code{level} & $1\,318$ in $(\eps,\rho)$\\
+Lemma~\ref{start}, the arcs, $2^{-13}\le m\le\frac3{64}$ & \code{start} & $6\,444$ in $(m,\rho)$\\
+Lemma~\ref{tiny}, the arcs, $|m|\le2^{-13}$ & \code{tiny} & $258$ in $\rho$\\
+Lemma~\ref{big}, the other masses & \code{heavy} & 77\,537 in $(m_2,\rho)$\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection*{What has been tested} A second program reads the certified rectangles again, and checks with exact arithmetic that they cover all the masses. At random points the true error, found by an ordinary numerical integration, was always far below the certified bound. The field of the program was compared with Newton's equations, Lemma~\ref{encounter} was tested on $28\,747$ random encounters, and the bounds after $S_0$ in Lemma~\ref{tiny} on $44$ solutions with $\eps$ down to $10^{-6}$. For $40$ random pairs of light bodies, with $m$ down to $2\cdot10^{-4}$, we followed numerically the orbit which stays between the walls; it always arrives at $E_2$, and after its first syzygy its angle stays below $0.16$. For the other masses, an independent program, with other coordinates and with the library CAPD \cite{CAPD} for the rigorous integration, looks again for a connection. It is less precise, and it fails when the connection passes very close to a collision; but it proved Proposition~\ref{orbit} again for 254 pairs of masses out of 512 taken at random. For the masses $1$, $0.6$, $0.35$ we closed numerically, with more than $20$ digits, a periodic solution with $J=0$ which is built as in Section~\ref{enough}: the letters $2$ and $3$, with a passage near $E_2$ between them. Its word has $24$ letters, and $3\,2$ remains after cancellation. Finally, the algebra of Sections~\ref{enough} and~\ref{light} was checked with the proof assistant Coq, in $26$ statements.
+
+\subsection*{What has not been checked} No specialist has reviewed this work. The long integrations have been done with one integrator, written for this purpose, and not by the proof assistant Coq, which checks other results of this project. A reader who looks for a mistake should begin with Section~\ref{enough}, then with the definition of a good start and Lemmas~\ref{angle} and~\ref{tiny}, and then with the program.
+
+\subsection*{What this does not say} As in \cite{I}, the solutions pass very close to a triple collision, they are unstable, and they have many more syzygies than their class needs.
+
+\begin{thebibliography}{99}\small
+\bibitem{De} R. L. Devaney, \emph{Structural stability of homothetic solutions of the collinear $n$-body problem}, Celestial Mech. 19 (1979), 391--404.
+\bibitem{CAPD} T. Kapela, M. Mrozek, D. Wilczak, P. Zgliczy\'nski, \emph{CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems}, Commun. Nonlinear Sci. Numer. Simul. 101 (2021), 105578.
+\bibitem{I} \emph{Every free homotopy class, for all masses, in the planar three-body problem}, first part of this work.
+\bibitem{Mo0} R. Moeckel, \emph{Spiralling invariant manifolds}, J. Differential Equations 66 (1987), 189--207.
+\bibitem{Mo2} R. Moeckel, \emph{Chaotic dynamics near triple collision}, Arch. Ration. Mech. Anal. 107 (1989), 37--69.
+\bibitem{Mo3} R. Moeckel, \emph{Symbolic dynamics in the planar three-body problem}, Regul. Chaotic Dyn. 12 (2007), 449--475.
+\bibitem{MM} R. Moeckel, R. Montgomery, \emph{Realizing all reduced syzygy sequences in the planar three-body problem}, Nonlinearity 28 (2015), 1919--1935.
+\bibitem{X} \emph{Three-body proofs}, results X, XXXVI and XLIII, \url{https://dubrzr.github.io/three-body-proofs/en/}.
+\bibitem{ZG} P. Zgliczy\'nski, M. Gidea, \emph{Covering relations for multidimensional dynamical systems}, J. Differential Equations 202 (2004), 32--58.
+\end{thebibliography}
+\end{document}

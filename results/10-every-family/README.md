@@ -20,13 +20,13 @@ For equal masses, this answers Open Problem 1 of Moeckel and Montgomery, *Realiz
 ([Nonlinearity 28, 2015](https://arxiv.org/abs/1412.2263)), stated as Open Question 3.2 in the
 [public draft](https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf) of Montgomery's book *Four Open Questions for the N-Body Problem*. It is also a yes, once equal neighbours are erased, to the first two of the three questions of Montgomery's Problem 4 in the list of [Albouy, Cabral and Santos](https://arxiv.org/abs/1305.3191) (2012). Result [XL](../40-from-big-bang-to-big-crunch) answers the third one.
 
-**Going further.** Result [XI](../11-every-braid) treats every braid: the bodies may exchange their places, and nothing is left to rotate. Result [XII](../12-from-rest-to-rest) prescribes the word between two instants of rest. Result [XIII](../13-the-ending) prescribes the word, then the body that leaves for ever. Result [XXX](../30-the-beginning-the-dance-and-the-end) prescribes the body that comes from infinity, the word, and the body that leaves. Result [XXXV](../35-every-dance-at-a-safe-distance) keeps the bodies at a safe distance from one another. Result [XXXVI](../36-every-dance-with-different-masses) treats three different masses. In result [XL](../40-from-big-bang-to-big-crunch), the bodies burst out of one point, dance any finite word, and fall back into one point.
+**Going further.** Result [XI](../11-every-braid) treats every braid: the bodies may exchange their places, and nothing is left to rotate. Result [XII](../12-from-rest-to-rest) prescribes the word between two instants of rest. Result [XIII](../13-the-ending) prescribes the word, then the body that leaves for ever. Result [XXX](../30-the-beginning-the-dance-and-the-end) prescribes the body that comes from infinity, the word, and the body that leaves. Result [XXXV](../35-every-dance-at-a-safe-distance) keeps the bodies at a safe distance from one another. Result [XXXVI](../36-every-dance-with-different-masses) treats three different masses. In result [XL](../40-from-big-bang-to-big-crunch), the bodies burst out of one point, dance any finite word, and fall back into one point. Result [XLIII](../43-every-dance-for-all-masses) gives the same answer for all masses, by another road.
 
 **Read the paper: [Every free homotopy class of the planar three-body problem with equal masses is realized at zero angular momentum](paper/paper.pdf)** (6 pages).
 
 **Play with it: [every dance exists](https://dubrzr.github.io/three-body-proofs/en/)**, an interactive page for everyone (also
 [in French](https://dubrzr.github.io/three-body-proofs/)). Compose a word on the keypad and watch three bodies dance it, or drop three bodies on
-a map of chaos. It also presents the forty other results of this repository.
+a map of chaos. It also presents the forty-one other results of this repository.
 
 ## Status
 

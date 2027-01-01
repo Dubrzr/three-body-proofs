@@ -47,6 +47,7 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XL](results/40-from-big-bang-to-big-crunch) | 30 December 2026, 12:29:21 UTC | [`96256fb`](https://github.com/Dubrzr/three-body-proofs/commit/96256fb) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52738821114/job/163226590186) |
 | [XLI](results/41-a-perfect-ring-or-none) | 30 December 2026, 11:32:32 UTC | [`9f649a5`](https://github.com/Dubrzr/three-body-proofs/commit/9f649a5) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52740999837/job/163233909163) |
 | [XLII, the motion of one star](results/42-every-braid-of-n-stars) | 30 December 2026, 21:40:31 UTC | [`99b8f08`](https://github.com/Dubrzr/three-body-proofs/commit/99b8f08) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/52829920079/job/163536728705) |
+| [XLIII, the algebra](results/43-every-dance-for-all-masses) | 1 January 2027, 12:23:03 UTC | [`4c18432`](https://github.com/Dubrzr/three-body-proofs/commit/4c18432) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/53137670873/job/164548094426) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 
@@ -99,6 +100,7 @@ flowchart TD
   r40["XL. From Big Bang to Big Crunch"]
   r41["XLI. A perfect ring, or none"]
   r42["XLII. Any knot, with enough stars"]
+  r43["XLIII. Every dance,<br/>whatever the weights"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -185,3 +187,4 @@ flowchart TD
 | [XL](results/40-from-big-bang-to-big-crunch) | [X](results/10-every-family), [XII](results/12-from-rest-to-rest) and, through them: IX, VI, III, I | the whole proof of X, with a triple collision at both ends. From XII, the way to find the word which leaves exactly the one that was asked for | 655, of which 165 are new |
 | [XLI](results/41-a-perfect-ring-or-none) | no other result |  | 13 |
 | [XLII](results/42-every-braid-of-n-stars) | [III](results/03-a-refuted-conjecture) | numbers which carry an error bar | 105, of which 103 are new |
+| [XLIII](results/43-every-dance-for-all-masses) | no other result |  | 2 |

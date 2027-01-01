@@ -35,6 +35,7 @@ on:
       - '!results/40-from-big-bang-to-big-crunch/**'
       - '!results/41-a-perfect-ring-or-none/**'
       - '!results/42-every-braid-of-n-stars/**'
+      - '!results/43-every-dance-for-all-masses/**'
   workflow_dispatch:
 concurrency:            # one run at a time: the longest job takes about four hours
   group: proofs

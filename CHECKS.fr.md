@@ -47,6 +47,7 @@ Les machines de GitHub ont reconstruit chaque preuve Coq ci-dessous à partir de
 | [XL](results/40-from-big-bang-to-big-crunch) | 30 décembre 2026, 13 h 29 min 21 s | [`96256fb`](https://github.com/Dubrzr/three-body-proofs/commit/96256fb) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52738821114/job/163226590186) |
 | [XLI](results/41-a-perfect-ring-or-none) | 30 décembre 2026, 12 h 32 min 32 s | [`9f649a5`](https://github.com/Dubrzr/three-body-proofs/commit/9f649a5) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52740999837/job/163233909163) |
 | [XLII, le mouvement d'une étoile](results/42-every-braid-of-n-stars) | 30 décembre 2026, 22 h 40 min 31 s | [`99b8f08`](https://github.com/Dubrzr/three-body-proofs/commit/99b8f08) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52829920079/job/163536728705) |
+| [XLIII, l'algèbre](results/43-every-dance-for-all-masses) | 1er janvier 2027, 13 h 23 min 03 s | [`4c18432`](https://github.com/Dubrzr/three-body-proofs/commit/4c18432) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/53137670873/job/164548094426) |
 
 Les mêmes contrôles sont relancés chaque fois qu'une preuve change : voir l'onglet [Actions](https://github.com/Dubrzr/three-body-proofs/actions). Les résultats V, VII et VIII ne sont pas dans ce tableau, car ils reposent sur des calculs certifiés et non sur Coq.
 
@@ -99,6 +100,7 @@ flowchart TD
   r40["XL. Du Big Bang au Big Crunch"]
   r41["XLI. Un anneau parfait, ou rien"]
   r42["XLII. N'importe quel nœud,<br/>avec assez d'étoiles"]
+  r43["XLIII. Toutes les danses, quels<br/>que soient les poids"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -185,3 +187,4 @@ flowchart TD
 | [XL](results/40-from-big-bang-to-big-crunch) | [X](results/10-every-family), [XII](results/12-from-rest-to-rest) et, à travers eux : IX, VI, III, I | toute la preuve du X, avec une collision des trois astres aux deux bouts. Du XII, la façon de trouver le mot qui laisse exactement celui qu'on a demandé | 655, dont 165 nouveaux |
 | [XLI](results/41-a-perfect-ring-or-none) | aucun autre résultat |  | 13 |
 | [XLII](results/42-every-braid-of-n-stars) | [III](results/03-a-refuted-conjecture) | des nombres accompagnés d'une marge d'erreur | 105, dont 103 nouveaux |
+| [XLIII](results/43-every-dance-for-all-masses) | aucun autre résultat |  | 2 |

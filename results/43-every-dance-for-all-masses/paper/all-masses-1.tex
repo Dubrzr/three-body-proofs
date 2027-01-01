@@ -1,0 +1,270 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor,graphicx,booktabs,tikz,array,enumitem}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Every free homotopy class, for all masses, in the planar three-body problem},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, free homotopy classes, syzygy sequences, triple collision, symbolic dynamics, Coq}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{fact}{Fact}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sh}{\mathbb S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lp}{L_{+}}
+\newcommand{\Lm}{L_{-}}
+\newcommand{\Col}{\mathcal C}
+\newcommand{\inv}[1]{#1^{-1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=1.5pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=1.5pt,topsep=3pt}
+\title[Every free homotopy class, for all masses]{Every free homotopy class, for all masses,\\ in the planar three-body problem}
+\author{}
+\date{}
+\dedicatory{\upshape\small Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt] 1 January 2027. Not peer reviewed.}
+\pagestyle{plain}
+\subjclass[2020]{70F07, 70F16, 37B10, 37C29}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+For every choice of three positive masses, every negative energy and every small enough nonzero angular momentum, every free homotopy class of the planar three-body problem, up to rotations, contains a periodic solution. Moeckel and Montgomery proved this in 2015 for masses close to equal. Their solutions use the three collinear central configurations of Euler; here one of them is enough, thanks to a family of orbits which passes close to a collinear rebound. The proof is made by hand and rests on published results of Moeckel on the dynamics near triple collision. An explicit inequality, in which the first zero of Airy's function appears, keeps the orbits that we use away from double collisions, and a short argument of positivity leaves no exceptional masses.
+\end{abstract}
+\maketitle
+
+\section{The theorem}
+
+Three point masses move in the plane under Newton's attraction. Up to rotation and size, a triangle is a point of a sphere $\Sh$, the \emph{shape sphere}. The collinear shapes form its equator. The three double collisions are three points of the equator and cut it into three arcs; on the arc $j$ the body $j$ stands between the two others. A solution without collision which is periodic up to a rotation draws a loop on $\Sh$ minus these three points, so it has a free homotopy class. We read this class from the list of the arcs which are crossed, the \emph{syzygies}: two equal neighbours cancel, and the cyclic word which remains when nothing cancels any more, together with the hemisphere from which it starts, is the class. Wu-Yi Hsiang asked whether every class contains a solution, see \cite{MM}.
+
+\begin{theorem}\label{main}
+Let $m_1,m_2,m_3>0$ and $h<0$. There is $J_0>0$ such that, for every $J$ with $0<|J|<J_0$, every free homotopy class contains a solution of the planar three-body problem, without collision and periodic up to a rotation, with energy $h$ and angular momentum $J$.
+\end{theorem}
+
+For masses close to equal this is the theorem of Moeckel and Montgomery \cite{MM}. The bound $J_0$ depends on the masses and on $h$, but not on the class. The proof gives more: the solutions follow in any order the three letters of the alphabet, so for all masses and small $J\ne0$ the problem contains a full shift on three symbols.
+
+\subsection*{The idea} Close to a triple collision the bodies can take the shape of one of the five central configurations: the equilateral triangles $\Lp$ and $\Lm$ of Lagrange and the alignments $E_1,E_2,E_3$ of Euler, where the index is the body in the middle. Moeckel \cite{Mo2,Mo3} found solutions which come out of a near triple collision close to an equilateral triangle, spend a long time close to an alignment $E_j$, around which they oscillate, and come back to an equilateral triangle. They cross the arc $j$ as many times as we like, so after cancellation they give the letter $j$, or nothing. With the three alignments one gets the three letters; but this needs a control of the way from the triangle to each alignment, and for some masses there is no oscillation around the alignment whose middle body is very heavy.
+
+We use a single alignment, $E_2$, with the masses numbered so that $m_1\ge m_2\ge m_3$. In the collinear problem there is a very simple solution $\delta_1$, the \emph{rebound} (Figure~\ref{fig}): the three bodies leave a triple collision, the bodies $1$ and $2$ meet and bounce at the moment when the body $3$ is at rest, and everything goes back. A planar solution which oscillates around it does not bounce: the body $2$ turns around the body $1$, on one side or on the other, and in the middle of this turn the body $1$ stands between the two others. This is the letter $1$. The rebound of $2$ and $3$ gives the letter $3$ in the same way. It remains to control one way, from the triangle to $E_2$: an inequality shows that it meets no double collision, and no syzygy outside the arc $2$.
+
+\begin{figure}[t]
+\begin{tikzpicture}[scale=.965]
+\begin{scope}[x=2.55cm,y=2.3cm]
+\draw[-{Stealth[length=4pt]},gray] (-1.05,-.45)--(1.12,-.45) node[below left,black]{\scriptsize time};
+\draw[gray!60,densely dotted] (0,-.45)--(0,.95);
+\foreach \s in {1,-1}{
+\draw[thick,blue!60!black] plot[smooth] coordinates {(0,-.167)(\s*.010,-.190)(\s*.040,-.222)(\s*.099,-.260)(\s*.184,-.294)(\s*.298,-.316)(\s*.423,-.321)(\s*.557,-.306)(\s*.686,-.271)(\s*.793,-.223)(\s*.882,-.165)(\s*.942,-.108)(\s*.979,-.057)(\s*1,0)};
+\draw[thick,orange!85!black] plot[smooth] coordinates {(0,-.167)(\s*.010,-.120)(\s*.040,-.055)(\s*.099,.023)(\s*.184,.096)(\s*.298,.156)(\s*.423,.192)(\s*.557,.204)(\s*.686,.192)(\s*.793,.163)(\s*.882,.123)(\s*.942,.082)(\s*.979,.043)(\s*1,0)};
+\draw[thick,green!45!black] plot[smooth] coordinates {(0,.833)(\s*.099,.829)(\s*.184,.819)(\s*.298,.795)(\s*.423,.751)(\s*.557,.681)(\s*.686,.584)(\s*.793,.472)(\s*.882,.345)(\s*.942,.225)(\s*.979,.117)(\s*1,0)};}
+\node[blue!60!black] at (.5,-.24){\scriptsize$1$}; \node[orange!85!black] at (.5,.29){\scriptsize$2$}; \node[green!45!black] at (.5,.80){\scriptsize$3$};
+\end{scope}
+\begin{scope}[xshift=5.3cm,yshift=.5cm]
+\fill[blue!60!black] (0,0) circle (2.2pt) node[below left]{\scriptsize$1$};
+\draw[gray!70,densely dashed] (-.8,0)--(3.6,0); \fill[green!45!black] (3.6,0) circle (2.2pt) node[above]{\scriptsize$3$};
+\draw[thick,orange!85!black,-{Stealth[length=5pt]}] plot[smooth,domain=2:-2.0,samples=60] ({.55*(\x*\x)-.28},{.58*\x});
+\node[orange!85!black] at (2.2,1.35){\scriptsize$2$};
+\node[align=center] at (.35,-1.55){\scriptsize the body $2$ turns around $1$:\\[-2pt]\scriptsize a letter $1$ at the left end};
+\end{scope}
+\begin{scope}[xshift=11.6cm,yshift=.55cm]
+\draw (0,0) circle (1.45);
+\node at (52:1.78){\scriptsize arc $2$}; \node at (210:1.80){\scriptsize arc $3$}; \node at (330:1.80){\scriptsize arc $1$};
+\foreach \a in {30,150,270}{\node at (\a:1.45){\scriptsize$\times$};}
+\fill (0,0) circle (1.7pt) node[below]{\scriptsize$\Lp$}; \fill (90:1.45) circle (1.7pt); \node at (0.42,1.12){\scriptsize$E_2$};
+\draw[thick,blue!50!black] (0,0) .. controls (-.12,.55) and (-.32,1.0) .. (-.36,1.42);
+\draw[thick,blue!50!black,densely dotted] (-.36,1.42) .. controls (-.38,1.75) and (.22,1.78) .. (.2,1.44);
+\draw[thick,blue!50!black] (.2,1.44) .. controls (.19,1.25) and (-.11,1.24) .. (-.11,1.445);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the rebound $\delta_1$ for the masses $1,\frac12,\frac3{10}$ (computed): positions on the line against time, from one triple collision to the next. Middle: a planar solution close to it, seen near the encounter of $1$ and $2$. Right: the northern hemisphere of the shape sphere; a solution leaves the shape $\Lp$ and oscillates around $E_2$ (dotted: southern hemisphere).}\label{fig}
+\end{figure}
+
+\subsection*{What has been checked} The proof is made by hand and no specialist has reviewed it yet. The computations of Lemmas~\ref{beta} and~\ref{level}, the inequalities of Lemma~\ref{barrier} with $\frac94$ in place of $\kappa$, the equation for $\varphi$ in Proposition~\ref{family}, and the computation with words are also proved in Coq (file \code{AllMasses.v}). The two facts of Section~\ref{known} are quoted from the literature; they are not checked by Coq. We also tested the statements by numerical experiments, see Section~\ref{remarks}. A reader who looks for a mistake should begin with Proposition~\ref{family}.
+
+\section{What is known near a triple collision}\label{known}
+
+\subsection*{The equations} The centre of mass is at the origin, $r^2=\sum m_i|q_i|^2$, $s\in\Sh$ is the shape and $U(s)$ is the potential at the size $r=1$. The sphere $\Sh$ has the radius $\frac12$, so that for the angular momentum $0$ the kinetic energy is $\frac12(\dot r^2+r^2|\dot s|^2)$. We put $v=r^{1/2}\dot r$, $w=r^{3/2}\dot s$ and $dt=r^{3/2}d\tau$. For the angular momentum $0$ and the energy $h$,
+\begin{equation}\label{eq}
+r'=vr,\qquad s'=w,\qquad w'=\nabla U-\tfrac12vw,\qquad v'=\tfrac12|w|^2+hr,\qquad \tfrac12(v^2+|w|^2)=U+hr .
+\end{equation}
+Let $M(h)$ be the $5$-dimensional manifold of these states, with its boundary $\Col=\{r=0\}$; double collisions are regularized. On $\Col$ the function $v$ increases. The rest points are the central configurations with $v=\sqrt{2U}$, denoted by $L_\pm$, $E_j$, and with $v=-\sqrt{2U}$, denoted by $L_\pm^*$, $E_j^*$. A solution in $W^u(L_\sigma)$ with $r>0$ comes out of a triple collision with the shape $L_\sigma$, and a solution in $W^s(L_\sigma^*)$ ends in this way. We have $\dim W^u(L_\sigma)=\dim W^s(L_\sigma^*)=3$ and $\dim W^u(E_j)=\dim W^s(E_j^*)=2$; these last two manifolds are contained in the manifold $\Lambda_j$ of the collinear solutions with $j$ in the middle, which has the codimension $2$ in $M(h)$. Finally $W^s(E_j)\cap\Col$ is a hypersurface of $\Col$.
+
+We say that two surfaces of a $4$-dimensional cross-section \emph{cross} in an open set if their intersection there is compact and if their intersection number modulo $2$ is $1$; and that $W^u(L_\sigma)$ crosses $W^s(E_j)$ along an orbit of $\Col$ if it goes there from one side of this hypersurface to the other. All these manifolds are analytic.
+
+\subsection*{Two facts} Let $-\beta_jU(E_j)$ be the second derivative of $U$ at $E_j$ in the direction normal to the equator. By \eqref{eq}, the small motions of this direction near the rest point $E_j$ are $e^{\lambda\tau}$ with $\lambda=v\,(-\frac14\pm\frac14\sqrt{1-8\beta_j})$. If $\beta_j>\frac18$ they oscillate.
+
+\begin{fact}[Spirals]\label{spiral}
+Let $\beta_j>\frac18$, and let $W^u(L_\sigma)$ cross $W^s(E_j)$ along an orbit of $\Col$. Let $\Sigma$ be a cross-section at a point of $W^u(E_j)$ with $r>0$, let $K=W^u(E_j)\cap\Sigma$, an arc of the surface $\Sigma\cap\Lambda_j$, and let $Z\in\C$ be a coordinate normal to this surface, which vanishes on it. Then $W^u(L_\sigma)\cap\Sigma$ contains a surface
+\begin{equation}\label{surface}
+\{(y(k,\theta),\ Z=\rho(k,\theta)e^{\pm i\theta}):\ k\in K,\ \theta\ge\theta_0\}
+\end{equation}
+such that $y(k,\theta)\to k$ and $\log\rho(k,\theta)+\frac\theta{4\Omega}-g(k,\theta)\to0$ when $\theta\to\infty$, uniformly on the compact parts of $K$. Here $\Omega=\frac14\sqrt{8\beta_j-1}$, and $g$ is a continuous function which has the period $\pi$ in $\theta$.
+\end{fact}
+
+This is the spiral of \cite{Mo0,Mo2} and \cite[Section~3]{Mo3}: an orbit which passes near the rest point $E_j$ at the size $r_0$ arrives in $\Sigma$ with $Z\approx A_k\big(r_0^{1/4\pm i\Omega}\big)$, and its place along $K$ is free because $W^u(L_\sigma)$ goes from one side of $W^s(E_j)$ to the other. Here $A_k$ is an invertible linear map of the plane $\C=\R^2$, which depends on the choice of $Z$. It deforms the spiral, hence the function $g$; but half a turn always multiplies $Z$ by $-e^{-\pi/4\Omega}$, hence its period. If the crossing of $W^u(L_\sigma)$ and $W^s(E_j)$ is not transverse, $k$ and $\theta$ are perhaps not coordinates on the surface, but functions of degree $1$ modulo $2$; this changes nothing below, where we only count intersections modulo~$2$.
+
+For $J>0$, consider the solutions of energy $0$ where the triangle stays equilateral, and where each body describes a parabola. Seen from the limit $J\to0$ this is a quick turn of $360^\circ$, which leads from the rest point $L_\sigma^*$ to the rest point $L_\sigma$. We call it \emph{the turn}. It is \emph{transverse} if the unstable manifold of $L_\sigma^*$ and the stable manifold of $L_\sigma$, for the flow of the solutions of energy $0$ and positive angular momentum up to scale, are transverse along it.
+
+\begin{fact}[Windows]\label{window}
+Suppose that the turn is transverse. For $x$ in a finite set, let $D_x\subset W^u(L_{\sigma(x)})$ and $D'_x\subset W^s(L^*_{\sigma'(x)})$ be compact surfaces which cross, in a cross-section of the part $r>0$ of $M(h)$. Then there is $J_0>0$ such that, for $0<J<J_0$ and for every sequence $(x_n)$ with $\sigma(x_{n+1})=\sigma'(x_n)$, there is a solution of energy $h$ and angular momentum $J$ which follows this sequence: it passes near the orbits of $D_{x_n}\cap D'_{x_n}$, one after the other, and close to the turn between two of them. If the sequence is periodic there is such a solution which is periodic up to a rotation.
+\end{fact}
+
+This is the construction of \cite{Mo2}, recalled in \cite[end of Section~3]{Mo3}: around each crossing there is a $4$-dimensional box, and the flow stretches each box across the next ones; the argument is homological, and works with coefficients modulo $2$. It is written in detail, in a similar case, in \cite[Section~2]{II}.
+
+\section{One alignment is enough}
+
+From now on $m_1\ge m_2\ge m_3$.
+
+\begin{lemma}\label{beta}
+$\beta_2\ge\frac7{18}>\frac18$.
+\end{lemma}
+\begin{proof}
+Let $r$ and $s$, with $r+s=1$, be the distances from the body $2$ to the bodies $1$ and $3$ at $E_2$, and $A(r)=r^{-1}+r^{-2}+r^{-3}$. Writing that the three accelerations are $-\lambda q_i$ one finds Euler's equation $m_1A(r)+m_2r^{-3}=m_3A(s)+m_2s^{-3}$ and
+\[
+\lambda=\frac{m_1+m_2}{r^3}+\frac{m_3}r-\frac{m_3}{rs^2},\qquad \beta_2\lambda=m_1rA(r)+m_3sA(s),
+\]
+the second one from the trace of the Hessian of the potential in the normal direction, whose eigenvalues are $0,\lambda,(1+\beta_2)\lambda$ up to the sign. Since $m_1\ge m_3$ and $A$ decreases, $r\ge\frac12$. Since $m_2,m_3\le m_1$, we get $\lambda\le m_1(2r^{-3}+r^{-1})$ and $\beta_2\ge r(1+r+r^2)/(2+r^2)\ge\frac7{18}$.
+\end{proof}
+
+\begin{proposition}\label{way}
+For $\sigma=\pm$, $W^u(L_\sigma)$ crosses $W^s(E_2)$ along an orbit of $\Col$ which has no double collision, and no syzygy outside the arc $2$.
+\end{proposition}
+
+This is proved in Section~\ref{airy}. For the existence of a crossing, see also \cite{Mo1}. We fix this orbit, which we call \emph{the way}, for $\sigma=+$, and its mirror image for $\sigma=-$.
+
+\subsection*{The rebounds} Let $\{x,k\}=\{1,3\}$. In the collinear problem with the order $x,2,k$, let $R$ be the distance from $k$ to the centre of mass of $x$ and $2$, and $p$ the radial momentum of $k$.
+
+\begin{lemma}\label{rebound}
+There is exactly one collinear solution $\delta_x$ of energy $h$, with the order $x,2,k$, which comes out of a triple collision, has its first double collision between $x$ and $2$, and has $p=0$ at this instant. In the plane $(R,p)$ of the states at the instant of the first collision of $x$ and $2$, the curve $K$ given by $W^u(E_2)$ and its image $\bar K$ under $p\mapsto-p$ cross at $\delta_x$.
+\end{lemma}
+\begin{proof}
+On the paths with this order, the action $\int(\text{kinetic energy}+U)\,dt$ is strictly convex, because $1/(q_j-q_i)$ is convex. So for given conditions at both ends there is at most one solution. This has two consequences. First, $\delta_x$ is unique: it is a critical point of the action, among the paths which start at $0$ and end with $q_x=q_2$, $p=0$ being the natural condition at the free end. The duration is free, but a change of scale removes this freedom since the energy is given. Second, the homothetic solution $\delta_2$, which keeps the shape of $E_2$, is the only one from a triple collision to a triple collision without a double collision between them. Every other solution of $W^u(E_2)$ has a double collision, since $h<0$. So those whose first double collision is between $x$ and $2$ form an interval, and $K$ is an arc.
+
+At one end of this interval the solution leaves $\delta_2$ very late. It follows $E_2^*$ and then a solution of $\Col$, along which the body $k$ falls towards the two others until they collide, since it is attracted by both. So the state tends to $r=0$ with a limit $v_1<0$, and $v_1>-v_2$ where $v_2=\sqrt{2U(E_2)}$, because $v$ increases on $\Col$. At the other end the solution leaves $E_2$ at once, and the limit is $r=0$ with some $v>v_2$. In the half-plane of $(r,v)$ the two ends of $K$ are thus $v_1\in(-v_2,0)$ and $v>v_2$, and those of $\bar K$ are $-v_1$ and $-v$. They alternate on the boundary, so the intersection number of $K$ and $\bar K$ is $1$ modulo $2$. The curves are analytic and different, so their common points are isolated. Those outside the axis $p=0$ go by pairs, and $\delta_x$ is the only one on the axis.
+\end{proof}
+
+The homothetic solution $\delta_2$ is the rebound of the letter $2$: at the instant of its largest size, $W^u(E_2)$ and $W^s(E_2^*)$ cross inside $\Lambda_2$, see \cite{De}.
+
+\subsection*{Three families} Let $T$ be the symmetry which shows the film backwards and in a mirror: $T(q)(t)=\overline{q(-t)}$. It exchanges $W^u(L_\sigma)$ and $W^s(L_{-\sigma}^*)$, because a mirror exchanges the two equilateral triangles. For the letter $x\in\{1,3\}$ let $\Sigma_x$ be the cross-section at the middle of $\delta_x$ formed by the states where $x$ is on the segment between the bodies $2$ and $k$, prolonged through the double collision. For $x=2$ let $\Sigma_2=\{\dot r=0\}$. Then $T(\Sigma_x)=\Sigma_x$. On the normal coordinate $Z$ the symmetry $T$ is a reflection, and we choose $Z$ such that it is $Z\mapsto\bar Z$. For $x\in\{1,3\}$, if $a+ib$ is a square root of the complex number $q_2-q_x$, with $k$ on the real axis, then $\Sigma_x=\{a=0\}$ and we can take $b$ for the real part of $Z$, and the direction of the velocity of $a+ib$ for its imaginary part; so the double collisions are in $\{\operatorname{Re}Z=0\}$.
+
+Let $n$ be a large integer. In the surface \eqref{surface} for $E_2$ and $\Sigma_x$, let $D_n$ be the part $k\in K_0$, $|\theta-n\pi|\le\frac\pi2$, where $K_0\subset K$ is a small arc around $\delta_x$.
+
+\begin{proposition}\label{family}
+For $n$ large, the surfaces $D_n\subset W^u(L_\sigma)$ and $T(D_n)\subset W^s(L_{-\sigma}^*)$ cross. The solutions which go through their intersection have no collision. For $x\in\{1,3\}$ they have the word $2^{a}\,x\,2^{a}$, where $a$ depends only on $n$, and is even for one value of $n$ out of two. For $x=2$ they have the word $2^{b}$ with $b$ odd.
+\end{proposition}
+\begin{proof}
+A point of the intersection is given by $(k,\theta)$ and $(k',\theta')$ with $\varphi=\theta-n\pi$ and $\varphi'=\theta'-n\pi$ in $[-\frac\pi2,\frac\pi2]$, such that $y(k,\theta)=T(y(k',\theta'))$, $\varphi'=-\varphi$ and $\rho(k,\theta)=\rho(k',\theta')$. When $n\to\infty$ the first equation becomes $k=T(k')$ with $k,k'\in K_0$, and the number of its solutions is $1$ modulo $2$, by Lemma~\ref{rebound} or by \cite{De} if $x=2$. The last one becomes
+\[
+\frac\varphi{2\Omega}=g(k,\varphi)-g(k',-\varphi).
+\]
+For $k=k'=\delta_x$ the right-hand side is an odd function of $\varphi$, and it vanishes for $\varphi=\pm\frac\pi2$ because $g$ has the period $\pi$. So the left-hand side is the larger one at $\varphi=\frac\pi2$ and the smaller one at $\varphi=-\frac\pi2$. This is still true for all $k,k'$ in $K_0$, if this arc is small enough. So the number of solutions $\varphi$ is $1$ modulo $2$, and none of them is at the boundary. All this persists for $n$ large, hence the crossing.
+
+Let $x\in\{1,3\}$. At a point of the intersection $|\varphi|<\frac\pi2$, so $\operatorname{Re}Z\ne0$ and there is no collision on $\Sigma_x$; there is none elsewhere, because on the way to $E_2$ and along $\delta_x$ outside its middle the distances are bounded below by a constant times $r$. By the definition of $\Sigma_x$ the solution has there a syzygy of type $x$. Before it the solution follows the way to $E_2$, then $E_2$ and $\delta_x$, where the order is $x,2,k$: its word is $2^{a}$. Two syzygies cannot merge, since a solution of angular momentum $0$ which is tangent to the collinear shapes is collinear. So $a$ is constant on $D_n$. By the symmetry $T$ the word after $\Sigma_x$ is also $2^a$. When $\operatorname{Re}Z$ changes its sign, the body $2$ arrives on the other side of $x$, so the triangle has the other orientation just before the syzygy $x$, and the parity of the number of letters before it changes. This happens from $n$ to $n+1$. For $x=2$ all the syzygies are of type $2$, and their number is odd because the solution goes from $L_\sigma$ to $L_{-\sigma}^*$.
+\end{proof}
+
+\section{No double collision on the way}\label{airy}
+
+Let $M=m_1+m_2+m_3$, $S=m_1m_2+m_2m_3+m_3m_1$, and let $U_L=S^{3/2}M^{-1/2}$ be the value of $U$ at $L_\pm$, its minimum. Let $\kappa=2.338\ldots$ be the absolute value of the first zero of Airy's function.
+
+\begin{lemma}\label{barrier}
+If a solution of $\Col$ in $W^u(L_\sigma)$ arrives at a double collision between $a$ and $b$, then at this instant
+\begin{equation}\label{bar}
+\frac{v^2}{2U_L}\ \ge\ 1+\frac{m_am_b}S\Big(\kappa\Big(\frac M{m_a+m_b}\Big)^{1/3}-\frac32\Big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $c$ be the third body, $\alpha=m_am_b/S$, $\eps=(m_a+m_b)/M$, and let $X$ be the distance from $a$ to $b$ divided by its value at $L_\sigma$, for triangles with $r=1$. For a given $X$ the sum $m_a|q_a-q_c|^2+m_b|q_b-q_c|^2$ is known, and by Jensen's inequality for the convex function $t\mapsto t^{-1/2}$ the potential is the smallest when $c$ is at the same distance from $a$ and $b$. This gives
+\[
+\frac U{U_L}\ \ge\ \frac\alpha X+\frac{(1-\alpha)^{3/2}}{(1-\alpha X^2)^{1/2}}\ \ge\ 1+\alpha\,g(X),\qquad g(X)=\frac1X+\frac{X^2}2-\frac32 .
+\]
+The second inequality is $a^3/b\ge\frac12(3a^2-b^2)$ with $a=\sqrt{1-\alpha}$ and $b=\sqrt{1-\alpha X^2}$, that is $(a-b)^2(2a+b)\ge0$.
+
+On $\Sh$ the distance from $s$ to the collision is $d=\arcsin(X\sqrt{\alpha/\eps})$, so $|dX|\le\sqrt{\eps/\alpha}\,|ds|$. Put $v^2=2U_L(1+\alpha\eta)$. By \eqref{eq} with $r=0$, $dv/|ds|=\frac12|w|=\frac12\sqrt{2U-v^2}$, and $v^2\ge2U_L$, so
+\[
+\frac{d\eta}{|ds|}\ \ge\ \frac1\alpha\sqrt{\alpha(g(X)-\eta)}\qquad\text{and}\qquad -\frac{d\eta}{dX}\ \ge\ \eps^{-1/2}\sqrt{g(X)-\eta}
+\]
+at the instants when $X$ reaches a new minimum; between them $\eta$ increases. Now put $X=\eps^{1/3}\xi$ and $\eta=\eps^{-1/3}\zeta-\frac32$. We get
+\begin{equation}\label{airyode}
+-\frac{d\zeta}{d\xi}\ \ge\ \sqrt{\Big(\frac1\xi-\zeta\Big)_+}\,,\qquad \zeta\ \ge\ \frac3{2\xi}\ \text{ at }\ \xi=\eps^{-1/3}.
+\end{equation}
+Let $\zeta_0$ be the solution of $-\zeta_0'=\sqrt{1/\xi-\zeta_0}$ which tends to $0$ at infinity. Then $\zeta_0<1/\xi$, and since the right-hand side of \eqref{airyode} decreases when $\zeta$ increases, $\zeta\ge\zeta_0$ up to $\xi=0$. It remains to see that $\zeta_0(0)=\kappa$. The equation of $\zeta_0$ is satisfied by $\zeta_0=-\frac92\big(\frac12\dot\xi^2-\frac2{9\xi}\big)$ when $\ddot\xi+\frac13\dot\xi=-\frac2{9\xi^2}$. With $z=e^{t/3}$, $Y=z\xi$, this becomes $Y_{zz}=-2z/Y^2$, a fall on a centre whose mass grows with the time $z$. We regularize it like Levi-Civita: $Y=\chi^2$, $dz=Y\,dT$. The energy $\frac12Y_z^2-2z/Y$ has the derivative $-2$ in $T$, so it is $-2T$, and $\chi_{TT}=-T\chi$. So $\chi$ is Airy's function of $-T$, the collision happens at its first zero $T=\kappa$, and there the energy is $-2\kappa=9\big(\frac12\dot\xi^2-\frac2{9\xi}\big)=-2\zeta_0$.
+\end{proof}
+
+We only need $\kappa>\frac94$. This has an elementary proof: the polynomial $P(t)=\frac94-\frac{487}{250}t-\frac{173}{1000}t^2+\frac{977}{1000}t^3-\frac{89}{200}t^4$ satisfies $P'^2\le4(1-t^2P)$ on $[0,\frac{13}{10}]$, so $\zeta=P(\sqrt\xi)$ is below $\zeta_0$ there, and $1/\xi-1/\xi^4$ is below $\zeta_0$ for larger $\xi$.
+
+\begin{lemma}\label{level}
+For the three pairs $a,b$ the right-hand side of \eqref{bar} is larger than $U(E_2)/U_L$.
+\end{lemma}
+\begin{proof}
+With $\frac94$ in place of $\kappa$, let $\phi(\eps)=\frac94\eps^{-1/3}-\frac32$. For $c\ge0$ the function $t\mapsto t\,\phi((t+c)/M)$ increases as long as $t+c\le M$. So $m_am_b\,\phi((m_a+m_b)/M)$ is the smallest for the two lightest bodies, and it is enough to treat the pair $2,3$. Let $P=m_2+m_3$, $\eps=P/M$ and $x=\frac7{10}\eps^{1/3}$. At $E_2$ the potential $U$ is the smallest on the arc $2$ of the equator, so it is not larger than its value at the alignment where the body $1$ is at the distance $1$ from the centre of mass of $2$ and $3$, and these are at the distance $x$, with $2$ in the middle. Put $e=\eps^{1/3}$, $\nu=m_2m_3/P^2\in(0,\frac14]$ and $Q=e^2\nu/(1-e^3)$. An elementary computation, which uses $m_2\ge m_3$ and $\sqrt t\le\frac12(1+t)$, shows that the wanted inequality follows from
+\[
+\frac94-\frac e2-\frac{10}7-\gamma-\delta-Q\Big(\frac{10}7+\gamma\Big)\delta>0,\qquad \gamma=\frac{\frac{49}{100}(1-e^3)}{1-\frac{49}{100}e^2\nu},\quad \delta=\frac{\frac{49}{100}-e}{2(1+Qe)},
+\]
+for $0<e\le(2/3)^{1/3}$, which is true: the left-hand side is larger than $\frac1{100}$.
+\end{proof}
+
+For a heavy body and two very light ones the comparison is between $\kappa=2.338$ and $\frac32\,3^{1/3}=2.163$.
+
+\begin{proof}[Proof of Proposition~\ref{way}]
+By the mirror symmetry we can take $\sigma=+$. Let $v_2=\sqrt{2U(E_2)}$. For $a\ge1$ consider on $\Col$ the equations
+\[
+s'=w,\qquad w'=\nabla U-\tfrac a2vw,\qquad v'=\tfrac a2|w|^2,\qquad v^2+|w|^2=2U,
+\]
+the motion of a particle on the sphere with the potential energy $-U$ and with a friction. They have the same rest points, and Lemma~\ref{barrier} holds for them, with the same proof, since the friction is only larger. By Lemma~\ref{level}, a solution which starts at $\Lp$ and reaches a double collision has there $v>v_2$. As $v$ increases, no solution from $\Lp$ to $E_2$ has a double collision.
+
+The solutions which start at $\Lp$ form a circle $\Theta_a$. Let $Z\subset\bigcup_a\{a\}\times\Theta_a$ be the set of those which tend to $E_2$ and whose syzygies are all of type $2$. We claim that the part of $Z$ over a bounded interval of values of $a$ is compact. A limit of such solutions has $v\le v_2$, so it stays away from double collisions and tends to a rest point, which is not $L_\pm$ since $v$ increases. If this is another $E_j$, the solutions which converge to it follow then a branch of $W^u(E_j)$, which is collinear and runs into a double collision; close to it they have $v>v_2$, again by the two lemmas, a contradiction. So the limit tends to $E_2$. As syzygies cannot merge, it has only syzygies of type $2$.
+
+Hence the number modulo $2$ of the passages of $\Theta_a$ from one side of $W^s(E_2)$ to the other, counted near $Z$, does not depend on $a$. When $a\to\infty$ the solutions tend, up to a change of time, to the lines of steepest ascent of $U$ (the slow manifold is normally hyperbolic). In the open northern hemisphere $\Lp$ is the only critical point of $U$, so exactly one line of steepest ascent goes from $\Lp$ to $E_2$, and it is transverse. So the number is $1$. For $a=1$ this gives the crossing.
+\end{proof}
+
+\section{The turn}
+
+\begin{lemma}\label{turn}
+For all masses the turn is transverse.
+\end{lemma}
+
+Moeckel proved this for almost all masses \cite{Mo2,Mo3}.
+
+\begin{proof}
+In coordinates which rotate and grow with the triangle, with the true anomaly $f\in(-\pi,\pi)$ as time, the linearized equation along the turn splits. A first part is the variation of the energy, the angular momentum, the direction and the origin of time. The second part is \cite{MS,HLS}
+\[
+y''+2\mathcal Jy'=\frac{Ry}{1+\cos f},\qquad y\in\R^2,\quad \mathcal J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad R=\frac12\begin{pmatrix}3+\sqrt{9-\beta}&0\\0&3-\sqrt{9-\beta}\end{pmatrix},
+\]
+with $\beta=27S/M^2\in(0,9]$. The turn is transverse if no solution $y\ne0$ tends to $0$ at both ends. Near $f=\pi$ the solutions behave like $(\pi-f)^{p}$ with $p(p-1)=2R_{ii}>0$, so a solution which tends to $0$ has $p>1$. If there is such a solution at both ends, an integration by parts gives $Q_\beta(y)=0$, where
+\[
+Q_\beta(y)=\int_{-\pi}^{\pi}\Big(\tfrac12|y'|^2+y'\cdot\mathcal Jy+\frac{Ry\cdot y}{2(1+\cos f)}\Big)df .
+\]
+For $\beta=9$ put $y=e^{-\mathcal Jf}x$. As $x$ vanishes at the ends of an interval of length $2\pi$, $\int|x'|^2\ge\frac14\int|x|^2$, and
+\[
+Q_9(y)=\int\Big(\tfrac12|x'|^2-\tfrac12|x|^2+\frac{3|x|^2}{4(1+\cos f)}\Big)df\ \ge\ \int\Big(\frac3{4(1+\cos f)}-\frac38\Big)|x|^2df>0 .
+\]
+For $\beta=0$ the equation is the one of two bodies, and $Q_0(y)$ is the second variation of the action along a parabola of Kepler's problem. It is not negative, because an arc of this parabola minimizes the action among the paths which are close to it and have the same ends: for the energy $0$ and after the regularization of Levi-Civita it is a segment of a straight line. Finally $Q_\beta$ is an affine function of $t=\sqrt{9-\beta}\in[0,3)$, so $Q_\beta=(1-\frac t3)Q_9+\frac t3Q_0>0$, a contradiction.
+\end{proof}
+
+\section{End of the proof}\label{end}
+
+It is enough to treat $J>0$, because a mirror changes the sign of $J$. By Lemma~\ref{beta} and Proposition~\ref{way} we can apply Fact~\ref{spiral} to $E_2$, and Proposition~\ref{family} gives, for each letter $x\in\{1,2,3\}$ and each sign $\sigma$, two surfaces $D_x^\sigma\subset W^u(L_\sigma)$ and $T(D_x^\sigma)\subset W^s(L_{-\sigma}^*)$ which cross. We choose $n$ such that $a$ is even. The solutions through their intersection go from $L_\sigma$ to $L_{-\sigma}^*$, and after cancellation their word is the letter $x$.
+
+By Lemma~\ref{turn} we can apply Fact~\ref{window} to these six pairs. Take a free homotopy class. It is given by a sign and by a cyclic word $x_1x_2\cdots x_{2l}$; for the trivial class we take $x_1x_2=22$. For $0<J<J_0$ there is a solution, periodic up to a rotation, which follows the sequence $x_1,x_2,\dots,x_{2l}$, with alternating signs. During the turns its shape stays close to $L_\pm$, so there is no syzygy. Near the orbits given by Proposition~\ref{family} it has the same syzygies as they have, because these are transverse. So its word is $x_1x_2\cdots x_{2l}$ after cancellation. Only six pairs of surfaces are used, so $J_0$ does not depend on the class. This proves Theorem~\ref{main}, and it answers Hsiang's question for all masses.
+
+\section{Remarks}\label{remarks}
+
+\subsection*{Numerical experiments} They are not used in the proof. For the masses $1,\frac1{10},\frac1{10}$ we found the solutions of Proposition~\ref{family} for $x=1$ with the words $2\,1\,2$ and $22\,1\,22$. Their distances $R$ in the middle are $2.565$ and $2.696$, in the unit $m_3(m_1+m_2)$ for the energy $-1$; the rebound $\delta_1$ has $2.737$. The two differences have the quotient $0.24$, and Fact~\ref{spiral} predicts the limit $e^{-\pi/2\Omega}=0.25$. We also found solutions for $x=2$ and $x=3$, and we closed periodic solutions which follow the sequences $1,2$ and $1,3$, for $J$ equal to $2\%$ and to $3\%$ of its value for the circular solution of Lagrange. Their smallest sizes are proportional to $J^2$, as they should be. The way of Proposition~\ref{way} was found for each of $248$ random choices of the masses, and the inequality \eqref{bar} was compared with $97\,000$ solutions for random masses.
+
+\subsection*{Angular momentum zero} For $J=0$ there is no turn. The second part of this work \cite{II} replaces it by another passage: the triangle goes from $L_\pm^*$ to an alignment $E_j$, comes out of the triple collision with this shape, and goes back from $E_j^*$ to $L_\pm$. The words of the two halves are inverse, so they cancel each other. This needs an orbit of $W^u(L_+^*)\cap W^s(E_j)$ in $\Col$ without double collision, for each choice of the masses. We find it with the help of a computer, and Theorem~\ref{main} is then true for $J=0$ also.
+
+\subsection*{What this does not say} The solutions pass very close to a triple collision, they are unstable, and they have many more syzygies than their class needs. We do not know whether there are solutions without superfluous syzygies.
+
+\begin{thebibliography}{99}\small
+\bibitem{De} R. L. Devaney, \emph{Structural stability of homothetic solutions of the collinear $n$-body problem}, Celestial Mech. 19 (1979), 391--404.
+\bibitem{HLS} X. Hu, Y. Long, S. Sun, \emph{Linear stability of elliptic Lagrangian solutions of the planar three-body problem via index theory}, Arch. Ration. Mech. Anal. 213 (2014), 993--1045.
+\bibitem{MS} K. R. Meyer, D. S. Schmidt, \emph{Elliptic relative equilibria in the $N$-body problem}, J. Differential Equations 214 (2005), 256--298.
+\bibitem{Mo1} R. Moeckel, \emph{Orbits near triple collision in the three-body problem}, Indiana Univ. Math. J. 32 (1983), 221--239.
+\bibitem{Mo0} R. Moeckel, \emph{Spiralling invariant manifolds}, J. Differential Equations 66 (1987), 189--207.
+\bibitem{Mo2} R. Moeckel, \emph{Chaotic dynamics near triple collision}, Arch. Ration. Mech. Anal. 107 (1989), 37--69.
+\bibitem{Mo3} R. Moeckel, \emph{Symbolic dynamics in the planar three-body problem}, Regul. Chaotic Dyn. 12 (2007), 449--475.
+\bibitem{MM} R. Moeckel, R. Montgomery, \emph{Realizing all reduced syzygy sequences in the planar three-body problem}, Nonlinearity 28 (2015), 1919--1935.
+\bibitem{II} \emph{Every free homotopy class, for all masses, II: angular momentum zero}, second part of this work.
+\end{thebibliography}
+\end{document}

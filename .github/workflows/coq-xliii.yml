@@ -1,0 +1,29 @@
+# Rebuilds the Coq part of result XLIII (the algebra of the two papers) on GitHub's machines, runs the short programs of part II,
+# and checks that the certified rectangles cover all the masses. The long programs are not run again here.
+name: Coq, result XLIII
+on:
+  push:
+    paths:
+      - 'results/43-every-dance-for-all-masses/**'
+      - '!results/43-every-dance-for-all-masses/**/*.md'
+      - '!results/43-every-dance-for-all-masses/paper/**'
+      - '.github/workflows/coq-xliii.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XLIII
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: results/43-every-dance-for-all-masses
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot g++
+      - name: Compile the algebra
+        run: bash coq/verify.sh
+      - name: Do the rectangles cover all the masses?
+        run: bash numerics/short_checks.sh cover
+      - name: The walls, the small inequalities and the level
+        run: bash numerics/short_checks.sh programs
