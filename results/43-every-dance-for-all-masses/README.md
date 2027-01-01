@@ -24,7 +24,7 @@ Wu-Yi Hsiang asked if every free homotopy class contains a solution. See the pap
 - J = 0 and equal masses: [result X](../10-every-family) of this project. Masses close to 1, 1, 1/2: [result XXXVI](../36-every-dance-with-different-masses).
 - All the other masses: we have found no answer.
 
-**A neighbour.** On 31 December 2026, OpenAI released [a preprint](https://github.com/openai/math/blob/main/preprints/Symplectic-approximation-and-scattering-in-the-Newtonian-three-body-problem-December-29-2026/paper.pdf), also written by an AI, on three bodies of any masses with a small rotation. The two works were done independently. Theirs says much more about the dynamics, and nothing about homotopy classes. One step is common: the turn of part I is transverse for all masses. Its main ingredient was already in a paper of [Hu, Long and Sun](https://doi.org/10.1007/s00205-014-0749-6) (2014, Section 5).
+**A neighbour.** On 31 December 2026, OpenAI released [a preprint](https://github.com/openai/math/blob/main/preprints/Symplectic-approximation-and-scattering-in-the-Newtonian-three-body-problem-December-29-2026/paper.pdf), also written by an AI, on three bodies of any masses with a small rotation. Its main theorem is checked by the proof assistant Lean, according to its authors. The two works were done independently. Theirs says much more about the dynamics, and nothing about homotopy classes. One step is common: the turn of part I is transverse for all masses. Its main ingredient was already in a paper of [Hu, Long and Sun](https://doi.org/10.1007/s00205-014-0749-6) (2014, Section 5).
 
 ## How it works
 
