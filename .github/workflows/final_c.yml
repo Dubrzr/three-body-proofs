@@ -11,10 +11,10 @@ jobs:
     timeout-minutes: 358
     strategy:
       fail-fast: false
-      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}
     steps:
       - uses: actions/checkout@v4
-      - run: cd final && bash lance.sh ${{ matrix.i }} 20 ../final_c/complement2.txt
+      - run: cd final && bash lance.sh ${{ matrix.i }} 18 ../final_c/complement3.txt
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: 'finalc-${{ matrix.i }}', path: final/sortie, retention-days: 30, if-no-files-found: ignore}
