@@ -101,6 +101,7 @@ flowchart TD
   r41["XLI. A perfect ring, or none"]
   r42["XLII. Any knot, with enough stars"]
   r43["XLIII. Every dance,<br/>whatever the weights"]
+  r44["XLIV. Boomerang stars"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -188,3 +189,4 @@ flowchart TD
 | [XLI](results/41-a-perfect-ring-or-none) | no other result |  | 13 |
 | [XLII](results/42-every-braid-of-n-stars) | [III](results/03-a-refuted-conjecture) | numbers which carry an error bar | 105, of which 103 are new |
 | [XLIII](results/43-every-dance-for-all-masses) | no other result |  | 2 |
+| [XLIV](results/44-boomerang-stars) | no other result |  | 1 |

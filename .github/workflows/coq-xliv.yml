@@ -1,0 +1,26 @@
+# Rebuilds the Coq part of result XLIV (the central argument) on GitHub's machines, and checks the lemma on the windows with interval arithmetic.
+name: Coq, result XLIV
+on:
+  push:
+    paths:
+      - 'results/44-boomerang-stars/**'
+      - '!results/44-boomerang-stars/**/*.md'
+      - '!results/44-boomerang-stars/paper/**'
+      - '.github/workflows/coq-xliv.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XLIV
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: results/44-boomerang-stars
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot g++
+      - name: Compile the argument, and reject the altered versions
+        run: bash coq/verify.sh
+      - name: The lemma on the windows, for all eccentricities
+        run: g++ -O2 -frounding-math numerics/lemma2.cpp -o lemma2 && ./lemma2 400 2000

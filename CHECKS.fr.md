@@ -101,6 +101,7 @@ flowchart TD
   r41["XLI. Un anneau parfait, ou rien"]
   r42["XLII. N'importe quel nœud,<br/>avec assez d'étoiles"]
   r43["XLIII. Toutes les danses, quels<br/>que soient les poids"]
+  r44["XLIV. Les étoiles boomerang"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -188,3 +189,4 @@ flowchart TD
 | [XLI](results/41-a-perfect-ring-or-none) | aucun autre résultat |  | 13 |
 | [XLII](results/42-every-braid-of-n-stars) | [III](results/03-a-refuted-conjecture) | des nombres accompagnés d'une marge d'erreur | 105, dont 103 nouveaux |
 | [XLIII](results/43-every-dance-for-all-masses) | aucun autre résultat |  | 2 |
+| [XLIV](results/44-boomerang-stars) | aucun autre résultat |  | 1 |

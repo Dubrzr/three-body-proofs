@@ -1,0 +1,198 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor,graphicx,enumitem}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Oscillatory motions fill no open set},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, oscillatory motions, Sitnikov problem, final motions, Alekseev conjecture, Lyapunov exponents, Coq}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vs}{v_*}
+\newcommand{\Dz}{D_0}
+\newcommand{\Du}{D_1}
+\newcommand{\K}{K}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\overline{#1}}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=1.5pt,topsep=3pt}
+\title{Oscillatory motions fill no open set}
+\author{}
+\date{}
+\dedicatory{\upshape\small Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt] 1 January 2027. Not peer reviewed.}
+\pagestyle{plain}
+\subjclass[2020]{70F07, 37J46, 37D25, 37E30}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+In the three-body problem a motion is called oscillatory when a body goes farther and farther away, without bound, and yet always comes back. Alekseev conjectured in 1970 that these motions have measure zero. The question is open even for the simplest restricted problems. We prove its topological analogue for three classical problems with two degrees of freedom: the Sitnikov problem, for every eccentricity; the planar circular restricted problem, for every mass ratio and every large Jacobi constant; and the isosceles problem with three positive masses. There, oscillatory motions are nowhere dense, and each of them is a limit of motions which escape. The proof is short: long trips have to begin and to end in the same windows of time, so they all have the same length, and there is not enough area for that. For the Sitnikov problem we also show that almost every oscillatory motion has zero Lyapunov exponents.
+\end{abstract}
+\maketitle
+
+\section{The results}
+
+Chazy classified in 1922 the possible fates of three bodies. One of them remained without example until Sitnikov \cite{Si}: the \emph{oscillatory} motions, for which one body goes as far as we like from the two others, but always comes back to a bounded region. In Sitnikov's example two bodies of mass $\frac12$ move on a Kepler ellipse of eccentricity $e\in(0,1)$ and period $2\pi$, and a body of mass zero moves on the line through their centre of mass, perpendicular to their plane:
+\begin{equation}\label{S}
+\ddot z=-\frac{z}{(z^2+r(t)^2)^{3/2}},\qquad r(t)=\tfrac12(1-e\cos u),\quad t=u-e\sin u .
+\end{equation}
+Alekseev \cite{Al} conjectured that the set of oscillatory motions has measure zero. According to \cite{GK} the conjecture probably goes back to Kolmogorov, and Arnold called it the central problem of celestial mechanics. Little is known about the size of this set. Gorodetski and Kaloshin \cite{GK} proved that its Hausdorff dimension is maximal for many parameters, so that no argument of dimension can settle the question.
+
+\begin{theorem}\label{T1}
+For every $e\in(0,1)$ the set of oscillatory motions of the Sitnikov problem is nowhere dense. More precisely, let $U$ be a connected open set of initial conditions such that no motion starting in $U$ escapes. Then the motions starting in $U$ are bounded, uniformly.
+\end{theorem}
+
+So, arbitrarily close to every oscillatory motion, there is a motion which escapes.
+
+\begin{theorem}\label{T2}
+The same is true
+\begin{enumerate}
+\item[(a)] for the planar circular restricted three-body problem, for every mass ratio $\mu\in(0,\frac12]$, in the exterior region of every level of the Jacobi constant larger than some $J_0(\mu)$;
+\item[(b)] for the isosceles three-body problem in space with masses $m,m,m_3>0$, on every level of negative energy and nonzero angular momentum for which the stable and the unstable manifold of infinity do not coincide.
+\end{enumerate}
+In \textup{(b)} let $e\in(0,1)$ be the eccentricity of the pair when the third body is at infinity with zero speed. The exceptional $(m_3/m,e)$ form a closed set of measure zero, which does not contain three equal masses with $e=\frac12$.
+\end{theorem}
+
+\begin{theorem}\label{T3}
+Let $e\in(0,1)$. For Lebesgue almost every motion of the Sitnikov problem which never escapes, one of the following holds: all motions which start close enough to it never escape, and it is bounded; or its Lyapunov exponents are zero. In particular almost every oscillatory motion has zero Lyapunov exponents.
+\end{theorem}
+
+If oscillatory motions had positive measure, they would be rather strange: every long trip stretches the neighbouring motions enormously, and yet there would be no exponential separation at all.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.74\textwidth]{figure.png}
+\caption{The Sitnikov problem, $e=\frac12$. Left: the starts $(v,t)$ in polar coordinates; $v$ is the speed and $t$ the time when the body crosses the plane of the pair. White: it escapes at once. Blue: it escapes after some returns, darker when there are more of them. Orange: it is still there after $200$ returns. Right: the trips which last between $8$ and $12$ periods. Grey: impossible for a body which has already made a trip. White: the body escapes at the end of the trip. A connected set of motions which never escape stays in one blue cell.}\label{fig}
+\end{figure}
+
+\section{Proof of Theorem \ref{T1}}
+
+\subsection*{The return map} Let $z$ be a solution of \eqref{S} with $z(t)=0$ and $\dot z(t)=v>0$. While $z>0$ the speed decreases. Either $z$ comes back to $0$, after a time $T(v,t)$; or $z>0$ for ever, and then $z\to\infty$ with a limit speed $\ge0$: the motion \emph{escapes}. The equation is invariant under $z\mapsto-z$, so at each crossing of the plane $z=0$ we only record the speed $v=|\dot z|$ and the time $t$ modulo $2\pi$. As Moser \cite{Mo} does, let $\Dz$ be the set of the $(v,t)$, $v>0$, for which the body comes back, and let $\varphi(v,t)=(v',t+T(v,t))$ be the next crossing. The flow preserves the volume $dz\,d\dot z\,dt$, so $\varphi$ preserves the area $v\,dv\,dt$. As $r$ is even, the reversal $\rho(v,t)=(v,-t)$ satisfies $\varphi^{-1}=\rho\varphi\rho$; hence $\Du=\varphi(\Dz)$ is $\rho(\Dz)$.
+
+\begin{lemma}\label{L1}
+There is a continuous $2\pi$-periodic function $\vs>0$ such that $\Dz=\{0<v<\vs(t)\}$. The function $T$ is continuous on $\Dz$; it is bounded on $\{0<v\le w(t)\}$ for every continuous $w<\vs$, and tends to infinity when $v$ tends to $\vs(t)$.
+\end{lemma}
+
+\begin{proof}
+Let $z_1,z_2$ be two solutions which vanish at time $t$, with speeds $v_1<v_2$ there. While both are positive, $W=z_1\dot z_2-z_2\dot z_1$ satisfies
+\[
+\dot W=z_1z_2\bigl[(z_1^2+r^2)^{-3/2}-(z_2^2+r^2)^{-3/2}\bigr],
+\]
+which is positive as long as $z_2>z_1$; and $W>0$ means that $z_2/z_1$ increases. So the fast body stays ahead: $z_2/z_1$ increases from $v_2/v_1$ until $z_1$ comes back. If the slow body does not come back, neither does the fast one. By comparison with the constant functions $r=\max r$ and $r=\min r$, the body comes back if $v^2<2/\max r$ and does not if $v^2>2/\min r$. This defines $\vs(t)$, and the body does not come back for $v=\vs(t)$, because to come back is an open condition.
+
+To escape with a positive limit speed is an open condition too: $\frac12\dot z^2-\frac1z$ does not decrease while $z$ increases, so the motion escapes in this way exactly when this quantity becomes positive at some time. A solution with limit speed zero satisfies $\frac12\dot z^2=\int_z^\infty x(x^2+r^2)^{-3/2}dx=\frac1z+O(z^{-3})$, hence $z\sim(\frac92)^{1/3}t^{2/3}$. If a solution with $v>\vs(t)$ had limit speed zero, so would the one with $v=\vs(t)$, which stays behind it, and their ratio would tend to $1$; but it increases from $v/\vs(t)>1$. So for $v>\vs(t)$ the limit speed is positive. Thus $\{v<\vs\}$ and $\{v>\vs\}$ are open, and $\vs$ is continuous. Finally $T$ is continuous since $\dot z\neq0$ at the return; when $v\to0$ it tends to the first zero of a solution of $\ddot y=-y/r^3$; and if it stayed bounded along a sequence going to $(\vs(t),t)$, the limit motion would come back.
+\end{proof}
+
+\begin{lemma}\label{L2}
+The function $\vs$ is not even. In fact $\vs(t_1)<2<\vs(-t_1)$ for $t_1=\frac\pi2-e$.
+\end{lemma}
+
+\begin{proof}
+At the times $\pm t_1$ we have $u=\pm\frac\pi2$ and $r=\frac12$: the pair has its mean size; it is opening at $t_1$ and closing at $-t_1$. Launch the body with speed $2$. Then $E=\frac12\dot z^2-(z^2+r^2)^{-1/2}$ starts from $0$, and $E=\frac e4J$ with
+\[
+\frac{dJ}{du}=\frac{\sin u\,(1-e\cos u)}{(z^2+r^2)^{3/2}} .
+\]
+So $J$ increases while the pair opens and decreases while it closes. Let us compare the times $u$ and $2k\pi-u$: $r$ is the same, $\sin u$ has opposite values. As long as $z$ increases, what $J$ wins or loses in a half period is less than what it lost or won in the half period before.
+
+\emph{Start at $u=\frac\pi2$.} Here $J>0$ on $(\frac\pi2,\frac{3\pi}2]$, so $z$ increases. Between $\frac{3\pi}2$ and $2\pi$ the loss is at most $z(\frac{3\pi}2)^{-3}$, and there is no net loss later. Since $J-z^{-3}>1.6$ at $u=\frac{3\pi}2$, the energy $E$ stays above $\frac25e$, and the body escapes with a positive speed. \emph{Start at $u=-\frac\pi2$.} If the body never came back, $z$ would increase for ever. After $u=\frac\pi2$ the quantity $J$ could not win more than $(1+\frac e2)z(\frac\pi2)^{-3}$. Since $J+(1+\frac e2)z^{-3}<-1.5$ at $u=\frac\pi2$, we would have $E<-\frac38e$ for ever, so $z$ would be bounded, which is impossible. So the body comes back.
+
+The two numerical inequalities concern the solutions of a differential equation on an interval of length $\pi$, for $e\in[0,1]$. We proved them by interval arithmetic, with two independent programs; each needs a few seconds.
+\end{proof}
+
+\subsection*{Two windows} Put $a=-t_1$, so that $\vs(-a)<\vs(a)$. Let $A_0$ be an upper bound of $T(v,a)$ for $0<v\le\vs(-a)$; it exists by Lemma \ref{L1}. Let $p\in\Dz$ with $T(p)>A_0$.
+\begin{enumerate}
+\item[(i)] If $p\in\Du$, the trip which starts at $p$ does not start at the time $a$ modulo $2\pi$.
+\item[(ii)] If $\varphi(p)\in\Dz$, this trip does not end at the time $-a$ modulo $2\pi$.
+\end{enumerate}
+Indeed $p=(v,t)\in\Du$ means $v<\vs(-t)$; for $t=a$ this gives $T(p)\le A_0$. This is (i), and (ii) is the same statement after time reversal: if $\varphi(p)=(v',-a)$ then $T(p)=T(v',a)$, and $\varphi(p)\in\Dz$ means $v'<\vs(-a)$.
+
+\subsection*{Motions which never escape} Let $U$ be a connected open set of initial conditions such that no motion starting in $U$ escapes; leave out the motion $z=0$, which does not disconnect $U$. \emph{These motions cross the plane infinitely often, in the past too.} Indeed, let $N_k\subset\Dz$ be the set of the crossings of motions which never escape and which have exactly $k$ earlier crossings. The sets $N_k,\varphi(N_k),\varphi^2(N_k),\dots$ are disjoint, have the same area, and lie in $\Dz$, whose area $\int_0^{2\pi}\frac12\vs^2\,dt$ is finite. So $|N_k|=0$. But to come from infinity with positive speed is an open condition, and the motions which come with speed zero are limits of such motions, by Lemma \ref{L1} and time reversal. So if one motion of $U$ had a first crossing, some $N_k$ would have positive area.
+
+\subsection*{Long trips have the same length} Hence, along a path in $U$, the times $\dots<t_n<t_{n+1}<\dots$ of all crossings vary continuously. Suppose that $A=t_{n+1}-t_n>A_0+4\pi$ at the beginning of the path. We claim that
+\begin{equation}\label{same}
+|(t_{n+1}-t_n)-A|<4\pi\qquad\text{along the whole path.}
+\end{equation}
+If not, stop at the first point where there is equality. Up to this point the trip is longer than $A_0$; it starts at a point of $\Du$ and ends at a point of $\Dz$. By (i) and (ii), $t_n$ is never equal to $a$ modulo $2\pi$, and $t_{n+1}$ never to $-a$. So each of them varies by less than $2\pi$, and $t_{n+1}-t_n$ by less than $4\pi$: a contradiction.
+
+\subsection*{There is not enough area} Let $B\subset U$ be a small ball. Follow one crossing of the motions which start in $B$: it describes a set of area $c>0$. Suppose that some motion starting in $U$ makes a trip of length $A>A_0+4\pi$. By \eqref{same}, applied to the paths from its start to the points of $B$, all the motions starting in $B$ make a trip longer than $A-4\pi$, with the same number. As $\varphi$ preserves the area,
+\begin{equation}\label{area}
+c\le\bigl|\{p\in\Dz:\ T(p)>A-4\pi\}\bigr| .
+\end{equation}
+The right side tends to $0$ when $A\to\infty$, because $|\Dz|$ is finite. So all these trips have bounded lengths, hence bounded heights: this proves the second part of Theorem \ref{T1}.
+
+For the first part, let $F$ be the set of the motions which escape with positive limit speed. It is open, and the motions which escape with limit speed zero are in its closure, by Lemma \ref{L1}. If the oscillatory motions were dense in a connected open set $V$, then $V$ would not meet $F$, nor its closure. So no motion starting in $V$ would escape, and some of them would be oscillatory: this contradicts the second part. \qed
+
+\begin{remark}
+One can say how far. The trips of height between $Z$ and $Z'$ fill the area $\int_0^{2\pi}[(Z^2+r^2)^{-1/2}-(Z'^2+r^2)^{-1/2}]\,dt$: compute the flux of the flow through $\dot z=0$. By comparison with the constant functions $r=0$ and $r=1$, a trip of height $Z$ lasts $2\pi(Z/2)^{3/2}+O(1)$. So, by \eqref{same}, the trips which correspond to each other have the same height up to $O(Z^{-1/2})$, and $c\le CZ^{-5/2}$: if no motion starting in a disc of area $s$ of the $(v,t)$ escapes, none of them goes higher than $C's^{-2/5}$.
+\end{remark}
+
+\section{Two other problems}
+
+\subsection*{What the proof needs} Let $\varphi:\Dz\to\Du$ be an area preserving homeomorphism between open sets of finite area of a surface, with $\Du=\rho(\Dz)$, $\varphi^{-1}=\rho\varphi\rho$ for an area preserving involution $\rho$. Let $\Gamma_s$, a simple closed curve, be the edge of $\Dz$ formed by the motions which go to infinity with zero limit speed, and $\Gamma_u=\rho(\Gamma_s)$. Near $\Gamma_s$ the trips are long, and the pair turns many times during a trip. So, if we measure the start of a trip by an angle along $\Gamma_s$ and its end by an angle along $\Gamma_u$, the difference of the two angles, followed continuously, tends to infinity at $\Gamma_s$. The proof above works as soon as there are two walls: for some $j\ge0$, a point of $\Gamma_s$ with a neighbourhood in which no point has more than $j$ past returns, and its image by $\rho$, near which no point has more than $j$ future returns. Indeed motions which form an open set and never escape have infinitely many past and future returns, as above. So, along a path of such motions, the start of a long trip cannot turn around $\Gamma_s$, nor can its end turn around $\Gamma_u$, and we conclude in the same way.
+
+\begin{lemma}\label{L3}
+Let $E_0$ be the set of the motions which escape at once with positive limit speed, $\Gamma_s=\partial E_0$, and $E_1=\rho(E_0)$: the motions which have just come from infinity. Suppose that $E_0$ is connected. If there are no walls, then $\varphi^j(E_1)=E_0$ for some $j\ge0$, up to a set of area zero, and all motions of $\Gamma_s$ come from infinity with speed zero.
+\end{lemma}
+
+\begin{proof}
+Without walls, no set $\varphi^i(E_1)$ meets $\Gamma_s$. The set $E_1$ is connected, so it is contained in $E_0$ or in $\Dz$. In the first case it has the same area as $E_0$, and we stop. In the second case $\varphi(E_1)$ is defined, connected, and we start again. The sets $E_1,\varphi(E_1),\varphi^2(E_1),\dots$ are disjoint and have the same area. As the total area is finite, we stop after a finite number $j$ of steps. So almost all points of $E_0$ have exactly $j$ past returns. A point of $\Gamma_s$ is a limit of points of $E_0$, so it does not have more than $j$ past returns; and it does not come from infinity with positive speed, since it is in no $\varphi^i(E_1)$.
+\end{proof}
+
+\subsection*{(a) The restricted problem} On a level of the Jacobi constant $J$, large, the body of mass zero moves outside of the two others, close to a Kepler motion of angular momentum $J$. In units adapted to this motion the two others turn with the frequency $J^3$. The mean force over one of these turns is central and close to Newton's force; with this force alone the problem is integrable, and the period of the motions depends on their energy. By averaging \cite{Ne}, what remains becomes exponentially small in $J^3$ after a change of variables close to the identity, hence much smaller than the twist, which is a power of $J$. So Moser's twist theorem gives an invariant torus formed of motions of eccentricity close to $\frac12$. Inside of it all motions are bounded. Outside, each passage at the minimal distance is nondegenerate, and the return map $\varphi$ to these passages is defined as above, between two annuli $\Dz$ and $\Du=\rho(\Dz)$ bounded by the torus and by the essential closed curves $\Gamma_s$ and $\Gamma_u$, which are the first traces of the stable and of the unstable manifold of infinity \cite{Mc}. These manifolds are different: they meet transversally, by the theorem of Guardia, Mart\'in and Seara \cite[Theorem 2.2]{GMS}. As $\Dz$ and $\Du$ have the same area and are different, $\Gamma_s$ is not contained in $\cl{\Du}$; a point of $\Gamma_s$ outside of $\cl{\Du}$ is a wall with $j=0$.
+
+\subsection*{(b) The isosceles problem} The two masses $m=1$ are at distance $x$ from an axis, symmetrically, and turn around it with a total angular momentum $J\ne0$; the mass $m_3=\nu$ moves on the axis, at height $z$ relative to them:
+\[
+\ddot x=\frac{J^2}{4x^3}-\frac1{4x^2}-\frac{\nu x}{(x^2+z^2)^{3/2}},\qquad \ddot z=-\frac{(2+\nu)z}{(x^2+z^2)^{3/2}} .
+\]
+There is no collision. The energy $h<0$ bounds $x$ from above and from below, and at $z=0$ it gives $|\dot z|$ as a function of $(x,\dot x)$. So we record the crossings of the plane $z=0$ by the points $(x,\dot x)$ of an open disc $\Sigma$ of finite area, and $\varphi$ preserves $dx\,d\dot x$; $\rho(x,\dot x)=(x,-\dot x)$. As above, a body which does not come back escapes, with a limit speed $\ge0$. The motions with limit speed zero form the stable manifold of a periodic orbit at infinity, where the pair moves on an ellipse with eccentricity $e=(1+4hJ^2)^{1/2}$. Since $\dot z$ decreases along them, each of them crosses $\Sigma$, and their last crossings form a simple closed curve $\Gamma_s$, which depends analytically on the parameters, see \cite{Mc,BFM}. Close to $\partial\Sigma$, where $\dot z=0$, the body comes back. So $\Dz$ is the annulus between $\Gamma_s$ and $\partial\Sigma$, and $E_0$ is the disc bounded by $\Gamma_s$. If there are no walls, Lemma \ref{L3} and the symmetry $\rho$ say that the two manifolds of infinity coincide. This proves (b).
+
+Let $X$ be the set of the $(\nu,e)$ for which they coincide. Then there are no walls, and a wall persists when the parameters change a little: so $X$ is closed. \emph{In $X$ we have $\varphi^j(\Gamma_u)=\Gamma_s$.} Indeed each point of $\Gamma_u$ reaches $\Gamma_s$ after a finite number of returns. By Baire's theorem this number is a constant $n$ on some arc $I$ of $\Gamma_u$; take $I$ maximal. If $I$ has an end $p$, then $\varphi^n$ is not defined at $p$, because the curves are analytic; so $\varphi^l(p)\in\Gamma_s$ for some $l<n$. Close to $p$, $\varphi^{l+1}(I)$ winds around $\Gamma_u$ and comes close to every point of $I$, where $\varphi^{n-l-1}$ has its values in $\Dz$; but $\varphi^{n-l-1}$ sends $\varphi^{l+1}(I)$ into $\Gamma_s$, a contradiction. So $I=\Gamma_u$, and $n=j$.
+
+For all parameters close to a point of $X$, $\varphi^j(E_1)$ still meets $E_0$, with the same $j$. So, close to this point, $X$ is given by the equation $\varphi^j(\Gamma_u)=\Gamma_s$, which is analytic in $(\nu,e)$. If $X$ contained an open set, it would then contain all $(\nu,e)\in(0,\infty)\times(0,1)$. But for $\nu\to0$ we obtain \eqref{S}, up to the units, and by Lemma \ref{L2} the curves $\Gamma_s$ and $\Gamma_u$ are then different and cross each other. Hence $X$ is a proper analytic subset, of measure zero. Finally, for $\nu=1$ and $e=\frac12$ we have found two motions which come from infinity and escape after $2$ and $3$ returns; this was proved by interval arithmetic with the library CAPD \cite{CAPD}. So $(1,\frac12)\notin X$. \qed
+
+\section{Proof of Theorem \ref{T3}}
+
+Let $\K$ be the set of the $(v,t)$ whose motions never escape, and $\K_\infty\subset\K$ the set of those which have infinitely many past returns. The set $Y_k$ of the points with an infinite past and exactly $k$ future returns has area zero, because the sets $Y_k=\varphi^{-k}(Y_0)$ are disjoint and have the same area; and $|\K\setminus\K_\infty|=0$, since $|N_k|=0$. The map $\varphi$ is analytic on $\Dz$ and preserves the finite measure $|\cdot|$ on $\K_\infty$. Its derivatives are large only near the edge $v=\vs$, and near $v=0$ for the second one, and they are bounded by a power of the distance to this set:
+
+\begin{lemma}\label{L4}
+There are $C,N$ such that $|D\varphi(p)|+|D\varphi^{-1}(\varphi(p))|+|D^2\varphi(p)|\le C\,d(p)^{-N}$ for $p=(v,t)\in\Dz$, with $d(p)=\min(v,\vs(t)-v)$.
+\end{lemma}
+
+\begin{proof}
+Let $Z$ be the height of the trip which starts at $p$. The linearized equation is $\ddot y=\alpha y$ with $|\alpha|\le C(1+z)^{-3}$. During the trip $|\dot z|\le C(1+z)^{-1/2}$, so $n=(1+z)^{-1}|y|+(1+z)^{1/2}|\dot y|$ satisfies $\dot n\le C(1+z)^{-3/2}n$. As $\int(1+z)^{-3/2}dt\le C(1+\log(1+Z))$, $n$ is multiplied at most by a power of $1+Z$; the same is true for the second derivatives.
+
+It remains to bound $Z$ by a power of $\delta=\vs(t)-v$. Compare the trip $z_1$ with the solution $z_2$ which has the speed $\vs(t)$. By the proof of Lemma \ref{L1}, $z_2\ge(1+c\delta)z_1$ and $\dot z_1/z_1\le\dot z_2/z_2$; since $\frac12\dot z_2^2\le1/z_2$, we get $\frac12\dot z_1^2-\frac1{z_1}\le-c'\delta/z_1$. So at the height $z_1=k\delta^{-1/2}$, $k$ large, the energy $E$ of $z_1$ is less than $-\frac12c'\delta/z_1$. Until the top it can only win $O(z_1^{-3})$, by the comparison of half periods in the proof of Lemma \ref{L2}. So $-(Z^2+r^2)^{-1/2}\le-c''\delta^{3/2}$ at the top.
+\end{proof}
+
+So $\log^+|D\varphi^{\pm1}|$ is integrable, and the theory of Katok and Strelcyn \cite{KS} for maps with singularities applies. Almost every $x\in\K_\infty$ has Lyapunov exponents $\pm\chi(x)$. If $\chi(x)>0$, there are arcs $W^s(x)$ and $W^u(x)$ through $x$, transverse to each other, formed of points whose future, respectively past, exists for ever and approaches the one of $x$ exponentially fast. These two laminations are absolutely continuous.
+
+\emph{For almost every $x$ with $\chi(x)>0$, both arcs are contained in $\K$.} For $W^s(x)$ this is clear. The points of $W^u(x)$ have an infinite past. As $|Y_k|=0$, by absolute continuity almost all of them, for the length, are in $\K$, for almost every $x$. To escape with positive limit speed is an open condition, so no point of $W^u(x)$ does it. Suppose that some points of $W^u(x)$ escape with limit speed zero, and let $n$ be the smallest number of returns after which one of them does. Then $\varphi^n(W^u(x))$ contains an arc in $\Dz$ which ends at a point of the edge $v=\vs$. Along this arc $T\to\infty$ and the time of the end of the trip takes infinitely often all values modulo $2\pi$. When it is close to $-a$, the body escapes, by (ii), which holds on a small interval around $-a$ if we increase $A_0$. So a set of positive length of points of $W^u(x)$ is outside of $\K$: a contradiction.
+
+\emph{Almost every $x$ with $\chi(x)>0$ is an interior point of $\K$.} Let $\Lambda$ be a set of positive measure of such points on which the arcs have a length bounded from below and depend continuously on the point, and let $x$ be a point of density of $\Lambda$. Use local coordinates in which $W^s(x)$ and $W^u(x)$ are the axes. As $x$ is a point of density, there are points $y_1,y_2\in\Lambda$ as close to $x$ as we like, one near the diagonal of the first quadrant and one near the diagonal of the third. The arcs $W^{s}(y_1),W^{u}(y_1),W^{s}(y_2),W^{u}(y_2)$ bound a small curved rectangle $R$ which contains $x$ in its interior. Its boundary is contained in $\K$. Now $\Dz$, completed by the point $v=0$ which $\varphi$ fixes, is an open disc. So the interior of a closed curve drawn in $\Dz$ is contained in this disc. By induction $\varphi^n(R)$, whose boundary is in $\Dz$, is contained in it, for all $n$. So $R\subset\K$.
+
+By Theorem \ref{T1}, $x$ is then bounded. In particular almost every oscillatory motion has $\chi=0$. \qed
+
+\section{Comments}
+
+For area preserving maps of a compact surface, the idea that the small area near a fixed point forbids some invariant open sets goes back to Mather \cite{Ma}. Here the fixed point is at infinity and degenerate, and the twist of the long trips makes the argument shorter.
+
+A component of the interior of $\K$ is an island, mapped into itself by a power of $\varphi$. By Theorem \ref{T1} each island is bounded. Their union is not always bounded: Garrido, Mart\'in and Paradela \cite{GMP} proved that, for many parameters, there are islands with trips as long as we like.
+
+A nowhere dense set can have a positive measure, so Alekseev's conjecture remains open; for the Sitnikov problem it is now a question about motions with zero exponents only. In the planar three-body problem with three positive masses there are three degrees of freedom, and the times at which a body can leave depend on the ellipse of the pair. When this ellipse changes, a window could perhaps be shifted by a whole period, and we do not know how to exclude an open set of oscillatory motions.
+
+\emph{Verification.} The proof assistant Coq has checked that the fast body stays ahead (Lemma \ref{L1}), the two windows, and the deduction of Theorem \ref{T1} from them for starts in the plane of the pair; the rest of Lemma \ref{L1}, the conservation of area and Lemma \ref{L2} are hypotheses there. Lemma \ref{L2} and the statement on equal masses rest on interval arithmetic. The rest is proved by hand, with the help of the quoted theorems. As a test, we followed about two thousand paths of starts in the three problems: none of them contradicts \eqref{same}. We have not found these theorems in the literature, and no specialist has read this note yet.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{Al} V. M. Alekseev, \emph{Sur l'allure finale du mouvement dans le probl\`eme des trois corps}, Actes du Congr\`es International des Math\'ematiciens (Nice, 1970), vol. 2, 893--907.
+\bibitem{BFM} I. Baldom\'a, E. Fontich, P. Mart\'in, \emph{Invariant manifolds of parabolic fixed points (I). Existence and dependence on parameters}, J. Differential Equations 268 (2020), 5516--5573.
+\bibitem{CAPD} T. Kapela, M. Mrozek, D. Wilczak, P. Zgliczy\'nski, \emph{CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems}, Commun. Nonlinear Sci. Numer. Simul. 101 (2021), 105578.
+\bibitem{GMP} M. Garrido, P. Mart\'in, J. Paradela, \emph{Parabolic saddles and Newhouse domains in celestial mechanics}, preprint, arXiv:2411.02761.
+\bibitem{GK} A. Gorodetski, V. Kaloshin, \emph{On the Hausdorff dimension of oscillatory motions in three-body problems}, preprint, arXiv:2610.25750.
+\bibitem{GMS} M. Guardia, P. Mart\'in, T. M. Seara, \emph{Oscillatory motions for the restricted planar circular three body problem}, Invent. Math. 203 (2016), 417--492.
+\bibitem{KS} A. Katok, J.-M. Strelcyn, \emph{Invariant manifolds, entropy and billiards; smooth maps with singularities}, Lecture Notes in Math. 1222, Springer, 1986.
+\bibitem{Ma} J. N. Mather, \emph{Invariant subsets for area preserving homeomorphisms of surfaces}, Mathematical analysis and applications, Part B, Adv. in Math. Suppl. Stud. 7b, Academic Press, 1981, 531--562.
+\bibitem{Mc} R. McGehee, \emph{A stable manifold theorem for degenerate fixed points with applications to celestial mechanics}, J. Differential Equations 14 (1973), 70--88.
+\bibitem{Mo} J. Moser, \emph{Stable and random motions in dynamical systems}, Ann. of Math. Stud. 77, Princeton Univ. Press, 1973.
+\bibitem{Ne} A. I. Neishtadt, \emph{The separation of motions in systems with rapidly rotating phase}, J. Appl. Math. Mech. 48 (1984), 133--139.
+\bibitem{Si} K. A. Sitnikov, \emph{The existence of oscillatory motions in the three-body problem}, Dokl. Akad. Nauk SSSR 133 (1960), 303--306.
+\end{thebibliography}
+\end{document}
