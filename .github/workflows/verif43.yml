@@ -1,0 +1,21 @@
+# Workshop check of the files of result XLIII before they are put in the public folder: the algebra, the cover, the short programs.
+name: Verification XLIII
+on:
+  push:
+    branches: [calculs]
+    paths: ['final43/**']
+jobs:
+  coq:
+    name: XLIII
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot g++
+      - name: Compile the algebra
+        run: bash final43/coq/verify.sh
+      - name: Do the rectangles cover all the masses?
+        run: bash final43/numerics/short_checks.sh cover
+      - name: The walls, the small inequalities and the level
+        run: bash final43/numerics/short_checks.sh programs
