@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oscillatory motions of the three-body problem fill no open set</title>
+<meta name="description" content="Alekseev conjectured in 1970 that oscillatory motions have measure zero. We prove that they are nowhere dense in three classical problems, Sitnikov&#x27;s among them.">
+<meta name="author" content="Julien Dubiel">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/results/44-boomerang-stars/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/results/44-boomerang-stars/">
+<meta property="og:title" content="Oscillatory motions of the three-body problem fill no open set">
+<meta property="og:description" content="Alekseev conjectured in 1970 that oscillatory motions have measure zero. We prove that they are nowhere dense in three classical problems, Sitnikov&#x27;s among them.">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Oscillatory motions of the three-body problem fill no open set", "alternativeHeadline": "XLIV. Boomerang stars", "abstract": "Alekseev conjectured in 1970 that oscillatory motions have measure zero. We prove that they are nowhere dense in three classical problems, Sitnikov's among them.", "url": "https://dubrzr.github.io/three-body-proofs/results/44-boomerang-stars/", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/2610.25750"]}</script>
+<style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html{background:#000;color:#dcd6c8;font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:22px 20px 60px;max-width:44rem;overflow-wrap:break-word}
+a{color:#fff;text-decoration-color:#8b8272;text-underline-offset:4px;text-decoration-thickness:1.2px}a:hover{text-decoration-color:currentColor}a:focus-visible{outline:2px solid #f2a010;outline-offset:3px}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;font-weight:400;color:#fff;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(31px,7.4vw,46px);margin:26px 0 14px}h2{font-size:29px;margin:44px 0 10px}h3{font-size:23px;margin:28px 0 6px}
+.resume{font-size:21px;color:#fff}.nav{font-size:17px;color:#a49b8a}.franc{border-left:3px solid #f2a010;padding:2px 0 2px 14px;margin:24px 0;color:#dcd6c8}
+img{max-width:100%;height:auto;background:#fff;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;background:#14120f;padding:12px 14px}code{font-size:.86em;color:#f0e9d8}
+.tab{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;min-width:100%}th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid #3a352c}th{color:#fff}
+blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{list-style:none;padding:0}.liste li{margin:0 0 20px}.liste a{font-size:21px}.liste span{display:block}footer{margin-top:56px;border-top:1px solid #3a352c;padding-top:16px;font-size:17px;color:#a49b8a}
+</style>
+</head>
+<body>
+<p class="nav"><a href="../../en/">Three bodies, the films</a>, <a href="../">all the results</a></p>
+<h1>Oscillatory motions of the three-body problem fill no open set</h1>
+<div class="resume"><p>A boomerang star goes farther and farther away, without any limit, and yet it always comes back. Such motions exist. Can one of them happen by luck? We prove that no patch of starting points, however small, is made of boomerangs: as close as you like to each of them, another start sends the star away for ever.</p></div>
+<p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in January 2027. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/44-boomerang-stars/README.md">the folder of result XLIV</a> on GitHub.</p>
+<main><p><strong>Read the paper: <a href="../../papers/oscillatory-motions-fill-no-open-set/">Oscillatory motions fill no open set</a></strong> (7 pages).</p>
+<p><strong>Read the paper:</strong> <a href="../../papers/oscillatory-motions-fill-no-open-set/">Oscillatory motions fill no open set</a> (7 pages).</p>
+<p><img loading="lazy" alt="Left: the starts of Sitnikov's problem. Right: the two families of windows" src="https://github.com/Dubrzr/three-body-proofs/raw/main/results/44-boomerang-stars/paper/figure.png" /></p>
+<h2>Statement</h2>
+<p>In three classical versions of the three-body problem, the oscillatory motions form a nowhere dense set, and each of them is a limit of motions which escape:</p>
+<ol>
+<li>Sitnikov's problem, for every eccentricity between 0 and 1;</li>
+<li>the planar circular restricted problem, for every mass ratio and every large Jacobi constant;</li>
+<li>the isosceles problem with three positive masses and a rotation, outside of a closed set of measure zero of masses and eccentricities (three equal masses with eccentricity 1/2 are not in it).</li>
+</ol>
+<p>In Sitnikov's problem, moreover, almost every motion which never escapes is either inside an island of motions which never escape, and then it is bounded, or it has zero Lyapunov exponents. So almost every oscillatory motion has zero Lyapunov exponents.</p>
+<h2>The question</h2>
+<p>Alekseev conjectured in 1970 that oscillatory motions have measure zero: a start taken at random has no chance to give one. According to <a href="https://arxiv.org/abs/2610.25750">Gorodetski and Kaloshin</a>, the conjecture probably goes back to Kolmogorov, and Arnold called it the central problem of celestial mechanics. It is still open, also for the three problems above. <strong>This result does not prove it.</strong> It proves the same statement with "patch" in the place of "positive measure", and says what a counterexample would look like.</p>
+<h2>What was known</h2>
+<ul>
+<li>Oscillatory motions exist: Sitnikov (1960), then Alekseev, Moser, and many others.</li>
+<li>They are numerous in the sense of dimension: Gorodetski and Kaloshin proved that the dimension of their set is often as large as possible.</li>
+<li>We have found neither of the two statements above in the literature. The idea that the small area near a fixed point forbids some patches is due to Mather (1981), for maps of a compact surface.</li>
+</ul>
+<h2>How it works</h2>
+<ol>
+<li><strong>Two windows.</strong> When the star crosses the plane of the pair, the pair is opening or closing. At some moments of its cycle a fast star is thrown away for ever. So a star which comes back from a long trip and leaves for another one can only leave at certain moments, and come back at certain moments.</li>
+<li><strong>Same windows, same length.</strong> Take a patch of starts which never escape. All of them must use the same window to leave and the same window to come back. So their long trips last the same time, up to two turns of the pair.</li>
+<li><strong>No room.</strong> Gravity keeps the area of the patch. But all the trips which last longer than a given time fill a very small area, which tends to zero when this time grows. The patch does not fit in. So its trips cannot become longer and longer.</li>
+</ol>
+<h2>Status</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked by Coq</td>
+<td>in part: the windows, the argument of the patch, and the fact that of two stars launched together the faster stays ahead, <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/44-boomerang-stars/coq/Oscillatory.v"><code>coq/Oscillatory.v</code></a>. The conservation of the area and the continuity of the motions are hypotheses there</td>
+</tr>
+<tr>
+<td>Rests on</td>
+<td>no other result of this repository (<a href="https://github.com/Dubrzr/three-body-proofs/blob/main/CHECKS.md">the whole picture</a>)</td>
+</tr>
+<tr>
+<td>With interval arithmetic</td>
+<td>the small lemma on the windows, for all eccentricities at once, by two independent programs; two motions of three equal masses</td>
+</tr>
+<tr>
+<td>On paper</td>
+<td>the rest, in particular the theorem on the Lyapunov exponents, which uses the theory of Katok and Strelcyn</td>
+</tr>
+<tr>
+<td>Tests, not used in the proof</td>
+<td>464 paths of starts for Sitnikov's problem, 1,464 for the planar restricted problem and 24 for three equal masses: the length of a long trip never changes by more than one turn of the pair before the path meets an escape</td>
+</tr>
+<tr>
+<td>Altered versions</td>
+<td>eight, all rejected by Coq</td>
+</tr>
+<tr>
+<td>What must be trusted</td>
+<td>the written proof, the quoted theorems, the C++ programs, and Coq 8.18 with its usual axioms</td>
+</tr>
+<tr>
+<td>Reviewed by a specialist</td>
+<td>no</td>
+</tr>
+<tr>
+<td>New</td>
+<td>as far as we know</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/44-boomerang-stars/paper"><code>paper</code></a>: the paper, its source and its figure.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/44-boomerang-stars/coq"><code>coq</code></a>: <code>bash verify.sh</code> takes a few seconds, with Coq 8.18.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/44-boomerang-stars/numerics"><code>numerics</code></a>: <code>lemma2.cpp</code> and <code>lemma2_capd.cpp</code> check the lemma on the windows, <code>equal_masses_capd.cpp</code> the statement on three equal masses; <code>tests</code> contains the tests and the programs of the figure.</li>
+</ul>
+<h2>Where to look for a mistake</h2>
+<p>First in Section 2 of the paper, "Long trips have the same length": everything else rests on this half page. Then in Section 3, for the other two problems, and in the two steps in italics of Section 4.</p></main>
+<footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
+</body>
+</html>
