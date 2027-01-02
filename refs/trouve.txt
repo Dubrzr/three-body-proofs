@@ -1,0 +1,57 @@
+10.1016/0022-0396(87)90031-3 | Spiralling invariant manifolds | Moeckel | 1987 | Journal of Differential Equations
+10.1007/978-3-642-86458-2_34 | Invariant Manifolds in Infinite Dimensions | Vanderbauwhede | 1987 | Dynamics of Infinite Dimensional Systems
+10.1016/0040-9383(87)90002-4 | Involutions on odd-dimensional manifolds and the De Rham invariant | Kahn | 1987 | Topology
+--
+10.1007/bf00251426 | Chaotic dynamics near triple collision | Moeckel | 1989 | Archive for Rational Mechanics and Analysis
+10.1134/s1560354723040020 | Total Collision with Slow Convergence to a Degenerate Central Configuration | Moeckel | 2023 | Regular and Chaotic Dynamics
+10.1134/s1560354707050012 | Symbolic dynamics in the planar three-body problem | Moeckel | 2007 | Regular and Chaotic Dynamics
+--
+10.1007/bf01231016 | Structural stability of homothetic solutions of the collinearn-body problem | Devaney | 1979 | Celestial Mechanics
+10.2307/2374144 | On the Stability of Hill's Solutions of the Plane Restricted Three Body Problem | Kummer | 1979 | American Journal of Mathematics
+10.20537/nd221202 | On Stability of the Collinear Libration Point $L_{1}$ in the Planar Restricted Circular Photogravita | ,Bardin,,Avdyushkin | 2022 | Nelineinaya Dinamika
+--
+10.1016/0022-0396(73)90077-6 | A stable manifold theorem for degenerate fixed points with applications to celestial mechanics | McGehee | 1973 | Journal of Differential Equations
+10.1007/bf01228390 | About the stability of the libration points of a rotating triaxial ellipsoid in a degenerate case | Zhuravlev | 1973 | Celestial Mechanics
+10.1007/bfb0060051 | The stable manifold theorem via an isolating block | McGehee | 1973 | Lecture Notes in Mathematics
+--
+10.1007/bf01390175 | Triple collision in the collinear three-body problem | McGehee | 1974 | Inventiones Mathematicae
+10.1006/jdeq.1998.3453 | Triple Collision in the Quasi-Homogeneous Collinear Three-Body Problem | Pérez-Chavela,Vela-Arévalo | 1998 | Journal of Differential Equations
+10.1007/bf01228513 | The three-body problem near triple collision | Waldvogel | 1976 | Celestial Mechanics
+--
+10.1007/s00222-015-0591-y | Oscillatory motions for the restricted planar circular three body problem | Guardia,Martín,Seara | 2015 | Inventiones mathematicae
+10.1007/s00220-025-05283-9 | Oscillatory Motions, Parabolic Orbits and Collision Orbits in the Planar Circular Restricted Three-B | Lamas,Guardia,Seara | 2025 | Communications in Mathematical Physics
+10.5821/dissertation-2117-439683 | Oscillatory motions, parabolic orbits and collision orbits in the planar circular restricted three-b | Lamas Rodríguez | None | 
+--
+10.1016/0021-8928(84)90078-9 | The separation of motions in systems with rapidly rotating phase | Neishtadt | 1984 | Journal of Applied Mathematics and Mechanics
+10.1134/s1560354712030100 | On phenomenon of scattering on resonances associated with discretisation of systems with fast rotati | Neishtadt,Su | 2012 | Regular and Chaotic Dynamics
+10.1051/epn/19841501005 | Rapidly Rotating Nuclei | Garrett,Hagemann,Herskind | 1984 | Europhysics News
+--
+10.1017/cbo9780511809187 | Introduction to the Modern Theory of Dynamical Systems | Katok,Hasselblatt | 1995 | 
+10.1137/1038033 | Introduction to the Modern Theory of Dynamical Systems (Anatole Katok and Boris Hasselblatt) | Swanson | 1996 | SIAM Review
+10.1017/s0143385797098842 | INTRODUCTION TO THE MODERN THEORY OF DYNAMICAL SYSTEMS 
+<i>By </i> ANATOLE KATOK and BORIS HASSELBLA | RUELLE | 1997 | Ergodic Theory and Dynamical Systems
+--
+10.1090/conm/198/02494 | The symmetric central configurations of four equal masses | Albouy | 1996 | Contemporary Mathematics
+10.3390/sym12040648 | The Axisymmetric Central Configurations of the Four-Body Problem with Three Equal Masses | Kővári,Érdi | 2020 | Symmetry
+10.1007/s10569-014-9556-5 | Orbits near central configurations for four equal masses | Sweatman | 2014 | Celestial Mechanics and Dynamical Astronomy
+--
+10.1007/s10569-019-9920-6 | Central configurations in planar n-body problem with equal masses for $$n=5,6,7$$ | Moczurad,Zgliczyński | 2019 | Celestial Mechanics and Dynamical Astronomy
+10.1007/s10569-020-09993-1 | Central configurations in the spatial n-body problem for $$n=5,6$$ with equal masses | Moczurad,Zgliczyński | 2020 | Celestial Mechanics and Dynamical Astronomy
+10.3390/sym12040648 | The Axisymmetric Central Configurations of the Four-Body Problem with Three Equal Masses | Kővári,Érdi | 2020 | Symmetry
+--
+10.1016/j.jde.2019.11.100 | Invariant manifolds of parabolic fixed points (I). Existence and dependence on parameters | Baldomá,Fontich,Martín | 2020 | Journal of Differential Equations
+10.1016/j.jde.2019.11.099 | Invariant manifolds of parabolic fixed points (II). Approximations by sums of homogeneous functions | Baldomá,Fontich,Martín | 2020 | Journal of Differential Equations
+10.3934/dcds.2017177 | Gevrey estimates for one dimensional parabolic invariant manifolds of non-hyperbolic fixed points | Baldomá,Fontich,Martín | 2017 | Discrete and Continuous Dynamical Systems
+--
+10.1007/s11786-014-0181-1 | Coquelicot: A User-Friendly Library of Real Analysis for Coq | Boldo,Lelay,Melquiond | 2014 | Mathematics in Computer Science
+10.1007/978-3-642-35308-6_22 | Improving Real Analysis in Coq: A User-Friendly Approach to Integrals and Derivatives | Boldo,Lelay,Melquiond | 2012 | Lecture Notes in Computer Science
+10.1109/arith.2011.40 | Flocq: A Unified Library for Proving Floating-Point Algorithms in Coq | Boldo,Melquiond | 2011 | 2011 IEEE 20th Symposium on Computer Arithmetic
+--
+10.1007/s10817-015-9350-4 | Proving Tight Bounds on Univariate Expressions with Elementary Functions in Coq | Martin-Dorel,Melquiond | 2015 | Journal of Automated Reasoning
+10.1007/s10817-023-09679-x | Enabling Floating-Point Arithmetic in the Coq Proof Assistant | Martin-Dorel,Melquiond,Roux | 2023 | Journal of Automated Reasoning
+10.1007/978-3-540-71070-7_2 | Proving Bounds on Real-Valued Functions with Computations | Melquiond | None | Lecture Notes in Computer Science
+--
+10.1007/s11433-017-9078-5 | More than six hundred new families of Newtonian periodic planar collisionless three-body orbits | Li,Liao | 2017 | Science China Physics, Mechanics &amp; Astronomy
+10.1016/j.newast.2019.01.003 | Collisionless periodic orbits in the free-fall three-body problem | Li,Liao | 2019 | New Astronomy
+10.1007/s11433-014-5563-5 | On the stability of the three classes of Newtonian three-body planar periodic orbits | Li,Liao | 2014 | Science China Physics, Mechanics &amp; Astronomy
+--
