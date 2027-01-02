@@ -33,7 +33,7 @@ It does not cover the ion H⁻ (Z = 1), a nucleus which moves, or electrons whic
 
 1. **Delay and energy.** Compare two motions. In the second one the left electron is a little late. Because of the repulsion the two electrons exchange a little more or a little less energy. If the late electron receives energy, it goes farther, comes back later, and the delay grows.
 2. **The right correction.** At a given time the exchange may have the wrong sign. We found a formula for a correction which makes the sign always right. So one number, made with the delay and the energy, can only increase. It comes down to one inequality between four numbers.
-3. **Two barriers.** An electron which goes away with enough energy never comes back. An electron which leaves the nucleus while the other one falls, with enough energy, never comes back either. Each time we give the exact limit, with a formula, and a quantity which can only increase beyond it.
+3. **Two barriers.** An electron which goes away with enough energy never comes back. An electron which leaves the nucleus while the other one falls, with enough energy, never comes back either. Each time we give a limit, with a formula, and a quantity which can only increase beyond it.
 4. **Order.** Put the starts on a map (the picture). Along a curve which goes up, from one barrier to the other, the possible futures appear in order: the other electron hits next, then the same one hits again. Each of the two parts is sent by the motion to a curve which goes again from one barrier to the other. So we can choose the next hit, then the following one, and so on: every sequence occurs. And if two starts had the same sequence, the distance between them would grow for ever, by step 2: so there is only one.
 
 ## Status
@@ -42,7 +42,7 @@ It does not cover the ion H⁻ (Z = 1), a nucleus which moves, or electrons whic
 |---|---|
 | Checked by Coq | points 1 and 2, completely, from Newton's equations on, for all Z ≥ 2 and all negative energies: theorems `main` and `main2`, in [`coq/Final.v`](coq/Final.v) and [`coq/Final2.v`](coq/Final2.v). What is proved is written in one short file, [`coq/Statement.v`](coq/Statement.v) |
 | Rests on | no other result of this repository ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
-| On paper | point 3. It uses a general theorem of Katok and Strelcyn (1986), which does not exist in Coq |
+| On paper | point 3. It uses a general theorem of Katok and Strelcyn (1986), which has not been formalized, as far as we know |
 | With interval arithmetic | the main inequality once more, with a second program in C++: 1 second |
 | Tests, not used in the proof | a program written separately tried the lemmas on 90,860 pairs of hits and 5,020 other starts, without any exception; it finds the periodic motion of each short sequence, and its instability agrees with the table of the textbook, with four decimals, for the seven shortest ones |
 | Altered versions | eighteen, all rejected by Coq |
