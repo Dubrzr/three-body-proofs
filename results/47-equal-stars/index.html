@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No relative equilibrium of equal masses is stable</title>
+<meta name="description" content="Moeckel&#x27;s conjecture on relative equilibria, for equal masses: in the planar n-body problem, no relative equilibrium of n equal masses is linearly stable, for every n ≥ 3.">
+<meta name="author" content="Julien Dubiel">
+<link rel="canonical" href="https://dubrzr.github.io/three-body-proofs/results/47-equal-stars/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dubrzr.github.io/three-body-proofs/results/47-equal-stars/">
+<meta property="og:title" content="No relative equilibrium of equal masses is stable">
+<meta property="og:description" content="Moeckel&#x27;s conjecture on relative equilibria, for equal masses: in the planar n-body problem, no relative equilibrium of n equal masses is linearly stable, for every n ≥ 3.">
+<meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "No relative equilibrium of equal masses is stable", "alternativeHeadline": "XLVII. A merry-go-round of equal stars always breaks", "abstract": "Moeckel's conjecture on relative equilibria, for equal masses: in the planar n-body problem, no relative equilibrium of n equal masses is linearly stable, for every n ≥ 3.", "url": "https://dubrzr.github.io/three-body-proofs/results/47-equal-stars/", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/1305.3191", "https://arxiv.org/abs/1812.07279", "https://arxiv.org/abs/2006.06768", "https://arxiv.org/abs/2612.05960"]}</script>
+<style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box}html{background:#000;color:#dcd6c8;font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;padding:22px 20px 60px;max-width:44rem;overflow-wrap:break-word}
+a{color:#fff;text-decoration-color:#8b8272;text-underline-offset:4px;text-decoration-thickness:1.2px}a:hover{text-decoration-color:currentColor}a:focus-visible{outline:2px solid #f2a010;outline-offset:3px}
+h1,h2,h3{font-family:"Old Standard TT",Georgia,serif;font-weight:400;color:#fff;line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(31px,7.4vw,46px);margin:26px 0 14px}h2{font-size:29px;margin:44px 0 10px}h3{font-size:23px;margin:28px 0 6px}
+.resume{font-size:21px;color:#fff}.nav{font-size:17px;color:#a49b8a}.franc{border-left:3px solid #f2a010;padding:2px 0 2px 14px;margin:24px 0;color:#dcd6c8}
+img{max-width:100%;height:auto;background:#fff;border-radius:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45;background:#14120f;padding:12px 14px}code{font-size:.86em;color:#f0e9d8}
+.tab{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;min-width:100%}th,td{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid #3a352c}th{color:#fff}
+blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{list-style:none;padding:0}.liste li{margin:0 0 20px}.liste a{font-size:21px}.liste span{display:block}footer{margin-top:56px;border-top:1px solid #3a352c;padding-top:16px;font-size:17px;color:#a49b8a}
+</style>
+</head>
+<body>
+<p class="nav"><a href="../../en/">Three bodies, the films</a>, <a href="../">all the results</a></p>
+<h1>No relative equilibrium of equal masses is stable</h1>
+<div class="resume"><p>Stars can turn together like the horses of a merry-go-round, without changing their distances. Can such a merry-go-round resist a small push? The rings of Saturn do it, because Saturn is very heavy. We prove that stars of equal masses never can, whatever their number and their figure: a small push grows exponentially, and the figure breaks. This was a conjecture of Moeckel, known only for 3, 4, and 24,306 stars or more.</p></div>
+<p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in January 2027. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/47-equal-stars/README.md">the folder of result XLVII</a> on GitHub.</p>
+<main><p><strong>Read the paper: <a href="../../papers/no-relative-equilibrium-of-equal-masses-is-stable/">No relative equilibrium of equal masses is stable</a></strong> (6 pages).</p>
+<p><img loading="lazy" alt="Left: the inequality of one variable which settles all the cases from 10 stars on. Right: two numbers computed from each figure; a stable figure would be in the coloured region" src="https://github.com/Dubrzr/three-body-proofs/raw/main/results/47-equal-stars/paper/figure.png" /></p>
+<h2>Statement</h2>
+<p>A <em>relative equilibrium</em> is a motion of n bodies in the plane, under Newton's law, in which they turn around their centre of mass like the points of a rigid body. It is <em>spectrally stable</em> if all the eigenvalues of the linearized motion are imaginary, apart from eight trivial ones.</p>
+<ol>
+<li>For every n ≥ 3, no relative equilibrium of n equal masses is spectrally stable. The same is true for masses close enough to equal ones.</li>
+<li>If n bodies with arbitrary masses have a spectrally stable relative equilibrium, the largest mass is more than n^(1/3)/8 times the average mass.</li>
+</ol>
+<h2>The question</h2>
+<p>In all the known stable examples one body is much heavier than the others. Rick Moeckel asked whether it is always so. This is problem 15 in the list of <a href="https://arxiv.org/abs/1305.3191">Albouy, Cabral and Santos</a> (2012), who note that even the case of equal masses was proved only for 3, 4, and at least 24,306 bodies. Richard Montgomery states the case of masses close to equal ones, for every n, as a conjecture of Moeckel in chapter 1 of his book <a href="https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf">Four open questions for the N-body problem</a>. <strong>This result proves it.</strong> The full question of Moeckel, for arbitrary masses and more than four bodies, remains open.</p>
+<h2>What was known</h2>
+<ul>
+<li>n = 3: Euler and Lagrange. n = 4: Albouy (1996) found all the relative equilibria of four equal masses. <a href="https://arxiv.org/abs/2612.05960">Hu and Wu</a> (December 2026) proved the full conjecture, for arbitrary masses, when n = 4.</li>
+<li>n ≥ 24,306: Roberts (1999), <em>Spectral instability of relative equilibria in the planar n-body problem</em>.</li>
+<li>n = 5, 6, 7: <a href="https://arxiv.org/abs/1812.07279">Moczurad and Zgliczyński</a> (2019) proved by computer that there are exactly 5, 9 and 14 relative equilibria of equal masses, and <a href="https://arxiv.org/abs/2006.06768">observed</a> numerically that they are unstable.</li>
+</ul>
+<h2>How it works</h2>
+<ol>
+<li><strong>Two numbers.</strong> If the figure is stable, the frequencies of its small oscillations are real numbers. So the sum of their squares and the sum of their fourth powers are not negative. These two sums are explicit functions of the distances and of the angles. Roberts used the first one.</li>
+<li><strong>Ten stars or more.</strong> The first sum is negative for every figure of ten points or more, in equilibrium or not. This follows from one inequality between functions of one variable, the two curves of the picture on the left, and from a classical tool, the functions of positive type. The proof takes half a page.</li>
+<li><strong>Eight and nine stars.</strong> The first sum can be positive, but then the second one is negative. The same tool works with triangles of stars instead of pairs. It remains to prove an inequality between the three sides of a triangle, which the computer does.</li>
+<li><strong>Three to seven stars.</strong> All the figures are known, 34 in total. We check each of them.</li>
+</ol>
+<h2>Status</h2>
+<div class="tab"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked by Coq</td>
+<td>n ≥ 8, completely, from the equation of the relative equilibria to the sign of the two sums: theorem <code>carousel</code> in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/47-equal-stars/coq/Main.v"><code>coq/Main.v</code></a>. The inequalities are computed inside Coq. Also the inequality for all the figures of ten points or more: theorem <code>ten</code> in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/47-equal-stars/coq/Ten.v"><code>coq/Ten.v</code></a></td>
+</tr>
+<tr>
+<td>Rests on</td>
+<td>no other result of this repository (<a href="https://github.com/Dubrzr/three-body-proofs/blob/main/CHECKS.md">the whole picture</a>)</td>
+</tr>
+<tr>
+<td>With interval arithmetic</td>
+<td>the same inequalities, with programs in C++ (5 seconds), and the 34 figures of 3 to 7 stars</td>
+</tr>
+<tr>
+<td>On paper</td>
+<td>the link between stability and the two sums (half a page, standard linear algebra), the case of masses close to equal ones, and point 2 of the statement</td>
+</tr>
+<tr>
+<td>Taken from the literature</td>
+<td>the complete lists for 4, 5, 6 and 7 equal masses, and a theorem of Shub for the masses close to equal ones</td>
+</tr>
+<tr>
+<td>Altered versions</td>
+<td>eleven, all rejected by Coq</td>
+</tr>
+<tr>
+<td>What must be trusted</td>
+<td>the written proof, the quoted theorems, and Coq 8.18 with its usual axioms (real numbers, floating-point arithmetic of the processor)</td>
+</tr>
+<tr>
+<td>Reviewed by a specialist</td>
+<td>no</td>
+</tr>
+<tr>
+<td>New</td>
+<td>as far as we know: the cases 8 ≤ n ≤ 24,305, a proof for n = 5, 6, 7, and point 2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Files</h2>
+<ul>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars/paper"><code>paper</code></a>: the paper, its source and its figure.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars/coq"><code>coq</code></a>: <code>bash verify.sh</code> takes about a quarter of an hour, with Coq 8.18, Coquelicot and Interval. The order of the files is <code>Taylor</code> (interval arithmetic), <code>Tri</code> (the inequality on triangles), <code>Sums</code> and <code>Plane</code> (sums over points, pairs and triangles), <code>Waves</code>, <code>Pairs</code>, <code>Small</code> (the inequalities of one variable), <code>Ten</code>, <code>Nine</code>, <code>Close</code>, <code>Eight</code>, <code>Main</code>.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars/numerics"><code>numerics</code></a>: the C++ proofs, the certificates <code>nine.txt</code>, <code>eight.txt</code>, <code>close.txt</code>, the tests, the figure. <code>bash run.sh</code> takes about one minute.</li>
+</ul>
+<h2>Where to look for a mistake</h2>
+<p>In Section 2 of the paper, which makes the link between stability and the two sums, and in the definitions at the beginning of <code>coq/Main.v</code> and <code>coq/Plane.v</code>. For n ≥ 8 everything else is checked by Coq.</p></main>
+<footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
+</body>
+</html>
