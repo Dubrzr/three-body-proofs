@@ -1,0 +1,142 @@
+parts: 166, done: 166
+Axioms:
+Uint63.sub_spec
+  : forall x y : PrimInt63.int,
+    Uint63.to_Z (PrimInt63.sub x y) =
+    ((Uint63.to_Z x - Uint63.to_Z y) mod Uint63.wB)%Z
+FloatAxioms.sub_spec
+  : forall x y : PrimFloat.float,
+    FloatOps.Prim2SF (PrimFloat.sub x y) =
+    FloatAxioms.SF64sub (FloatOps.Prim2SF x) (FloatOps.Prim2SF y)
+PrimInt63.sub : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimFloat.sub : PrimFloat.float -> PrimFloat.float -> PrimFloat.float
+FloatAxioms.sqrt_spec
+  : forall x : PrimFloat.float,
+    FloatOps.Prim2SF (PrimFloat.sqrt x) =
+    FloatAxioms.SF64sqrt (FloatOps.Prim2SF x)
+PrimFloat.sqrt : PrimFloat.float -> PrimFloat.float
+ClassicalDedekindReals.sig_not_dec : forall P : Prop, {~ ~ P} + {~ P}
+ClassicalDedekindReals.sig_forall_dec
+  : forall P : nat -> Prop,
+    (forall n : nat, {P n} + {~ P n}) ->
+    {n : nat | ~ P n} + {forall n : nat, P n}
+FloatAxioms.opp_spec
+  : forall x : PrimFloat.float,
+    FloatOps.Prim2SF (PrimFloat.opp x) = SpecFloat.SFopp (FloatOps.Prim2SF x)
+PrimFloat.opp : PrimFloat.float -> PrimFloat.float
+FloatAxioms.of_uint63_spec
+  : forall n : PrimInt63.int,
+    FloatOps.Prim2SF (PrimFloat.of_uint63 n) =
+    SpecFloat.binary_normalize FloatOps.prec FloatOps.emax 
+      (Uint63.to_Z n) 0 false
+PrimFloat.of_uint63 : PrimInt63.int -> PrimFloat.float
+Uint63.of_to_Z : forall x : PrimInt63.int, Uint63.of_Z (Uint63.to_Z x) = x
+PrimFloat.normfr_mantissa : PrimFloat.float -> PrimInt63.int
+FloatAxioms.next_up_spec
+  : forall x : PrimFloat.float,
+    FloatOps.Prim2SF (PrimFloat.next_up x) =
+    FloatAxioms.SF64succ (FloatOps.Prim2SF x)
+PrimFloat.next_up : PrimFloat.float -> PrimFloat.float
+FloatAxioms.next_down_spec
+  : forall x : PrimFloat.float,
+    FloatOps.Prim2SF (PrimFloat.next_down x) =
+    FloatAxioms.SF64pred (FloatOps.Prim2SF x)
+PrimFloat.next_down : PrimFloat.float -> PrimFloat.float
+FloatAxioms.mul_spec
+  : forall x y : PrimFloat.float,
+    FloatOps.Prim2SF (PrimFloat.mul x y) =
+    FloatAxioms.SF64mul (FloatOps.Prim2SF x) (FloatOps.Prim2SF y)
+PrimFloat.mul : PrimFloat.float -> PrimFloat.float -> PrimFloat.float
+Uint63.ltb_spec
+  : forall x y : PrimInt63.int,
+    PrimInt63.ltb x y = true <-> (Uint63.to_Z x < Uint63.to_Z y)%Z
+PrimInt63.ltb : PrimInt63.int -> PrimInt63.int -> bool
+PrimFloat.ltb : PrimFloat.float -> PrimFloat.float -> bool
+Uint63.lsr_spec
+  : forall x p : PrimInt63.int,
+    Uint63.to_Z (PrimInt63.lsr x p) = (Uint63.to_Z x / 2 ^ Uint63.to_Z p)%Z
+PrimInt63.lsr : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63.lsl_spec
+  : forall x p : PrimInt63.int,
+    Uint63.to_Z (PrimInt63.lsl x p) =
+    ((Uint63.to_Z x * 2 ^ Uint63.to_Z p) mod Uint63.wB)%Z
+PrimInt63.lsl : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63.lor_spec
+  : forall x y i : PrimInt63.int,
+    Uint63.bit (PrimInt63.lor x y) i =
+    (Uint63.bit x i || Uint63.bit y i)%bool
+PrimInt63.lor : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+Uint63.leb_spec
+  : forall x y : PrimInt63.int,
+    PrimInt63.leb x y = true <-> (Uint63.to_Z x <= Uint63.to_Z y)%Z
+PrimInt63.leb : PrimInt63.int -> PrimInt63.int -> bool
+PrimFloat.leb : PrimFloat.float -> PrimFloat.float -> bool
+FloatAxioms.ldshiftexp_spec
+  : forall (f : PrimFloat.float) (e : PrimInt63.int),
+    FloatOps.Prim2SF (PrimFloat.ldshiftexp f e) =
+    SpecFloat.SFldexp FloatOps.prec FloatOps.emax 
+      (FloatOps.Prim2SF f) (Uint63.to_Z e - FloatOps.shift)
+PrimFloat.ldshiftexp : PrimFloat.float -> PrimInt63.int -> PrimFloat.float
+PrimInt63.land : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimInt63.int : Set
+FunctionalExtensionality.functional_extensionality_dep
+  : forall (A : Type) (B : A -> Type) (f g : forall x : A, B x),
+    (forall x : A, f x = g x) -> f = g
+FloatAxioms.frshiftexp_spec
+  : forall f : PrimFloat.float,
+    let (m, e) := PrimFloat.frshiftexp f in
+    (FloatOps.Prim2SF m, (Uint63.to_Z e - FloatOps.shift)%Z) =
+    SpecFloat.SFfrexp FloatOps.prec FloatOps.emax (FloatOps.Prim2SF f)
+PrimFloat.frshiftexp : PrimFloat.float -> PrimFloat.float * PrimInt63.int
+PrimFloat.float : Set
+FloatAxioms.eqb_spec
+  : forall x y : PrimFloat.float,
+    PrimFloat.eqb x y =
+    SpecFloat.SFeqb (FloatOps.Prim2SF x) (FloatOps.Prim2SF y)
+Uint63.eqb_refl : forall x : PrimInt63.int, PrimInt63.eqb x x = true
+Uint63.eqb_correct
+  : forall i j : PrimInt63.int, PrimInt63.eqb i j = true -> i = j
+PrimInt63.eqb : PrimInt63.int -> PrimInt63.int -> bool
+PrimFloat.eqb : PrimFloat.float -> PrimFloat.float -> bool
+FloatAxioms.div_spec
+  : forall x y : PrimFloat.float,
+    FloatOps.Prim2SF (PrimFloat.div x y) =
+    FloatAxioms.SF64div (FloatOps.Prim2SF x) (FloatOps.Prim2SF y)
+PrimFloat.div : PrimFloat.float -> PrimFloat.float -> PrimFloat.float
+FloatAxioms.compare_spec
+  : forall x y : PrimFloat.float,
+    PrimFloat.compare x y =
+    FloatAxioms.flatten_cmp_opt
+      (SpecFloat.SFcompare (FloatOps.Prim2SF x) (FloatOps.Prim2SF y))
+PrimFloat.compare
+  : PrimFloat.float -> PrimFloat.float -> PrimFloat.float_comparison
+FloatAxioms.classify_spec
+  : forall x : PrimFloat.float,
+    PrimFloat.classify x = FloatAxioms.SF64classify (FloatOps.Prim2SF x)
+PrimFloat.classify : PrimFloat.float -> FloatClass.float_class
+Classical_Prop.classic : forall P : Prop, P \/ ~ P
+Uint63.add_spec
+  : forall x y : PrimInt63.int,
+    Uint63.to_Z (PrimInt63.add x y) =
+    ((Uint63.to_Z x + Uint63.to_Z y) mod Uint63.wB)%Z
+FloatAxioms.add_spec
+  : forall x y : PrimFloat.float,
+    FloatOps.Prim2SF (PrimFloat.add x y) =
+    FloatAxioms.SF64add (FloatOps.Prim2SF x) (FloatOps.Prim2SF y)
+PrimInt63.add : PrimInt63.int -> PrimInt63.int -> PrimInt63.int
+PrimFloat.add : PrimFloat.float -> PrimFloat.float -> PrimFloat.float
+FloatAxioms.abs_spec
+  : forall x : PrimFloat.float,
+    FloatOps.Prim2SF (PrimFloat.abs x) = SpecFloat.SFabs (FloatOps.Prim2SF x)
+PrimFloat.abs : PrimFloat.float -> PrimFloat.float
+FloatAxioms.SF2Prim_Prim2SF
+  : forall x : PrimFloat.float, FloatOps.SF2Prim (FloatOps.Prim2SF x) = x
+FloatAxioms.Prim2SF_valid
+  : forall x : PrimFloat.float,
+    SpecFloat.valid_binary FloatOps.prec FloatOps.emax (FloatOps.Prim2SF x) =
+    true
+FloatAxioms.Prim2SF_SF2Prim
+  : forall x : SpecFloat.spec_float,
+    SpecFloat.valid_binary FloatOps.prec FloatOps.emax x = true ->
+    FloatOps.Prim2SF (FloatOps.SF2Prim x) = x
+TOGETHER 6 ok
