@@ -1,24 +1,26 @@
 #!/bin/bash
-# Checks Oscillatory.v, then checks that altered versions are rejected.
-set -e
-cd "$(dirname "$0")"; d=$(mktemp -d); cp Oscillatory.v "$d"; cd "$d"
-coqc Oscillatory.v > ok.txt; echo "Oscillatory.v: accepted"; grep -A12 "Axioms" ok.txt | head -14
-n=0; rej=0
-try() { n=$((n+1)); python3 - "$1" "$2" <<'P'
-import sys
-s=open('Oscillatory.v').read(); a,b=sys.argv[1:3]; assert s.count(a)>=1,a; open('Alt.v','w').write(s.replace(a,b,1))
+# The whole proof of Theorem 1 of result XLIV by Coq, from Newton's law on; then altered versions, which must be rejected; then the abstract argument (abstract.sh).
+# What is proved is written in Statement.v. Needed: Coq 8.18 and Coquelicot. One minute, and ten more for the altered versions.
+H="$(cd "$(dirname "$0")" && pwd)"; W="${1:-$(mktemp -d)}"; mkdir -p "$W"; W="$(cd "$W" && pwd)"
+F="Statement Lips Area Room Sit Air Launch Window Final Past Uniform Newton"
+for f in $F; do cp "$H/$f.v" "$W/"; done; cd "$W" || exit 1
+if grep -nE "^ *(admit|Admitted|Axiom|Parameter|Conjecture)" ./*.v; then echo "unproved statement"; exit 1; fi
+for f in $F; do coqc -w none "$f.v" > "$f.log" 2>&1 || { echo "$f.v: REJECTED"; head -20 "$f.log"; exit 1; }; echo "$f.v: accepted"; done
+cat > End.v <<'V'
+Require Import Statement Newton.
+Definition result : boomerang_theorem := boomerang.
+Check result.
+Print Assumptions result.
+V
+coqc -w none End.v > End.log 2>&1 || { cat End.log; exit 1; }
+# only the usual axioms: real numbers, classical logic, choice, functional extensionality
+python3 - <<'P' || exit 1
+import re,sys
+s=open('End.log').read(); s=s[s.index('Axioms:')+7:]
+names=re.findall(r'^([A-Za-z_][\w.]*)(?= *:|$)',s,re.M)
+bad=[n for n in names if not re.match(r'(ClassicalDedekindReals\.sig_(forall|not)_dec|Classical_Prop\.classic|FunctionalExtensionality\.functional_extensionality_dep|RelationalChoice\.relational_choice|ClassicalUniqueChoice\.dependent_unique_choice)$',n)]
+print('axioms:',', '.join(names)); print('not usual:',bad or 'none'); sys.exit(1 if bad or len(names)<4 else 0)
 P
-if coqc Alt.v >/dev/null 2>&1; then echo "ACCEPTED (bad): $1"; else rej=$((rej+1)); fi; }
-try "forall s, 0 <= s <= 1 -> t1 s - t0 s > t1 0 - t0 0 - 2." "forall s, 0 <= s <= 1 -> t1 s - t0 s > t1 0 - t0 0 - 1."
-try "(forall s k, 0 <= s <= 1 -> t1 s - t0 s > A0 -> t1 s <> IZR k + b) ->" ""
-try "t1 0 - t0 0 > A0 + 2 ->" "t1 0 - t0 0 > A0 ->"
-try "Hypothesis uneven : vstar (- ta) < vstar ta." "Hypothesis uneven : vstar (- ta) <= vstar ta."
-try "Hypothesis phi_img : forall p, D0 p -> D1 (phi p)." ""
-try "Hypothesis long_small : forall eps, eps > 0 -> exists A, area (fun x => D0 x /\\ T x > A) < eps.
-
-  (* a patch" "Hypothesis long_small : forall eps, eps > 0 -> exists A, area (fun x => D0 x /\\ T x > A) < 1 + eps.
-
-  (* a patch"
-try "Hypothesis faster : w1 0 < w2 0." "Hypothesis faster : w1 0 <= w2 0."
-try "Theorem faster_stays_ahead : forall t, 0 < t <= tau -> z1 t < z2 t." "Theorem faster_stays_ahead : forall t, 0 <= t <= tau -> z1 t < z2 t."
-echo "altered versions rejected: $rej of $n"
+echo "RESULT XLIV: Theorem 1 is verified, for every eccentricity between 0 and 1"
+bash "$H/altered.sh" "$W" || exit 1
+bash "$H/abstract.sh"

@@ -91,11 +91,19 @@ At the times $\pm t_1$ we have $u=\pm\frac\pi2$ and $r=\frac12$: the pair has it
 \[
 \frac{dJ}{du}=\frac{\sin u\,(1-e\cos u)}{(z^2+r^2)^{3/2}} .
 \]
-So $J$ increases while the pair opens and decreases while it closes. Let us compare the times $u$ and $2k\pi-u$: $r$ is the same, $\sin u$ has opposite values. As long as $z$ increases, what $J$ wins or loses in a half period is less than what it lost or won in the half period before.
+So $J$ increases while the pair opens and decreases while it closes. Let us compare the times $u$ and $2k\pi-u$: $r$ is the same, $\sin u$ has opposite values. As long as $z$ increases, what $J$ wins or loses in a half period is less than what it lost or won in the half period before. We also need to know that the body climbs fast enough: at the time $\tau$ after the launch,
+\begin{equation}\label{climb}
+z+0.1325\,z^2\ge1.414\,\tau\qquad\text{as long as }\tfrac12\dot z^2\ge(z^2+1)^{-1/2},
+\end{equation}
+because $(1+0.265\,z)^4\ge1+z^2$, so that $(1+0.265\,z)\,\dot z\ge\sqrt2$.
 
-\emph{Start at $u=\frac\pi2$.} Here $J>0$ on $(\frac\pi2,\frac{3\pi}2]$, so $z$ increases. Between $\frac{3\pi}2$ and $2\pi$ the loss is at most $z(\frac{3\pi}2)^{-3}$, and there is no net loss later. Since $J-z^{-3}>1.6$ at $u=\frac{3\pi}2$, the energy $E$ stays above $\frac25e$, and the body escapes with a positive speed. \emph{Start at $u=-\frac\pi2$.} If the body never came back, $z$ would increase for ever. After $u=\frac\pi2$ the quantity $J$ could not win more than $(1+\frac e2)z(\frac\pi2)^{-3}$. Since $J+(1+\frac e2)z^{-3}<-1.5$ at $u=\frac\pi2$, we would have $E<-\frac38e$ for ever, so $z$ would be bounded, which is impossible. So the body comes back.
+\emph{Start at $u=\frac\pi2$.} Until $u=\frac\pi2+0.2$ we have $z<0.48$ and $r<0.6$, so $J$ wins at least $0.43$. As long as $J\ge0$, \eqref{climb} holds, because $r\le1$; it gives $z\ge1.79$ at $u=\pi$. From $u=\pi$ to $u=2\pi$, $J$ loses at most
+\[
+1.79^{-3}\int_\pi^{2\pi}|\sin u|\,(1-e\cos u)\,du=2\cdot1.79^{-3}<0.35 .
+\]
+So $J>0.08$ at $u=2\pi$, and there is no net loss later: the energy $E$ stays above $\frac e{50}$, and the body escapes with a positive speed.
 
-The two numerical inequalities concern the solutions of a differential equation on an interval of length $\pi$, for $e\in[0,1]$. We proved them by interval arithmetic, with two independent programs; each needs a few seconds.
+\emph{Start at $u=-\frac\pi2$.} If the body never came back, $z$ would increase for ever. As $\frac12\dot z^2-(z^2+1)^{-1/2}$ does not increase, and its limit is $\ge0$, \eqref{climb} would hold for ever. With $\tau=u+\frac\pi2-e(1+\sin u)$ it gives $z\ge1.14$ at $u=\frac\pi2-0.2$ and $z\ge1.35$ at $u=\frac\pi2$; and $z\le2(u+\frac\pi2)$ for $u\le0$. Let us compare $-u$ and $u$ for $0\le u\le\frac\pi2$. What $J$ loses at $-u$ is more than what it wins at $u$; per unit of $u$ the difference is at least $2.5$ for $\frac\pi2-0.2\le u\le\frac\pi2-0.1$, and at least $5.2$ after. So $J\le-0.77$ at $u=\frac\pi2$. Then, until $u=\pi$, $J$ wins at most $\frac32(1.35^2+\frac14)^{-3/2}<0.51$. So $J<-0.26$ at $u=\pi$, and for ever after. Then $E<-0.06\,e$ for ever, and $z$ would be bounded, which is impossible. So the body comes back.
 \end{proof}
 
 \subsection*{Two windows} Put $a=-t_1$, so that $\vs(-a)<\vs(a)$. Let $A_0$ be an upper bound of $T(v,a)$ for $0<v\le\vs(-a)$; it exists by Lemma \ref{L1}. Let $p\in\Dz$ with $T(p)>A_0$.
@@ -179,7 +187,7 @@ A component of the interior of $\K$ is an island, mapped into itself by a power 
 
 A nowhere dense set can have a positive measure, so Alekseev's conjecture remains open; for the Sitnikov problem it is now a question about motions with zero exponents only. In the planar three-body problem with three positive masses there are three degrees of freedom, and the times at which a body can leave depend on the ellipse of the pair. When this ellipse changes, a window could perhaps be shifted by a whole period, and we do not know how to exclude an open set of oscillatory motions.
 
-\emph{Verification.} The proof assistant Coq has checked that the fast body stays ahead (Lemma \ref{L1}), the two windows, and the deduction of Theorem \ref{T1} from them for starts in the plane of the pair; the rest of Lemma \ref{L1}, the conservation of area and Lemma \ref{L2} are hypotheses there. Lemma \ref{L2} and the statement on equal masses rest on interval arithmetic. The rest is proved by hand, with the help of the quoted theorems. As a test, we followed about two thousand paths of starts in the three problems: none of them contradicts \eqref{same}. We have not found these theorems in the literature, and no specialist has read this note yet.
+\emph{Verification.} The proof assistant Coq has checked the whole proof of Theorem \ref{T1}, from Newton's law on. There, the areas are measured at the moments when the pair begins a new turn, and the infinite past of the motions of $U$ is deduced from Baire's theorem. For the two other problems, Coq has only checked the abstract form of the argument, with the two windows and the conservation of the area as hypotheses. Theorems \ref{T2} and \ref{T3} are proved by hand, with the help of the quoted theorems, and the statement on equal masses rests on interval arithmetic. As a test, we followed about two thousand paths of starts in the three problems: none of them contradicts \eqref{same}. We have not found these theorems in the literature, and no specialist has read this note yet.
 
 \begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}
 \bibitem{Al} V. M. Alekseev, \emph{Sur l'allure finale du mouvement dans le probl\`eme des trois corps}, Actes du Congr\`es International des Math\'ematiciens (Nice, 1970), vol. 2, 893--907.

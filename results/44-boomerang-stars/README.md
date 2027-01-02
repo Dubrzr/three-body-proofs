@@ -34,26 +34,28 @@ Alekseev conjectured in 1970 that oscillatory motions have measure zero: a start
 2. **Same windows, same length.** Take a patch of starts which never escape. All of them must use the same window to leave and the same window to come back. So their long trips last the same time, up to two turns of the pair.
 3. **No room.** Gravity keeps the area of the patch. But all the trips which last longer than a given time fill a very small area, which tends to zero when this time grows. The patch does not fit in. So its trips cannot become longer and longer.
 
+For Sitnikov's problem the whole proof is elementary: no theorem more recent than Baire's (1899) is needed, and no computer.
+
 ## Status
 
 | | |
 |---|---|
-| Checked by Coq | in part: the windows, the argument of the patch, and the fact that of two stars launched together the faster stays ahead, [`coq/Oscillatory.v`](coq/Oscillatory.v). The conservation of the area and the continuity of the motions are hypotheses there |
+| Checked by Coq | point 1, Sitnikov's problem, completely, from Newton's law on and for all eccentricities between 0 and 1: [`coq/Statement.v`](coq/Statement.v) contains the statement, and can be read without the other files. In the other files, 1,900 lines: the motions exist for all times; the two launches with the speed 2, which give the two windows; the faster star stays ahead; the area is kept; the argument of the patch |
 | Rests on | no other result of this repository ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
-| With interval arithmetic | the small lemma on the windows, for all eccentricities at once, by two independent programs; two motions of three equal masses |
-| On paper | the rest, in particular the theorem on the Lyapunov exponents, which uses the theory of Katok and Strelcyn |
+| On paper | points 2 and 3, and the theorem on the Lyapunov exponents. They use published theorems: McGehee, Neishtadt, Moser, Guardia, Martín and Seara, Katok and Strelcyn. For them Coq checks only the abstract form of the argument ([`coq/Oscillatory.v`](coq/Oscillatory.v)), where the conservation of the area and the continuity of the motions are hypotheses |
+| With interval arithmetic | two motions of three equal masses, for point 3. The two launches have also been checked in this way, by two independent programs; the proof does not need them any more |
 | Tests, not used in the proof | 464 paths of starts for Sitnikov's problem, 1,464 for the planar restricted problem and 24 for three equal masses: the length of a long trip never changes by more than one turn of the pair before the path meets an escape |
-| Altered versions | eight, all rejected by Coq |
-| What must be trusted | the written proof, the quoted theorems, the C++ programs, and Coq 8.18 with its usual axioms |
+| Altered versions | 28, all rejected by Coq: twenty for point 1, eight for the abstract argument |
+| What must be trusted | for point 1, Coq 8.18 with its usual axioms (real numbers, classical logic, choice), and nothing else. For the rest, the written proof, the quoted theorems and one C++ program |
 | Reviewed by a specialist | no |
 | New | as far as we know |
 
 ## Files
 
 - [`paper`](paper): the paper, its source and its figure.
-- [`coq`](coq): `bash verify.sh` takes a few seconds, with Coq 8.18.
+- [`coq`](coq): `bash verify.sh` takes one minute, with Coq 8.18 and Coquelicot, and ten more for the altered versions. `Statement.v` is the statement, `Newton.v` ends the proof.
 - [`numerics`](numerics): `lemma2.cpp` and `lemma2_capd.cpp` check the lemma on the windows, `equal_masses_capd.cpp` the statement on three equal masses; `tests` contains the tests and the programs of the figure.
 
 ## Where to look for a mistake
 
-First in Section 2 of the paper, "Long trips have the same length": everything else rests on this half page. Then in Section 3, for the other two problems, and in the two steps in italics of Section 4.
+For point 1, in the definitions of [`coq/Statement.v`](coq/Statement.v): do they say what the sentence in words says? For the rest, first in Section 2 of the paper, "Long trips have the same length": everything else rests on this half page. Then in Section 3, for the other two problems, and in the two steps in italics of Section 4.

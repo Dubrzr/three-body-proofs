@@ -1,4 +1,4 @@
-# Rebuilds the Coq part of result XLIV (the central argument) on GitHub's machines, and checks the lemma on the windows with interval arithmetic.
+# Rebuilds the Coq part of result XLIV (Sitnikov's problem from Newton's law on, and the abstract argument) on GitHub's machines; then the two launches again, with interval arithmetic.
 name: Coq, result XLIV
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Coq
         run: sudo apt-get update && sudo apt-get install -y make coq libcoq-coquelicot g++
-      - name: Compile the argument, and reject the altered versions
+      - name: Compile the proof, and reject the altered versions
         run: bash coq/verify.sh
-      - name: The lemma on the windows, for all eccentricities
+      - name: The two launches, a second opinion, for all eccentricities
         run: g++ -O2 -frounding-math numerics/lemma2.cpp -o lemma2 && ./lemma2 400 2000
