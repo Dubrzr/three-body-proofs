@@ -1,0 +1,35 @@
+# Workshop: interval computations over boxes of parameters, with the library CAPD. Nothing here is a published result.
+name: Workshop, line
+on:
+  push:
+    branches: [calculs]
+    paths: ['line/lot.txt']
+permissions: {contents: write, actions: read}
+jobs:
+  line:
+    name: line ${{ matrix.i }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd line && bash lance.sh ${{ matrix.i }} 20 lot.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'line-${{ matrix.i }}', path: line/sortie, retention-days: 30, if-no-files-found: ignore}
+  collecte:
+    needs: line
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/a, pattern: 'line-*'}
+      - run: |
+          mkdir -p line_res; cat $(find /tmp/a -name 's_*.txt' | sort) > line_res/${{ github.run_id }}.txt; wc -l line_res/${{ github.run_id }}.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add line_res; git commit -q -m "Outputs of the workshop run ${{ github.run_id }}" || exit 0
+          git pull -q --rebase && git push -q
