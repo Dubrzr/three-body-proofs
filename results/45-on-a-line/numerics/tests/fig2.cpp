@@ -1,0 +1,3 @@
+#include "c3.h"
+// carte des departs (y,v) a une collision 1-2 : nombre de passages (suites de rencontres 2-3) avant le depart d'un corps (futur)
+int main(int c,char**a){masses(atof(a[1]),atof(a[2]),atof(a[3]));hh_=-M1*M2;int W=atoi(a[4]),H=atoi(a[5]);D y0=atof(a[6]),y1=atof(a[7]),v0=atof(a[8]),v1=atof(a[9]);int NM=atoi(a[10]),p=atoi(a[11]);D mu3=M3*(M1+M2)/(M1+M2+M3);TOL=1e-9;for(int j=p;j<H;j+=2){printf("%d ",j);for(int i=0;i<W;i++){D y=y0+(y1-y0)*(i+.5)/W,v=v1-(v1-v0)*(j+.5)/H;V s=dep(1,y,mu3*v);D h=.003*y;int n=0,r=1,d=1,len=0;while(n<NM){r=suiv(s,h);if(r<=0)break;if(r==d){if(++len>400)break;}else{len=0;d=r;if(r==2)n++;}}printf("%d ",n>=NM?9999:r==0?-1:n);}puts("");}}

@@ -1,0 +1,26 @@
+# Rebuilds the Coq part of result XLV (the algebra) on GitHub's machines, and checks that the boxes of the interval computation cover everything.
+name: Coq, result XLV
+on:
+  push:
+    paths:
+      - 'results/45-on-a-line/**'
+      - '!results/45-on-a-line/**/*.md'
+      - '!results/45-on-a-line/paper/**'
+      - '.github/workflows/coq-xlv.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XLV
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: results/45-on-a-line
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y coq libcoq-coquelicot
+      - name: Compile the algebra, and reject the altered versions
+        run: bash coq/verify.sh
+      - name: The boxes of the computation cover everything
+        run: python3 numerics/coverage.py numerics/results.txt | tee /tmp/c.txt && grep -q 'coverage : COMPLETE' /tmp/c.txt

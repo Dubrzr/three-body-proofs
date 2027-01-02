@@ -1,0 +1,263 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor,graphicx,enumitem}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Three bodies on a line: almost every motion ends with an escape},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={three-body problem, collinear three-body problem, oscillatory motions, final motions, Alekseev conjecture, hyperbolicity, interval arithmetic}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\La}{\Lambda}
+\newcommand{\cl}[1]{\overline{#1}}
+\setlist[enumerate]{leftmargin=2.3em,itemsep=2pt,topsep=3pt}
+\title{Three bodies on a line:\\ almost every motion ends with an escape}
+\author{}
+\date{}
+\dedicatory{\upshape\small Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt] 2 January 2027. Not peer reviewed.}
+\pagestyle{plain}
+\subjclass[2020]{70F07, 37D25, 70F16, 65G30}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+Three bodies move on a line under their mutual attraction, and bounce when they meet. We suppose that each body is at least ten times lighter than the previous one. We prove that, for almost every start with negative energy, one of the two outer bodies leaves for ever, in the future and in the past. So the bounded motions and the oscillatory motions, for which a body goes farther and farther away and yet always comes back, have measure zero. For oscillatory motions this was conjectured by Alekseev in 1970 for the three-body problem in general. The proof shows that the motions which never end are all unstable, in the same direction; three facts about one passage of the third body are checked by computer, with interval arithmetic.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Three bodies $x_1<x_2<x_3$ with masses $m_1,m_2,m_3$ move on a line and attract each other by Newton's law. When two neighbours meet they bounce elastically. This is the usual way to continue a collision of two bodies; the motion is then analytic in suitable variables, and stops only if the three bodies collide together.
+
+Chazy described in 1922 the possible fates of three bodies, when the time tends to infinity. For negative energy, either one body leaves for ever the two others; or the motion is bounded; or it is \emph{oscillatory}: the largest distance is unbounded but does not tend to infinity, so that a body goes as far as we like and always comes back. Sitnikov \cite{Si} gave the first example of an oscillatory motion. On the line they exist too \cite{LS,SX,Ka}. Alekseev \cite{Al} conjectured that they have measure zero; the conjecture probably goes back to Kolmogorov \cite{GK}. To decide whether this is true has been called ``the central problem in qualitative analysis of the 3 body problem'' \cite{GKZ}. The short review \cite{Ma} says that the measure is zero, but gives neither a proof nor a reference; \cite{GK} treats the question as open, and we know no answer in a case which is not integrable.
+
+\begin{theorem}\label{T1}
+Suppose that $m_1\ge10\,m_2$ and $m_2\ge10\,m_3>0$. Then, for almost every initial condition with negative energy, one of the two outer bodies leaves for ever: after some time it does not meet the middle body any more, and its distance to the centre of mass of the two others tends to infinity. The same is true in the past. In particular the bounded motions and the oscillatory motions have measure zero.
+\end{theorem}
+
+The same holds on every level of negative energy, for its natural measure. This is a statement about motions on a line: in the plane and in space they are exceptional, and there the conjecture remains open. Some hypothesis on the masses seems necessary. For three equal masses the computations of \cite{MH,HM} show stable bounded motions around a periodic motion, found by Schubart. For our masses nothing of this kind exists.
+
+\begin{theorem}\label{T2}
+Under the same hypothesis, every motion which never ends, that is from which no body leaves, neither in the future nor in the past, is unstable. More precisely, there is $\lambda>1$, which depends only on the masses, such that along every such motion and at every meeting of the two lighter bodies, the product $|\delta y\,\delta v|$ of Section \ref{S2} is multiplied by at least $\lambda$ for all the perturbations $(\delta y,\delta v)$ with $\delta y\,\delta v>0$; between two meetings it does not decrease. In particular all the periodic motions are hyperbolic.
+\end{theorem}
+
+Here is the idea. Compare two motions; in the second one the body $3$ starts a little farther and a little faster. As long as it does not meet the body $2$, it remains a little farther and a little faster. When it meets the body $2$, this happens later than in the first motion, at a time when the body $2$ has slowed down or already falls back; then it gains less speed, and comes out nearer and slower. So every meeting turns a small piece of curve in the same way and stretches it. But the motions which never end stay in a bounded region at the times of the meetings, where there is no room for curves stretched for ever. This mechanism was discovered by Wojtkowski \cite{W1,W2}, for balls which bounce on each other in an external field and do not attract each other, with masses decreasing upwards. In the three-body problem the attraction of the bodies $2$ and $3$ and the collisions of the three bodies could spoil it. The hypothesis on the masses and the computer are used to show that this happens only when the body $3$ is about to leave.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figure.png}
+\caption{Starts at a collision of the bodies $1$ and $2$: distance $y$ of the body $3$ (horizontal) and its speed $v$ (vertical). White: the body $3$ leaves without meeting the body $2$. Blue: one outer body leaves after $1,2,3,\dots$ passages, darker when there are more of them; in a passage the bodies $2$ and $3$ meet once or several times. Orange: nobody has left after $200$ passages. On the left there is no orange point; on the right the orange spot surrounds Schubart's motion.}\label{fig}
+\end{figure}
+
+\section{Equations, and two ways to leave}\label{S2}
+
+By scaling we may suppose $G=1$, $m_1+m_2=1$ and energy $-m_1m_2$: then, if the bodies $1$ and $2$ were alone, their distance would go from $0$ to $1$. Put $M=1+m_3$ and
+\[\rho_1=x_2-x_1,\quad \rho_2=x_3-x_2,\quad R=\rho_2+m_1\rho_1,\quad v=\dot R .\]
+$R$ is the distance from the body $3$ to the centre of mass of the two others. Newton's equations give
+\begin{equation}\label{eq}
+\ddot\rho_1=-\frac1{\rho_1^2}+m_3\Big[\frac1{\rho_2^2}-\frac1{(\rho_1+\rho_2)^2}\Big],\qquad
+\ddot R=-M\Big[\frac{m_1}{(\rho_1+\rho_2)^2}+\frac{m_2}{\rho_2^2}\Big],
+\end{equation}
+and the energy is $-m_1m_2$ if and only if
+\begin{equation}\label{en}
+\tfrac12\dot\rho_1^2-\frac1{\rho_1}=-1-\kappa\Big(\frac{v^2}2-M\Phi\Big),\qquad \kappa=\frac{m_3}{M m_1m_2},\quad \Phi=\frac{m_1}{\rho_1+\rho_2}+\frac{m_2}{\rho_2}.
+\end{equation}
+The body $1$ and the pair $2$, $3$ play similar parts. Put $\sigma=m_2+m_3$, $\nu=m_3/\sigma$ and
+\[X=\rho_1+\nu\rho_2,\quad u=\dot X,\quad E=\tfrac12\dot\rho_2^2-\frac\sigma{\rho_2},\quad g=m_1\Big[\frac1{\rho_1^2}-\frac1{(\rho_1+\rho_2)^2}\Big]>0 .\]
+$X$ is the distance from the body $1$ to the centre of mass of the two others, $E$ measures the energy of the pair $2$, $3$, and
+\begin{equation}\label{eq2}
+\dot u=-M\Big[\frac{1-\nu}{\rho_1^2}+\frac\nu{(\rho_1+\rho_2)^2}\Big],\qquad \ddot\rho_2=-\frac\sigma{\rho_2^2}+g,\qquad \dot E=\dot\rho_2\,g .
+\end{equation}
+Since $r\mapsto1/r^2$ is convex,
+\begin{equation}\label{conv}
+\ddot R\le-\frac M{R^2},\qquad \dot u\le-\frac M{X^2}.
+\end{equation}
+
+Let $\mathcal S$ be the set of the states at a collision of $1$ and $2$. Such a state is given by $y=R=\rho_2>0$ and $v$, by \eqref{en}. At a collision of $2$ and $3$, a \emph{meeting} in short, the state is given by $E$ and $u$, for the energy reads
+\begin{equation}\label{en2}
+\frac{m_1\sigma}{2M}u^2-\frac{m_1\sigma}X+\frac{m_2m_3}\sigma E=-m_1m_2 .
+\end{equation}
+The flow preserves the areas $dy\,dv$ and $dX\,du$ with their orientations, up to constants, and by \eqref{en2} $dX\wedge du$ is $dE\wedge du$ times a negative function. So:
+\begin{equation}\label{or}
+\text{the maps from $(y,v)$ to the next meeting $(E,u)$ have a negative Jacobian.}
+\end{equation}
+Reversing the time changes $(y,v)$ into $(y,-v)$ and $(E,u)$ into $(E,-u)$. When we speak of the whole future of a motion, we suppose that it has no triple collision.
+
+\begin{lemma}\label{L1}
+\textup{(a)} If the bodies $2$ and $3$ meet only finitely many times in the future, then $R\to\infty$; if $1$ and $2$ collide only finitely many times, then $X\to\infty$.
+
+\textup{(b)} Let $e,\ell>0$ with $\ell(1+\kappa e)\ge1$. If at some time $v>0$, $\rho_1\le\ell$, $R>m_1\ell$ and $\frac12v^2-M\big[\frac{m_1}{R+m_2\ell}+\frac{m_2}{R-m_1\ell}\big]>e$, then the bodies $2$ and $3$ do not meet any more.
+
+\textup{(c)} Let $0<\theta<1$ and $c_2=m_1+m_2/(1-m_1\theta)^2$. If at some time $v>0$, $\rho_1<\theta R$ and $e_0=\frac12v^2-Mc_2/R$ satisfies $e_0>0$, $e_0\theta^3R>1$, then the bodies $2$ and $3$ do not meet any more.
+\end{lemma}
+
+\begin{proof}
+(a) Without meeting, $R>0$ and $R$ is concave, so $R$ increases to a limit; a finite limit contradicts \eqref{conv}. The same for $X$.
+
+(b) The functions $r\mapsto\frac{m_1}{R+m_2r}+\frac{m_2}{R-m_1r}$ and $r\mapsto\frac{m_1}{(R+m_2r)^2}+\frac{m_2}{(R-m_1r)^2}$ increase. Let $f(R)$ be the first one at $r=\ell$. As long as $\rho_1\le\ell$ and $v>0$ we have $\Phi\le f(R)$ and $\dot v\ge Mf'(R)$, hence $\frac12v^2-Mf(R)$ does not decrease, and remains $>e$. Then \eqref{en} gives $-1/\rho_1<-1-\kappa e\le-1/\ell$, that is $\rho_1<\ell$. So these inequalities hold for ever, and $\rho_2=R-m_1\rho_1>0$.
+
+(c) As long as $\rho_1\le\theta R$ and $v>0$, we have $\dot v\ge-Mc_2/R^2$, hence $\frac12v^2-Mc_2/R\ge e_0$, $v\ge c=\sqrt{2e_0}$ and $R\ge R_0+c\tau$ after a time $\tau$. Moreover $\Phi\le c_2/R$, so that $\dot\rho_1^2\le2/\rho_1$ by \eqref{en}, and $\rho_1^{3/2}$ grows at most at the speed $3/\sqrt2$. But $(\theta R)^{3/2}\ge(\theta R_0)^{3/2}+\frac32\theta^{3/2}R_0^{1/2}c\,\tau$, and $\frac32\theta^{3/2}R_0^{1/2}c>3/\sqrt2$ by hypothesis. So $\rho_1<\theta R$ for ever.
+\end{proof}
+
+We say that the body $3$, or $1$, \emph{leaves} in the cases of (a). If nobody leaves in the future, there are infinitely many meetings and infinitely many collisions of $1$ and $2$. By (b) with $\ell$ close to $1$, a state $(y,v)\in\mathcal S$ with $y>m_1$ and $v>V(y)$ leads to the departure of the body $3$, where
+\[V(y)=\Big(2M\Big[\frac{m_1}{y+m_2}+\frac{m_2}{y-m_1}\Big]\Big)^{1/2}.\]
+By (c) with $\theta=0.6$, and a scaling which changes $y$ into $1$, the same is true if $v\sqrt y\ge3.5$. (The scaling changes the energy into $-ym_1m_2$; the proof of (c) is the same.)
+
+\section{What the computer checks}
+
+\begin{proposition}\label{P}
+Suppose $0\le m_2\le\frac1{11}$ and $0\le m_3\le\frac{m_2}{10}$, with $m_1+m_2=1$. There are a number $Y\in[1.06,1.12]$ and a continuous nondecreasing function $S\ge0$, which depend only on the masses, such that:
+\begin{enumerate}
+\item[\textup{(A)}] If $0<y\le Y$ and $-3.5\le v\sqrt y\le0$, then from the state $(y,v)$ the next collision is a meeting, after which the body $3$ leaves without other meeting, with a positive limit speed.
+\item[\textup{(B)}] Suppose $y\ge Y$, $|v|\le V(y)$, and that the next collision is a meeting $(E,u)$. Then $y<3.3$ and $u\le S(E)$. Moreover $u<-S(E)$, or the following holds. For $\partial=\partial_y$ and for $\partial=\partial_v$,
+\begin{equation}\label{signs}
+\partial E-\tfrac u2\,\partial u<0\qquad\text{and}\qquad\partial u+\tfrac u2\,\partial E<0 ;
+\end{equation}
+and, if $E\le0$, $2\pi\sigma/(2|E|)^{3/2}$ is larger than the time which a body attracted by a fixed mass $M$ takes to fall on it, from the distance $X$ with the radial speed $u$.
+\item[\textup{(C)}] Suppose $y\ge Y$, $|v|\le V(y)$, and that the next collision is a collision of $1$ and $2$, at $(y',v')$ with $y'\ge Y$. Then the four derivatives of $(y',v')$ with respect to $y$ and $v$ are positive.
+\end{enumerate}
+\end{proposition}
+
+These statements are about one flight of the body $3$, and the parameters vary in compact sets. In (A) the scaling above gives $y=1$, and the energy $-\eta m_1m_2$ with $0\le\eta\le Y$; so the neighbourhood of the triple collision becomes an ordinary piece of the boundary. In (C), $1/y$ is used for the large $y$. Section \ref{comp} explains the computation.
+
+\section{One meeting at a time}\label{S4}
+
+Let $\K\subset\mathcal S$ be the set of the states from which nobody leaves, neither in the future nor in the past, and whose motion has no triple collision. It is invariant by reversal. Let $\La$ be the set of the states of $\K$ whose next collision is a meeting.
+
+\begin{lemma}\label{L2}
+If $(y,v)\in\K$, then $y>Y$ and $|v|\le V(y)$.
+\end{lemma}
+\begin{proof}
+By reversal we may suppose $v\le0$. If $y\le Y$ and $v\sqrt y\ge-3.5$, the body $3$ leaves in the future by (A). If $v\sqrt y<-3.5$, or if $y>Y$ and $v<-V(y)$, the reversed motion leaves, so the body $3$ left in the past.
+\end{proof}
+
+\begin{lemma}\label{L3}
+Let $(E,u)$ be a meeting. Suppose $E>0$, or $E\le0$ and the last condition of \textup{(B)}. Then the next collision is not a meeting.
+\end{lemma}
+\begin{proof}
+Let $z$ be the solution of $\ddot z=-\sigma/z^2$ which leaves $0$ at the same time as $\rho_2$, with the same energy $E$. By \eqref{eq2} the energy of $\rho_2$ increases with $\rho_2$, so $\rho_2>z$ just after the meeting. As long as $\rho_2>z>0$, the function $\rho_2-z$ is convex, for $\ddot\rho_2-\ddot z>\sigma(z^{-2}-\rho_2^{-2})>0$. A convex function which vanishes at the beginning and is positive just after does not vanish again. So the bodies $2$ and $3$ do not meet as long as $z>0$: for ever if $E\ge0$, and during the time $2\pi\sigma/(2|E|)^{3/2}$ if $E<0$. In the same way \eqref{conv} shows that $X$ is smaller than the distance of the falling body in (B). So, in the second case, $\rho_1\le X$ vanishes before the end of the fall, hence before the next meeting.
+\end{proof}
+
+\begin{lemma}\label{L4}
+Let $x\in\La$. Between $x$ and the next collision of $1$ and $2$, at $x'=(y',v')$, there is exactly one meeting. The derivatives of $y'$ and $v'$ with respect to $y$ and $v$ are all negative.
+\end{lemma}
+\begin{proof}
+There is a next collision of $1$ and $2$, for the body $1$ does not leave. Let $(E_1,u_1),\dots,(E_k,u_k)$ be the meetings before it; there are finitely many, since there is no triple collision. The function $u$ decreases, so $u_1>\dots>u_k$ if $k>1$. Let $x^*=(y',-v')$ be the reversed exit. It is in $\La$, its next meeting is $(E_k,-u_k)$, and (B) applies to $x$ and to $x^*$ by Lemma \ref{L2}.
+
+If $u_1\ge-S(E_1)$, the last part of (B) and Lemma \ref{L3} give $k=1$. If $u_1<-S(E_1)$, then $u_k\le u_1<0$, so $-u_k>0\ge-S(E_k)$ and the same argument for $x^*$ gives $k=1$; but then $-u_1>S(E_1)$, which contradicts (B) for $x^*$. So $k=1$ and $u_1\ge-S(E_1)$. In the same way $-u_1\ge-S(E_1)$, by (B) for $x$. Hence \eqref{signs} holds for $x$ and for $x^*$.
+
+Let $(a,c)$ and $(b,d)$ be the derivatives of $(E,u)$ with respect to $y$ and $v$ at $x$, and $a^*,b^*,c^*,d^*$ the same at $x^*$, where $u$ is changed into $-u$. A perturbation $(\delta y,\delta v)$ of $x$ gives the perturbation $(\delta y',\delta v')$ of $x'$ for which
+\[a^*\delta y'-b^*\delta v'=a\,\delta y+b\,\delta v,\qquad c^*\delta y'-d^*\delta v'=-(c\,\delta y+d\,\delta v),\]
+because both motions have the same meeting. With $D^*=a^*d^*-b^*c^*$ the solution is
+\begin{equation}\label{DG}
+\delta y'=\frac{(d^*a+b^*c)\delta y+(d^*b+b^*d)\delta v}{D^*},\qquad \delta v'=\frac{(c^*a+a^*c)\delta y+(c^*b+a^*d)\delta v}{D^*}.
+\end{equation}
+Here $D^*<0$ by \eqref{or}. The four brackets are positive: for instance, with $\theta=u/2$,
+\[(1+\theta^2)(d^*a+b^*c)=(d^*-\theta b^*)(a-\theta c)+(b^*+\theta d^*)(c+\theta a),\]
+and the four factors are negative by \eqref{signs}, for $x$ and for $x^*$. The others are similar.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{T2}]
+Let $x\in\K$, and $x'$ the next collision of $1$ and $2$. The matrix $\partial x'/\partial x$ has determinant $1$; its entries are positive if $x\notin\La$, by (C) and Lemma \ref{L2}, and negative if $x\in\La$. If $ad-bc=1$, and the entries have the same sign, then for $p,q>0$
+\begin{equation}\label{str}
+(ap+bq)(cp+dq)\ge(ad+bc)pq=(1+2bc)\,pq .
+\end{equation}
+So $|\delta y\,\delta v|$ does not decrease, and it remains to see that $bc$ is bounded below by a positive constant on $\La$. This follows from the next lemma.
+\end{proof}
+
+\begin{lemma}\label{L5}
+The closure $\cl\La$ is compact, and the conclusions of Lemma \ref{L4} hold on $\cl\La$. After a state of $\cl{\K\setminus\La}$ the next collision is a collision of $1$ and $2$, and \textup{(C)} applies. So $\cl\La$ and $\cl{\K\setminus\La}$ are disjoint.
+\end{lemma}
+\begin{proof}
+$\cl\La$ is contained in $\{Y\le y\le3.3,\ |v|\le V(y)\}$. Let $x_n\in\La$ tend to $\bar x$, and let $(E_n,X_n,u_n)$ be the meeting which follows $x_n$. We have $u_n\ge-S(E_n)\ge-c$, for $S$ is bounded, by $1.45$ here. At the start $X=\nu y\ge\nu Y$. By \eqref{conv}, $\frac12u^2-\frac MX$ does not decrease when $u<0$, so either $u_n\ge0$ and $X_n\ge\nu Y$, or $\frac1{X_n}\le\frac1{\nu Y}+\frac{c^2}{2M}$. As $X$ is concave, it has a positive lower bound during all these flights: they remain far from the triple collisions. The collisions of two bodies are regular points of the motion, where $\sqrt{\rho_1}$ or $\sqrt{\rho_2}$ vanishes with a nonzero speed in the regular time; so the next collision depends continuously on the state. Hence the next collision after $\bar x$ is a meeting $(\bar E,\bar u)$, with $|\bar u|\le S(\bar E)$. So (B) gives \eqref{signs} and the absence of a second meeting at $\bar x$; the same is true for the reversed exit, and Lemma \ref{L4} holds at $\bar x$.
+
+If $x_n\in\K\setminus\La$ tends to $\bar x$, the next state is in $\K$ too. So $R>Y$ at both ends of the flight, hence during all the flight, for $R$ is concave. We conclude in the same way.
+\end{proof}
+
+\section{Proof of Theorem \ref{T1}}\label{S5}
+
+Let $T:\La\to\La$ be the first return map: $Tx$ is the next state of the motion which is in $\La$. It exists, because there are infinitely many meetings. It is bijective and preserves the area. By Theorem \ref{T2} its derivative maps the quadrant $Q=\{\delta y\,\delta v>0\}$ into itself, and multiplies $|\delta y\,\delta v|$ there by at least $\lambda$; its inverse does the same with $\{\delta y\,\delta v<0\}$. \emph{We show that $\La$ has area zero.} This is enough, as we see first. Let $\K^-$ be the set of the states from which nobody leaves in the past, and $\La^-$ the set of those of $\K^-$ whose next collision is a meeting.
+
+\begin{lemma}\label{L6}
+$\La^-\setminus\La$ has area zero.
+\end{lemma}
+\begin{proof}
+$T$ is also defined on the states of $\La^-$ from which the motion comes back to $\La^-$; let $D$ be the set of the other ones. $T^{-1}$ is defined on all $\La^-$, is injective and preserves the area. So the sets $T^{-n}D$, $n\ge0$, are disjoint and have the same area. Let $(y,v)\in T^{-n}D$ with $n\ge1$. The next collision is a meeting, and there is another meeting later. If $y\le Y$, this contradicts (A) or Lemma \ref{L1}(c), applied to this state or to the reversed one. So $y>Y$ and, as in Lemma \ref{L2}, $|v|\le V(y)$; then $y<3.3$ by (B). Thus the $T^{-n}D$, $n\ge1$, are all in a set of finite area. Hence $D$ has area zero, and $\La^-\setminus\La$, which is the union of the $T^{-n}D$, too.
+\end{proof}
+
+Suppose that $\La$ has area zero. Then $\La^-$ has area zero, and $\K^-$ also, since each of its states comes from $\La^-$ after finitely many collisions. So, for almost every state, somebody leaves in the past, or the past ends with a triple collision; but the latter have measure zero \cite{Mc2}. By reversal the same holds for the future, and this is Theorem \ref{T1}.
+
+\subsection*{Long trips} The map $T$ has singularities: when the body $3$ leaves the meeting with almost enough speed to escape, its trip is very long. Let $n(x)$ be the number of collisions of $1$ and $2$ from $x$, excluded, to $Tx$, included. The letters $C$ and $b$ denote constants.
+
+\emph{Long trips are rare.} The states at the first $N$ collisions of the motions with $n(x)>N$ form $N$ disjoint sets with the same area, for a state determines the number of collisions since the last meeting. Since $|v|\le V(y)\le Cy^{-1/2}$, these sets are contained in $\{y\le CN^{2/3},\ |v|\le V(y)\}$, whose area is at most $CN^{1/3}$. So $\{n>N\}$ has area at most $CN^{-2/3}$.
+
+\emph{The derivatives.} By Lemma \ref{L5} the collision which follows a state of $\cl\La$, or of $\cl{\K\setminus\La}$, depends analytically on the state. For large $y$ the change of a state between two collisions is
+\[(y,v)\mapsto\big(y+T_0v+O(y^{-1}),\ v-MT_0y^{-2}+O(y^{-3})\big),\qquad T_0=\pi/\sqrt2,\]
+and the derivatives can be computed term by term. In the norm $|\delta y|/y+\sqrt y\,|\delta v|$ it multiplies the perturbations at most by $1+Cy^{-3/2}$. Let $R_m$ be the largest value of $R$ during a trip. By \eqref{conv}, $\frac12v^2-\frac MR$ decreases while the body $3$ goes away, so that it is $\ge-M/R_m$; hence $R^{3/2}$ grows at least at a constant speed as long as $R\le R_m/2$, and the time spent above $R_m/2$ is at most $CR_m^{3/2}$. The same holds for the return. So the sum of the $y^{-3/2}$ over the trip is at most $C(1+\log n)$. Therefore $T$ is given by the same analytic formula on the disc $D_x$ with centre $x$ and radius $C^{-1}n(x)^{-b}$, for a good choice of $C$ and $b$, and its first and second derivatives are there at most $Cn(x)^b$.
+
+We take the discs so small that the states of the motions which start in $D_x$ remain, until $Tx$, much closer to those of $x$ than the distance between the disjoint sets $\cl\La$ and $\cl{\K\setminus\La}$. Then the formulas agree where two discs meet, and $T$ extends to an analytic and injective map on the open set $\Omega=\bigcup_{x\in\La}D_x$; the number $n$ is locally constant on $\Omega$, and the estimate of the area of $\{n>N\}$ holds in $\Omega$. Let $d$ be the distance of a point of $\Omega$ to the complement of $\Omega$. The disc of radius $d$ is contained in a set where $n$ is constant, so $d\le Cn^{-1/3}$, and the derivatives are at most $Cd^{-3b}$. On the other hand the points of $\La$ with $d<\varepsilon$ have $n\ge(C\varepsilon)^{-1/b}$, and form a set of area at most $C\varepsilon^{2/(3b)}$. By reversal $T^{-1}$ has the same properties. These are the hypotheses under which Katok and Strelcyn \cite{KS} extend Pesin's theory to maps with singularities.
+
+\subsection*{The unstable curves} Suppose that $\La$ has positive area. By Theorem \ref{T2} the Lyapunov exponents of $T$ on $\La$ are not zero. So almost every $x\in\La$ has a local unstable curve $W(x)\subset D_x$: a $C^1$ curve through $x$ on which all the $T^{-k}$, $k\ge0$, are defined, and contract the lengths exponentially. And these curves form an absolutely continuous family: a set of area zero meets $W(x)$ in a set of length zero, for almost every $x$.
+
+All the points of $W(x)$ are in $\La^-$, for the motion of such a point has infinitely many meetings in the past, and begins with a meeting. By Lemma \ref{L6}, for almost every $x$, almost every point of $W(x)$, for the length, is in $\La$. At such a point the tangent of $W(x)$ is in $Q$: otherwise the derivatives of the $T^{-k}$ would multiply $|\delta y\,\delta v|$ on it by $\lambda$ at every step but the first, and would not contract it. Hence $W(x)$ is an increasing curve, contained in $\cl\La$.
+
+\subsection*{The contradiction} For an increasing curve $\gamma$ let $L(\gamma)=\int_\gamma\sqrt{dy\,dv}$. We have $L(\gamma)\le\sqrt{\Delta y\,\Delta v}$ by the Cauchy--Schwarz inequality, if $\Delta y$ and $\Delta v$ are the variations of $y$ and $v$ on $\gamma$. We construct connected increasing curves $\gamma_0,\gamma_1,\dots$ such that $\gamma_k\subset\cl\La$, almost all the points of $\gamma_k$ are in $\La$, and $L(\gamma_{k+1})\ge\sqrt\lambda\,L(\gamma_k)>0$. This is impossible, for $\cl\La$ is bounded.
+
+We start from $\gamma_0=W(x)$. Suppose that $\gamma_k$ is given. By Lemma \ref{L5} the motion up to the next collision of $1$ and $2$ maps $\gamma_k$ to a connected increasing curve $\gamma'$, with $L(\gamma')\ge\sqrt\lambda\,L(\gamma_k)$. Almost all the points of $\gamma'$ are in $\K$, so $\gamma'\subset\cl\K$. As $\gamma'$ is connected, it is contained in one of the disjoint closed sets $\cl\La$ and $\cl{\K\setminus\La}$. In the first case we take $\gamma_{k+1}=\gamma'$. In the second case, by (C), the motion up to the next collision maps $\gamma'$ to a connected increasing curve $\gamma''$, almost all the points of which are in $\K$, and $L(\gamma'')\ge L(\gamma')$; we replace $\gamma'$ by $\gamma''$ and continue. This ends, because the motions of $\K$ come back to $\La$. So $\La$ has area zero.\qed
+
+\begin{remark}
+The motions of $\K$ exist. Consider the motions in which the body $3$ comes from infinity with zero limit speed. Their first meeting goes continuously from $u=+\infty$ to $u=-\infty$, between two triple collisions. For one of them $u=0$; it is its own reversal, so the body $3$ goes back to infinity with zero limit speed. In (A) and in Lemma \ref{L1}(b), (c) the limit speed is positive, so the proof of Theorem \ref{T2} applies to this motion too. It shows that the curves of the motions which are parabolic in the past, and in the future, cross transversally there. Then the arguments of Moser \cite{Mo} give oscillatory motions and infinitely many periodic ones.
+\end{remark}
+
+\begin{remark}
+Proposition \ref{P} includes the limit case $m_3=0$, in which the body $3$ does not act on the two others. The same proof, with small changes, gives the two theorems for this restricted problem on a line.
+\end{remark}
+
+\section{The computation}\label{comp}
+
+The programs use the library CAPD \cite{CAPD}, which integrates differential equations, and their derivatives with respect to the initial conditions, with rigorous bounds on all the errors. The masses are two of the initial conditions. The set of the parameters is cut into boxes, and each box is cut again until the wanted property is proved on it.
+
+\subsection*{Variables} Near a collision of $1$ and $2$ we use the variables $q=\sqrt{\rho_1}$, $q\dot\rho_1$, $\frac12\dot\rho_1^2-1/\rho_1$, $R$, $v$ and the time $s$ with $dt=\rho_1ds$; in these variables of Levi-Civita type the equations are regular. Near a meeting we use $E$, $X$, $u$, with $\sqrt{\rho_2}$ as the time if $E>0$, and with two more variables $\sqrt{\rho_2}$, $\sqrt{\rho_2}\,\dot\rho_2$ and $dt=\rho_2ds$ otherwise. When $m_2\le10^{-4}$, the end of the approach, $\rho_2\le9\cdot10^{-4}$, is bounded by hand, uniformly for $m_2\to0$. In (C), for $y\ge4$, the variables are $1/y$ and $v$, and the derivatives are integrated after division by suitable powers of $y$, so that $1/y=0$ is allowed.
+
+\subsection*{The number $Y$ and the function $S$} Let
+\[S(E)=\max\big\{0,\ \min\big(a+bE,\ 0.48+0.35E,\ 0.78+0.1E,\ 1.45\big)\big\}.\]
+The interval $[0,\frac1{11}]$ of $m_2$ is cut into $28$ intervals. $Y$ is $1.12$ if $m_2\le0.025$, then $1.10$ up to $0.05$, $1.08$ up to $0.07$ and $1.06$ up to $\frac1{11}$. The constants $a$, $b$ go from $-0.12$, $2.2$ for the smallest $m_2$ to $0.45$, $1.5$ for the largest ones.
+
+\subsection*{To stop before the meeting} In (B) the boxes near the triple collisions must be recognized before the meeting. This is the role of the following remarks.
+
+\begin{lemma}\label{L7}
+Consider a motion at a time $t$ before its next collision, and suppose that this collision is a meeting. \textup{(a)} If $E<0$ at the time $t$, then $E<0$ at the meeting. \textup{(b)} If $\dot\rho_2<0$ and $u<0$ at the time $t$, then $E$ and $u$ are smaller at the meeting than at the time $t$. \textup{(c)} At the time $t$ it is impossible that $u<0$, $\dot\rho_2\ge0$ and $\ddot\rho_2\ge0$.
+\end{lemma}
+\begin{proof}
+(c) As long as $\dot\rho_2\ge0$ we have $\dot\rho_1=u-\nu\dot\rho_2<0$, so $\rho_1$ decreases, $\rho_2$ increases and $\ddot\rho_2$ does not decrease, by \eqref{eq2}. So $\dot\rho_2\ge0$ until the next collision of $1$ and $2$. (b) Otherwise $\dot\rho_2$ vanishes at some time before the meeting, and the first time it does so $\ddot\rho_2\ge0$; this is impossible by (c). So $\dot\rho_2<0$ until the meeting, and $E$ decreases by \eqref{eq2}. (a) If $E\ge0$ at the meeting, go back in time from it: as long as $\dot\rho_2<0$, $E$ is larger than at the meeting, and $\dot\rho_2$ cannot vanish when $E>0$. So $E>0$ since the last collision.
+\end{proof}
+
+Since $S$ is nondecreasing and at most $1.45$, a box is finished as soon as $u<-1.45$; or $E<0$ and $u<-S(0)$; or $\dot\rho_2<0$, $u<0$ and $u<-S(E)$: if the next collision is a meeting, it satisfies $u<-S(E)$. In (C) a box is finished when \eqref{conv}, and a lower bound of the time which remains before the collision of $1$ and $2$, show that $y'<Y$.
+
+\subsection*{Results} The computation was cut into $1\,955$ independent tasks. All of them succeeded. In total $16\,101\,538$ boxes were examined, in 91 hours of computation on one processor core. A last program checks with exact fractions that the boxes cover the whole set of parameters.
+\begin{center}\small\begin{tabular}{lrrr} & tasks & boxes & hours\\ \hline (A) & $280$ & $550\,538$ & 5.6\\(B) & $1\,450$ & $15\,420\,673$ & 85\\(C), $y\le4$ & $224$ & $130\,243$ & 0.8\\(C), $y\ge4$ & $1$ & $84$ & $<0.1$\\\end{tabular}\end{center}
+
+\subsection*{Controls} A second program, in ordinary precision and with other variables, was used to look for mistakes. It agrees with the first one, for the states and for their derivatives, on $1363$ flights and passages taken at random. On $347\,363$ other states, taken at random in the boxes of all the tasks, its values lie inside the bounds given by the first program. It also tried the statements themselves at random, for random masses: (A) on $440\,000$ states, (B) on $1.2$ million meetings and (C) on $320\,000$ flights, without any exception. In (B) the smallest margins were $0.03$ for $u\le S(E)$, $0.32$ for the inequalities \eqref{signs}, and a factor $1.5$ for the time. The proof assistant Coq also checks the algebra: the inequality \eqref{conv}, the inequalities of Lemma \ref{L1}, the argument of Lemma \ref{L4}, the stretching \eqref{str} and the bound of the length $L$. It does not check the differential equations, the interval computations and the use of \cite{KS}. The programs, their outputs and the Coq file are in the folder of this note \cite{Code}.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{Al} V. M. Alekseev, \emph{Sur l'allure finale du mouvement dans le probl\`eme des trois corps}, Actes du Congr\`es International des Math\'ematiciens (Nice, 1970), vol. 2, 893--907.
+\bibitem{CAPD} T. Kapela, M. Mrozek, D. Wilczak, P. Zgliczy\'nski, \emph{CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems}, Commun. Nonlinear Sci. Numer. Simul. 101 (2021), 105578.
+\bibitem{Code} \emph{Programs, outputs and Coq file}, \url{https://github.com/Dubrzr/three-body-proofs/tree/main/results/45-on-a-line}.
+\bibitem{GK} A. Gorodetski, V. Kaloshin, \emph{On the Hausdorff dimension of oscillatory motions in three-body problems}, preprint, arXiv:2610.25750.
+\bibitem{GKZ} M. Guardia, V. Kaloshin, J. Zhang, \emph{Asymptotic density of collision orbits in the restricted circular planar 3 body problem}, Arch. Ration. Mech. Anal. 233 (2019), 799--836.
+\bibitem{HM} J. Hietarinta, S. Mikkola, \emph{Chaos in the one-dimensional gravitational three-body problem}, Chaos 3 (1993), 183--203.
+\bibitem{Ka} S. R. Kaplan, \emph{Symbolic dynamics of the collinear three-body problem}, preprint, arXiv:math/9902083.
+\bibitem{KS} A. Katok, J.-M. Strelcyn, \emph{Invariant manifolds, entropy and billiards; smooth maps with singularities}, Lecture Notes in Math. 1222, Springer, 1986.
+\bibitem{LS} J. Llibre, C. Sim\'o, \emph{Some homoclinic phenomena in the three-body problem}, J. Differential Equations 37 (1980), 444--465.
+\bibitem{Ma} C. Marchal, \emph{Three-body problem, the measure of oscillating types. A short review}, in: Complex Planetary Systems, Proc. IAU Symp. 310 (2014), Cambridge Univ. Press.
+\bibitem{Mc2} R. McGehee, \emph{Triple collision in the collinear three-body problem}, Invent. Math. 27 (1974), 191--227.
+\bibitem{MH} S. Mikkola, J. Hietarinta, \emph{A numerical investigation of the one-dimensional Newtonian three-body problem. III}, Celestial Mech. Dynam. Astronom. 51 (1991), 379--394.
+\bibitem{Mo} J. Moser, \emph{Stable and random motions in dynamical systems}, Ann. of Math. Stud. 77, Princeton Univ. Press, 1973.
+\bibitem{SX} D. G. Saari, Z. Xia, \emph{The existence of oscillatory and superhyperbolic motion in Newtonian systems}, J. Differential Equations 82 (1989), 342--355.
+\bibitem{Si} K. A. Sitnikov, \emph{The existence of oscillatory motions in the three-body problem}, Dokl. Akad. Nauk SSSR 133 (1960), 303--306.
+\bibitem{W1} M. P. Wojtkowski, \emph{A system of one dimensional balls with gravity}, Comm. Math. Phys. 126 (1990), 507--533.
+\bibitem{W2} M. P. Wojtkowski, \emph{The system of one dimensional balls in an external field. II}, Comm. Math. Phys. 127 (1990), 425--432.
+\end{thebibliography}
+\end{document}

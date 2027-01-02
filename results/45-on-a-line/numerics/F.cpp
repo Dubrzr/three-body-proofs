@@ -1,0 +1,10 @@
+#include "ligne.h"
+// (F). eta=1. For every state (y,v), y0<=y<=y1, |v|<=V(y) : either the next collision is 2-3, or it is 1-2 with R<Y0,
+//  or it is 1-2 and the four derivatives of its state (y',v') with respect to y and v are >0.
+int main(int c,char**a){if(c<11){cout<<"F m0 m1 l0 l1 y0 y1 v0 v1 Y0 prof"<<endl;return 2;}cout.precision(5);double A[8];for(int i=0;i<8;i++)A[i]=atof(a[i+1]);double Y0=atof(a[9]);int prof=atoi(a[10]);
+ struct B{double x[8];int d;};const double ech[4]={.02,.1,.2,.2};auto larg=[&](const B&b,int i){double w=b.x[2*i+1]-b.x[2*i];return w/(i?ech[i]:std::min(ech[0],4*b.x[0]+4e-4));};vector<B>L;{B b;for(int i=0;i<8;i++)b.x[i]=A[i];b.d=0;L.push_back(b);}long tot=0,ok=0,hors=0,av=0;int dm=0;double mi[4]={9,9,9,9};
+ auto coupe=[&](const B&b){int k=0;double w=-1;for(int i=0;i<4;i++){double z=larg(b,i);if(z>w){w=z;k=i;}}B p=b,q=b;p.x[2*k+1]=q.x[2*k]=(b.x[2*k]+b.x[2*k+1])/2;p.d=q.d=b.d+1;L.push_back(p);L.push_back(q);};
+ while(!L.empty()){B b=L.back();L.pop_back();double w=0;for(int i=0;i<4;i++)w=std::max(w,larg(b,i));interval m(b.x[0],b.x[1]),l(b.x[2],b.x[3]),y(b.x[4],b.x[5]),v(b.x[6],b.x[7]);if(sqr(v)/2>up(Vh(interval(b.x[4]),m,l))){hors++;continue;}if(w>1.0001){coupe(b);continue;}tot++;
+  bool r=false;int dg=0;{std::unique_ptr<Passe>P(new Passe);try{IVector X(5);X[0]=1;X[1]=y;X[2]=v;X[3]=m;X[4]=l;Etat E=depart(X);int k=P->vol(E,Y0);if(k==2){r=true;av++;}else if(k==1){interval d[4]={E.J[3][1],E.J[3][2],E.J[4][1],E.J[4][2]};r=true;for(int i=0;i<4;i++)if(!(d[i]>0))r=false;if(r){ok++;for(int i=0;i<4;i++)mi[i]=std::min(mi[i],lo(d[i]));}}}catch(std::exception&x){dg=99;}if(!dg)dg=P->diag;}
+  if(r){dm=std::max(dm,b.d);continue;}if(w<std::pow(2.,-prof)){cout<<"ECHEC F m "<<m<<" l "<<l<<" y "<<y<<" v "<<v<<" diag "<<dg<<endl;return 1;}coupe(b);}
+ cout<<"OK F m "<<A[0]<<" "<<A[1]<<" l "<<A[2]<<" "<<A[3]<<" y "<<A[4]<<" "<<A[5]<<" v "<<A[6]<<" "<<A[7]<<" : boites "<<tot<<" verifiees "<<ok<<" sous Y0 "<<av<<" hors "<<hors<<" prof "<<dm<<" ; min dy'/dy "<<mi[0]<<" dy'/dv "<<mi[1]<<" dv'/dy "<<mi[2]<<" dv'/dv "<<mi[3]<<endl;return 0;}

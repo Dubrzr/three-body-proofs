@@ -103,6 +103,7 @@ flowchart TD
   r42["XLII. Any knot, with enough stars"]
   r43["XLIII. Every dance,<br/>whatever the weights"]
   r44["XLIV. Boomerang stars"]
+  r45["XLV. On a line, the trio breaks up"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -191,3 +192,4 @@ flowchart TD
 | [XLII](results/42-every-braid-of-n-stars) | [III](results/03-a-refuted-conjecture) | numbers which carry an error bar | 105, of which 103 are new |
 | [XLIII](results/43-every-dance-for-all-masses) | no other result |  | 2 |
 | [XLIV](results/44-boomerang-stars) | no other result |  | 1 |
+| [XLV](results/45-on-a-line) | no other result |  | 1 |
