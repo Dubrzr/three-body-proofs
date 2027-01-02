@@ -50,6 +50,7 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XLIII, the algebra](results/43-every-dance-for-all-masses) | 1 January 2027, 12:23:03 UTC | [`4c18432`](https://github.com/Dubrzr/three-body-proofs/commit/4c18432) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/53137670873/job/164548094426) |
 | [XLIV, the central argument](results/44-boomerang-stars) | 1 January 2027, 20:32:52 UTC | [`e051e9d`](https://github.com/Dubrzr/three-body-proofs/commit/e051e9d) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/53195594805/job/164730742598) |
 | [XLV, the algebra](results/45-on-a-line) | 2 January 2027, 02:39:26 UTC | [`7fa71cd`](https://github.com/Dubrzr/three-body-proofs/commit/7fa71cd) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/53236941425/job/164863033992) |
+| [XLVI, the inequality and the increase](results/46-helium-on-a-line) | 2 January 2027, 05:07:47 UTC | [`a1c459a`](https://github.com/Dubrzr/three-body-proofs/commit/a1c459a) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/53251899141/job/164910865061) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 
