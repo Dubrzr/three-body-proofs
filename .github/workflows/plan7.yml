@@ -1,0 +1,35 @@
+# Workshop: sizes of the parts of a search. Nothing here is a published result.
+name: Workshop, sizes
+on:
+  push:
+    branches: [calculs]
+    paths: ['plan7/**']
+concurrency: {group: plan7, cancel-in-progress: true}
+permissions: {contents: write}
+jobs:
+  sizes:
+    name: sizes ${{ matrix.i }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd plan7 && timeout 330m bash lance.sh ${{ matrix.i }} 20
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'plan7-${{ matrix.i }}', path: plan7/sortie, retention-days: 30, if-no-files-found: ignore}
+  collect:
+    name: collect
+    needs: sizes
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'plan7-*', path: recu, merge-multiple: true}
+      - run: |
+          mkdir -p plan7_res; cat recu/resume_*; cat recu/plan_* | xz -9 > plan7_res/plan7.txt.xz; cat recu/resume_* > plan7_res/resume.txt; rm -rf recu
+          git config user.name "$(git log -1 --format=%an)"; git config user.email "$(git log -1 --format=%ae)"
+          git add plan7_res; git commit -qm "Outputs of the workshop run ${{ github.run_id }}"; git pull -q --rebase; git push -q
