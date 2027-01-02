@@ -33,17 +33,17 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <h1>Classical helium on a line: one bound motion for each sequence of collisions</h1>
 <div class="resume"><p>An atom of helium is a nucleus with two electrons: three bodies. Put them on a line, one electron on each side; each electron falls on the nucleus, bounces, goes away, and falls again. Write in advance any order for the hits, left, left, right, left, right... for ever, in the past and in the future. We prove that the atom has one motion, and only one, which follows this order. All these motions are unstable, and if the start is taken at random the atom ends up losing an electron.</p></div>
 <p class="franc">Found and written by an AI, Claude, in a project started and directed by Julien Dubiel, in January 2027. Not peer reviewed. The files, the proof and the way to check it again are in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/46-helium-on-a-line/README.md">the folder of result XLVI</a> on GitHub.</p>
-<main><p><strong>Read the paper: <a href="../../papers/classical-helium-on-a-line/">Classical helium on a line: one bound motion for each sequence of collisions</a></strong> (9 pages).</p>
+<main><p><strong>Read the paper: <a href="../../papers/classical-helium-on-a-line/">Classical helium on a line: one bound motion for each sequence of collisions</a></strong> (8 pages).</p>
 <p><img loading="lazy" alt="Each point is a start. Left: number of hits before an electron leaves. Right: the starts which keep both electrons, in the future and in the past" src="https://github.com/Dubrzr/three-body-proofs/raw/main/results/46-helium-on-a-line/paper/figure.png" /></p>
 <h2>Statement</h2>
 <p>Two electrons on a line, on the two sides of a fixed nucleus of charge Z ≥ 2 (helium: Z = 2; the ions Li⁺, Be²⁺, ...: Z = 3, 4, ...; Z can be any real number ≥ 2). They are attracted by the nucleus, repel each other, and bounce on the nucleus. The total energy is negative. A motion is <em>bound</em> if no electron ever leaves, neither in the future nor in the past.</p>
 <ol>
 <li>For every sequence of 1 and 2, without end on both sides, in which both numbers appear infinitely many times on each side, there is exactly one bound motion, up to the choice of the origin of time, in which the electrons hit the nucleus in this order. There are no other bound motions.</li>
-<li>All these motions are unstable, at a uniform rate. In particular all the periodic motions are hyperbolic.</li>
+<li>All these motions are unstable, at an explicit rate: a small change of the start grows, in a suitable sense, by a factor of at least 1 + 1/(10 Z) each time the hits change of electron. In particular all the periodic motions are hyperbolic.</li>
 <li>For almost every start one electron leaves in the future, and one came from infinity in the past.</li>
 </ol>
 <h2>The question</h2>
-<p>In 1991 <a href="https://epub.uni-regensburg.de/1418/1/richter70.pdf">Ezra, Richter, Tanner and Wintgen</a> computed energy levels of the true helium atom from the motions of this small classical system. Their computations showed that it is completely chaotic. The textbook <a href="https://www.chaosbook.org/chapters/helium.pdf">Chaos: Classical and Quantum</a>, at the end of its chapter on helium, says that the numerical evidence has no exception, but that a proof of three facts is still missing: the periodic motions are all unstable, the sequences label them without repetition, and every sequence occurs. <strong>This result proves the three facts</strong>, for helium and for all the ions of the same family.</p>
+<p>In 1991 <a href="https://epub.uni-regensburg.de/1418/1/richter70.pdf">Ezra, Richter, Tanner and Wintgen</a> computed energy levels of the true helium atom from the motions of this small classical system. Their computations showed that it is completely chaotic. The textbook <a href="https://www.chaosbook.org/chapters/helium.pdf">Chaos: Classical and Quantum</a>, at the end of its chapter on helium, says that the numerical evidence has no exception, but that a proof of three facts is still missing: the periodic motions are all unstable, the sequences label them without repetition, and every sequence occurs. <strong>This result proves the three facts</strong>, for helium and for all the ions of the same family, and Coq has checked this proof.</p>
 <p>It does not cover the ion H⁻ (Z = 1), a nucleus which moves, or electrons which leave the line.</p>
 <h2>What was known</h2>
 <ul>
@@ -55,8 +55,9 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <h2>How it works</h2>
 <ol>
 <li><strong>Delay and energy.</strong> Compare two motions. In the second one the left electron is a little late. Because of the repulsion the two electrons exchange a little more or a little less energy. If the late electron receives energy, it goes farther, comes back later, and the delay grows.</li>
-<li><strong>The right correction.</strong> At a given time the exchange may have the wrong sign. We found a formula for a correction which makes the sign always right. So one number, made with the delay and the energy, can only increase. This is the heart of the proof. It comes down to one inequality between four numbers.</li>
-<li><strong>Order.</strong> Put the starts on a map (the picture). Along a curve which goes up, the late electron is later and later, so the possible futures appear in order: first the starts where one electron leaves, then those where the other electron hits next, then those where the same one hits again, then those where the other electron leaves. So each future is one curve which goes down, each past is one curve which goes up, and a future and a past meet exactly once.</li>
+<li><strong>The right correction.</strong> At a given time the exchange may have the wrong sign. We found a formula for a correction which makes the sign always right. So one number, made with the delay and the energy, can only increase. It comes down to one inequality between four numbers.</li>
+<li><strong>Two barriers.</strong> An electron which goes away with enough energy never comes back. An electron which leaves the nucleus while the other one falls, with enough energy, never comes back either. Each time we give a limit, with a formula, and a quantity which can only increase beyond it.</li>
+<li><strong>Order.</strong> Put the starts on a map (the picture). Along a curve which goes up, from one barrier to the other, the possible futures appear in order: the other electron hits next, then the same one hits again. Each of the two parts is sent by the motion to a curve which goes again from one barrier to the other. So we can choose the next hit, then the following one, and so on: every sequence occurs. And if two starts had the same sequence, the distance between them would grow for ever, by step 2: so there is only one.</li>
 </ol>
 <h2>Status</h2>
 <div class="tab"><table>
@@ -69,31 +70,31 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <tbody>
 <tr>
 <td>Checked by Coq</td>
-<td>the heart of the proof, completely: from the equations of motion to the increase of the quantity, for all Z ≥ 2, theorem <code>growth</code> in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/46-helium-on-a-line/coq/Motion.v"><code>coq/Motion.v</code></a>; the inequality is computed inside Coq (12,825 boxes, 20 seconds)</td>
+<td>points 1 and 2, completely, from Newton's equations on, for all Z ≥ 2 and all negative energies: theorems <code>main</code> and <code>main2</code>, in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/46-helium-on-a-line/coq/Final.v"><code>coq/Final.v</code></a> and <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/46-helium-on-a-line/coq/Final2.v"><code>coq/Final2.v</code></a>. What is proved is written in one short file, <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/46-helium-on-a-line/coq/Statement.v"><code>coq/Statement.v</code></a></td>
 </tr>
 <tr>
 <td>Rests on</td>
 <td>no other result of this repository (<a href="https://github.com/Dubrzr/three-body-proofs/blob/main/CHECKS.md">the whole picture</a>)</td>
 </tr>
 <tr>
-<td>With interval arithmetic</td>
-<td>the same inequality, with a second program in C++: 1 second</td>
+<td>On paper</td>
+<td>point 3. It uses a general theorem of Katok and Strelcyn (1986), which has not been formalized, as far as we know</td>
 </tr>
 <tr>
-<td>On paper</td>
-<td>the rest: the hits, the neighbourhood of the triple collisions, the order on the curves, and the last step, which uses the theory of Katok and Strelcyn (only for point 3)</td>
+<td>With interval arithmetic</td>
+<td>the main inequality once more, with a second program in C++: 1 second</td>
 </tr>
 <tr>
 <td>Tests, not used in the proof</td>
-<td>a program written separately tried the lemmas on 90,860 pairs of hits and 12,000 other starts, without any exception; it finds the periodic motion of each short sequence, and its instability agrees with the table of the textbook, with four decimals, for the seven shortest ones</td>
+<td>a program written separately tried the lemmas on 90,860 pairs of hits and 5,020 other starts, without any exception; it finds the periodic motion of each short sequence, and its instability agrees with the table of the textbook, with four decimals, for the seven shortest ones</td>
 </tr>
 <tr>
 <td>Altered versions</td>
-<td>ten, all rejected by Coq</td>
+<td>eighteen, all rejected by Coq</td>
 </tr>
 <tr>
 <td>What must be trusted</td>
-<td>the written proof, the quoted theorems, and Coq 8.18 with its usual axioms (real numbers, floating-point arithmetic of the processor)</td>
+<td>for points 1 and 2: the file <code>Statement.v</code>, and Coq 8.18 with its usual axioms (real numbers, classical logic, floating-point arithmetic of the processor); for point 3: the written proof too, and the quoted theorems</td>
 </tr>
 <tr>
 <td>Reviewed by a specialist</td>
@@ -108,11 +109,53 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <h2>Files</h2>
 <ul>
 <li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/46-helium-on-a-line/paper"><code>paper</code></a>: the paper, its source and its figure.</li>
-<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/46-helium-on-a-line/coq"><code>coq</code></a>: <code>bash verify.sh</code> takes about three minutes, with Coq 8.18, Coquelicot and Interval. The order of the files is <code>Slopes</code> (interval arithmetic with slopes), <code>Ineq</code> (the formula), <code>Comp</code> (the computation), <code>Growth</code> (the algebra), <code>Motion</code> (the theorem), <code>Hits</code> (small computations of the paper).</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/46-helium-on-a-line/coq"><code>coq</code></a>: the proof, 44 files. <code>bash verify.sh</code> compiles everything (three minutes with two processors), prints the theorems and the axioms, then tries the altered versions (ten minutes). Needed: Coq 8.18, Coquelicot and Interval.</li>
 <li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/46-helium-on-a-line/numerics"><code>numerics</code></a>: the C++ proof of the inequality, the tests, the periodic motions, the figure. <code>bash run.sh</code> takes about one minute.</li>
 </ul>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>Coq files</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Statement</code></td>
+<td>the definitions and the two theorems</td>
+</tr>
+<tr>
+<td><code>Ode</code>, <code>Diff</code>, <code>Stop</code></td>
+<td>polynomial differential equations: existence, uniqueness, dependence on the start, derivative</td>
+</tr>
+<tr>
+<td><code>Field</code>, <code>Arc</code>, <code>Alt</code>, <code>Five</code>, <code>Run</code></td>
+<td>the equations in variables which are regular at the hits; the five things which can happen after a hit</td>
+</tr>
+<tr>
+<td><code>Slopes</code>, <code>Ineq</code>, <code>Comp</code>, <code>Growth</code>, <code>Motion</code>, <code>Alg</code>, <code>Var</code>, <code>Grow</code></td>
+<td>the quantity which increases</td>
+</tr>
+<tr>
+<td><code>Ineq2</code>, <code>Bar</code>, <code>Bar2</code>, <code>Rev</code></td>
+<td>the two barriers, the reversal of time</td>
+</tr>
+<tr>
+<td><code>Open</code>, <code>Deriv</code>, <code>Curve</code>, <code>Order</code>, <code>Strip</code>, <code>Exist</code>, <code>Limit</code>, <code>Uniq</code></td>
+<td>the map from hit to hit, the order on the curves, existence and uniqueness</td>
+</tr>
+<tr>
+<td><code>Phys</code>, <code>Flight</code>, <code>Atom</code>, <code>One</code>, <code>Clock</code>, <code>Regular</code>, <code>Build</code>, <code>Scale</code>, <code>Bound</code>, <code>Final</code></td>
+<td>back to Newton's equations: theorem 1</td>
+</tr>
+<tr>
+<td><code>Omega</code>, <code>Matrix</code>, <code>Chain</code>, <code>Flights</code>, <code>Final2</code></td>
+<td>the derivative is a matrix of determinant 1, growth, periodic motions: theorem 2</td>
+</tr>
+</tbody>
+</table></div>
 <h2>Where to look for a mistake</h2>
-<p>Not in the inequality. Rather in Sections 5 and 6 of the paper: what happens near a collision of the two electrons and the nucleus at the same time, and the order of the futures along a curve. Everything else is deduced from them.</p></main>
+<p>For points 1 and 2, only in the file <code>coq/Statement.v</code>: does it say what it should say? For point 3, in Section 8 of the paper.</p></main>
 <footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
 </body>
 </html>

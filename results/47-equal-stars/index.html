@@ -54,7 +54,7 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <li><strong>Two numbers.</strong> If the figure is stable, the frequencies of its small oscillations are real numbers. So the sum of their squares and the sum of their fourth powers are not negative. These two sums are explicit functions of the distances and of the angles. Roberts used the first one.</li>
 <li><strong>Ten stars or more.</strong> The first sum is negative for every figure of ten points or more, in equilibrium or not. This follows from one inequality between functions of one variable, the two curves of the picture on the left, and from a classical tool, the functions of positive type. The proof takes half a page.</li>
 <li><strong>Eight and nine stars.</strong> The first sum can be positive, but then the second one is negative. The same tool works with triangles of stars instead of pairs. It remains to prove an inequality between the three sides of a triangle, which the computer does.</li>
-<li><strong>Three to seven stars.</strong> All the figures are known, 34 in total. We check each of them.</li>
+<li><strong>Three to seven stars.</strong> All the figures are known, 34 in total, and one can check each of them: this is what the paper does. Coq does not use this list. It makes a complete search: it cuts the set of all the figures into small boxes, and shows that no box contains a figure which could be stable. This needs 1,539 steps for four stars, 43,659 for five, 1.5 million for six and 51 million for seven.</li>
 <li><strong>Any masses.</strong> The first sum is also negative when no star is much heavier than the others. The proof looks at the figure at one well chosen scale, and takes half a page.</li>
 </ol>
 <h2>Status</h2>
@@ -68,15 +68,15 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <tbody>
 <tr>
 <td>Checked by Coq</td>
-<td>completely, for n = 3 and for all n ≥ 8, from Newton's law to a small deviation which grows exponentially: point 1, for equal masses and for masses close to equal ones, and point 2, for any masses. The theorems are <code>equal_carousel</code>, <code>almost_equal_carousel</code> and <code>a_heavy_star_is_needed</code>, in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/47-equal-stars/coq/Statement47.v"><code>coq/Statement47.v</code></a>. The inequalities are computed inside Coq</td>
+<td>completely, for n = 3, 4, 5, 6 and for all n ≥ 8, from Newton's law to a small deviation which grows exponentially: point 1, for equal masses and for masses close to equal ones, and point 2, for any masses. The theorems are <code>equal_carousel</code>, <code>almost_equal_carousel</code> and <code>a_heavy_star_is_needed</code>, in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/47-equal-stars/coq/Statement47.v"><code>coq/Statement47.v</code></a>. All the computations are done inside Coq</td>
 </tr>
 <tr>
 <td>Rests on</td>
 <td>no other result of this repository (<a href="https://github.com/Dubrzr/three-body-proofs/blob/main/CHECKS.md">the whole picture</a>)</td>
 </tr>
 <tr>
-<td>Not checked by Coq</td>
-<td>4, 5, 6 and 7 equal masses</td>
+<td>Being checked by Coq</td>
+<td>7 equal masses. The search is the same as for 6, and needs several hundred hours of computing. It has been running on GitHub's machines since 2 January 2027</td>
 </tr>
 <tr>
 <td>With interval arithmetic</td>
@@ -84,15 +84,15 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 </tr>
 <tr>
 <td>Taken from the literature</td>
-<td>the complete lists for 4, 5, 6 and 7 equal masses</td>
+<td>the complete list for 7 equal masses, until the search is finished</td>
 </tr>
 <tr>
 <td>Altered versions</td>
-<td>twenty-two, all rejected by Coq</td>
+<td>thirty-one, all rejected by Coq</td>
 </tr>
 <tr>
 <td>What must be trusted</td>
-<td>Coq 8.18 with its usual axioms (real numbers, choice, floating-point arithmetic of the processor), and the definitions at the beginning of <code>coq/Statement47.v</code>. For 4 to 7 stars, the quoted theorems and our program</td>
+<td>Coq 8.18 with its usual axioms (real numbers, choice, floating-point arithmetic of the processor), and the definitions of <code>coq/Words.v</code>. For 7 stars, the quoted theorem and our program</td>
 </tr>
 <tr>
 <td>Reviewed by a specialist</td>
@@ -107,15 +107,15 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <h2>Files</h2>
 <ul>
 <li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars/paper"><code>paper</code></a>: the paper, its source and its figure.</li>
-<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars/coq"><code>coq</code></a>: <code>bash verify.sh</code> takes about a quarter of an hour, with Coq 8.18, Coquelicot, Interval and Mathematical Components. The order of the files:</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars/coq"><code>coq</code></a>: the definitions are in <code>Words</code>, the three theorems in <code>Statement47</code>. <code>bash compile.sh DIR</code> checks everything but the search for six and seven stars, in a quarter of an hour, with Coq 8.18, Coquelicot, Interval and Mathematical Components. <code>bash verify.sh</code> does everything, but the search for seven stars needs several hundred hours of one processor: on GitHub it is shared between many computers. The order of the files:</li>
 <li>eight stars or more: <code>Taylor</code> (interval arithmetic), <code>Tri</code> (the inequality on triangles), <code>Sums</code> and <code>Plane</code> (sums over points, pairs and triangles), <code>Waves</code>, <code>Pairs</code>, <code>Small</code> (the inequalities of one variable), <code>Ten</code>, <code>Nine</code>, <code>Close</code>, <code>Eight</code>, <code>Main</code>;</li>
-<li>from the two sums to a deviation which grows: <code>Spectrum</code>, <code>Modes</code> (eigenvalues and traces), <code>Blocks</code>, <code>Glue</code>, <code>Reel</code>;</li>
-<li><code>Near</code> (masses close to equal ones), <code>Heavy</code> (any masses), <code>Three</code> (three stars);</li>
-<li><code>Statement47</code>: the definitions and the three theorems.</li>
-<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars/numerics"><code>numerics</code></a>: the C++ proofs, the certificates <code>nine.txt</code>, <code>eight.txt</code>, <code>close.txt</code>, the tests, the figure. <code>bash run.sh</code> takes about one minute.</li>
+<li>four to seven stars: <code>Lp</code> and <code>Heur</code> (how to choose the multipliers; nothing to prove there), <code>Cell</code> and <code>Low</code> (Taylor's formula for a pair of stars), <code>Prog</code> (the search), <code>Sound</code> (the search cannot be wrong), <code>Sym</code> (why it is enough to look at one numbering of the stars), <code>Cover</code> (the search cut in parts), <code>Four</code>, <code>Five</code>, and the folder <code>search</code> for six and seven;</li>
+<li>from the two sums to a deviation which grows: <code>Spectrum</code>, <code>Modes</code> (eigenvalues and traces), <code>Blocks</code>, <code>Glue</code>, <code>Reel</code>, <code>Newton</code>;</li>
+<li><code>Near</code> (masses close to equal ones), <code>Heavy</code> (any masses), <code>Three</code> (three stars).</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars/numerics"><code>numerics</code></a>: the C++ proofs, the certificates <code>nine.txt</code>, <code>eight.txt</code>, <code>close.txt</code>, the tests, the figure. <code>bash run.sh</code> takes about one minute. <code>search.cpp</code> is a fast copy of the search, used only to cut the work into parts.</li>
 </ul>
 <h2>Where to look for a mistake</h2>
-<p>In the definitions at the beginning of <code>coq/Statement47.v</code>, about thirty lines: Newton's law, its linearization, a figure which turns as one block. For 3 stars, for 8 or more, and for point 2, everything else is checked by Coq. For 4 to 7 stars, in Section 5 of the paper and in <code>numerics/small.cpp</code>.</p></main>
+<p>In the definitions of <code>coq/Words.v</code>, about thirty lines: Newton's law, its linearization, a figure which turns as one block. Everything else is checked by Coq, except for 7 stars: see Section 5 of the paper and <code>numerics/small.cpp</code>.</p></main>
 <footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
 </body>
 </html>
