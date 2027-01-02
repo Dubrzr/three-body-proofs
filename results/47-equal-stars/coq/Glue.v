@@ -115,7 +115,7 @@ Qed.
 Lemma pos_C (r : R) : Rlt 0 r -> ((r : RR)%:C : CC) != 0.
 Proof. by move=> L; rewrite fmorph_eq0; apply/eqP => E; move: L; rewrite E; apply: Rlt_irrefl. Qed.
 
-Lemma mode : Rlt (Blocks.P1 m n X Y) 0 \/ Rlt (Blocks.P2 m n X Y) 0 -> exists (e : CC) (xi : 'rV_(n+n)), [/\ 0 < complex.Re e, xi != 0 & xi *m Q (M bxx) (M bxy) (M byy) e = 0].
+Lemma mode : Blocks.unst m n X Y -> exists (e : CC) (xi : 'rV_(n+n)), [/\ 0 < complex.Re e, xi != 0 & xi *m Q (M bxx) (M bxy) (M byy) e = 0].
 Proof.
 move=> H.
 have I0 := pos_C _ (Blocks.inertia n X Y h h0 distinct n2).
@@ -130,6 +130,6 @@ apply: (@growing_mode _ n (M bxx) (M bxy) (M byy) one (row X) (row Y) _ _ _ xS' 
 - exact: (symM _ (Blocks.bxx_sym X Y)).
 - exact: (symM _ (Blocks.bxy_sym X Y)).
 - exact: (symM _ (Blocks.byy_sym X Y)).
-by case: H => /RltP; [left|right].
+by rewrite /unst p1E p2E; case: H => [/RltP H|[/RltP H|/RltP H]]; [apply: Or31|apply: Or32|apply: Or33].
 Qed.
 End Glue.

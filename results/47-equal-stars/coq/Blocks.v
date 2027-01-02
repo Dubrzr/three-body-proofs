@@ -10,6 +10,8 @@ Definition P1 (m : nat -> R) (n : nat) (X Y : nat -> R) : R := 2*INR n - 3 - s2 
 Definition Tr2 (m : nat -> R) (n : nat) (X Y : nat -> R) : R := 5*s2 n (fun i j => m i*m j*(w X Y i j*w X Y i j)) + sm n (fun i => 1/2*(sm n (fun j => od i j (m j*w X Y i j))*sm n (fun j => od i j (m j*w X Y i j)))
   + 9/2*(sm n (fun j => od i j (m j*(w X Y i j*c2_ X Y i j)))*sm n (fun j => od i j (m j*(w X Y i j*c2_ X Y i j))) + sm n (fun j => od i j (m j*(w X Y i j*s2_ X Y i j)))*sm n (fun j => od i j (m j*(w X Y i j*s2_ X Y i j))))).
 Definition P2 (m : nat -> R) (n : nat) (X Y : nat -> R) : R := 2*INR n - 3 - 6*s2 n (fun i j => m j*w X Y i j) + Tr2 m n X Y.
+(* three signs of instability *)
+Definition unst (m : nat -> R) (n : nat) (X Y : nat -> R) : Prop := P1 m n X Y < 0 \/ P2 m n X Y < 0 \/ P1 m n X Y*P1 m n X Y + P1 m n X Y*P1 m n X Y < P2 m n X Y.
 
 Section B.
 Variable n : nat.

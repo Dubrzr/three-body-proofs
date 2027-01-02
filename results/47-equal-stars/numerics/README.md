@@ -18,4 +18,8 @@
 - `tests.py`: the formulas of p₁ and p₂ against the eigenvalues, the identity behind the inequality (5) on random points for the three certificates, and the inequality used for Theorem 2.
 - `list.cpp`, `list.txt`, `figure.py`: the relative equilibria of 3 to 10 equal masses found numerically, with U, p₁, p₂, and the figure of the paper. For n ≥ 8 nothing proves that the list is complete, and the proof does not use it.
 
+**The search for 4 to 7 stars**
+
+`search.cpp` is a fast copy of the search which Coq does (files `Lp`, `Heur`, `Low` and `Prog` of [`../coq`](../coq)), with the same number of steps. It is used only to cut the work into parts of about the same size. `g++ -O3 -ffp-contract=off -o search search.cpp`, then `./search 5 count -` counts the steps for five stars.
+
 `results.txt` is the output of `bash run.sh`.

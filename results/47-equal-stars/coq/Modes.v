@@ -139,7 +139,16 @@ Qed.
 Lemma Re_sq (e : C) : complex.Re e = 0 -> complex.Re (e ^+ 2) = - (complex.Im e) ^+ 2 /\ complex.Re (e ^+ 4) = (complex.Im e) ^+ 4.
 Proof. by case: e => a b /= ->; split; rewrite !exprS expr0 /=; ring. Qed.
 
-Lemma bad_eigenvalue : complex.Re p1' < 0 \/ complex.Re p2' < 0 -> exists e : C, complex.Re e != 0 /\ \det (e%:M - A) = 0.
+(* three signs of instability : all the exponents cannot be purely imaginary *)
+Definition unst : Prop := [\/ complex.Re p1' < 0, complex.Re p2' < 0 | complex.Re p1' * complex.Re p1' + complex.Re p1' * complex.Re p1' < complex.Re p2'].
+Lemma sum_sq (s : seq C) (f : C -> R) : (forall e, 0 <= f e) -> \sum_(e <- s) f e ^+ 2 <= (\sum_(e <- s) f e) ^+ 2.
+Proof.
+move=> H. elim: s => [|a s IH]; first by rewrite !big_nil expr0n.
+rewrite !big_cons sqrrD. have S0 : 0 <= \sum_(e <- s) f e by apply: sumr_ge0.
+apply: le_trans (_ : f a ^+ 2 + (\sum_(e <- s) f e) ^+ 2 <= _); first by rewrite lerD2l.
+by rewrite lerD2r lerDl mulrn_wge0 // mulr_ge0.
+Qed.
+Lemma bad_eigenvalue : unst -> exists e : C, complex.Re e != 0 /\ \det (e%:M - A) = 0.
 Proof.
 move=> H. have [B [T2 T4 D]] := reduced. have [es [E2 E4 De]] := spectrum B.
 case: (boolP (all (fun e => complex.Re e == 0) es)) => [/allP Z|/allPn [e He Re0]]; last first.
@@ -148,8 +157,15 @@ exfalso. have H2 : complex.Re (\sum_(e <- es) e^+2) <= 0.
   rewrite raddf_sum /= -oppr_ge0 -sumrN big_seq sumr_ge0 // => e He. by rewrite (Re_sq (eqP (Z _ He))).1 opprK sqr_ge0.
 have H4 : 0 <= complex.Re (\sum_(e <- es) e^+4).
   rewrite raddf_sum /= big_seq sumr_ge0 // => e He. by rewrite (Re_sq (eqP (Z _ He))).2 exprn_even_ge0.
-move: H2 H4; rewrite -E2 -E4 T2 T4 !raddfMn /= raddfN /= mulNrn oppr_le0 !pmulrn_lge0 // => G1 G2.
-by case: H; rewrite ltNge ?G1 ?G2.
+have H24 : complex.Re (\sum_(e <- es) e^+4) <= (complex.Re (\sum_(e <- es) e^+2)) ^+ 2.
+  rewrite !raddf_sum /= -[X in _ <= X]sqrrN -sumrN.
+  rewrite (eq_big_seq (fun e : C => (complex.Im e ^+ 2) ^+ 2)); last by move=> e He; rewrite (Re_sq (eqP (Z _ He))).2 -exprM.
+  rewrite [X in _ <= X ^+ 2](eq_big_seq (fun e : C => complex.Im e ^+ 2)); last by move=> e He; rewrite (Re_sq (eqP (Z _ He))).1 opprK.
+  by apply: sum_sq => e; apply: sqr_ge0.
+move: H2 H4 H24; rewrite -E2 -E4 T2 T4 !raddfMn /= raddfN /= mulNrn oppr_le0 !pmulrn_lge0 // => G1 G2 G3.
+case: H => [L|L|L]; [by rewrite ltNge G1 in L|by rewrite ltNge G2 in L|].
+have E : (- (complex.Re p1' *+ 2)) ^+ 2 = (complex.Re p1' * complex.Re p1' + complex.Re p1' * complex.Re p1') *+ 2 by ring.
+by move: G3; rewrite E lerMn2r /= leNgt L.
 Qed.
 
 Hypothesis txx : Sxx^T = Sxx.
@@ -171,7 +187,7 @@ Lemma trQ e : (Q e)^T = Q (- e).
 Proof. by rewrite /Q raddfB raddfD /= trP linearZ /= trG tr_scalar_mx sqrrN scalerN scaleNr. Qed.
 
 (* a mode xi e^(e t), with Re e > 0 *)
-Lemma growing_mode : complex.Re p1' < 0 \/ complex.Re p2' < 0 -> exists (e : C) (xi : 'rV[C]_(n+n)), [/\ 0 < complex.Re e, xi != 0 & xi *m Q e = 0].
+Lemma growing_mode : unst -> exists (e : C) (xi : 'rV[C]_(n+n)), [/\ 0 < complex.Re e, xi != 0 & xi *m Q e = 0].
 Proof.
 move=> /bad_eigenvalue [e [Re0 /eqP /det0P [v v0 Hv]]].
 move: v0 Hv; rewrite -[v]hsubmxK; set xi := lsubmx v; set eta := rsubmx v => v0 /eqP.

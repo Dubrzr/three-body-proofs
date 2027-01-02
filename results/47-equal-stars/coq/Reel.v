@@ -86,7 +86,7 @@ Hypothesis centralX : forall i, Nat.lt i n -> sm n (fun j => od i j (Rmult (m j)
 Hypothesis centralY : forall i, Nat.lt i n -> sm n (fun j => od i j (Rmult (m j) (Rmult (Rminus (Y j) (Y i)) (Plane.w X Y i j)))) = Ropp (Y i).
 Hypothesis n2 : Nat.le 2 n.
 Notation bxx := (Blocks.bxx X Y). Notation bxy := (Blocks.bxy X Y). Notation byy := (Blocks.byy X Y).
-Lemma real_mode : Rlt (Blocks.P1 m n X Y) 0 \/ Rlt (Blocks.P2 m n X Y) 0 ->
+Lemma real_mode : Blocks.unst m n X Y ->
   exists (s o : R) (a1 b1 a2 b2 : nat -> R), Rlt 0 s /\
   (exists j, Nat.lt j n /\ (a1 j <> R0 \/ b1 j <> R0 \/ a2 j <> R0 \/ b2 j <> R0)) /\
   forall j, Nat.lt j n ->

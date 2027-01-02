@@ -101,7 +101,7 @@ Definition bad (n : nat) (rho : R) (m x y : nat -> R) : Prop :=
   (forall i j, (i < n)%nat -> (j < n)%nat -> i <> j -> rho <= Plane.r2 x y i j) /\
   (forall i, (i < n)%nat -> sm n (fun j => od i j (m j*((x j - x i)*Plane.w x y i j))) = - x i) /\
   (forall i, (i < n)%nat -> sm n (fun j => od i j (m j*((y j - y i)*Plane.w x y i j))) = - y i) /\
-  0 <= Blocks.P1 m n x y /\ 0 <= Blocks.P2 m n x y.
+  0 <= Blocks.P1 m n x y /\ 0 <= Blocks.P2 m n x y /\ Blocks.P2 m n x y <= Blocks.P1 m n x y*Blocks.P1 m n x y + Blocks.P1 m n x y*Blocks.P1 m n x y.
 
 Lemma P_one n X Y : Blocks.P1 un n X Y = Plane.p1 n X Y /\ Blocks.P2 un n X Y = Plane.p2 n X Y.
 Proof.
@@ -116,7 +116,7 @@ Qed.
 (* what has to be known for n equal masses *)
 Definition good (n : nat) : Prop := (2 <= n)%nat /\ forall X Y, (forall i j, (i < n)%nat -> (j < n)%nat -> i <> j -> 0 < Plane.r2 X Y i j) ->
   (forall i, (i < n)%nat -> sm n (fun j => od i j ((X j - X i)*Plane.w X Y i j)) = - X i) ->
-  (forall i, (i < n)%nat -> sm n (fun j => od i j ((Y j - Y i)*Plane.w X Y i j)) = - Y i) -> Plane.p1 n X Y < 0 \/ Plane.p2 n X Y < 0.
+  (forall i, (i < n)%nat -> sm n (fun j => od i j ((Y j - Y i)*Plane.w X Y i j)) = - Y i) -> Plane.p1 n X Y < 0 \/ Plane.p2 n X Y < 0 \/ Plane.p1 n X Y*Plane.p1 n X Y + Plane.p1 n X Y*Plane.p1 n X Y < Plane.p2 n X Y.
 
 Lemma local n rho X Y : good n -> 0 < rho -> near n X Y (fun z => ~ bad n rho (zm z) (zx z) (zy z)).
 Proof.
@@ -136,8 +136,10 @@ assert (CX : forall i, (i < n)%nat -> sm n (fun j => od i j ((X j - X i)*Plane.w
 assert (CY : forall i, (i < n)%nat -> sm n (fun j => od i j ((Y j - Y i)*Plane.w X Y i j)) = - Y i).
 { intros i Hi. rewrite U. destruct (Req_dec (sm n (fun j => od i j (un j*((Y j - Y i)*Plane.w X Y i j))) + Y i) 0) as [E|E]; [lra|]. exfalso. apply FY. now exists i. }
 destruct (P_one n X Y) as [E1 E2].
-destruct (proj2 Hn X Y apart CX CY) as [L|L]; [rewrite <- E1 in L; assert (K := cv_lt n X Y _ _ L (cv_P1 n X Y apart))|rewrite <- E2 in L; assert (K := cv_lt n X Y _ _ L (cv_P2 n X Y apart))];
-  revert K; apply filter_imp; intros z Lz (_ & _ & _ & B1 & B2); lra.
+assert (C1 := cv_P1 n X Y apart). assert (C2 := cv_P2 n X Y apart).
+destruct (proj2 Hn X Y apart CX CY) as [L|[L|L]]; [rewrite <- E1 in L; assert (K := cv_lt n X Y _ _ L C1)|rewrite <- E2 in L; assert (K := cv_lt n X Y _ _ L C2)|
+  rewrite <- E1, <- E2 in L; assert (K := cv_lt n X Y _ _ (Rlt_minus _ _ L) (cv_sub n X Y _ _ _ _ (cv_add n X Y _ _ _ _ (cv_mul n X Y _ _ _ _ C1 C1) (cv_mul n X Y _ _ _ _ C1 C1)) C2))];
+  revert K; apply filter_imp; intros z Lz (_ & _ & _ & B1 & B2 & B3); lra.
 Qed.
 
 (* ---------- everywhere at once ---------- *)
@@ -206,14 +208,15 @@ Theorem almost_equal n : good n -> exists d : R, 0 < d <= 1/2 /\ forall m x y, (
   (forall i j, (i < n)%nat -> (j < n)%nat -> i <> j -> 0 < Plane.r2 x y i j) ->
   (forall i, (i < n)%nat -> sm n (fun j => od i j (m j*((x j - x i)*Plane.w x y i j))) = - x i) ->
   (forall i, (i < n)%nat -> sm n (fun j => od i j (m j*((y j - y i)*Plane.w x y i j))) = - y i) ->
-  Blocks.P1 m n x y < 0 \/ Blocks.P2 m n x y < 0.
+  Blocks.unst m n x y.
 Proof.
 intros Hn. assert (Hn2 := proj1 Hn). assert (n1 : 1 <= INR n) by (apply (le_INR 1); lia). set (L := INR n*(24*(INR n*INR n))). set (rho := /(4*INR n)*/(4*INR n)).
 assert (i0 : 0 < /(4*INR n)) by (apply Rinv_0_lt_compat; lra).
 assert (r0 : 0 < rho) by (unfold rho; now apply Rmult_lt_0_compat).
 destruct (uniform n rho L Hn r0) as [d Hd]. assert (dp := cond_pos d).
 exists (Rmin (d/2) (1/2)). assert (M1 := Rmin_l (d/2) (1/2)). assert (M2 := Rmin_r (d/2) (1/2)). split; [split; [apply Rmin_pos; lra|exact M2]|].
-intros m x y Hm D CX CY. destruct (Rlt_dec (Blocks.P1 m n x y) 0) as [A|A]; [now left|right]. destruct (Rlt_dec (Blocks.P2 m n x y) 0) as [B|B]; [exact B|exfalso].
+intros m x y Hm D CX CY. destruct (Rlt_dec (Blocks.P1 m n x y) 0) as [A|A]; [now left|right]. destruct (Rlt_dec (Blocks.P2 m n x y) 0) as [B|B]; [now left|right].
+destruct (Rlt_dec (Blocks.P1 m n x y*Blocks.P1 m n x y + Blocks.P1 m n x y*Blocks.P1 m n x y) (Blocks.P2 m n x y)) as [C|C]; [exact C|exfalso].
 assert (Hm' : forall i, (i < n)%nat -> Rabs (m i - 1) <= 1/2) by (intros i Hi; assert (Q := Hm i Hi); lra).
 assert (K := bounds n m x y ltac:(lia) Hm' D ltac:(lra)).
 assert (Bx : forall z : nat -> R, (forall i j, Rabs (z j - z i) <= Plane.r x y i j) -> (forall i, (i < n)%nat -> sm n (fun j => od i j (m j*((z j - z i)*Plane.w x y i j))) = - z i) -> forall i, (i < n)%nat -> - L <= z i <= L).

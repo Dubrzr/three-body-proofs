@@ -30,33 +30,33 @@ In all the known stable examples one body is much heavier than the others. Rick 
 1. **Two numbers.** If the figure is stable, the frequencies of its small oscillations are real numbers. So the sum of their squares and the sum of their fourth powers are not negative. These two sums are explicit functions of the distances and of the angles. Roberts used the first one.
 2. **Ten stars or more.** The first sum is negative for every figure of ten points or more, in equilibrium or not. This follows from one inequality between functions of one variable, the two curves of the picture on the left, and from a classical tool, the functions of positive type. The proof takes half a page.
 3. **Eight and nine stars.** The first sum can be positive, but then the second one is negative. The same tool works with triangles of stars instead of pairs. It remains to prove an inequality between the three sides of a triangle, which the computer does.
-4. **Three to seven stars.** All the figures are known, 34 in total. We check each of them.
+4. **Three to seven stars.** All the figures are known, 34 in total, and one can check each of them: this is what the paper does. Coq does not use this list. It makes a complete search: it cuts the set of all the figures into small boxes, and shows that no box contains a figure which could be stable. This needs 1,539 steps for four stars, 43,659 for five, 1.5 million for six and 51 million for seven.
 5. **Any masses.** The first sum is also negative when no star is much heavier than the others. The proof looks at the figure at one well chosen scale, and takes half a page.
 
 ## Status
 
 | | |
 |---|---|
-| Checked by Coq | completely, for n = 3 and for all n ≥ 8, from Newton's law to a small deviation which grows exponentially: point 1, for equal masses and for masses close to equal ones, and point 2, for any masses. The theorems are `equal_carousel`, `almost_equal_carousel` and `a_heavy_star_is_needed`, in [`coq/Statement47.v`](coq/Statement47.v). The inequalities are computed inside Coq |
+| Checked by Coq | completely, for n = 3, 4, 5, 6 and for all n ≥ 8, from Newton's law to a small deviation which grows exponentially: point 1, for equal masses and for masses close to equal ones, and point 2, for any masses. The theorems are `equal_carousel`, `almost_equal_carousel` and `a_heavy_star_is_needed`, in [`coq/Statement47.v`](coq/Statement47.v). All the computations are done inside Coq |
 | Rests on | no other result of this repository ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
-| Not checked by Coq | 4, 5, 6 and 7 equal masses |
+| Being checked by Coq | 7 equal masses. The search is the same as for 6, and needs several hundred hours of computing. It has been running on GitHub's machines since 2 January 2027 |
 | With interval arithmetic | the inequalities for n ≥ 8 once more, with programs in C++ (5 seconds), and the 34 figures of 3 to 7 stars |
-| Taken from the literature | the complete lists for 4, 5, 6 and 7 equal masses |
-| Altered versions | twenty-two, all rejected by Coq |
-| What must be trusted | Coq 8.18 with its usual axioms (real numbers, choice, floating-point arithmetic of the processor), and the definitions at the beginning of `coq/Statement47.v`. For 4 to 7 stars, the quoted theorems and our program |
+| Taken from the literature | the complete list for 7 equal masses, until the search is finished |
+| Altered versions | thirty-one, all rejected by Coq |
+| What must be trusted | Coq 8.18 with its usual axioms (real numbers, choice, floating-point arithmetic of the processor), and the definitions of `coq/Words.v`. For 7 stars, the quoted theorem and our program |
 | Reviewed by a specialist | no |
 | New | as far as we know: the cases 8 ≤ n ≤ 24,305, a proof for n = 5, 6, 7, and point 2 |
 
 ## Files
 
 - [`paper`](paper): the paper, its source and its figure.
-- [`coq`](coq): `bash verify.sh` takes about a quarter of an hour, with Coq 8.18, Coquelicot, Interval and Mathematical Components. The order of the files:
+- [`coq`](coq): the definitions are in `Words`, the three theorems in `Statement47`. `bash compile.sh DIR` checks everything but the search for six and seven stars, in a quarter of an hour, with Coq 8.18, Coquelicot, Interval and Mathematical Components. `bash verify.sh` does everything, but the search for seven stars needs several hundred hours of one processor: on GitHub it is shared between many computers. The order of the files:
   - eight stars or more: `Taylor` (interval arithmetic), `Tri` (the inequality on triangles), `Sums` and `Plane` (sums over points, pairs and triangles), `Waves`, `Pairs`, `Small` (the inequalities of one variable), `Ten`, `Nine`, `Close`, `Eight`, `Main`;
-  - from the two sums to a deviation which grows: `Spectrum`, `Modes` (eigenvalues and traces), `Blocks`, `Glue`, `Reel`;
-  - `Near` (masses close to equal ones), `Heavy` (any masses), `Three` (three stars);
-  - `Statement47`: the definitions and the three theorems.
-- [`numerics`](numerics): the C++ proofs, the certificates `nine.txt`, `eight.txt`, `close.txt`, the tests, the figure. `bash run.sh` takes about one minute.
+  - four to seven stars: `Lp` and `Heur` (how to choose the multipliers; nothing to prove there), `Cell` and `Low` (Taylor's formula for a pair of stars), `Prog` (the search), `Sound` (the search cannot be wrong), `Sym` (why it is enough to look at one numbering of the stars), `Cover` (the search cut in parts), `Four`, `Five`, and the folder `search` for six and seven;
+  - from the two sums to a deviation which grows: `Spectrum`, `Modes` (eigenvalues and traces), `Blocks`, `Glue`, `Reel`, `Newton`;
+  - `Near` (masses close to equal ones), `Heavy` (any masses), `Three` (three stars).
+- [`numerics`](numerics): the C++ proofs, the certificates `nine.txt`, `eight.txt`, `close.txt`, the tests, the figure. `bash run.sh` takes about one minute. `search.cpp` is a fast copy of the search, used only to cut the work into parts.
 
 ## Where to look for a mistake
 
-In the definitions at the beginning of `coq/Statement47.v`, about thirty lines: Newton's law, its linearization, a figure which turns as one block. For 3 stars, for 8 or more, and for point 2, everything else is checked by Coq. For 4 to 7 stars, in Section 5 of the paper and in `numerics/small.cpp`.
+In the definitions of `coq/Words.v`, about thirty lines: Newton's law, its linearization, a figure which turns as one block. Everything else is checked by Coq, except for 7 stars: see Section 5 of the paper and `numerics/small.cpp`.

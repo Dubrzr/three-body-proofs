@@ -36,6 +36,10 @@ on:
       - '!results/41-a-perfect-ring-or-none/**'
       - '!results/42-every-braid-of-n-stars/**'
       - '!results/43-every-dance-for-all-masses/**'
+      - '!results/44-boomerang-stars/**'
+      - '!results/45-on-a-line/**'
+      - '!results/46-helium-on-a-line/**'
+      - '!results/47-equal-stars/**'
   workflow_dispatch:
 concurrency:            # one run at a time: the longest job takes about four hours
   group: proofs

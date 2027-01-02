@@ -1,29 +1,73 @@
-# Rebuilds the Coq part of result XLVII on GitHub's machines : three equal masses, eight or more, and arbitrary masses, from Newton's law on, with all the computations.
-# Also runs the C++ programs, which treat three to seven masses.
+# Rebuilds the whole proof of result XLVII on GitHub's machines : all the theorems, from Newton's law on, with all the computations.
+# The search for six and seven bodies is shared between sixty jobs ; the last job puts everything together. It takes several hours.
 name: Coq, result XLVII
 on:
   push:
     paths:
-      - 'results/47-equal-stars/**'
-      - '!results/47-equal-stars/**/*.md'
-      - '!results/47-equal-stars/paper/**'
+      - 'results/47-equal-stars/coq/**'
       - '.github/workflows/coq-xlvii.yml'
   workflow_dispatch:
+concurrency: {group: coq-xlvii, cancel-in-progress: true}
 jobs:
-  coq:
-    name: XLVII
+  base:
+    name: XLVII, everything but the search for six and seven bodies
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
-    defaults:
-      run:
-        working-directory: results/47-equal-stars
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Install Coq
-        run: sudo apt-get update && sudo apt-get install -y coq libcoq-coquelicot libcoq-interval libcoq-mathcomp-algebra libcoq-mathcomp-real-closed libcoq-mathcomp-analysis libcoq-mathcomp-algebra-tactics
-      - name: The inequalities and the figures of 3 to 7 stars, in C++
+        run: sudo apt-get update -q && sudo apt-get install -y -q coq libcoq-coquelicot libcoq-interval libcoq-mathcomp-algebra libcoq-mathcomp-real-closed libcoq-mathcomp-analysis libcoq-mathcomp-algebra-tactics
+      - name: Compile
+        run: bash results/47-equal-stars/coq/compile.sh /tmp/w
+      - uses: actions/upload-artifact@v4
+        with: {name: base, path: '/tmp/w/*.vo', retention-days: 10}
+  altered:
+    name: XLVII, altered versions
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update -q && sudo apt-get install -y -q coq libcoq-coquelicot libcoq-interval libcoq-mathcomp-algebra libcoq-mathcomp-real-closed libcoq-mathcomp-analysis libcoq-mathcomp-algebra-tactics
+      - uses: actions/download-artifact@v4
+        with: {name: base, path: /tmp/w}
+      - name: Reject the altered versions
+        run: cp results/47-equal-stars/coq/*.v /tmp/w/ && bash results/47-equal-stars/coq/altered.sh /tmp/w
+      - name: The inequalities once more, in C++
         run: |
-          bash numerics/run.sh | tee /tmp/n.txt
+          bash results/47-equal-stars/numerics/run.sh | tee /tmp/n.txt
           grep -q 'all proved' /tmp/n.txt
-      - name: Compile the proof, and reject the altered versions
-        run: bash coq/verify.sh
+  search:
+    name: XLVII, search ${{ matrix.i }}
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59]}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update -q && sudo apt-get install -y -q coq libcoq-coquelicot libcoq-interval
+      - uses: actions/download-artifact@v4
+        with: {name: base, path: /tmp/w}
+      - name: The parts of the search, done by Coq
+        run: bash results/47-equal-stars/coq/search.sh 6 /tmp/w ${{ matrix.i }} 60 && bash results/47-equal-stars/coq/search.sh 7 /tmp/w ${{ matrix.i }} 60
+      - uses: actions/upload-artifact@v4
+        with: {name: 'search-${{ matrix.i }}', path: '/tmp/w/Part*.vo', retention-days: 10}
+  end:
+    name: XLVII
+    needs: [base, altered, search]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update -q && sudo apt-get install -y -q coq libcoq-coquelicot libcoq-interval libcoq-mathcomp-algebra libcoq-mathcomp-real-closed libcoq-mathcomp-analysis libcoq-mathcomp-algebra-tactics
+      - uses: actions/download-artifact@v4
+        with: {name: base, path: /tmp/w}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'search-*', path: /tmp/w, merge-multiple: true}
+      - name: Put everything together, and prove the final statement
+        run: cp results/47-equal-stars/coq/*.v /tmp/w/ && bash results/47-equal-stars/coq/end.sh /tmp/w
