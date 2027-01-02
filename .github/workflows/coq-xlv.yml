@@ -23,4 +23,6 @@ jobs:
       - name: Compile the algebra, and reject the altered versions
         run: bash coq/verify.sh
       - name: The boxes of the computation cover everything
-        run: python3 numerics/coverage.py numerics/results.txt | tee /tmp/c.txt && grep -q 'coverage : COMPLETE' /tmp/c.txt
+        run: |
+          python3 numerics/coverage.py numerics/results.txt | tee /tmp/c.txt
+          grep -q 'coverage : COMPLETE' /tmp/c.txt
