@@ -51,7 +51,7 @@ GitHub's machines rebuilt every Coq proof below from the published files. The ti
 | [XLIV, the central argument](results/44-boomerang-stars) | 1 January 2027, 20:32:52 UTC | [`e051e9d`](https://github.com/Dubrzr/three-body-proofs/commit/e051e9d) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/53195594805/job/164730742598) |
 | [XLV, the algebra](results/45-on-a-line) | 2 January 2027, 02:39:26 UTC | [`7fa71cd`](https://github.com/Dubrzr/three-body-proofs/commit/7fa71cd) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/53236941425/job/164863033992) |
 | [XLVI, the inequality and the increase](results/46-helium-on-a-line) | 2 January 2027, 05:07:47 UTC | [`a1c459a`](https://github.com/Dubrzr/three-body-proofs/commit/a1c459a) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/53251899141/job/164910865061) |
-| [XLVII, eight stars or more](results/47-equal-stars) | 2 January 2027, 07:53:15 UTC | [`ba8d2a6`](https://github.com/Dubrzr/three-body-proofs/commit/ba8d2a6) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/53267754223/job/164961035019) |
+| [XLVII, all numbers of stars except 4 to 7](results/47-equal-stars) | 2 January 2027, 10:31:28 UTC | [`af91a53`](https://github.com/Dubrzr/three-body-proofs/commit/af91a53) | [log](https://github.com/Dubrzr/three-body-proofs/actions/runs/53283773242/job/165012271323) |
 
 The same checks run again each time a proof changes: see the [Actions](https://github.com/Dubrzr/three-body-proofs/actions) tab. Results V, VII and VIII are not in this table, because they rest on certified computations and not on Coq.
 
