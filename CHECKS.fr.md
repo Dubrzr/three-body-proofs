@@ -152,6 +152,89 @@ flowchart TD
   r03 -.-> r42
 ```
 
+### Ce qui vient d'autres auteurs
+
+En orange, le travail d'autres auteurs dont nos preuves ont besoin. En bleu, nos résultats qui en ont besoin. Une flèche pleine : nous utilisons un de leurs théorèmes. Une flèche pointillée : nous ne prenons que des nombres ou un outil.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 14, "rankSpacing": 50, "padding": 8, "wrappingWidth": 240}}}%%
+flowchart LR
+  xLL["Li, Liao 2017<br/>695 orbites calculées"]:::autre
+  xKH["Katok, Hasselblatt 1995<br/>du presque vrai au vrai"]:::autre
+  xMO["Moeckel 1987, 1989, 2007<br/>à côté d'un choc triple"]:::autre
+  xDE["Devaney 1979<br/>choc triple sur une ligne"]:::autre
+  xZG["Zgliczyński, Gidea 2004<br/>des boîtes bout à bout"]:::autre
+  xM3["McGehee 1973<br/>atteindre l'infini"]:::autre
+  xBF["Baldomá, Fontich,<br/>Martín 2020<br/>pareil, si les poids changent"]:::autre
+  xGM["Guardia, Martín,<br/>Seara 2016<br/>croisements à l'infini"]:::autre
+  xNE["Neishtadt 1984<br/>des tours très rapides"]:::autre
+  xCA["Kapela, Mrozek, Wilczak,<br/>Zgliczyński 2021<br/>la bibliothèque CAPD"]:::autre
+  xMS["Moser 1973<br/>stabilité et chaos"]:::autre
+  xKS["Katok, Strelcyn 1986<br/>le chaos et les cassures"]:::autre
+  xM4["McGehee 1974<br/>les chocs triples sont rares"]:::autre
+  xAL["Albouy 1996<br/>toutes les figures à 4 étoiles"]:::autre
+  xMZ["Moczurad, Zgliczyński 2019<br/>pareil pour 5, 6 et 7 étoiles"]:::autre
+  xSH["Shub 1971<br/>pas d'étoiles entassées"]:::autre
+  s08["VIII. 2 375 danses<br/>vérifiées une par une"]:::nous
+  s42["XLII. N'importe quel<br/>nœud, avec assez d'étoiles"]:::nous
+  s43["XLIII. Toutes les danses,<br/>quels que soient les poids"]:::nous
+  s44["XLIV. Les étoiles boomerang"]:::nous
+  s45["XLV. Sur une ligne,<br/>le trio se sépare"]:::nous
+  s46["XLVI. L'hélium<br/>joue à pile ou face"]:::nous
+  s47["XLVII. Un carrousel d'étoiles<br/>égales ne tient jamais"]:::nous
+  xLL -.-> s08
+  xKH --> s42
+  xMO --> s43
+  xDE --> s43
+  xZG --> s43
+  xM3 --> s44
+  xBF --> s44
+  xGM --> s44
+  xNE --> s44
+  xCA -.-> s44
+  xCA -.-> s45
+  xMS --> s44
+  xMS --> s45
+  xKS --> s44
+  xKS --> s45
+  xKS --> s46
+  xM4 --> s45
+  xM4 --> s46
+  xAL --> s47
+  xMZ --> s47
+  xSH --> s47
+  classDef autre fill:#ffe9c7,stroke:#d98e04,color:#3d2800
+  classDef nous fill:#dbe7ff,stroke:#4a6fc3,color:#14264f
+```
+
+**Les 37 résultats que Coq a vérifiés ne sont pas sur ce dessin : ils n'ont besoin d'aucun théorème extérieur.** Coq a tout refait, des équations du mouvement jusqu'au résultat. Même le théorème KAM (Kolmogorov, Arnold, Moser), dont XXXVII et XXXIX se servent, est redémontré dans nos fichiers. Il leur faut seulement Coq et ses bibliothèques : [Coquelicot](https://doi.org/10.1007/s11786-014-0181-1) (Boldo, Lelay, Melquiond) et [Interval](https://doi.org/10.1007/978-3-540-71070-7_2) (Melquiond). Deux autres n'y sont pas non plus : le V ne prend qu'un outil, la bibliothèque CAPD, et le VII un théorème de tous les manuels, celui de Poincaré et Miranda, que nos fichiers Coq démontrent aussi.
+
+<details>
+<summary>Les papiers, avec un lien vers chacun, et ce que nous y prenons</summary>
+
+- X. Li, S. Liao, [*More than six hundred new families of Newtonian periodic planar collisionless three-body orbits*](https://doi.org/10.1007/s11433-017-9078-5), 2017 : leurs 695 orbites, connues par le calcul, sont celles que le VIII démontre.
+- A. Katok, B. Hasselblatt, [*Introduction to the Modern Theory of Dynamical Systems*](https://doi.org/10.1017/CBO9780511809187), 1995 : une chaîne de mouvements qui se raccordent presque suit un vrai mouvement (section 18.1), et cela reste vrai quand la loi change un peu (théorème 18.2.1). XLII.
+- R. Moeckel, [*Spiralling invariant manifolds*](https://doi.org/10.1016/0022-0396%2887%2990031-3), 1987; [*Chaotic dynamics near triple collision*](https://doi.org/10.1007/BF00251426), 1989; [*Symbolic dynamics in the planar three-body problem*](https://doi.org/10.1134/S1560354707050012), 2007 : la spirale que suivent les mouvements à côté d'un choc triple, et la façon d'y mettre des passages bout à bout. XLIII.
+- R. L. Devaney, [*Structural stability of homothetic solutions of the collinear n-body problem*](https://doi.org/10.1007/BF01231016), 1979 : pour trois étoiles alignées, deux courbes se croisent franchement, sans être tangentes. XLIII.
+- P. Zgliczyński, M. Gidea, [*Covering relations for multidimensional dynamical systems*](https://doi.org/10.1016/j.jde.2004.03.013), 2004 : si chaque boîte est étirée en travers de la suivante, un vrai mouvement passe par toutes. XLIII, quand rien ne tourne.
+- R. McGehee, [*A stable manifold theorem for degenerate fixed points with applications to celestial mechanics*](https://doi.org/10.1016/0022-0396%2873%2990077-6), 1973 : les mouvements qui atteignent l'infini de justesse forment une courbe régulière. XLIV.
+- I. Baldomá, E. Fontich, P. Martín, [*Invariant manifolds of parabolic fixed points (I). Existence and dependence on parameters*](https://doi.org/10.1016/j.jde.2019.11.100), 2020 : cette courbe bouge sans à-coup quand les poids ou l'orbite changent. XLIV.
+- M. Guardia, P. Martín, T. M. Seara, [*Oscillatory motions for the restricted planar circular three body problem*](https://doi.org/10.1007/s00222-015-0591-y), 2016 : deux de ces courbes se croisent (théorème 2.2). XLIV.
+- A. I. Neishtadt, [*The separation of motions in systems with rapidly rotating phase*](https://doi.org/10.1016/0021-8928%2884%2990078-9), 1984 : quand deux étoiles tournent très vite, on peut remplacer leur effet par sa moyenne, avec une erreur minuscule. XLIV.
+- T. Kapela, M. Mrozek, D. Wilczak, P. Zgliczyński, [*CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems*](https://doi.org/10.1016/j.cnsns.2020.105578), 2021 : le programme qui suit un mouvement avec ses marges d'erreur. V, XLIV, XLV ; pour le XLIII, ce n'est qu'un second avis.
+- J. Moser, [*Stable and Random Motions in Dynamical Systems*](https://doi.org/10.1515/9781400882694), 1973 : le théorème du twist, qui donne une courbe fermée qu'aucun mouvement ne traverse (XLIV), et la façon de tirer du chaos d'un croisement (une remarque du XLV).
+- A. Katok, J.-M. Strelcyn, [*Invariant Manifolds, Entropy and Billiards; Smooth Maps with Singularities*](https://doi.org/10.1007/BFb0099031), 1986 : ce que le chaos fait à presque tous les mouvements, même quand il y a des chocs. XLIV, XLV, XLVI.
+- R. McGehee, [*Triple collision in the collinear three-body problem*](https://doi.org/10.1007/BF01390175), 1974 : un départ pris au hasard ne mène jamais à un choc triple. XLV, XLVI.
+- A. Albouy, [*The symmetric central configurations of four equal masses*](https://doi.org/10.1090/conm/198/02494), 1996 : la liste complète des figures de quatre étoiles égales qui tournent d'un bloc. Pour trois étoiles, la liste est dans tous les manuels : elle remonte à Euler et Lagrange. XLVII.
+- M. Moczurad, P. Zgliczyński, [*Central configurations in planar n-body problem with equal masses for n = 5, 6, 7*](https://doi.org/10.1007/s10569-019-9920-6), 2019 : les mêmes listes pour cinq, six et sept étoiles. XLVII.
+- M. Shub, [*Appendix to Smale's paper: Diagonals and relative equilibria*](https://doi.org/10.1007/BFb0068619), 1971 : dans ces figures, les étoiles restent à distance les unes des autres. XLVII, pour des poids presque égaux ; notre papier redonne la preuve.
+
+Les papiers cités seulement pour l'histoire, ou parce qu'ils posent la question, sont dans la bibliographie de chacun de nos papiers.
+
+</details>
+
+### Résultat par résultat
+
 | Résultat | S'appuie sur | Ce qu'il y prend | Fichiers Coq |
 |---|---|---|---|
 | [I](results/01-nobody-is-forgotten) | aucun autre résultat |  | 22 |

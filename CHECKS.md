@@ -152,6 +152,89 @@ flowchart TD
   r03 -.-> r42
 ```
 
+### What comes from other authors
+
+In orange, the work of other authors which our proofs need. In blue, our results which need it. A full arrow: we use one of their theorems. A dotted arrow: we only take numbers or a tool.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 14, "rankSpacing": 50, "padding": 8, "wrappingWidth": 240}}}%%
+flowchart LR
+  xLL["Li, Liao 2017<br/>695 computed orbits"]:::autre
+  xKH["Katok, Hasselblatt 1995<br/>from almost true to true"]:::autre
+  xMO["Moeckel 1987, 1989, 2007<br/>next to a triple collision"]:::autre
+  xDE["Devaney 1979<br/>triple collision on a line"]:::autre
+  xZG["Zgliczyński, Gidea 2004<br/>boxes put end to end"]:::autre
+  xM3["McGehee 1973<br/>motions which reach infinity"]:::autre
+  xBF["Baldomá, Fontich,<br/>Martín 2020<br/>the same, when masses change"]:::autre
+  xGM["Guardia, Martín,<br/>Seara 2016<br/>crossings at infinity"]:::autre
+  xNE["Neishtadt 1984<br/>very fast turns"]:::autre
+  xCA["Kapela, Mrozek, Wilczak,<br/>Zgliczyński 2021<br/>the library CAPD"]:::autre
+  xMS["Moser 1973<br/>stability and chaos"]:::autre
+  xKS["Katok, Strelcyn 1986<br/>chaos and breaks"]:::autre
+  xM4["McGehee 1974<br/>triple collisions are rare"]:::autre
+  xAL["Albouy 1996<br/>all the figures of 4 stars"]:::autre
+  xMZ["Moczurad, Zgliczyński 2019<br/>the same for 5, 6 and 7 stars"]:::autre
+  xSH["Shub 1971<br/>stars do not pile up"]:::autre
+  s08["VIII. 2,375 dances<br/>checked one by one"]:::nous
+  s42["XLII. Any knot,<br/>with enough stars"]:::nous
+  s43["XLIII. Every dance,<br/>whatever the weights"]:::nous
+  s44["XLIV. Boomerang stars"]:::nous
+  s45["XLV. On a line,<br/>the trio breaks up"]:::nous
+  s46["XLVI. Helium plays<br/>heads or tails"]:::nous
+  s47["XLVII. A merry-go-round of<br/>equal stars always breaks"]:::nous
+  xLL -.-> s08
+  xKH --> s42
+  xMO --> s43
+  xDE --> s43
+  xZG --> s43
+  xM3 --> s44
+  xBF --> s44
+  xGM --> s44
+  xNE --> s44
+  xCA -.-> s44
+  xCA -.-> s45
+  xMS --> s44
+  xMS --> s45
+  xKS --> s44
+  xKS --> s45
+  xKS --> s46
+  xM4 --> s45
+  xM4 --> s46
+  xAL --> s47
+  xMZ --> s47
+  xSH --> s47
+  classDef autre fill:#ffe9c7,stroke:#d98e04,color:#3d2800
+  classDef nous fill:#dbe7ff,stroke:#4a6fc3,color:#14264f
+```
+
+**The 37 results which Coq checked are not in this picture: they need no theorem from outside.** Coq rebuilt everything, from the equations of motion to the result. Even the KAM theorem (Kolmogorov, Arnold, Moser), which XXXVII and XXXIX use, is proved again in our files. What they need is Coq itself and its libraries: [Coquelicot](https://doi.org/10.1007/s11786-014-0181-1) (Boldo, Lelay, Melquiond) and [Interval](https://doi.org/10.1007/978-3-540-71070-7_2) (Melquiond). Two more are not in the picture: V only uses a tool, the library CAPD, and VII a theorem of every textbook, that of Poincaré and Miranda, which our Coq files also prove.
+
+<details>
+<summary>The papers, with a link to each, and what we take from them</summary>
+
+- X. Li, S. Liao, [*More than six hundred new families of Newtonian periodic planar collisionless three-body orbits*](https://doi.org/10.1007/s11433-017-9078-5), 2017: their 695 orbits, known by computation, are the ones which VIII proves.
+- A. Katok, B. Hasselblatt, [*Introduction to the Modern Theory of Dynamical Systems*](https://doi.org/10.1017/CBO9780511809187), 1995: a chain of motions which almost fit together follows a true motion (section 18.1), and this remains true when the law changes a little (theorem 18.2.1). XLII.
+- R. Moeckel, [*Spiralling invariant manifolds*](https://doi.org/10.1016/0022-0396%2887%2990031-3), 1987; [*Chaotic dynamics near triple collision*](https://doi.org/10.1007/BF00251426), 1989; [*Symbolic dynamics in the planar three-body problem*](https://doi.org/10.1134/S1560354707050012), 2007: the spiral which the motions follow next to a triple collision, and the way to put passages end to end there. XLIII.
+- R. L. Devaney, [*Structural stability of homothetic solutions of the collinear n-body problem*](https://doi.org/10.1007/BF01231016), 1979: for three stars on a line, two curves cross cleanly, without being tangent. XLIII.
+- P. Zgliczyński, M. Gidea, [*Covering relations for multidimensional dynamical systems*](https://doi.org/10.1016/j.jde.2004.03.013), 2004: if each box is stretched across the next one, a true motion passes through all of them. XLIII, when nothing rotates.
+- R. McGehee, [*A stable manifold theorem for degenerate fixed points with applications to celestial mechanics*](https://doi.org/10.1016/0022-0396%2873%2990077-6), 1973: the motions which just reach infinity form a regular curve. XLIV.
+- I. Baldomá, E. Fontich, P. Martín, [*Invariant manifolds of parabolic fixed points (I). Existence and dependence on parameters*](https://doi.org/10.1016/j.jde.2019.11.100), 2020: this curve moves smoothly when the masses or the orbit change. XLIV.
+- M. Guardia, P. Martín, T. M. Seara, [*Oscillatory motions for the restricted planar circular three body problem*](https://doi.org/10.1007/s00222-015-0591-y), 2016: two of these curves cross (theorem 2.2). XLIV.
+- A. I. Neishtadt, [*The separation of motions in systems with rapidly rotating phase*](https://doi.org/10.1016/0021-8928%2884%2990078-9), 1984: when two stars turn very fast, their effect can be replaced by its average, with a tiny error. XLIV.
+- T. Kapela, M. Mrozek, D. Wilczak, P. Zgliczyński, [*CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems*](https://doi.org/10.1016/j.cnsns.2020.105578), 2021: the program which follows a motion with error bars. V, XLIV, XLV; for XLIII it is only a second opinion.
+- J. Moser, [*Stable and Random Motions in Dynamical Systems*](https://doi.org/10.1515/9781400882694), 1973: the twist theorem, which gives a closed curve that no motion crosses (XLIV), and the way to get chaos from a crossing (a remark of XLV).
+- A. Katok, J.-M. Strelcyn, [*Invariant Manifolds, Entropy and Billiards; Smooth Maps with Singularities*](https://doi.org/10.1007/BFb0099031), 1986: what chaos does to almost every motion, even when the motion has collisions. XLIV, XLV, XLVI.
+- R. McGehee, [*Triple collision in the collinear three-body problem*](https://doi.org/10.1007/BF01390175), 1974: a start taken at random never leads to a triple collision. XLV, XLVI.
+- A. Albouy, [*The symmetric central configurations of four equal masses*](https://doi.org/10.1090/conm/198/02494), 1996: the complete list of the figures of four equal stars which turn as one block. For three stars the list is in every textbook: it goes back to Euler and Lagrange. XLVII.
+- M. Moczurad, P. Zgliczyński, [*Central configurations in planar n-body problem with equal masses for n = 5, 6, 7*](https://doi.org/10.1007/s10569-019-9920-6), 2019: the same lists for five, six and seven stars. XLVII.
+- M. Shub, [*Appendix to Smale's paper: Diagonals and relative equilibria*](https://doi.org/10.1007/BFb0068619), 1971: in these figures the stars stay at a distance from one another. XLVII, for masses which are almost equal; our paper gives the proof again.
+
+The papers which are cited only for history, or because they asked the question, are in the bibliography of each of our papers.
+
+</details>
+
+### Result by result
+
 | Result | Rests on | What it takes from there | Coq files |
 |---|---|---|---|
 | [I](results/01-nobody-is-forgotten) | no other result |  | 22 |
