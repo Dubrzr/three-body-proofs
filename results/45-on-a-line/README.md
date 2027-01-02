@@ -6,8 +6,6 @@
 
 **Read the paper: [Three bodies on a line: almost every motion ends with an escape](paper/line.pdf)** (8 pages).
 
-**Read the paper:** [Three bodies on a line: almost every motion ends with an escape](paper/line.pdf) (8 pages).
-
 ![Left: masses 100, 10, 1, every start ends with an escape. Right: three equal masses, the orange starts never separate](paper/figure.png)
 
 ## Statement

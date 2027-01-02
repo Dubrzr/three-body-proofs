@@ -6,8 +6,6 @@
 
 **Read the paper: [Oscillatory motions fill no open set](paper/oscillatory.pdf)** (7 pages).
 
-**Read the paper:** [Oscillatory motions fill no open set](paper/oscillatory.pdf) (7 pages).
-
 ![Left: the starts of Sitnikov's problem. Right: the two families of windows](paper/figure.png)
 
 ## Statement

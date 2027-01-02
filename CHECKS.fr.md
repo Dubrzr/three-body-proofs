@@ -105,6 +105,7 @@ flowchart TD
   r43["XLIII. Toutes les danses, quels<br/>que soient les poids"]
   r44["XLIV. Les étoiles boomerang"]
   r45["XLV. Sur une ligne, le<br/>trio se sépare"]
+  r46["XLVI. L'hélium joue à pile ou face"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -194,3 +195,4 @@ flowchart TD
 | [XLIII](results/43-every-dance-for-all-masses) | aucun autre résultat |  | 2 |
 | [XLIV](results/44-boomerang-stars) | aucun autre résultat |  | 1 |
 | [XLV](results/45-on-a-line) | aucun autre résultat |  | 1 |
+| [XLVI](results/46-helium-on-a-line) | aucun autre résultat |  | 5 |

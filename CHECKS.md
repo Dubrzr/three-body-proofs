@@ -105,6 +105,7 @@ flowchart TD
   r43["XLIII. Every dance,<br/>whatever the weights"]
   r44["XLIV. Boomerang stars"]
   r45["XLV. On a line, the trio breaks up"]
+  r46["XLVI. Helium plays heads or tails"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -194,3 +195,4 @@ flowchart TD
 | [XLIII](results/43-every-dance-for-all-masses) | no other result |  | 2 |
 | [XLIV](results/44-boomerang-stars) | no other result |  | 1 |
 | [XLV](results/45-on-a-line) | no other result |  | 1 |
+| [XLVI](results/46-helium-on-a-line) | no other result |  | 5 |

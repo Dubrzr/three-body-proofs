@@ -1,0 +1,29 @@
+# Rebuilds the Coq part of result XLVI (the increasing quantity, with its computation) on GitHub's machines, and runs the C++ proof of the inequality.
+name: Coq, result XLVI
+on:
+  push:
+    paths:
+      - 'results/46-helium-on-a-line/**'
+      - '!results/46-helium-on-a-line/**/*.md'
+      - '!results/46-helium-on-a-line/paper/**'
+      - '.github/workflows/coq-xlvi.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XLVI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: results/46-helium-on-a-line
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y coq libcoq-coquelicot libcoq-interval
+      - name: Compile the proof, and reject the altered versions
+        run: bash coq/verify.sh
+      - name: The same inequality, in C++
+        run: |
+          g++ -O2 -frounding-math -o /tmp/inequality numerics/inequality.cpp
+          /tmp/inequality 0 0.5 0.03 | tee /tmp/i.txt
+          grep -q 'PROVED' /tmp/i.txt

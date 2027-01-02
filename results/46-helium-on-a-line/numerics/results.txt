@@ -1,0 +1,23 @@
+PROVED : Q < -0.03 for e in [0,0.5] ; 157989 boxes (78995 final ones), depth 27, 1.0 s
+periodic motions, Z = 2
+X       y 1.763258  v +0.000000  h -0.4821  trace -2.37248  ln|multiplier| 0.6012
+SX      y 1.313134  v +0.622660  h -0.4535  trace -6.59327  ln|multiplier| 1.8622
+SSX     y 0.860942  v +1.066226  h -0.4189  trace -30.86744  ln|multiplier| 3.4287
+SXX     y 1.934984  v +0.330183  h -0.3848  trace +6.58149  ln|multiplier| 1.8603
+SSSX    y 0.685835  v +1.299890  h -0.3945  trace -84.59631  ln|multiplier| 4.4378
+SSXX    y 1.939947  v +0.452252  h -0.3359  trace +10.49558  ln|multiplier| 2.3417
+SXXX    y 1.541235  v +0.494732  h -0.4291  trace -22.52050  ln|multiplier| 3.1124
+SSSSX   y 0.602190  v +1.437681  h -0.3781  trace -165.67022  ln|multiplier| 5.1100
+SSXSX   y 1.096857  v +0.867848  h -0.3984  trace +173.51415  ln|multiplier| 5.1562
+SSSXX   y 1.929399  v +0.520386  h -0.3052  trace +15.25697  ln|multiplier| 2.7207
+SXSXX   y 1.914060  v +0.249722  h -0.4129  trace -65.15100  ln|multiplier| 4.1765
+SSXXX   y 1.241003  v +0.771757  h -0.3871  trace -98.81657  ln|multiplier| 4.5932
+SXXXX   y 1.714959  v +0.414262  h -0.4098  trace +28.32217  ln|multiplier| 3.3424
+Lemma 2  : 90860 pairs of consecutive hits, 0 with a wrong sign ; smallest factor of L : 1.022 (S), 1.147 (X)
+Lemma 4b : 976 states near the triple collision, 0 exceptions
+Lemmas 5, 6 : 5020 states on lines h=const, order (inner electron leaves, X, S, outer electron leaves) : 0 exceptions
+Lemma 7  : 6000 states with h>0, v>0 ; the outer electron comes back : 0
+
+real	1m49.044s
+user	1m48.610s
+sys	0m0.253s
