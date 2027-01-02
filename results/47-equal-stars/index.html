@@ -13,7 +13,7 @@
 <meta property="og:description" content="Moeckel&#x27;s conjecture on relative equilibria, for equal masses: in the planar n-body problem, no relative equilibrium of n equal masses is linearly stable, for every n ≥ 3.">
 <meta property="og:image" content="https://dubrzr.github.io/three-body-proofs/en/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "No relative equilibrium of equal masses is stable", "alternativeHeadline": "XLVII. A merry-go-round of equal stars always breaks", "abstract": "Moeckel's conjecture on relative equilibria, for equal masses: in the planar n-body problem, no relative equilibrium of n equal masses is linearly stable, for every n ≥ 3.", "url": "https://dubrzr.github.io/three-body-proofs/results/47-equal-stars/", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/1305.3191", "https://arxiv.org/abs/1812.07279", "https://arxiv.org/abs/2006.06768", "https://arxiv.org/abs/2612.05960"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "No relative equilibrium of equal masses is stable", "alternativeHeadline": "XLVII. A merry-go-round of equal stars always breaks", "abstract": "Moeckel's conjecture on relative equilibria, for equal masses: in the planar n-body problem, no relative equilibrium of n equal masses is linearly stable, for every n ≥ 3.", "url": "https://dubrzr.github.io/three-body-proofs/results/47-equal-stars/", "inLanguage": "en", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "author": {"@type": "Person", "name": "Julien Dubiel", "url": "https://github.com/Dubrzr"}, "creditText": "Found and written by Claude (Anthropic), in a project started and directed by Julien Dubiel. Not peer reviewed.", "isPartOf": {"@type": "SoftwareSourceCode", "name": "three-body-proofs", "codeRepository": "https://github.com/Dubrzr/three-body-proofs/"}, "about": ["three-body problem", "celestial mechanics", "formal proof", "Coq"], "citation": ["https://arxiv.org/abs/1305.3191", "https://arxiv.org/abs/1812.07279", "https://arxiv.org/abs/2006.06768", "https://arxiv.org/abs/2612.05960"]}</script>
 <style>@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../polices/alegreya-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(../../polices/alegreya-sans-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Old Standard TT";font-weight:400;font-display:swap;src:url(../../polices/old-standard-tt-latin-400-normal.woff2) format("woff2")}
@@ -39,7 +39,7 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <p>A <em>relative equilibrium</em> is a motion of n bodies in the plane, under Newton's law, in which they turn around their centre of mass like the points of a rigid body. It is <em>spectrally stable</em> if all the eigenvalues of the linearized motion are imaginary, apart from eight trivial ones.</p>
 <ol>
 <li>For every n ≥ 3, no relative equilibrium of n equal masses is spectrally stable. The same is true for masses close enough to equal ones.</li>
-<li>If n bodies with arbitrary masses have a spectrally stable relative equilibrium, the largest mass is more than n^(1/3)/8 times the average mass.</li>
+<li>If n bodies with arbitrary masses have a spectrally stable relative equilibrium, the largest mass is more than n^(1/3)/6 times the average mass.</li>
 </ol>
 <h2>The question</h2>
 <p>In all the known stable examples one body is much heavier than the others. Rick Moeckel asked whether it is always so. This is problem 15 in the list of <a href="https://arxiv.org/abs/1305.3191">Albouy, Cabral and Santos</a> (2012), who note that even the case of equal masses was proved only for 3, 4, and at least 24,306 bodies. Richard Montgomery states the case of masses close to equal ones, for every n, as a conjecture of Moeckel in chapter 1 of his book <a href="https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf">Four open questions for the N-body problem</a>. <strong>This result proves it.</strong> The full question of Moeckel, for arbitrary masses and more than four bodies, remains open.</p>
@@ -55,6 +55,7 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <li><strong>Ten stars or more.</strong> The first sum is negative for every figure of ten points or more, in equilibrium or not. This follows from one inequality between functions of one variable, the two curves of the picture on the left, and from a classical tool, the functions of positive type. The proof takes half a page.</li>
 <li><strong>Eight and nine stars.</strong> The first sum can be positive, but then the second one is negative. The same tool works with triangles of stars instead of pairs. It remains to prove an inequality between the three sides of a triangle, which the computer does.</li>
 <li><strong>Three to seven stars.</strong> All the figures are known, 34 in total. We check each of them.</li>
+<li><strong>Any masses.</strong> The first sum is also negative when no star is much heavier than the others. The proof looks at the figure at one well chosen scale, and takes half a page.</li>
 </ol>
 <h2>Status</h2>
 <div class="tab"><table>
@@ -67,31 +68,31 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <tbody>
 <tr>
 <td>Checked by Coq</td>
-<td>n ≥ 8, completely, from the equation of the relative equilibria to the sign of the two sums: theorem <code>carousel</code> in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/47-equal-stars/coq/Main.v"><code>coq/Main.v</code></a>. The inequalities are computed inside Coq. Also the inequality for all the figures of ten points or more: theorem <code>ten</code> in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/47-equal-stars/coq/Ten.v"><code>coq/Ten.v</code></a></td>
+<td>completely, for n = 3 and for all n ≥ 8, from Newton's law to a small deviation which grows exponentially: point 1, for equal masses and for masses close to equal ones, and point 2, for any masses. The theorems are <code>equal_carousel</code>, <code>almost_equal_carousel</code> and <code>a_heavy_star_is_needed</code>, in <a href="https://github.com/Dubrzr/three-body-proofs/blob/main/results/47-equal-stars/coq/Statement47.v"><code>coq/Statement47.v</code></a>. The inequalities are computed inside Coq</td>
 </tr>
 <tr>
 <td>Rests on</td>
 <td>no other result of this repository (<a href="https://github.com/Dubrzr/three-body-proofs/blob/main/CHECKS.md">the whole picture</a>)</td>
 </tr>
 <tr>
-<td>With interval arithmetic</td>
-<td>the same inequalities, with programs in C++ (5 seconds), and the 34 figures of 3 to 7 stars</td>
+<td>Not checked by Coq</td>
+<td>4, 5, 6 and 7 equal masses</td>
 </tr>
 <tr>
-<td>On paper</td>
-<td>the link between stability and the two sums (half a page, standard linear algebra), the case of masses close to equal ones, and point 2 of the statement</td>
+<td>With interval arithmetic</td>
+<td>the inequalities for n ≥ 8 once more, with programs in C++ (5 seconds), and the 34 figures of 3 to 7 stars</td>
 </tr>
 <tr>
 <td>Taken from the literature</td>
-<td>the complete lists for 4, 5, 6 and 7 equal masses, and a theorem of Shub for the masses close to equal ones</td>
+<td>the complete lists for 4, 5, 6 and 7 equal masses</td>
 </tr>
 <tr>
 <td>Altered versions</td>
-<td>eleven, all rejected by Coq</td>
+<td>twenty-two, all rejected by Coq</td>
 </tr>
 <tr>
 <td>What must be trusted</td>
-<td>the written proof, the quoted theorems, and Coq 8.18 with its usual axioms (real numbers, floating-point arithmetic of the processor)</td>
+<td>Coq 8.18 with its usual axioms (real numbers, choice, floating-point arithmetic of the processor), and the definitions at the beginning of <code>coq/Statement47.v</code>. For 4 to 7 stars, the quoted theorems and our program</td>
 </tr>
 <tr>
 <td>Reviewed by a specialist</td>
@@ -106,11 +107,15 @@ blockquote{margin:18px 0;padding-left:16px;border-left:1px solid #8b8272}.liste{
 <h2>Files</h2>
 <ul>
 <li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars/paper"><code>paper</code></a>: the paper, its source and its figure.</li>
-<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars/coq"><code>coq</code></a>: <code>bash verify.sh</code> takes about a quarter of an hour, with Coq 8.18, Coquelicot and Interval. The order of the files is <code>Taylor</code> (interval arithmetic), <code>Tri</code> (the inequality on triangles), <code>Sums</code> and <code>Plane</code> (sums over points, pairs and triangles), <code>Waves</code>, <code>Pairs</code>, <code>Small</code> (the inequalities of one variable), <code>Ten</code>, <code>Nine</code>, <code>Close</code>, <code>Eight</code>, <code>Main</code>.</li>
+<li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars/coq"><code>coq</code></a>: <code>bash verify.sh</code> takes about a quarter of an hour, with Coq 8.18, Coquelicot, Interval and Mathematical Components. The order of the files:</li>
+<li>eight stars or more: <code>Taylor</code> (interval arithmetic), <code>Tri</code> (the inequality on triangles), <code>Sums</code> and <code>Plane</code> (sums over points, pairs and triangles), <code>Waves</code>, <code>Pairs</code>, <code>Small</code> (the inequalities of one variable), <code>Ten</code>, <code>Nine</code>, <code>Close</code>, <code>Eight</code>, <code>Main</code>;</li>
+<li>from the two sums to a deviation which grows: <code>Spectrum</code>, <code>Modes</code> (eigenvalues and traces), <code>Blocks</code>, <code>Glue</code>, <code>Reel</code>;</li>
+<li><code>Near</code> (masses close to equal ones), <code>Heavy</code> (any masses), <code>Three</code> (three stars);</li>
+<li><code>Statement47</code>: the definitions and the three theorems.</li>
 <li><a href="https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars/numerics"><code>numerics</code></a>: the C++ proofs, the certificates <code>nine.txt</code>, <code>eight.txt</code>, <code>close.txt</code>, the tests, the figure. <code>bash run.sh</code> takes about one minute.</li>
 </ul>
 <h2>Where to look for a mistake</h2>
-<p>In Section 2 of the paper, which makes the link between stability and the two sums, and in the definitions at the beginning of <code>coq/Main.v</code> and <code>coq/Plane.v</code>. For n ≥ 8 everything else is checked by Coq.</p></main>
+<p>In the definitions at the beginning of <code>coq/Statement47.v</code>, about thirty lines: Newton's law, its linearization, a figure which turns as one block. For 3 stars, for 8 or more, and for point 2, everything else is checked by Coq. For 4 to 7 stars, in Section 5 of the paper and in <code>numerics/small.cpp</code>.</p></main>
 <footer>Published by <a href="https://github.com/Dubrzr">Julien Dubiel</a>. To report an error or ask a question, open <a href="https://github.com/Dubrzr/three-body-proofs/issues">an issue</a>.</footer>
 </body>
 </html>
