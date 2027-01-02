@@ -168,4 +168,3 @@ exists (al*(mu t - psi t*lam t)^2 - Ph*(lam t)^2). split.
 Qed.
 End Motion.
 Check growth.
-Print Assumptions growth.

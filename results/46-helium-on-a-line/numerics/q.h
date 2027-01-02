@@ -1,4 +1,4 @@
-// The function Q(e,t,u,w) of Section 8 : x = t^2 <= 1/2, y = 1-x, P = u^2, R = w^2 ; electron 1 : (x,u), electron 2 : (y,w)
+// The function Q(e,t,u,w) of Section 9 : x = t^2 <= 1/2, y = 1-x, P = u^2, R = w^2 ; electron 1 : (x,u), electron 2 : (y,w)
 #pragma once
 #include "iv.h"
 #include "ex.h"

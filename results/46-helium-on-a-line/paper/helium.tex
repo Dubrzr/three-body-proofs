@@ -23,7 +23,7 @@
 \emergencystretch=2em
 \begin{document}
 \begin{abstract}
-Two electrons move on a line, on the two sides of a fixed nucleus of charge $Z$, and bounce when they reach it. Since 1991 the numerical work on this classical model of helium indicates that it is completely chaotic, but a proof was missing. We give one for every real $Z\ge2$. Choose in advance the order in which the two electrons hit the nucleus, with infinitely many hits of each electron in the past and in the future: there is one and only one motion of given negative energy which follows it. These bound motions are all unstable, and for almost every start of negative energy one electron leaves for ever. The proof rests on an explicit quadratic form in the perturbations of a motion, which increases as long as both electrons have a negative energy. This follows from one inequality between four numbers, proved by a computation of one second. The proof assistant Coq checks the whole statement about the quadratic form, from the equations of motion to the computation.
+Two electrons move on a line, on the two sides of a fixed nucleus of charge $Z$, and bounce when they reach it. Since 1991 the numerical work on this classical model of helium indicates that it is completely chaotic, but a proof was missing. We give one for every real $Z\ge2$. Choose in advance the order in which the two electrons hit the nucleus, with infinitely many hits of each electron in the past and in the future: there is one and only one motion of given negative energy which follows it. These bound motions are all unstable, with an explicit rate, and for almost every start of negative energy one electron leaves for ever. The proof rests on a quadratic form in the perturbations of a motion, which increases, and on two explicit barriers, beyond which an electron leaves. The proof assistant Coq checks the first two statements completely, from Newton's equations on.
 \end{abstract}
 \maketitle
 
@@ -31,16 +31,16 @@ Two electrons move on a line, on the two sides of a fixed nucleus of charge $Z$,
 
 Two electrons are on a line, on the two sides of a fixed nucleus, at distances $R_1$ and $R_2$ from it. The nucleus attracts them and they repel each other. In atomic units the energy is
 \[H=\tfrac12P_1^2+\tfrac12P_2^2-\frac Z{R_1}-\frac Z{R_2}+\frac1{R_1+R_2},\qquad P_i=\dot R_i .\]
-When an electron hits the nucleus it bounces back with the same energy. This is the usual way to continue the collision of two particles; the motion is then analytic in suitable variables, and stops only if both electrons hit the nucleus at the same time (\emph{triple collision}). For $Z=2$ this is the \emph{collinear}, or $eZe$, \emph{helium atom}.
+When an electron hits the nucleus it bounces back with the same energy. This is the usual way to continue the collision of two particles; the motion stops only if both electrons hit the nucleus at the same time (\emph{triple collision}). For $Z=2$ this is the \emph{collinear}, or $eZe$, \emph{helium atom}.
 
-An electron \emph{leaves} if its distance to the nucleus tends to infinity. We say that a motion is \emph{bound} if it exists at all times, without triple collision, and if no electron leaves, neither in the future nor in the past.
+An electron \emph{leaves} if its distance to the nucleus tends to infinity. A motion is \emph{bound} if it exists at all times, without triple collision, and if no electron leaves, neither in the future nor in the past.
 
 \begin{theorem}\label{T1}
 Let $Z\ge2$ be a real number and $E<0$. In a bound motion of energy $E$ each electron hits the nucleus infinitely many times in the future and in the past. Conversely let $(c_k)_{k\in\mathbf Z}$ be a sequence of $1$ and $2$ in which both numbers appear infinitely many times on each side. Then there is one and only one bound motion of energy $E$, up to the choice of the origin of time, in which the hit number $k$ is made by the electron $c_k$, for all $k$.
 \end{theorem}
 
 \begin{theorem}\label{T2}
-Let $Z\ge2$ and $E<0$. All the bound motions are unstable. More precisely there is $\rho>1$ such that, along every bound motion, the quadratic form $L$ of Section \ref{S3} increases for every perturbation which is not a shift of time, and is multiplied by at least $\rho$ between two successive hits made by different electrons if $L>0$ at the first one. In particular every periodic motion is hyperbolic: its multipliers are $\Lambda$ and $1/\Lambda$ with $\Lambda\ge\rho^{m/2}$, where $m$ is the number of changes of electron in a period.
+Let $Z\ge2$ and $E<0$. All the bound motions are unstable. More precisely, describe a hit by the distance $y$ and the speed $v$ of the electron which is not at the nucleus, and put $h=\frac12v^2-(Z-\frac3{10})/y$. Along a bound motion, if a perturbation satisfies $\delta h\ge0$ and $\delta v\ge0$ at some hit, then $y^2\,\delta h\,\delta v$ does not decrease from this hit to the next one, and it is multiplied by at least $\rho=1+\frac1{10Z}$ at each change of electron. In particular every periodic motion is hyperbolic: its multipliers are $\Lambda$ and $1/\Lambda$ with $\Lambda^2\ge\rho^m$, where $m$ is the number of changes of electron in a period.
 \end{theorem}
 
 \begin{theorem}\label{T3}
@@ -48,6 +48,8 @@ Let $Z\ge2$. For almost every initial condition of negative energy one of the tw
 \end{theorem}
 
 So the order of the hits can be chosen at will, as in a game of heads and tails, and it determines everything; but a motion taken at random always loses an electron.
+
+Theorems \ref{T1} and \ref{T2} are checked by the proof assistant Coq, from Newton's equations to the statements. Sections \ref{S2} to \ref{S7} follow the proof which Coq checks. Theorem \ref{T3} uses a general theorem of Katok and Strelcyn \cite{KS}, which does not exist in Coq; its proof is in Section \ref{S9}.
 
 Ezra, Richter, Tanner and Wintgen \cite{ERTW} found numerically that this system is fully chaotic. They computed energy levels of the true helium atom from its periodic motions, one for each periodic sequence; see \cite{RTW,TRR}. The properties which they used are those of Theorems \ref{T1} and \ref{T2}. According to the remarks at the end of the chapter on helium in \cite{CB}, the numerical evidence has no exception, but a proof that the periodic motions are all unstable, that the sequences label them without repetition, and that all the sequences occur, is still missing. Sano \cite{Sa} studied nuclei of finite mass and also asked for a rigorous proof. Bai, Gu and Yuan \cite{BGY} studied the sequences by geometric methods. Their abstract announces a proof that all of them occur, and a conjugacy with the baker's map; \cite{Sa} and \cite{CB} speak of numerical evidence, and we could not read the full text. For the instability, and for Theorem \ref{T3}, we know no proof. The case $Z=1$, the ion H$^-$, is not covered here: our inequality is false for $Z$ close to $1$.
 
@@ -73,9 +75,9 @@ e_1+e_2+\frac\eps s=-1,\qquad \dot e_i=\frac{\eps p_i}{s^2}.
 \end{equation}
 At a hit $p_i$ jumps from $-\infty$ to $+\infty$, and $e_i$ is continuous.
 
-Between two hits $p_i$ decreases. So either the electron $i$ comes back to the nucleus, or $p_i>0$ for ever; in the second case $r_i\to\infty$, for otherwise $\dot p_i$ would stay far from $0$. The two electrons cannot leave together in the future: the sum of their energies would tend to $-1$, while $e_i>-1/r_i\to0$. So, if one of them leaves, the other one hits the nucleus infinitely many times.
+Between two hits $p_i$ decreases. So either the electron $i$ comes back to the nucleus, or $p_i>0$ for ever; in the second case $r_i\to\infty$, for otherwise $\dot p_i$ would stay far from $0$. Hence in a bound motion each electron comes back infinitely many times, in the future and, by reversal of time, in the past.
 
-\emph{If $e_i\ge0$ and $p_i>0$ at some time, the electron $i$ leaves, with a positive limit speed.} Indeed $e_i$ increases as long as $p_i>0$, and $\frac12p_i^2=e_i+1/r_i>0$. This remains true for small perturbations of the motion. By reversal of time, if $e_i\ge0$ and $p_i<0$ the electron $i$ came from infinity. Hence $e_1,e_2<0$ at all times in a bound motion. In the same way, \emph{if an electron has a negative energy and comes back to the nucleus, its energy is negative until then}: as long as it goes away this is true because it does not leave, and when it falls its energy decreases.
+\emph{If $e_i\ge0$ and $p_i>0$ at some time, the electron $i$ leaves.} Indeed $e_i$ increases as long as $p_i>0$, and $\frac12p_i^2=e_i+1/r_i>0$. By reversal of time, if $e_i\ge0$ and $p_i<0$ the electron $i$ came from infinity. Hence $e_1,e_2<0$ at all times in a bound motion. In the same way, if an electron has a negative energy and comes back to the nucleus, its energy is negative until then.
 
 \begin{lemma}\label{L1}
 Suppose $e_1<0$. The electron $1$ cannot fall from the distance $9$ to the distance $4$ without a hit of the electron $2$ in the meantime.
@@ -127,138 +129,141 @@ If the electrons are exchanged, $\lambda$ and $u$ change their signs. In both ca
 
 \section{From one hit to the next}\label{S4}
 
-Let $\D$ be the set of the states at the time of a hit, one electron being at the nucleus and the other one, the \emph{outer} electron, at the distance $y$ with speed $v$, such that $e_1<0$ and $e_2<0$. We use $(y,v)$ or $(h,v)$ as coordinates, and do not distinguish the two electrons. Let $F$ be the map which gives the state at the next hit. The next hit has the type $S$ if it is made by the same electron, and $X$ if it is made by the other one. $F$ preserves the area $dy\,dv$. Put
-\[\omega=\frac{1-\frac3{10}\eps}{1-\eps}.\quad\text{\emph{The strip $-\omega<h<0$ is contained in $\D$}:}\]
-the energies of the outer electron and of the other one are $h-\frac{3\eps}{10y}$ and $-1-h-\frac{7\eps}{10y}$, with $\frac1y\ge\frac{-h}{1-3\eps/10}$.
+Let $\D$ be the set of the states at the time of a hit, one electron, the \emph{inner} one, being at the nucleus, and the other one, the \emph{outer} electron, at the distance $y$ with the speed $v$, such that both energies are negative. We use $(y,v)$ or $(h,v)$ as coordinates, and do not distinguish the two electrons. The energies of the outer and of the inner electron are
+\begin{equation}\label{io}
+e_{\rm out}=\frac{v^2}2-\frac1y=h-\frac{3\eps}{10y},\qquad e_{\rm in}=-1-h-\frac{7\eps}{10y}.
+\end{equation}
+\emph{The strip $-(1+\frac7{10}\eps)<h<0$ is contained in $\D$}: if $y\le1$ then $h>-1-\frac{7\eps}{10y}$, and if $y>1$ then $h\ge-(1-\frac3{10}\eps)/y>-1-\frac{7\eps}{10y}$.
+
+From a state of $\D$ the next hit has the \emph{type} $S$ if it is made by the inner electron again, the type $X$ if it is made by the outer one; otherwise it is a triple collision. We write $F(x)$ for the state at the next hit, \emph{if it is again in $\D$}; this means that no electron has left. $F$ preserves the area $dy\,dv$. By Lemma \ref{L1}, \emph{$y<9$ at every state of type $X$}.
 
 \begin{lemma}\label{L2}
-Let $x\in\D$, and suppose that the two electrons have negative energies until the next hit, at $F(x)=(h',v')$. The four derivatives of $h'$ and $v'$ with respect to $h$ and $v$ are positive if $x$ has type $S$, negative if $x$ has type $X$. If $\delta h\,\delta v\ge0$ the form $L$ does not decrease from $x$ to $F(x)$, and if $x$ has type $X$ it is multiplied by at least $\rho=e^{\kappa/3}$.
+Let $F(x)=(h',v')$. The four derivatives of $h'$ and $v'$ with respect to $h$ and $v$ are positive if $x$ has type $S$, negative if $x$ has type $X$. If $\delta h\ge0$ and $\delta v\ge0$, the form $y^2\delta h\,\delta v$ does not decrease from $x$ to $F(x)$, and if $x$ has type $X$ it is multiplied by at least $\rho=1+\frac\eps{10}$.
 \end{lemma}
 \begin{proof}
-The signs follow from \eqref{lu} and \eqref{lh}. If $x$ has type $X$, the ratio $x_1=r_1/s$ goes from $0$ to $1$, or from $1$ to $0$. As $|p_i|\le\sqrt{2/r_i}$, we have $s^{3/2}|\dot x_1|=s^{1/2}|p_1x_2-p_2x_1|\le\sqrt{2/x_1}\,x_2+\sqrt{2/x_2}\,x_1$. So $\int s^{-3/2}dt\ge\int_0^1\big(\sqrt{2/x}\,(1-x)+\sqrt{2/(1-x)}\,x\big)^{-1}dx>\frac13$, and we use \eqref{exp}.
+The signs follow from \eqref{lu} and \eqref{lh}. If $x$ has type $X$, the ratio $x_1=r_1/s$ goes from $0$ to $1$, or from $1$ to $0$. As $|p_i|\le\sqrt{2/r_i}$, we have $s^{3/2}|\dot x_1|=s^{1/2}|p_1x_2-p_2x_1|\le\sqrt{2/x_1}\,x_2+\sqrt{2/x_2}\,x_1$. So $\int s^{-3/2}dt\ge\int_0^1\big(\sqrt{2/x}\,(1-x)+\sqrt{2/(1-x)}\,x\big)^{-1}dx>\frac13$. By \eqref{exp} the form is multiplied by at least $e^{\kappa/3}$, and $\kappa/3>\frac\eps{10}$.
 \end{proof}
 
-We call \emph{increasing curve} a piecewise $C^1$ curve in $\D$ along which $\delta h\ge0$ and $\delta v\ge0$, not both $0$. By Lemma \ref{L2}, $F$ maps such a curve to an increasing curve if all its points have type $S$, and to an increasing curve followed in the opposite direction if they have type $X$, as long as the energies are negative.
+We call \emph{increasing curve} a piecewise $C^1$ curve in $\D$ along which $\delta h\ge0$ and $\delta v\ge0$, not both $0$. Where $F$ is defined, it maps such a curve to an increasing curve if the type is $S$, and to an increasing curve followed in the opposite direction if the type is $X$.
 
-\section{Near the triple collisions}\label{S5}
+\section{Two barriers}\label{S5}
 
-Near a triple collision the energy $-1$ is negligible. So we study the motions of energy $0$: the equations are \eqref{eq}, and $0$ replaces $-1$ in \eqref{en}. They are invariant by the changes of scale $(r_i,p_i,t)\mapsto(kr_i,k^{-1/2}p_i,k^{3/2}t)$. Hence each of them has the perturbation
-\[\zeta:\quad \delta r_i=r_i,\qquad \delta p_i=-\tfrac12p_i .\]
-Let $J=r_1p_1+r_2p_2$, $\varrho=(r_1^2+r_2^2)^{1/2}$ and $W=J\varrho^{-1/2}$. At energy $0$ we have $\dot J=\frac12(p_1^2+p_2^2)=\frac1{r_1}+\frac1{r_2}-\frac\eps s=:U>0$, and $\varrho\dot\varrho=J$, so
-\begin{equation}\label{W}
-\dot W=\varrho^{-1/2}\Big(U-\frac{J^2}{2\varrho^2}\Big)\ge0,\qquad\text{with equality only if $(p_1,p_2)$ is parallel to $(r_1,r_2)$.}
+We say that an electron \emph{goes away for ever} if its speed is positive at all later times. Let
+\[\textstyle\mathcal N=\big\{x\in\D:\ v>0,\ e_{\rm out}\ge-\frac{33}{100}\,\frac\eps y\big\},\qquad
+\mathcal M=\big\{x\in\D:\ v\le0,\ e_{\rm in}\ge\frac7{10}\eps-\frac{701}{1000}\,\frac\eps y\big\}.\]
+
+\begin{lemma}\label{N}
+From a state of $\mathcal N$ the outer electron goes away for ever. So the type is $S$, and $F(x)\in\mathcal N$ if $F(x)$ is defined. Moreover $e_{\rm out}+\frac{33}{100}\frac\eps y$ does not decrease from $x$ to $F(x)$.
+\end{lemma}
+\begin{proof}
+Let $1$ be the inner electron, $2$ the outer one, and $m=e_2+\frac{33}{100}\frac\eps s(1+x_1)$. Since $\dot x_1=(p_1x_2-p_2x_1)/s$, \eqref{en} gives
+\[\dot m=\frac\eps{s^2}\Big(\big(\tfrac{67}{100}-\tfrac{66}{100}x_1\big)p_2-\tfrac{66}{100}x_1p_1\Big).\]
+At the beginning $x_1=0$ and $m\ge0$. Consider the times until the next hit at which $m\ge0$, $x_1\le\frac12$ and $p_2>0$. Then $e_2\ge-\frac{33}{100}\frac\eps s(1+x_1)$, hence $e_1\le-1-\frac\eps s(\frac{67}{100}-\frac{33}{100}x_1)$ by \eqref{en}. This bounds $p_2$ from below and $p_1$ from above, and $\dot m>0$ follows from the inequality
+\begin{equation}\label{A}
+\big(\tfrac{67}{100}-\tfrac{66}{100}x\big)\Big(\frac1{1-x}-\tfrac{33}{100}\eps(1+x)\Big)^{1/2}>\tfrac{66}{100}\,x\Big(\frac1x-\eps\big(\tfrac{67}{100}-\tfrac{33}{100}x\big)\Big)^{1/2}\qquad(0<x\le\tfrac12,\ 0\le\eps\le\tfrac12).
 \end{equation}
-There are two \emph{homothetic} motions up to scale, with $r_1=r_2$, one of them expanding and the other one contracting. For them $p_1=p_2=\pm\sqrt{(4-\eps)/s}$ and $W=\pm W_0$, where $W_0=2^{1/4}\sqrt{4-\eps}>2$.
+So $m$ increases. Also $p_2$ does not vanish, since $e_2>-1/r_2$; and $x_1$ does not reach $\frac12$, for then $r_1=r_2$ and $e_1<e_2$, so $|p_1|<p_2$ and $\dot x_1<0$. Hence all this remains true until the next hit. Since $e_1<-1$, the electron $1$ comes back; at its hit $x_1=0$ and $m\ge0$. If $e_2\ge0$ there, the electron $2$ leaves; otherwise the new state is in $\mathcal N$ and we start again.
+\end{proof}
 
-\begin{lemma}\label{L3}
-Consider a motion of energy $0$ which is not homothetic. If $e_1,e_2\le0$ at all times after $t_0$ and $W(t_0)>-W_0$, then $L(\zeta)<0$ at the time $t_0$. If $e_1,e_2\le0$ at all times before $t_0$ and $W(t_0)<W_0$, then $L(\zeta)>0$ at the time $t_0$.
+\begin{lemma}\label{M}
+From a state of $\mathcal M$ the inner electron goes away for ever. So the type is $X$, and $F(x)$ is not defined.
 \end{lemma}
 \begin{proof}
-The reversal of time changes $(\lambda,\mu,\psi,L)$ into $(-\lambda,\mu,-\psi,-L)$, so it is enough to prove the first statement. We use the time $\sigma$ with $d\sigma=s^{-3/2}dt$, and the variables which do not depend on the scale. The states of energy $0$ with $e_1,e_2\le0$ and $s=1$ form a compact set, since $0\le\frac12r_ip_i^2\le1$. On it $W$ is bounded; this means that $\varrho^{3/2}$ grows or decreases at most linearly with $t$, so $\sigma\to\infty$ at the end of the motion, even if it ends with a triple collision. By \eqref{W} the motion tends, up to scale, to motions on which $W$ is constant. There $r_1/r_2$ is constant and $(\dot p_1,\dot p_2)$ is parallel to $(r_1,r_2)$, so $x_1^{-3}-\eps x_1^{-1}=x_2^{-3}-\eps x_2^{-1}$ by \eqref{eq}, and $x_1=x_2$ because $x^{-3}-\eps x^{-1}$ decreases on $(0,1]$. As $W(t_0)>-W_0$, the motion tends to the expanding homothetic motion.
+Let again $1$ be the inner electron. Put $a=\sqrt{x_1}$, $c=\sqrt{x_2}$, $w_i=p_i\sqrt{r_i}$, and
+\[\textstyle m=e_1+\frac\eps s\,\chi-\frac7{10}\eps x_2,\qquad \chi=c^3P(x_1),\qquad P(x)=\frac1{1000}\big(702+763x-374x^2-910x^3+457x^4\big).\]
+At the beginning $m\ge\frac1{1000}\frac\eps y>0$. The electron $2$ falls, and from \eqref{en} we get
+\[\dot m=\frac{\eps}{2a\,s^{5/2}}\Big(w_1A+|w_2|B+\tfrac75s\big(c^2w_1+a^3|w_2|/c\big)\Big),\qquad \begin{aligned}A&=2-5c^3P+2c^5P',\\ B&=a\big((2c^2-3a^2)P+2a^2c^2P'\big).\end{aligned}\]
+As long as $m\ge0$ we have $se_1\ge-\eps\chi\ge-\frac{71}{100}\eps$, so $w_1^2=2+2se_1x_1>0$: the electron $1$ goes away. Suppose that $m$ vanishes for the first time, before the hit of the electron $2$. Then $se_1=-\eps(\chi-\frac7{10}sc^2)$ and $se_2=-s-\eps-se_1$. So $w_1\ge W_1$ and $|w_2|\le W_2$, where $W_1^2=2-2\eps\chi a^2$ and $W_2^2=2-2\eps(1-\chi)c^2$, and we have
+\begin{equation}\label{B}
+W_1A+W_2B>\tfrac1{100}\qquad\text{for all }a,c\ge0\text{ with }a^2+c^2=1,\ 0\le\eps\le\tfrac12 .
+\end{equation}
+If $B\le0$, then $A>0$ and $w_1A+|w_2|B>0$. If $A\ge0$ and $B>0$ this is clear. If $A<0<B$ we use $A>-\frac{41}{100}$ and $B<\frac{46}{100}$: as $w_1-W_1\le\frac{35}{100}sc^2$ and $W_2-|w_2|\le\frac{27}{10}sc^2$, we lose at most $\frac{14}{10}sc^2$ with respect to \eqref{B}, and this is less than the term $\frac75sc^2w_1$, because $w_1>\frac{11}{10}$. In all cases $\dot m>0$, a contradiction. So $m>0$ until the electron $2$ hits the nucleus. There $c=0$ and $m=e_1\ge0$: the electron $1$ leaves.
+\end{proof}
 
-Put $\hat\lambda=s^{-3/2}\lambda$ and $\hat\mu=s\mu$. These are continuous functions of the state without scale, and for $\zeta$ they vanish on the homothetic motions, since there $\zeta$ is a shift of time. By \eqref{var}, for the expanding homothetic motion and with $\pi_0=\sqrt{4-\eps}$,
+\begin{lemma}\label{small}
+Let $F(x)=(y',v')$ with $v'<0$, $y'\le\frac y{34}$ and $y'\le\frac\eps{100}$. Then $F(x)\in\mathcal M$.
+\end{lemma}
+\begin{proof}
+Suppose $e_{\rm out}\ge-\frac{32}{100}\frac\eps{y'}$ at $F(x)$. The reversed state $(y',-v')$ is in $\mathcal N$, and its next hit is the reversed state of $x$. By Lemma \ref{N}, $e_{\rm out}+\frac{33}{100}\frac\eps{y}\ge\frac1{100}\frac\eps{y'}\ge\frac{34}{100}\frac\eps y$ at $x$, so $e_{\rm out}>0$ there, a contradiction. Hence $e_{\rm in}>-1-\frac{68}{100}\frac\eps{y'}$ at $F(x)$, and this is at least $\frac7{10}\eps-\frac{701}{1000}\frac\eps{y'}$, because $\frac{21}{1000}\frac\eps{y'}\ge\frac{21}{10}$.
+\end{proof}
+
+\section{The order of the next hits}\label{S6}
+
+\begin{lemma}\label{order}
+Let $\gamma:[a,b]\to\D$ be an increasing curve. If $\gamma(a)$ has type $S$, all its states have type $S$. If $\gamma(b)$ has type $X$, all its states have type $X$.
+\end{lemma}
+\begin{proof}
+Each type defines an open set. In the first case, if the conclusion is false, let $[a,c)$ be the largest interval on which the type is $S$. From $\gamma(c)$ the next hit is a triple collision. For $\tau<c$ close to $c$ both electrons are falling, with negative energies, just before the next hit. So $F(\gamma(\tau))=(y',v')$ is defined, $v'<0$, and $y'\to0$ when $\tau\to c$; and $v'\to-\infty$, because $e_{\rm in}<0$ means $\frac12v'^2>\frac{1-\eps}{y'}-1$. But $v'$ increases with $\tau$ by Lemma \ref{L2}. In the second case the type is $X$ on a largest interval $(c,b]$, and $v'$ tends to $-\infty$ when $\tau\to c$, whereas it decreases with $\tau$.
+\end{proof}
+
+\begin{lemma}\label{full}
+Let $\gamma:[a,b]\to\D$ be an increasing curve with $\gamma(a)\in\mathcal M$ and $\gamma(b)\in\mathcal N$. For each of the two types there is an interval $[a',b']\subset[a,b]$ on which $F\circ\gamma$ is defined, with this type, and such that $F\circ\gamma$ on $[a',b']$, followed in the opposite direction for the type $X$, begins in $\mathcal M$ and ends in $\mathcal N$.
+\end{lemma}
+\begin{proof}
+By Lemmas \ref{M} and \ref{N}, $\gamma(a)$ has type $X$ and $\gamma(b)$ has type $S$. By Lemma \ref{order} the states of type $S$ form an interval $(c,b]$, those of type $X$ an interval $[a,c')$, and from $\gamma(c)$ and $\gamma(c')$ the next hit is a triple collision. We treat the type $S$; the other one is similar, from $c'$ towards $a$. For $a'>c$ close to $c$, $F(\gamma(a'))$ is defined and is in $\mathcal M$ by Lemma \ref{small}. By Lemma \ref{N}, $F(\gamma(b))$ is not in $\D\setminus\mathcal N$. Let $b'$ be the smallest $\tau\ge a'$ for which $F(\gamma(\tau))$ is not defined, or is in $\mathcal N$. When $\tau$ tends to $b'$ from below, $(y',v')=F(\gamma(\tau))$ has a limit, at which $v'\le0$ or $e_{\rm out}\le-\frac{33}{100}\frac\eps{y'}$. So $e_{\rm out}<0$ at this limit, since $e_{\rm out}\ge0$ would give $v'>0$; no electron leaves from $\gamma(b')$ before the next hit, $F(\gamma(b'))$ is defined, and it is in $\mathcal N$.
+\end{proof}
+
+\begin{lemma}\label{list}
+For each finite list of types there is a state $x$ such that $F(x),F^2(x),\dots$ are defined and have the given types, until the end of the list.
+\end{lemma}
+\begin{proof}
+The line $h=-\frac12$, $|v|\le\frac{100}\eps$ is in the strip of Section \ref{S4}. At its ends $y<\frac\eps{1000}$, so by \eqref{io} it begins in $\mathcal M$ and ends in $\mathcal N$. We apply Lemma \ref{full} to this curve, then to its image, and so on, and get a decreasing sequence of intervals.
+\end{proof}
+
+\section{Proofs of Theorems \ref{T1} and \ref{T2}}\label{S7}
+
+In a bound motion each electron makes infinitely many hits on each side, so there are infinitely many steps of type $X$ on each side. Giving the sequence $(c_k)$ is the same as giving $c_0$ and the sequence of the types.
+
+\begin{lemma}\label{conf}
+Let $x\in\D$ be a state for which there is, in the future and in the past, a step of type $X$, all the states until then being in $\D$. Then
+\[e_{\rm out}<-\tfrac{33}{100}\frac\eps y,\qquad e_{\rm in}<\tfrac7{10}\eps-\tfrac{701}{1000}\frac\eps y,\qquad -\big(1+\tfrac7{10}\eps\big)<h<0,\qquad y>\frac\eps{50}.\]
+\end{lemma}
+\begin{proof}
+By Lemmas \ref{N} and \ref{M}, $x$ is not in $\mathcal N$ nor in $\mathcal M$. The same is true of the reversed state $(y,-v)$. So the first two inequalities are true for the two signs of $v$; for $v=0$ the first one is clear. By \eqref{io} they give $-1-\frac7{10}\eps+\frac1{1000}\frac\eps y<h<-\frac3{100}\frac\eps y$. So $\frac{31}{1000}\frac\eps y<1+\frac7{10}\eps\le\frac{135}{100}$.
+\end{proof}
+
+\subsection*{One motion at least} Let $(\sigma_k)_{k\in\mathbf Z}$ be a sequence of types with infinitely many $X$ on both sides; we may suppose $\sigma_0=X$. For each $j$ Lemma \ref{list} gives a state whose next steps have the types $\sigma_{-j},\dots,\sigma_j$. Let $z_j$ be its image by $F^j$. For $j$ large $z_j$ satisfies the inequalities of Lemma \ref{conf}; moreover $y<9$ since $\sigma_0=X$, and $|v|<\sqrt{2/y}$. So a subsequence converges to a state $z$, which satisfies the same inequalities, perhaps with equality for the first two. By \eqref{io} these two imply that $h$ is again strictly inside the strip, hence $z\in\D$. The next hit from $z$ is not a triple collision, because $y>\frac\eps{50}$ at $F(z_j)$; and no electron leaves before, by the first inequality at $F(z_j)$ and by continuity. So $F(z)$ is defined, it is the limit of $F(z_j)$, the type is $\sigma_0$, and we can go on: $z$ has the types $\sigma_k$ for all $k\ge0$, and by reversal of time for all $k$. Finally the motion exists at all times: since $|p|\le\sqrt{2/r}$, an electron needs at least the time $\frac{\sqrt2}3y^{3/2}$ to fall from the distance $y>\frac\eps{50}$, so the steps of type $X$ last at least a fixed time. Each electron makes infinitely many hits on each side, so the motion is bound.
+
+\subsection*{One motion at most} Let $z=(h,v)$ and $z'=(h',v')$ be two states of bound motions, with the same types at all the next hits. \emph{Then $(h'-h)(v'-v)<0$ or $z=z'$.} Otherwise we may suppose $h\le h'$, $v\le v'$ and $z\neq z'$. The segment from $z$ to $z'$ in the plane $(h,v)$ is in the strip by Lemma \ref{conf}, hence in $\D$. It is an increasing curve $\gamma$, and by Lemma \ref{order} all its states have the same type.
+
+\emph{$F\circ\gamma$ is defined everywhere.} Suppose for instance that the type is $S$. If the claim is false, let $\tau$ be the largest number for which $F(\gamma(\tau))$ is not defined or is in $\mathcal N$. As in the proof of Lemma \ref{full}, it is defined and is in $\mathcal N$. After $\tau$ the curve $F\circ\gamma$ increases. But by \eqref{io} and the definition of $h$, $\mathcal N$ is defined in $\D$ by $v>0$ and $(1-\beta)h+\frac\beta2v^2\ge0$, where $\beta=\frac{3\eps}{100-30\eps}$; so an increasing curve which begins in $\mathcal N$ remains in $\mathcal N$, and $F(z')\in\mathcal N$: this contradicts Lemma \ref{conf}. For the type $X$ we follow the curve in the other direction.
+
+So $F\circ\gamma$ is an increasing curve, in one direction or the other, between the states $F(z)$ and $F(z')$ of bound motions, and we can repeat the argument: all the curves $F^k\circ\gamma$ are defined. After one step $\delta h>0$ and $\delta v>0$ all along the curve, so $y^2\delta h\,\delta v$ has a positive minimum $m$. By Lemma \ref{L2}, after $n$ steps of type $X$ it is at least $\rho^nm$. When the states of the curve have type $X$ we have $y<9$, so $\delta h+\delta v\ge2(\delta h\,\delta v)^{1/2}\ge\frac29\rho^{n/2}m^{1/2}$. This tends to infinity with $n$, whereas the variations of $h$ and $v$ along the curve are bounded by Lemma \ref{conf}: a contradiction.
+
+If the types of all the previous hits are also the same, we apply this to the reversed states $(h,-v)$, $(h',-v')$, and get $(h'-h)(v'-v)>0$ or $z=z'$. So $z=z'$, and Theorem \ref{T1} is proved.
+
+\subsection*{Theorem \ref{T2}} The first part is Lemma \ref{L2}. Over a period of a periodic motion the matrix of the perturbations $(\delta h,\delta v)$ has four entries of the same sign, and determinant $1$, for $F$ preserves the area. It has an eigenvector with $\delta h\,\delta v>0$, and for its eigenvalue $\Lambda$ we have $\Lambda^2\ge\rho^m$.\qed
+
+\section{Almost every motion loses an electron}\label{S9}
+
+\emph{This section is not checked by Coq.} Let $\B\subset\D$ be the set of the states of bound motions which have type $X$, and $\B^-$ the set of the states of $\D$ of type $X$ which have no triple collision in the past, and from which no electron leaves in the past. They have a finite area, since $y<9$ and $|v|<\sqrt{2/y}$. Let $Tx$ be the next state of type $X$. $T^{-1}$ is defined on $\B^-$, maps it into itself, is injective and preserves the area. So $T^{-1}(\B^-)$ is all $\B^-$, up to a set of area $0$; the same is true for all the $T^{-k}(\B^-)$, and $\B^-\setminus\B$ has area $0$. \emph{We show that $\B$ has area $0$.} Then $\B^-$ has area $0$ too, and also the set of all the states from which no electron leaves in the past, since each of them comes from $\B^-$ after finitely many hits. The states which lead to a triple collision have measure $0$, as we shall see. This proves Theorem \ref{T3} for the past, and for the future by reversal.
+
+\subsection*{Triple collisions} By the theory of McGehee \cite{Mc2} a motion which ends with a triple collision tends, up to scale, to a motion of energy $0$ with $r_1=r_2$ and $p_1=p_2<0$; this limit is an equilibrium in suitable variables. Put $\hat\lambda=s^{-3/2}\lambda$, $\hat\mu=s\mu$, $d\sigma=s^{-3/2}dt$ and $\pi_0=\sqrt{4-\eps}$. For the same motion with $p_1=p_2>0$, \eqref{var} becomes
 \[\frac d{d\sigma}\begin{pmatrix}\hat\lambda\\\hat\mu\end{pmatrix}=\begin{pmatrix}-4\eps/\pi_0-3\pi_0&32/\pi_0^4\\-2\eps\pi_0^2&4\eps/\pi_0+2\pi_0\end{pmatrix}\begin{pmatrix}\hat\lambda\\\hat\mu\end{pmatrix}.\]
-The determinant is $-2(12-\eps)<0$, so there is one positive eigenvalue $a$ and one negative eigenvalue. By Proposition \ref{P} the flow of this system maps the closed cone $L\ge0$, without $0$, into the open cone $L>0$; so, in the coordinates $(\lambda,u)$, its matrix at the time $1$ has positive entries, and the left eigenvector of the eigenvalue $e^a$ is a linear form $f$ which is positive on the quadrant $\lambda,u\ge0$. Suppose that $L(\zeta)>0$ at some time after $t_0$. This remains true, and we may suppose $\lambda,u>0$ by changing the sign of $\zeta$. As the motion tends to the homothetic one, $f(\zeta)$ is multiplied, for large $\sigma$, by a factor close to $e^a$ in each unit of time. So it tends to infinity, whereas $\zeta$ tends to $0$ in the coordinates $\hat\lambda$, $\hat\mu$: a contradiction. Hence $L(\zeta)\le0$ after $t_0$. Finally $L(\zeta)$ increases strictly, for otherwise $\zeta$ would be a shift of time and $(p_1,p_2)$ would be parallel to $(r_1,r_2)$ at all times.
-\end{proof}
+The determinant is $-2(12-\eps)<0$, so one eigenvalue is positive and the other one negative, also after reversal of time. With the direction of the scale, this gives two negative eigenvalues at the equilibrium. So the states which lead to a triple collision form a surface, and the energy level has dimension $3$.
 
-\begin{lemma}\label{L4}
-\begin{enumerate}
-\item[(a)] There are an integer $n$ and $\delta>0$ such that, if $F^k(x)\in\D$ for $|k|\le n$, then $y\ge\delta$ at $x$.
-\item[(b)] Let $x_j=(y_j,v_j)\in\D$ with $y_j\to0$. If $v_j>0$ and $\liminf y_jh(x_j)\ge0$, the outer electron leaves from $x_j$, for $j$ large. If $v_j<0$ and $\limsup y_jh(x_j)\le0$, the electron at the nucleus leaves from $x_j$, for $j$ large.
-\item[(c)] Let $x_j\in\D$ tend to $\bar x\in\D$. Suppose that the energies are negative until the next hit, and that $y\to0$ at $F(x_j)$. Then $v\to-\infty$ at $F(x_j)$, and, for $j$ large, the electron which is at the nucleus in the state $F(x_j)$ leaves from this state.
-\end{enumerate}
-\end{lemma}
-Here an electron \emph{leaves from} a state if its speed is positive at all later times: it goes to infinity without coming back to the nucleus.
-\begin{proof}
-A change of scale transforms the state $(y,v)$, of energy $-1$, into $(1,v\sqrt y)$, of energy $-y$. In $\D$ we have $|v\sqrt y|<\sqrt2$. So, when $y\to0$, we can take limits: they are states $(1,\nu)$ of energy $0$ at a hit, with $e_1,e_2\le0$, that is $1-\eps\le\frac12\nu^2\le1$. At such a state $|W|=|\nu|\le\sqrt2<W_0$, and $yh$ tends to $\hat h=\frac12\nu^2-1+\frac3{10}\eps$. For $\zeta$ we have $\delta v=-\frac12\nu$ and $\delta h=-\hat h$, so $L(\zeta)$ has the sign of $\nu\hat h$.
-
-(a) Otherwise there are states $x_j$ with $y_j\to0$ and $F^k(x_j)\in\D$ for $|k|\le j$. The energies are negative at all these hits, hence between them, because $e_i$ increases when $p_i>0$, decreases when $p_i<0$, and is negative when $p_i=0$. At the limit we get a motion of energy $0$ with $e_1,e_2\le0$ at all times. It is not homothetic, since it has a hit. By Lemma \ref{L3}, $L(\zeta)<0$ and $L(\zeta)>0$ at this hit.
-
-(b) In the first case $\nu>0$ and $\hat h\ge0$, in the second one $\nu<0$ and $\hat h\le0$. So $\nu$ is in an interval: $1-\frac3{10}\eps\le\frac12\nu^2\le1$ in the first case, $1-\eps\le\frac12\nu^2\le1-\frac3{10}\eps$ in the second one. For all these states $L(\zeta)\ge0$. By Lemma \ref{L3} it is impossible that $e_1,e_2\le0$ at all later times. Let $A$ be the outer electron in the first case, the electron at the nucleus in the second one, and consider the set of the $\nu$ in the interval for which $A$ leaves from the state $(1,\nu)$. This set is closed. It is open too: if $A$ leaves with a positive limit speed, it also leaves from the states which are near; and if its limit speed were $0$, then $e_A\le0$ at all later times, and the same would be true for the other electron, which cannot have a positive energy and leave too. Finally the set contains the end $\frac12\nu^2=1$ in the first case, $\frac12\nu^2=1-\eps$ in the second one: there $e_A=0$, and the speed of $A$ is positive. So it is the whole interval, $A$ leaves from the limit state with a positive limit speed, and it also leaves from $x_j$ if $j$ is large.
-
-(c) The flight from $x_j$ to $F(x_j)$ lasts at least a fixed time, and we change the scale by $y(F(x_j))\to0$. So the limit motion of energy $0$ has no hit before the time of the limit state $(1,\nu)$, and $e_1,e_2\le0$ before this time. Then $p_i\le0$ before this time: if $p_i>0$ at some moment, $p_i$ is still larger before, and $r_i$ would vanish. Thus $\nu\le0$. By Lemma \ref{L3}, $L(\zeta)>0$, so $\nu<0$ and $\hat h<0$. Hence $v\to-\infty$ and $\limsup yh\le0$ at $F(x_j)$, and we apply (b).
-\end{proof}
-
-\section{Order on the increasing curves}\label{S6}
-
-\begin{lemma}\label{L5}
-Let $\gamma:[0,1]\to\D$ be an increasing curve. \textup{(a)} If the outer electron leaves from $\gamma(0)$, it leaves from all the states $\gamma(\tau)$. \textup{(b)} If the electron at the nucleus leaves from $\gamma(1)$, it leaves from all the states $\gamma(\tau)$.
-\end{lemma}
-\begin{proof}
-(a) Let $A$ be the outer electron, $B$ the other one. The set of the $\tau$ for which $A$ comes back is open. If it is not empty it contains an interval $(a,a']$, such that $A$ leaves from $\gamma(a)$; its limit speed is then $0$, for otherwise it would leave from the states which are near. For $\tau\in(a,a']$ let $m(\tau)$ be the number of hits of $B$ before the return of $A$ (without counting $B$ at the time $0$ and a possible triple collision). When $\tau\to a$ the greatest distance of $A$ before its return tends to infinity; taking $a'$ close to $a$ we may suppose that it is larger than $9$. Let $m$ be the minimum of $m(\tau)$ on $(a,a']$ and $m(\tau^*)=m$. On $[a,\tau^*]$ the first $m$ hits are made by $B$, and the energies are negative until the last of them. So $F^m$ is increasing on this part of the curve, and the speed $v$ of $A$ at the hit number $m$ is at least as large for $\tau^*$ as for $a$, where it is positive. But after this hit the electron $A$ comes back to the nucleus without any hit of $B$. By Lemma \ref{L1} its greatest distance was reached before, and $v<0$: a contradiction.
-
-(b) Suppose that the electron $B$ at the nucleus leaves from $\gamma(1)$ but not from some other state of the curve. Then there is $b\le1$ such that $B$ leaves from $\gamma(b)$, and comes back from $\gamma(\tau)$ for $\tau<b$ close to $b$. The other electron $A$ comes back, and for $\tau$ close to $b$ it does so before $B$. So these states have type $X$, and $F$ maps them to an increasing curve, followed in the opposite direction, which begins at $F(\gamma(b))$. In these new states $B$ is the outer electron. It leaves from the first one, hence from all of them by (a): a contradiction.
-\end{proof}
-
-\begin{lemma}\label{L6}
-Let $\gamma:[0,1]\to\D$ be an increasing curve such that from each of its states both electrons come back to the nucleus. If $\gamma(0)$ has type $S$, or if $\gamma(1)$ has type $X$, then all the states of $\gamma$ have the same type.
-\end{lemma}
-\begin{proof}
-The types $S$ and $X$ define open sets; at the other states the next hit is a triple collision. Suppose that $\gamma(0)$ has type $S$, and let $[0,b)$ be the largest interval on which this is true. If $b\le1$ is not in it, the next hit from $\gamma(b)$ is a triple collision. When $\tau\to b$ the value of $y$ at $F(\gamma(\tau))$ tends to $0$, and $v\to-\infty$ by Lemma \ref{L4}(c). This is impossible, for $v$ increases with $\tau$ by Lemma \ref{L2}. The other case is similar: $v$ decreases with $\tau$ and cannot tend to $-\infty$ at the left end of an interval of states of type $X$.
-\end{proof}
-
-\begin{lemma}\label{L7}
-At every hit of a bound motion $-\omega<h<0$, and $y\ge\delta$, where $\delta$ is given by Lemma \textup{\ref{L4}(a)}.
-\end{lemma}
-\begin{proof}
-The second statement is clear. If $v=0$, then $h<0$, and $h>-\omega$ because $-1+(1-\eps)/y<0$ in $\D$. By reversal of time we may choose the sign of $v$ for the other cases. Let first $h\ge0$ and $v>0$. If $h>0$, the curve $h=$ const is in $\D$ for the speeds larger than $v_0=\sqrt{20h/(3\eps)}$. For $v_0$ the energy of the outer electron is $0$, so it leaves with a positive limit speed, and it also leaves if the speed is a little larger than $v_0$. By Lemma \ref{L5}(a) it leaves from $x$. If $h=0$ the same is true, for the set of the states from which the outer electron leaves is closed in $\D$. Let now $h\le-\omega$ and $v<0$. In the same way, if $h<-\omega$, the curve $h=$ const is in $\D$ for the speeds smaller than some $-v_1<0$, for which the energy of the electron at the nucleus is $0$. This electron leaves if the speed is close to $-v_1$, hence also from $x$, by Lemma \ref{L5}(b). The case $h=-\omega$ follows.
-\end{proof}
-
-\begin{lemma}\label{L8}
-Let $\gamma$ be an increasing curve between two different states of bound motions. Then it is not possible that, for all $k\ge0$, $F^k$ is defined on $\gamma$, maps it into $\D$, and all the states of $F^k(\gamma)$ have the same type.
-\end{lemma}
-\begin{proof}
-Let $\ell(\gamma)=\int_\gamma\sqrt L$. By Lemma \ref{L2} it does not decrease when we apply $F$, it is multiplied by at least $\sqrt\rho$ at each step of type $X$, and $\ell(F(\gamma))>0$. There are infinitely many steps of type $X$, since the motions of the ends are bound. So $\ell(F^k(\gamma))\to\infty$. But when the states of $F^k(\gamma)$ have type $X$ we have $y<9$ by Lemma \ref{L1}, and by Lemma \ref{L7} the variations of $h$ and $v$ on this curve are at most $\omega$ and $2\sqrt{2/\delta}$. By the Cauchy--Schwarz inequality $\ell(F^k(\gamma))$ is at most $9\,(1-\frac3{10}\eps)^{-1/2}(2\omega\sqrt{2/\delta})^{1/2}$.
-\end{proof}
-
-\section{Proofs of the theorems}\label{S7}
-
-In a bound motion both electrons always come back. So each of them makes infinitely many hits, and there are infinitely many steps of type $X$ on each side. Giving the sequence $(c_k)$ is the same as giving $c_0$ and the sequence of the types.
-
-\subsection*{One motion at most} Let $x=(h,v)$ and $x'=(h',v')$ be two states of bound motions, from which the types of all the next hits are the same. \emph{Then $(h'-h)(v'-v)<0$ or $x=x'$.} Otherwise we may suppose $h\le h'$ and $v\le v'$. Join $x$ to $x'$ by the horizontal segment from $(h,v)$ to $(h,v')$, followed by the vertical segment from $(h,v')$ to $(h',v')$. By Lemma \ref{L7} it is contained in the strip $-\omega<h<0$, hence in $\D$. It is an increasing curve $\gamma$. By Lemma \ref{L5} both electrons come back from each of its states: if the outer one left, it would also leave from $x'$, and if the other one left, it would also leave from $x$. By Lemma \ref{L6} all the states of $\gamma$ have the same type. So $F(\gamma)$ is an increasing curve, in one direction or the other, between $F(x)$ and $F(x')$, and we can repeat the argument. This contradicts Lemma \ref{L8}.
-
-If the types of all the previous hits are also the same, we apply this to the reversed states $(h,-v)$, $(h',-v')$, and get $(h'-h)(v'-v)>0$ or $x=x'$. So $x=x'$.
-
-\subsection*{One motion at least} We say that an increasing curve $\gamma:(0,1)\to\D$ is \emph{full} if the electron at the nucleus leaves from $\gamma(\tau)$ when $\tau$ is close to $0$, and the outer electron leaves from $\gamma(\tau)$ when $\tau$ is close to $1$. For instance the line $h=-\frac12$, $-\infty<v<\infty$, is full: it is in $\D$, and when $v\to\pm\infty$ we have $y\to0$ and $yh\to0$, so that Lemma \ref{L4}(b) applies.
-
-Let $\gamma$ be full. By Lemma \ref{L5} there are $\tau_0<\tau_1$ such that the electron at the nucleus leaves from $\gamma(\tau)$ if and only if $\tau\le\tau_0$, and the outer one if and only if $\tau\ge\tau_1$. Put $K(\gamma)=[\tau_0,\tau_1]$. The electron which leaves at $\tau_0$ has the limit speed $0$, since it comes back for $\tau>\tau_0$; so its energy remains negative. The other one comes back: $\gamma(\tau_0)$ has type $X$. Let $(a,b)$ be the largest interval which contains $\tau_0$, and on which the type is $X$ and the energies are negative until the next hit. Then $b<\tau_1$, for $\gamma(\tau_1)$ has type $S$, and the next hit from $\gamma(b)$ is a triple collision. By Lemma \ref{L4}(c) the electron which is at the nucleus in $F(\gamma(\tau))$ leaves from this state if $\tau$ is close to $b$. For $a<\tau\le\tau_0$ the outer electron leaves from $F(\gamma(\tau))$. So the curve $F\circ\gamma$ on $(a,b)$, followed in the opposite direction, is full, and the corresponding interval $K$ is $[\tau_0,\tau']$ for some $\tau'<b$: it is contained in $K(\gamma)$. In the same way there is an interval which contains $\tau_1$, where the type is $S$, such that $F\circ\gamma$ on it is full, with $K=[\tau'',\tau_1]\subset K(\gamma)$.
-
-Now let a sequence of types be given. We start from the line $h=-\frac12$ and apply this construction again and again, choosing at each step the interval of the prescribed type. We get a decreasing sequence of compact intervals. A common point $x$ has the prescribed types for all its next hits, and $F^k(x)\in\D$ for all $k\ge0$.
-
-Finally let $(\sigma_k)_{k\in\mathbf Z}$ be a sequence of types with infinitely many $X$ on both sides; we may suppose $\sigma_0=X$. For each $j$ there is a state $x_j$ whose next hits have the types $\sigma_{-j},\sigma_{-j+1},\dots$ Let $z_j=F^j(x_j)$. For every $k$ we have $y\ge\delta$ at $F^k(z_j)$ if $j$ is large, by Lemma \ref{L4}(a). Since $\sigma_0=X$, we have $y<9$ at $z_j$. So a subsequence of $(z_j)$ has a limit $z$. Between two hits $s$ is concave, hence $s\ge\delta$; by Lemma \ref{L1} an electron which comes back before any hit of the other one does not go farther than $9$ or its initial distance, and there $|\dot p_i|$ has a positive lower bound, so the flights which begin in a bounded region have a bounded duration. So the flights from $z$ are the limits of the flights from $z_j$, without triple collision and with the same types: $z$ has the types $\sigma_k$ for all $k$, and $e_1,e_2\le0$. Each electron makes infinitely many hits in the future and in the past. So the motion is bound, and Theorem \ref{T1} is proved.
-
-\subsection*{Theorem \ref{T2}} The first part is Proposition \ref{P} and Lemma \ref{L2}. Over a period of a periodic motion the number $m$ of changes of electron is even and positive, so the matrix of the perturbations $(\delta h,\delta v)$ has four positive entries. It has determinant $1$, and an eigenvector with $\delta h\,\delta v>0$; the eigenvalue $\Lambda>0$ satisfies $\Lambda^2\ge\rho^m$.\qed
-
-\smallskip The set of the bound motions which remain in a given bounded region is compact, by Lemma \ref{L4}(a), and the cone $L\ge0$ shows that it is a hyperbolic set in the usual sense. The set of all the bound motions is not compact, because the excursions of an electron can be as long as we like.
-
-\subsection*{Theorem \ref{T3}} Let $\B\subset\D$ be the set of the states of bound motions which have type $X$, and $\B^-$ the set of the states of $\D$ of type $X$ which have no triple collision in the past, and from which no electron leaves in the past. They have a finite area, since $y<9$ and $|v|<\sqrt{2/y}$. Let $Tx$ be the next state of type $X$. $T^{-1}$ is defined on $\B^-$, maps it into itself, is injective and preserves the area. So $T^{-1}(\B^-)$ is all $\B^-$, up to a set of area $0$; the same is true for all the $T^{-k}(\B^-)$, and $\B^-\setminus\B$ has area $0$. \emph{We show that $\B$ has area $0$.} Then $\B^-$ has area $0$ too, and also the set of all the states from which no electron leaves in the past, since each of them comes from $\B^-$ after finitely many hits. The states which lead to a triple collision have measure $0$: by the theory of McGehee \cite{Mc2} their motions tend to the contracting homothetic one, which is an equilibrium in suitable variables, with two negative eigenvalues: one for the scale, the other one given by the computation of Lemma \ref{L3}. So they form a surface, and the energy level has dimension $3$. This proves Theorem \ref{T3} for the past, and for the future by reversal.
-
-Suppose that $\B$ has a positive area. $T$ is a bijection of $\B$ which preserves the area, and by Lemma \ref{L2} its Lyapunov exponents are not $0$. We use the theory of Katok and Strelcyn \cite{KS}, which extends Pesin's theory to maps with singularities. The singularities of $T$ come from the long excursions. We check the hypotheses as in \cite[Section 5]{Line}, where the details are given. In the bound motions $s\ge\delta$, so $F$ is analytic near the closure of $\B$, and near the closure of the set of the states of type $S$ of the bound motions; these two closures are disjoint. Let $n(x)$ be the number of hits between $x$ and $Tx$. An electron goes to a distance at most $Cm^{2/3}$ during $m$ hits of the other one. The states at the first $m$ hits after the states with $n>m$ form $m$ disjoint sets of equal area in the region $y\le Cm^{2/3}$, $|v|\le\sqrt{2/y}$, whose area is at most $Cm^{1/3}$. So $\{n>m\}$ has area at most $Cm^{-2/3}$. On the other hand the derivatives of $T$ of the first and second order, in a disc of radius $C^{-1}n(x)^{-C}$ around $x$, are at most $Cn(x)^C$. For
+\subsection*{The area of $\B$} Suppose that $\B$ has a positive area. $T$ is a bijection of $\B$ which preserves the area, and by Lemma \ref{L2} its Lyapunov exponents are not $0$. We use the theory of Katok and Strelcyn \cite{KS}, which extends Pesin's theory to maps with singularities. The singularities of $T$ come from the long excursions. We check the hypotheses as in \cite[Section 5]{Line}, where the details are given. In the bound motions $s\ge\frac\eps{50}$, by Lemma \ref{conf}, for $s$ is concave between two hits. So $F$ is analytic near the closure of $\B$, and near the closure of the set of the states of type $S$ of the bound motions; these two closures are disjoint. Let $n(x)$ be the number of hits between $x$ and $Tx$. An electron goes to a distance at most $Cm^{2/3}$ during $m$ hits of the other one. The states at the first $m$ hits after the states with $n>m$ form $m$ disjoint sets of equal area in the region $y\le Cm^{2/3}$, $|v|\le\sqrt{2/y}$, whose area is at most $Cm^{1/3}$. So $\{n>m\}$ has area at most $Cm^{-2/3}$. On the other hand the derivatives of $T$ of the first and second order, in a disc of radius $C^{-1}n(x)^{-C}$ around $x$, are at most $Cn(x)^C$. For
 \[(y,v)\mapsto\Big(y+T_0v+O(y^{-1}),\ v-\frac{(1-\eps)T_0}{y^2}+O(y^{-3})\Big),\qquad T_0=\frac\pi{\sqrt2},\]
 is the change of the state between two hits of the inner electron when $y$ is large; it multiplies the norm $|\delta y|/y+\sqrt y\,|\delta v|$ at most by $1+Cy^{-3/2}$, and the sum of the numbers $y^{-3/2}$ over an excursion is at most $C(1+\log n)$. These are the hypotheses of \cite{KS}.
 
-So almost every $x\in\B$ has a local unstable curve: a $C^1$ curve through $x$ in $\D$, on which all the $T^{-k}$ are defined and contract the lengths exponentially. Its points are in $\B^-$. Since these curves form an absolutely continuous family, for almost every $x$ almost every point of the curve is in $\B$. At such a point $L\ge0$ on the tangent, for otherwise $|L|$ would be multiplied by at least $\rho$ at each step in the past, and the lengths would not be contracted. So the curve is increasing. Let $\gamma$ be its part between two different points of $\B$. By Lemma \ref{L5} both electrons come back from every state of $\gamma$. None of them has a triple collision as its next hit, because it is a limit of states of bound motions, for which $y\ge\delta$ at the next hit. So all the states of $\gamma$ have the same type, $F(\gamma)$ is an increasing curve between two states of bound motions, almost all its states are bound, and we can repeat the argument. This contradicts Lemma \ref{L8}.\qed
+So almost every $x\in\B$ has a local unstable curve: a $C^1$ curve through $x$ in $\D$, on which all the $T^{-k}$ are defined and contract the lengths exponentially. Its points are in $\B^-$. Since these curves form an absolutely continuous family, for almost every $x$ almost every point of the curve is in $\B$. At such a point $\delta h\,\delta v\ge0$ on the tangent, for otherwise $|y^2\delta h\,\delta v|$ would be multiplied by at least $\rho$ at each step in the past, and the lengths would not be contracted. So the curve is increasing. Let $\gamma$ be its part between two different points of $\B$. Each of its states is a limit of states of bound motions; as in the first part of the proof of Theorem \ref{T1}, $F$ is defined at this state, and the types are constant along $\gamma$. So $F\circ\gamma$ is an increasing curve between two states of bound motions, almost all its states are bound, and we can repeat the argument. We have seen that this is impossible.\qed
 
-\section{The inequality}\label{S8}
+\section{The inequalities, and what Coq checks}\label{S8}
 
-It remains to see that $Q<-\frac3{100}$. Put $x=x_1$, $y=1-x$, $u=p_1\sqrt{r_1/2}$, $w=p_2\sqrt{r_2/2}$. The function $\Phi$ is symmetric in the two electrons, so we may suppose $x\le\frac12$; it does not change when $u$ and $w$ change their signs, so we may suppose $u\ge0$. Then $Q$ is a polynomial in $u$ and $w$, with coefficients which are explicit algebraic functions of $\eps$ and of $t=\sqrt x$. It is regular at $x=0$: this is the reason for the choice of the first two coefficients of $G$, $7$ and $36$. The inequality must be proved on the box
-\[0\le\eps\le\tfrac12,\qquad 0\le t\le\tfrac1{\sqrt2},\qquad 0\le u\le1,\qquad -1\le w\le1 .\]
-The maximum is about $-0.0536$, for $\eps=\frac12$, $x\approx0.098$, $u\approx0.71$, $w=-1$. On the edge $\eps=0$ the maximum is about $-0.28$. For $\eps=0.55$ the inequality is false.
+\subsection*{The inequalities} In Proposition \ref{P} it remains to see that $Q<-\frac3{100}$. Put $x=x_1$, $y=1-x$, $u=p_1\sqrt{r_1/2}$, $w=p_2\sqrt{r_2/2}$. The function $\Phi$ is symmetric in the two electrons, so we may suppose $x\le\frac12$; it does not change when $u$ and $w$ change their signs, so we may suppose $u\ge0$. Then $Q$ is a polynomial in $u$ and $w$, with coefficients which are explicit algebraic functions of $\eps$ and of $t=\sqrt x$. It is regular at $x=0$: this is the reason for the choice of the first two coefficients of $G$, $7$ and $36$. The inequality must be proved for $0\le\eps\le\frac12$, $0\le t\le\frac1{\sqrt2}$, $0\le u\le1$ and $-1\le w\le1$. The maximum is about $-0.0536$, for $\eps=\frac12$, $x\approx0.098$, $u\approx0.71$, $w=-1$. For $\eps=0.55$ the inequality is false. We cut the box into small boxes, and use on each of them a formula $Q(z)=Q(z_0)+\sum q_i(z_i-z_{0,i})$ with $q_i$ in known intervals. Coq does it with $12\,825$ boxes in twenty seconds; an independent program in C++ does it in one second. The inequalities \eqref{A} and \eqref{B} have only two variables, and are proved inside Coq by the library Interval \cite{Int}.
 
-We cut the box into small boxes, and use on each of them the formula $Q(z)=Q(z_0)+\sum q_i(z_i-z_{0,i})$, where $z_0$ is the centre and the $q_i$ belong to intervals which are computed together with $Q$. This is done twice, with independent programs: in C++, in one second; and inside the proof assistant Coq, with the library Interval \cite{Int}, in about twenty seconds and with $12\,825$ boxes.
+\subsection*{The verification} The file \texttt{Statement.v} contains the definitions and the two theorems, and can be read without the other files. It begins with two functions of the time, continuous, non-negative and never both zero, which satisfy Newton's equation for each electron when it is not at the nucleus, and have the energy $E$ when both electrons are off the nucleus. This is why an electron bounces with the same energy. The conclusion is Theorem \ref{T1}, and Theorem \ref{T2} for all the finite chains of hits and for the closed ones. The $44$ files have about $5\,900$ lines. Coq needs three minutes, and uses its usual axioms: the real numbers, classical logic, and the arithmetic of the processor. Inside the proof the equations are written in the variables $\sqrt{x_i}$, $p_i\sqrt{r_i}$, $se_i$, $\sqrt s$, in which they are polynomial and regular at the hits. Altered versions of the files, with a wrong sign or constant, are rejected \cite{Code}.
 
-In fact Coq checks the whole of Proposition \ref{P}. The statement in the file \texttt{Motion.v} begins with functions of the time which satisfy the equations \eqref{eq} and their linearization, with $\delta H=0$, and with $e_1,e_2\le0$; its conclusion is the inequality of the proposition. So Section \ref{S3}, up to the hits, does not depend on any computation made by hand. Coq does not check the other sections. They are the part of the proof which a reader should examine.
-
-\subsection*{Controls in ordinary arithmetic} A program written separately, with other variables, was used to test the lemmas on random states for several values of $\eps$: the signs of Lemma \ref{L2} on $90\,860$ pairs of consecutive hits, Lemma \ref{L4}(b) on $976$ states, Lemma \ref{L5} and the order of the types on $5\,020$ states of the lines $h=$ const, Lemma \ref{L7} on $6\,000$ states with $h\ge0$, without exception. It also finds, for each periodic sequence, its periodic motion. For $Z=2$ and the seven shortest sequences the logarithms of the multipliers are $0.6012$, $1.8622$, $3.4287$, $1.8603$, $4.4378$, $2.3417$, $3.1124$: they agree with the table of \cite{CB}.
+\subsection*{Controls in ordinary arithmetic} A program written separately, with other variables, was used to test the signs of Lemma \ref{L2} on $90\,860$ pairs of consecutive hits, and the order of the types on $5\,020$ states, without exception. It also finds the periodic motion of each periodic sequence. For $Z=2$ and the seven shortest sequences the logarithms of the multipliers, $0.6012$, $1.8622$, $3.4287$, $1.8603$, $4.4378$, $2.3417$ and $3.1124$, agree with the table of \cite{CB}.
 
 \begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}
 \bibitem{BGY} Z.-Q. Bai, Y. Gu, J.-M. Yuan, \emph{Classical dynamics of collinear $e^-Ze^-$ Coulomb three-body systems}, Phys. D 118 (1998), 17--39.
 \bibitem{CB} P. Cvitanovi\'c, R. Artuso, R. Mainieri, G. Tanner, G. Vattay, \emph{Chaos: Classical and Quantum}, chapter \emph{Helium atom}, \url{https://chaosbook.org}.
-\bibitem{Code} \emph{Programs, outputs and Coq files}, \url{https://github.com/Dubrzr/three-body-proofs/tree/main/results/46-helium-on-a-line}.
+\bibitem{Code} \emph{Programs and Coq files}, \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/46-helium-on-a-line}{\nolinkurl{github.com/Dubrzr/three-body-proofs}}, folder \texttt{results/46-helium-on-a-line}.
 \bibitem{ERTW} G. S. Ezra, K. Richter, G. Tanner, D. Wintgen, \emph{Semiclassical cycle expansion for the helium atom}, J. Phys. B 24 (1991), L413--L420.
 \bibitem{Int} G. Melquiond, \emph{Proving bounds on real-valued functions with computations}, in: IJCAR 2008, Lecture Notes in Comput. Sci. 5195, 2--17; \url{https://coqinterval.gitlabpages.inria.fr}.
 \bibitem{KS} A. Katok, J.-M. Strelcyn, \emph{Invariant manifolds, entropy and billiards; smooth maps with singularities}, Lecture Notes in Math. 1222, Springer, 1986.
-\bibitem{Line} \emph{Three bodies on a line: almost every motion ends with an escape}, \url{https://github.com/Dubrzr/three-body-proofs/tree/main/results/45-on-a-line}.
+\bibitem{Line} \emph{Three bodies on a line: almost every motion ends with an escape}, \href{https://github.com/Dubrzr/three-body-proofs/tree/main/results/45-on-a-line}{same place}, folder \texttt{results/45-on-a-line}.
 \bibitem{Mc2} R. McGehee, \emph{Triple collision in the collinear three-body problem}, Invent. Math. 27 (1974), 191--227.
 \bibitem{RTW} K. Richter, G. Tanner, D. Wintgen, \emph{Classical mechanics of two-electron atoms}, Phys. Rev. A 48 (1993), 4182--4196.
 \bibitem{Sa} M. M. Sano, \emph{The classical Coulomb three-body problem in the collinear $eZe$ configuration}, J. Phys. A 37 (2004), 803--822.

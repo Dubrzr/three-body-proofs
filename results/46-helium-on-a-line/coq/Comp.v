@@ -38,4 +38,3 @@ assert (K : forall u w, 0 <= u <= 1 -> -1 <= w <= 1 -> QR e t u w < -3/100).
   apply (check_ok _ _ _ _ _ c4); try assumption; apply has_seg; lra. }
 destruct (Rle_dec 0 u); [apply K; lra|]. rewrite <- Q_sym. apply K; lra.
 Qed.
-Print Assumptions inequality.

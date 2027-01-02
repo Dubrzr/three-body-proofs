@@ -9,9 +9,9 @@ int main(int c,char**av){ R k=c>1?atof(av[1]):1; const R EPS[]={.5,.35,.2,.05,.0
    printf("Lemma 2  : %ld pairs of consecutive hits, %ld with a wrong sign ; smallest factor of L : %.3f (S), %.3f (X)\n",n,bad,mS,mX); fflush(stdout); }
  { long n=0,f=0;for(R e:{.5,.4,.3,.2,.1,.05,.02,.005}){EP=e;for(int i=0;i<=60;i++)for(int s=-1;s<=1;s+=2){R y=1e-7,Z=1-.3*e,k0=s<0?1-e:Z,k1=s<0?Z:1,q=k0+(k1-k0)*(i/60.),v=s*sqrt(2*q/y);T a=state(y,v);int no=1,att=s<0?1:0;char c;bool ok=false,back=false;
     for(int j=0;j<60;j++){int r=next_hit(a,no,c);if(r==1){ok=(1-no)==att;break;}if(r==2){ok=no==att;break;}if(r)break;if(no==att){back=true;break;}if(a.e[att]>0&&a.w[att]*a.q[att]>0){ok=true;break;}}n++;if(back||!ok)f++;}}
-   printf("Lemma 4b : %ld states near the triple collision, %ld exceptions\n",n,f); fflush(stdout); }
+   printf("Barriers : %ld states near the triple collision from which an electron must leave, %ld exceptions\n",n,f); fflush(stdout); }
  { long n=0,f=0; for(R e:{.5,.3,.1,.02}){ EP=e; for(int j=0;j<5;j++){ R cc=-U()*.999-.0005; int st=0; for(R t=-5;t<=5.0001;t+=.04){ R v=sinh(t)/1.5,y=(1-.3*EP)/(v*v/2-cc); T a=state(y,v); int no=1; char c; int cl,r=next_hit(a,no,c);
       if(r==2)cl=0; else if(r==1)cl=3; else { bool x=c=='X'; cl=x?1:2; for(int q=0;q<150;q++){ int z=next_hit(a,no,c); if(z==1){cl=x?0:3;break;} if(z||c=='X')break; } } n++; if(cl<st)f++; else st=cl; } } }
-   printf("Lemmas 5, 6 : %ld states on lines h=const, order (inner electron leaves, X, S, outer electron leaves) : %ld exceptions\n",n,f); fflush(stdout); }
+   printf("Lemma 6  : %ld states on lines h=const, order (inner electron leaves, X, S, outer electron leaves) : %ld exceptions\n",n,f); fflush(stdout); }
  { long n=0,f=0; for(R e:{.5,.3,.1,.02}){ EP=e; for(int i=0;i<1500;i++){ R h=pow(10,-3*U())*5*U(),v=sqrt(2*h/(.3*EP))*(1+pow(10,-4+5*U())*U()); if(v*v/2<=h)continue; R y=(1-.3*EP)/(v*v/2-h); T a=state(y,v); if(!(a.e[0]<0&&a.e[1]<0))continue; n++; int no=1; char c; for(int q=0;q<60;q++){ if(next_hit(a,no,c))break; if(c=='X'){f++;break;} } } }
-   printf("Lemma 7  : %ld states with h>0, v>0 ; the outer electron comes back : %ld\n",n,f); } }
+   printf("Strip    : %ld states with h>0, v>0 ; the outer electron comes back : %ld\n",n,f); } }

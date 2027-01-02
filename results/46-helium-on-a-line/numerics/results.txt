@@ -14,9 +14,9 @@ SXSXX   y 1.914060  v +0.249722  h -0.4129  trace -65.15100  ln|multiplier| 4.17
 SSXXX   y 1.241003  v +0.771757  h -0.3871  trace -98.81657  ln|multiplier| 4.5932
 SXXXX   y 1.714959  v +0.414262  h -0.4098  trace +28.32217  ln|multiplier| 3.3424
 Lemma 2  : 90860 pairs of consecutive hits, 0 with a wrong sign ; smallest factor of L : 1.022 (S), 1.147 (X)
-Lemma 4b : 976 states near the triple collision, 0 exceptions
-Lemmas 5, 6 : 5020 states on lines h=const, order (inner electron leaves, X, S, outer electron leaves) : 0 exceptions
-Lemma 7  : 6000 states with h>0, v>0 ; the outer electron comes back : 0
+Barriers : 976 states near the triple collision from which an electron must leave, 0 exceptions
+Lemma 6  : 5020 states on lines h=const, order (inner electron leaves, X, S, outer electron leaves) : 0 exceptions
+Strip    : 6000 states with h>0, v>0 ; the outer electron comes back : 0
 
 real	1m49.044s
 user	1m48.610s
