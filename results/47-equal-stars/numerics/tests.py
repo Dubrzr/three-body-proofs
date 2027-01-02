@@ -30,10 +30,10 @@ def identite(Z):
         e=max(e,abs(left-right)/(1+abs(left)))
     return e
 for nom in ('nine.txt','eight.txt','close.txt'): print(nom,'largest relative error of the identity : %.1e'%identite(lire(nom)))
-# theorem 2 : A3 A2 sqrt(q) / A1 > 0.108. The small values come from points which are well spread : pieces of a lattice, moved a little, with masses which decrease slowly
+# theorem 2 : A3 A2 sqrt(q) / A1 > 0.147 when q < 1/216. The small values come from points which are well spread : pieces of a lattice, moved a little, with masses which decrease slowly
 m=9
 for k in range(60):
     R=rng.uniform(13,24); a=np.arange(-30,31); P=np.array([(i+j/2,j*.75**.5) for i in a for j in a])+rng.random(2); e=(P**2).sum(1)**.5/R; P=P[e<1]; e=e[e<1]; n=len(P); w=(1-e**2*rng.choice([0,.5,1]))**rng.choice([1,2]); w/=w.sum(); q=(w**2).sum()
-    if q>1/512: continue
+    if q>1/216: continue
     X=P+rng.normal(size=(n,2))*rng.choice([0,.03,.1]); D=X[:,None]-X[None]; r=np.sqrt((D**2).sum(2))+np.eye(n); W=np.outer(w,w); np.fill_diagonal(W,0); m=min(m,(W/r**3).sum()*(W*r**2).sum()/(W/r).sum()*np.sqrt(q))
-print('Theorem 2 : smallest value of A3*A2*sqrt(q)/A1 found %.3f (the proof gives 0.108)'%m)
+print('Theorem 2 : smallest value of A3*A2*sqrt(q)/A1 found %.3f (the proof gives 0.147)'%m)

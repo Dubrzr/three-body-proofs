@@ -22,7 +22,7 @@
 \emergencystretch=2em
 \begin{document}
 \begin{abstract}
-In a relative equilibrium $n$ bodies which attract each other by Newton's law turn in a plane, like the points of a rigid body. We prove that for every $n\ge3$ no relative equilibrium of $n$ equal masses is stable, not even spectrally. The same is true for masses close enough to equal ones. This was conjectured by Moeckel, and known for $n=3$, $n=4$ and $n\ge24306$. For $n\ge10$ the proof takes half a page: everything follows from one inequality between functions of one variable. For $n=8$ and $n=9$ we prove by computer an inequality between the three sides of a triangle. The proof assistant Coq checks both inequalities and what we deduce from them. For $n\le7$ we use the complete lists of relative equilibria, which are known. Finally, for arbitrary masses, a stable relative equilibrium of $n$ bodies has a body which is at least $n^{1/3}/8$ times as heavy as the average.
+In a relative equilibrium $n$ bodies which attract each other by Newton's law turn in a plane, like the points of a rigid body. We prove that for every $n\ge3$ no relative equilibrium of $n$ equal masses is stable, not even spectrally. The same is true for masses close enough to equal ones. This was conjectured by Moeckel, and known for $n=3$, $n=4$ and $n\ge24306$. For $n\ge10$ the proof takes half a page: everything follows from one inequality between functions of one variable. For $n=8$ and $n=9$ we prove by computer an inequality between the three sides of a triangle. For $n\le7$ we use the complete lists of relative equilibria, which are known. Finally, for arbitrary masses, a stable relative equilibrium of $n$ bodies has a body which is at least $n^{1/3}/6$ times as heavy as the average. The proof assistant Coq checks everything, from Newton's law on, except the cases $4\le n\le7$.
 \end{abstract}
 \maketitle
 
@@ -37,7 +37,7 @@ Let $n\ge3$. No relative equilibrium of $n$ equal masses is spectrally stable. M
 So a merry-go-round of equal stars always breaks: in general a small perturbation grows exponentially.
 
 \begin{theorem}\label{T2}
-Let $m_1,\dots,m_n$ be arbitrary positive masses. If one of their relative equilibria is spectrally stable, the largest mass is more than $n^{1/3}/8$ times the average mass.
+Let $m_1,\dots,m_n$ be arbitrary positive masses. If one of their relative equilibria is spectrally stable, the largest mass is more than $n^{1/3}/6$ times the average mass.
 \end{theorem}
 
 For $n=4$ and arbitrary masses Hu and Wu \cite{HW} have just proved the full conjecture, where the largest mass is compared with the sum of the others. For $n\ge5$ it remains open.
@@ -180,30 +180,30 @@ Up to symmetries and permutations of the bodies, equal masses have $2$, $4$, $5$
 
 \section{Nearby masses}\label{S6}
 
-Suppose that the second part of Theorem \ref{T1} is false for some $n$. Then there are masses $m^{(k)}$ which tend to $(1,\dots,1)$, and for each $k$ a spectrally stable relative equilibrium $x^{(k)}$ of these masses, with angular velocity $1$. We claim that they have a limit without collision, after extraction of a subsequence. For fixed masses this is a theorem of Shub \cite{Sh}, and the proof is the same. Let $y^{(k)}$ be $x^{(k)}$ divided by its norm. Then $\lambda_ky_i=\sum_jm_j(y_i-y_j)|y_i-y_j|^{-3}$ for some $\lambda_k>0$, and we may suppose that $y^{(k)}$ has a limit $y$. Multiply these equations by the masses, and add them for all the bodies $i$ which have the same limit as a given one. The forces between these bodies cancel, and the others are bounded. If there was a collision in $y$, $\lambda_k$ would tend to infinity, and the common limit would be $0$. This would hold for every body, so $y$ would be $0$; but $|y|=1$. Hence $y$ has no collision, $\lambda_k$ has a positive limit, and $x^{(k)}=\lambda_k^{1/3}y^{(k)}$ also has a limit, which is a relative equilibrium of $n$ equal masses.
-
-The $4n-8$ non trivial eigenvalues are the roots of a polynomial whose coefficients are continuous functions of the masses and of the positions. Hence they are imaginary for the limit. This contradicts the first part.\qed
+In Sections \ref{S3}, \ref{S4} and \ref{S5} we have proved that no relative equilibrium of $n$ equal masses satisfies $p_1\ge0$ and $0\le p_2\le p_1^2$. Suppose that the second part of Theorem \ref{T1} is false for some $n$. Then there are masses $m^{(k)}$ which tend to $(1,\dots,1)$, and for each $k$ a relative equilibrium $x^{(k)}$ of these masses, with angular velocity $1$, for which these inequalities are true. Since $p_1\ge0$, we have $m_jr_{ij}^{-3}\le2n-3$ for all $i\ne j$, so the distances are bounded from below. By \eqref{cc}, $|x_i|\le\sum_{j\ne i}m_jr_{ij}^{-2}$, so the positions are bounded. After extraction of a subsequence $x^{(k)}$ has a limit without collision, which is a relative equilibrium of $n$ equal masses. The functions $p_1$ and $p_2$ are continuous, so the limit satisfies the same inequalities, which is impossible.\qed
 
 \section{Arbitrary masses}\label{S7}
 
-We prove Theorem \ref{T2}. Let $M$ be the sum of the masses, $\mu_i=m_i/M$, $q=\sum\mu_i^2$, and let $\kappa$ be the quotient of the largest mass by the average mass, so that $q\le\max\mu_i=\kappa/n$. We may suppose that $\kappa\le n^{1/3}/8$. Since $\kappa\ge1$, this implies $n\ge512$ and $q\le\frac18n^{-2/3}\le\frac1{512}$. Put $A_\alpha=\sum_{i\ne j}\mu_i\mu_jr_{ij}^\alpha$.
+We prove Theorem \ref{T2}. Let $M$ be the sum of the masses, $\mu_i=m_i/M$, $q=\sum\mu_i^2$, and let $\kappa\ge1$ be the quotient of the largest mass by the average mass, so that $q\le\max\mu_i=\kappa/n$. Suppose that $\kappa\le n^{1/3}/6$. Then $q\le\kappa/n\le1/(216\,\kappa^2)$. Put $A_\alpha=\sum_{i\ne j}\mu_i\mu_jr_{ij}^\alpha$.
 
 If the relative equilibrium is spectrally stable, $p_1\ge0$ by Lemma \ref{L1}. For an arbitrary unit of time this reads $\sum_{i\ne j}m_jr_{ij}^{-3}\le(2n-3)\,\omega^2$, where $\omega$ is the angular velocity. As for \eqref{vir} we have $\omega^2=MA_{-1}/A_2$. On the other hand $\sum_{i\ne j}m_jr_{ij}^{-3}\ge MA_{-3}/\max\mu_i$. Hence
 \begin{equation}\label{a}
 A_{-3}A_2\le(2n-3)\,\frac\kappa n\,A_{-1}<2\kappa A_{-1} .
 \end{equation}
 
-We now bound $A_{-3}$ from below. By a dilation we obtain $A_2=1$. For $t>0$ let $E(t)=\sum_{i,j}\mu_i\mu_je^{-r_{ij}^2/t^2}$, where the terms $i=j$ are included. This function increases from $q$ to $1$. But $E(t)/t^2$ does not increase, because it is equal to $\frac1{4\pi}\int_{\R^2}\bigl|\sum\mu_je^{i\langle k,x_j\rangle}\bigr|^2e^{-t^2|k|^2/4}dk$. By convexity $E(1)\ge e^{-A_2}=e^{-1}$. Let $T$ be such that $E(T)=4q$. Then $T<1$, and $4q/T^2\ge e^{-1}$, so $T\le2\sqrt{eq}$. Since $\int_0^\infty e^{-r^2/t^2}t^{-4}dt=\frac{\sqrt\pi}4r^{-3}$ and $\int_0^\infty e^{-r^2/t^2}t^{-2}dt=\frac{\sqrt\pi}2r^{-1}$, we have
-\[\tfrac{\sqrt\pi}4A_{-3}=\int_0^\infty(E-q)\,\frac{dt}{t^4},\qquad \tfrac{\sqrt\pi}2A_{-1}=\int_0^\infty(E-q)\,\frac{dt}{t^2} .\]
-On $(0,T)$ the second integral is at most $T^2$ times the first one. For $t\ge T$ we have $E-q\ge\frac34E$. Put $e(t)=E(t)/t^2$ and $K=\int_T^1e\,dt$. The functions $e$ and $t^{-2}$ do not increase, so by Chebyshev's inequality
-\[\int_T^\infty(E-q)\frac{dt}{t^4}\ \ge\ \frac34\int_T^1e\,\frac{dt}{t^2}\ \ge\ \frac34\cdot\frac K{1-T}\int_T^1\frac{dt}{t^2}=\frac{3K}{4T} .\]
-Moreover $K\ge(1-T)\,e(1)\ge(1-T)e^{-1}$ and $E\le1$, hence
-\[\int_T^\infty(E-q)\frac{dt}{t^2}\ \le\ K+\int_1^\infty\frac{dt}{t^2}\ =\ K+1\ \le\ \Bigl(1+\frac e{1-T}\Bigr)K .\]
-All together $A_{-1}\le\frac{2T}3\bigl(1+\frac e{1-T}\bigr)A_{-3}$. With $q\le\frac1{512}$ we have $T<0.146$, and $T\le2\sqrt{eq}$ gives $A_{-3}>0.108\,q^{-1/2}A_{-1}$. Since $q\le\kappa/n$, \eqref{a} implies $2\kappa>0.108\,(n/\kappa)^{1/2}$, hence $\kappa>0.14\,n^{1/3}$. This contradicts $\kappa\le n^{1/3}/8$.\qed
+We now bound $A_{-3}$ from below. By a dilation we obtain $A_2=1$. For $t>0$ let $F(t)=t^{-2}\sum_{i,j}\mu_i\mu_je^{-r_{ij}^2/t^2}$, where the terms $i=j$ are included. This function does not increase, because it is equal to $\frac1{4\pi}\int_{\R^2}\bigl|\sum\mu_je^{i\langle k,x_j\rangle}\bigr|^2e^{-t^2|k|^2/4}dk$. By convexity $F(1)\ge e^{-A_2}=e^{-1}$. We use only one scale, $T=\sqrt{3eq}$. Since $\kappa T\le\sqrt{3e/216}<0.195$ we have $T<1$, and $F(T)\ge e^{-1}$.
+
+The maximum of $u^3e^{-u^2}$ is $(3/2e)^{3/2}<1/2.43$, so $r^{-3}\ge2.43\,T^{-3}e^{-r^2/T^2}$. Moreover $q=T^2/3e\le\frac13T^2F(T)$. Hence
+\[A_{-3}\ \ge\ \frac{2.43}{T^3}\bigl(T^2F(T)-q\bigr)\ \ge\ 1.62\,\frac{F(T)}T .\]
+For an upper bound of $A_{-1}$ let $W(v)=\int_0^ve^{-z^2}dz$. Then $W(v)\le v$, and $W(v)\ge\frac78-\frac7{32}v^{-2}$ for all $v>0$; this is an inequality of one variable, proved by interval arithmetic. The derivative of $t\mapsto-W(r/t)/r$ is $t^{-2}e^{-r^2/t^2}$. So for $S\ge T$
+\[\tfrac78A_{-1}-\tfrac7{32}T^2A_{-3}-\tfrac1S\ \le\ \sum_{i\ne j}\mu_i\mu_j\,\frac{W(r_{ij}/T)-W(r_{ij}/S)}{r_{ij}}\ \le\ \int_T^SF(t)\,dt\ \le\ S\,F(T) .\]
+Take $S=F(T)^{-1/2}$, which is at least $T$ because $T^2F(T)\le1$. Since $F(T)^{1/2}\le e^{1/2}F(T)$ we obtain
+\[A_{-1}\ \le\ \tfrac14T^2A_{-3}+\tfrac{16}7e^{1/2}F(T)\ \le\ \bigl(\tfrac14T^2+2.33\,T\bigr)A_{-3} .\]
+With \eqref{a} this gives $1<2\kappa(\frac14T^2+2.33\,T)\le\frac12(\kappa T)^2+4.66\,\kappa T<0.93$, a contradiction.\qed
 
 \section{What the computer checks}\label{S8}
 
-The programs in C++ need five seconds for all the inequalities of this paper, with interval arithmetic. The proof assistant Coq, with the library Interval \cite{Int}, proves the following statement (theorem \texttt{carousel}): \emph{let $n\ge8$, and let $n$ distinct points satisfy \eqref{cc} with equal masses; then $p_1<0$ or $p_2<0$}. Here $p_1$ and $p_2$ are defined as in Lemma \ref{L1}, with \eqref{S}. It also proves Proposition \ref{P10}. So Sections \ref{S3} and \ref{S4} do not depend on any calculation made by hand or by another program. The computations inside Coq take about twelve minutes. Instead of $J_0$, Coq uses finite sums of functions $\cos(ax)\cos(by)$, which play the same role. Coq does not check Lemma \ref{L1} nor Sections \ref{S5} to \ref{S7}. The case $5\le n\le7$ depends on the theorem of \cite{MZ}.
+The programs in C++ need five seconds for all the inequalities of this paper, with interval arithmetic. The proof assistant Coq, with its libraries Interval \cite{Int} and Mathematical Components \cite{MC}, proves Theorem \ref{T2}, and Theorem \ref{T1} for $n=3$ and for all $n\ge8$. Its statements start from Newton's law. \emph{Let $n$ bodies turn like the points of a rigid body and obey Newton's law, with masses as in one of the theorems. Then Newton's equations, linearized along this motion, have a solution which is not zero and has the form $\xi_i(t)=e^{\sigma t}(\cos(\omega t)\,a_i-\sin(\omega t)\,b_i)$ in the axes which turn with the bodies, with $\sigma>0$} (theorems \texttt{equal\_carousel}, \texttt{almost\_equal\_carousel} and \texttt{a\_heavy\_star\_is\_needed}). So Lemma \ref{L1}, Proposition \ref{P10} and Sections \ref{S3}, \ref{S4}, \ref{S6} and \ref{S7} do not depend on any calculation made by hand or by another program. The computations inside Coq take about twelve minutes. Instead of $J_0$, Coq uses finite sums of functions $\cos(ax)\cos(by)$, which play the same role; instead of a Fourier integral, it expands $e^{2\langle x_i,x_j\rangle}$ in a power series. Coq does not check the cases $4\le n\le7$, which depend on the theorems of \cite{A} and \cite{MZ} and on our program.
 
 \begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}
 \bibitem{A} A. Albouy, \emph{The symmetric central configurations of four equal masses}, in: Hamiltonian dynamics and celestial mechanics, Contemp. Math. 198 (1996), 131--135.
@@ -213,12 +213,12 @@ The programs in C++ need five seconds for all the inequalities of this paper, wi
 \bibitem{CW} H. Cohn, J. Woo, \emph{Three-point bounds for energy minimization}, J. Amer. Math. Soc. 25 (2012), 929--958.
 \bibitem{Code} \emph{Programs, certificates and Coq files}, \url{https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars}.
 \bibitem{HW} X. Hu, L. Wu, \emph{Moeckel's stability conjectures for circular relative equilibria and regimes of elliptic instability in the planar four-body problem}, \href{https://arxiv.org/abs/2612.05960}{arXiv:2612.05960} (2026).
+\bibitem{MC} A. Mahboubi, E. Tassi, \emph{Mathematical Components}, Zenodo, 2021; \href{https://doi.org/10.5281/zenodo.4457887}{doi:10.5281/zenodo.4457887}.
 \bibitem{Int} G. Melquiond, \emph{Proving bounds on real-valued functions with computations}, in: IJCAR 2008, Lecture Notes in Comput. Sci. 5195, 2--17; \url{https://coqinterval.gitlabpages.inria.fr}.
 \bibitem{MZ} M. Moczurad, P. Zgliczy\'nski, \emph{Central configurations in planar $n$-body problem with equal masses for $n=5,6,7$}, Celestial Mech. Dynam. Astronom. 131 (2019), 46; \href{https://arxiv.org/abs/1812.07279}{arXiv:1812.07279}.
 \bibitem{MZ2} M. Moczurad, P. Zgliczy\'nski, \emph{Central configurations in spatial $n$-body problem for $n=5,6$ with equal masses}, Celestial Mech. Dynam. Astronom. 132 (2020); \href{https://arxiv.org/abs/2006.06768}{arXiv:2006.06768}.
 \bibitem{Mo} R. Montgomery, \emph{Four open questions for the $N$-body problem}, Cambridge University Press, 2025; \href{https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf}{public draft}.
 \bibitem{R} G. E. Roberts, \emph{Spectral instability of relative equilibria in the planar $n$-body problem}, Nonlinearity 12 (1999), 757--769.
-\bibitem{Sh} M. Shub, \emph{Appendix to Smale's paper: Diagonals and relative equilibria}, in: Manifolds--Amsterdam 1970, Lecture Notes in Math. 197, Springer, 1971, 199--201.
 \bibitem{Y} V. A. Yudin, \emph{The minimum of potential energy of a system of point charges}, Discrete Math. Appl. 3 (1993), 75--81.
 \end{thebibliography}
 \end{document}

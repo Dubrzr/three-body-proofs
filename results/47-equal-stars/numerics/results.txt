@@ -61,5 +61,5 @@ PROVED : all the configurations of the lists are unstable
 nine.txt largest relative error of the identity : 5.1e-14
 eight.txt largest relative error of the identity : 1.8e-14
 close.txt largest relative error of the identity : 3.5e-14
-Theorem 2 : smallest value of A3*A2*sqrt(q)/A1 found 0.762 (the proof gives 0.108)
+Theorem 2 : smallest value of A3*A2*sqrt(q)/A1 found 0.758 (the proof gives 0.147)
 RESULT XLVII, numerics : all proved

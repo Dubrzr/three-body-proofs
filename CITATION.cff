@@ -60,29 +60,29 @@ abstract: >-
   parametrization, up to arbitrary time shifts, have equal masses and equally spaced time shifts, in a plane or in space; for three equal masses
   released from rest, if the first four syzygies are of types a, b, c, b with a, b, c distinct, then the fifth one is of type a: some cylinder sets of
   generation 4 have a single child; no relative equilibrium of n equal masses in the plane is spectrally stable, for every n >= 3, and the same holds
-  for nearly equal masses (Coq checks the case n >= 8 from the equation of the relative equilibria to the sign of two traces; the cases n = 3, ..., 7
-  use the known complete lists); for the helium atom on a line (two electrons, a fixed nucleus of charge Z >= 2, a negative energy), there is exactly
-  one bound motion for each sequence of collisions in which both electrons occur infinitely often on each side, all the bound motions are unstable, and
-  almost every motion loses an electron (Coq checks the increase of a quadratic form along the motions, with its computation; the rest is a proof by
-  hand); for three bodies on a line with masses m1 >= 10 m2 and m2 >= 10 m3 > 0 and a negative energy, almost every motion ends with the escape of an
-  outer body, so the oscillatory motions have measure zero, as Alekseev conjectured in general (Coq checks the algebra; the rest is a proof by hand with
-  a long computation with interval arithmetic); oscillatory motions are nowhere dense in the Sitnikov problem for every eccentricity, in the planar
-  circular restricted three-body problem for every large Jacobi constant, and in the spatial isosceles problem for almost all parameters (Coq checks the
-  central argument, the rest is a proof by hand; the conjecture of Alekseev on their measure stays open); for every choice of three masses, every
-  negative energy and every small enough angular momentum, zero included, all the reduced free homotopy classes of the planar three-body problem are
-  realized by motions without collision, periodic up to a rotation (Coq checks the algebra; the reasoning is a proof by hand, with a computation with
-  interval arithmetic for the angular momentum zero); for every N at least 4, two equal masses and N-2 equal masses which are small enough realize, in
-  the plane, every braid type which exchanges only equal masses, by motions without collision, with zero angular momentum and periodic up to a rotation
-  (the limit problem for one light body is checked by Coq, the passage to N bodies is proved by hand); for Newton's law and every n, centred co-circular
-  central configurations are regular polygons with equal masses (first proved by Chih-Yao Wu in October 2026) is checked in full by a proof assistant;
-  for three equal masses and zero angular momentum, every finite reduced syzygy sequence is realized by a collision-free motion which starts and ends at
-  an equilateral triple collision; for the masses 8, 12, 15, the closure of the set of planar starts from rest whose motion exists for all times without
-  collision and is periodic does not have area zero; for the masses 8, 12, 15, the set of planar starts from rest for which the three bodies stay
-  together for all times, without collision, does not have area zero (a KAM theorem for brake orbits, checked by Coq); all the reduced free homotopy
-  classes of the planar three-body problem are also realized at zero angular momentum when the masses are 1, 1 and 1/2, and for all the masses in a
-  neighbourhood of these, so for some triples of three different masses; for three equal masses in a plane with zero angular momentum and energy -1, all
-  the reduced free homotopy classes are realized by periodic solutions (modulo rotation) which stay in one and the same virial annulus of thickness
-  smaller than 1, so with common bounds for the mutual distances and for the kinetic energy.
+  for nearly equal masses (Coq checks it from Newton's law on, for n = 3 and all n >= 8; the cases n = 4, ..., 7 use the known complete lists); for the
+  helium atom on a line (two electrons, a fixed nucleus of charge Z >= 2, a negative energy), there is exactly one bound motion for each sequence of
+  collisions in which both electrons occur infinitely often on each side, all the bound motions are unstable, and almost every motion loses an electron
+  (Coq checks the increase of a quadratic form along the motions, with its computation; the rest is a proof by hand); for three bodies on a line with
+  masses m1 >= 10 m2 and m2 >= 10 m3 > 0 and a negative energy, almost every motion ends with the escape of an outer body, so the oscillatory motions
+  have measure zero, as Alekseev conjectured in general (Coq checks the algebra; the rest is a proof by hand with a long computation with interval
+  arithmetic); oscillatory motions are nowhere dense in the Sitnikov problem for every eccentricity, in the planar circular restricted three-body
+  problem for every large Jacobi constant, and in the spatial isosceles problem for almost all parameters (Coq checks the central argument, the rest is
+  a proof by hand; the conjecture of Alekseev on their measure stays open); for every choice of three masses, every negative energy and every small
+  enough angular momentum, zero included, all the reduced free homotopy classes of the planar three-body problem are realized by motions without
+  collision, periodic up to a rotation (Coq checks the algebra; the reasoning is a proof by hand, with a computation with interval arithmetic for the
+  angular momentum zero); for every N at least 4, two equal masses and N-2 equal masses which are small enough realize, in the plane, every braid type
+  which exchanges only equal masses, by motions without collision, with zero angular momentum and periodic up to a rotation (the limit problem for one
+  light body is checked by Coq, the passage to N bodies is proved by hand); for Newton's law and every n, centred co-circular central configurations are
+  regular polygons with equal masses (first proved by Chih-Yao Wu in October 2026) is checked in full by a proof assistant; for three equal masses and
+  zero angular momentum, every finite reduced syzygy sequence is realized by a collision-free motion which starts and ends at an equilateral triple
+  collision; for the masses 8, 12, 15, the closure of the set of planar starts from rest whose motion exists for all times without collision and is
+  periodic does not have area zero; for the masses 8, 12, 15, the set of planar starts from rest for which the three bodies stay together for all times,
+  without collision, does not have area zero (a KAM theorem for brake orbits, checked by Coq); all the reduced free homotopy classes of the planar
+  three-body problem are also realized at zero angular momentum when the masses are 1, 1 and 1/2, and for all the masses in a neighbourhood of these, so
+  for some triples of three different masses; for three equal masses in a plane with zero angular momentum and energy -1, all the reduced free homotopy
+  classes are realized by periodic solutions (modulo rotation) which stay in one and the same virial annulus of thickness smaller than 1, so with common
+  bounds for the mutual distances and for the kinetic energy.
   Thirty-seven results are checked by
   Coq from Newton's equations, nine by validated numerics. The mathematics, the programs, the Coq developments and the texts were produced by
   Claude (Claude Opus 5.6, Anthropic), in a project started and directed by Julien Dubiel. Preliminary version, not peer reviewed.

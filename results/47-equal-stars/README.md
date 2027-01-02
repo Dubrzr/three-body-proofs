@@ -13,7 +13,7 @@
 A *relative equilibrium* is a motion of n bodies in the plane, under Newton's law, in which they turn around their centre of mass like the points of a rigid body. It is *spectrally stable* if all the eigenvalues of the linearized motion are imaginary, apart from eight trivial ones.
 
 1. For every n ≥ 3, no relative equilibrium of n equal masses is spectrally stable. The same is true for masses close enough to equal ones.
-2. If n bodies with arbitrary masses have a spectrally stable relative equilibrium, the largest mass is more than n^(1/3)/8 times the average mass.
+2. If n bodies with arbitrary masses have a spectrally stable relative equilibrium, the largest mass is more than n^(1/3)/6 times the average mass.
 
 ## The question
 
@@ -31,27 +31,32 @@ In all the known stable examples one body is much heavier than the others. Rick 
 2. **Ten stars or more.** The first sum is negative for every figure of ten points or more, in equilibrium or not. This follows from one inequality between functions of one variable, the two curves of the picture on the left, and from a classical tool, the functions of positive type. The proof takes half a page.
 3. **Eight and nine stars.** The first sum can be positive, but then the second one is negative. The same tool works with triangles of stars instead of pairs. It remains to prove an inequality between the three sides of a triangle, which the computer does.
 4. **Three to seven stars.** All the figures are known, 34 in total. We check each of them.
+5. **Any masses.** The first sum is also negative when no star is much heavier than the others. The proof looks at the figure at one well chosen scale, and takes half a page.
 
 ## Status
 
 | | |
 |---|---|
-| Checked by Coq | n ≥ 8, completely, from the equation of the relative equilibria to the sign of the two sums: theorem `carousel` in [`coq/Main.v`](coq/Main.v). The inequalities are computed inside Coq. Also the inequality for all the figures of ten points or more: theorem `ten` in [`coq/Ten.v`](coq/Ten.v) |
+| Checked by Coq | completely, for n = 3 and for all n ≥ 8, from Newton's law to a small deviation which grows exponentially: point 1, for equal masses and for masses close to equal ones, and point 2, for any masses. The theorems are `equal_carousel`, `almost_equal_carousel` and `a_heavy_star_is_needed`, in [`coq/Statement47.v`](coq/Statement47.v). The inequalities are computed inside Coq |
 | Rests on | no other result of this repository ([the whole picture](../../CHECKS.md#how-the-proofs-rest-on-one-another)) |
-| With interval arithmetic | the same inequalities, with programs in C++ (5 seconds), and the 34 figures of 3 to 7 stars |
-| On paper | the link between stability and the two sums (half a page, standard linear algebra), the case of masses close to equal ones, and point 2 of the statement |
-| Taken from the literature | the complete lists for 4, 5, 6 and 7 equal masses, and a theorem of Shub for the masses close to equal ones |
-| Altered versions | eleven, all rejected by Coq |
-| What must be trusted | the written proof, the quoted theorems, and Coq 8.18 with its usual axioms (real numbers, floating-point arithmetic of the processor) |
+| Not checked by Coq | 4, 5, 6 and 7 equal masses |
+| With interval arithmetic | the inequalities for n ≥ 8 once more, with programs in C++ (5 seconds), and the 34 figures of 3 to 7 stars |
+| Taken from the literature | the complete lists for 4, 5, 6 and 7 equal masses |
+| Altered versions | twenty-two, all rejected by Coq |
+| What must be trusted | Coq 8.18 with its usual axioms (real numbers, choice, floating-point arithmetic of the processor), and the definitions at the beginning of `coq/Statement47.v`. For 4 to 7 stars, the quoted theorems and our program |
 | Reviewed by a specialist | no |
 | New | as far as we know: the cases 8 ≤ n ≤ 24,305, a proof for n = 5, 6, 7, and point 2 |
 
 ## Files
 
 - [`paper`](paper): the paper, its source and its figure.
-- [`coq`](coq): `bash verify.sh` takes about a quarter of an hour, with Coq 8.18, Coquelicot and Interval. The order of the files is `Taylor` (interval arithmetic), `Tri` (the inequality on triangles), `Sums` and `Plane` (sums over points, pairs and triangles), `Waves`, `Pairs`, `Small` (the inequalities of one variable), `Ten`, `Nine`, `Close`, `Eight`, `Main`.
+- [`coq`](coq): `bash verify.sh` takes about a quarter of an hour, with Coq 8.18, Coquelicot, Interval and Mathematical Components. The order of the files:
+  - eight stars or more: `Taylor` (interval arithmetic), `Tri` (the inequality on triangles), `Sums` and `Plane` (sums over points, pairs and triangles), `Waves`, `Pairs`, `Small` (the inequalities of one variable), `Ten`, `Nine`, `Close`, `Eight`, `Main`;
+  - from the two sums to a deviation which grows: `Spectrum`, `Modes` (eigenvalues and traces), `Blocks`, `Glue`, `Reel`;
+  - `Near` (masses close to equal ones), `Heavy` (any masses), `Three` (three stars);
+  - `Statement47`: the definitions and the three theorems.
 - [`numerics`](numerics): the C++ proofs, the certificates `nine.txt`, `eight.txt`, `close.txt`, the tests, the figure. `bash run.sh` takes about one minute.
 
 ## Where to look for a mistake
 
-In Section 2 of the paper, which makes the link between stability and the two sums, and in the definitions at the beginning of `coq/Main.v` and `coq/Plane.v`. For n ≥ 8 everything else is checked by Coq.
+In the definitions at the beginning of `coq/Statement47.v`, about thirty lines: Newton's law, its linearization, a figure which turns as one block. For 3 stars, for 8 or more, and for point 2, everything else is checked by Coq. For 4 to 7 stars, in Section 5 of the paper and in `numerics/small.cpp`.

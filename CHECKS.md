@@ -174,7 +174,6 @@ flowchart LR
   xM4["McGehee 1974<br/>triple collisions are rare"]:::autre
   xAL["Albouy 1996<br/>all the figures of 4 stars"]:::autre
   xMZ["Moczurad, Zgliczyński 2019<br/>the same for 5, 6 and 7 stars"]:::autre
-  xSH["Shub 1971<br/>stars do not pile up"]:::autre
   s08["VIII. 2,375 dances<br/>checked one by one"]:::nous
   s42["XLII. Any knot,<br/>with enough stars"]:::nous
   s43["XLIII. Every dance,<br/>whatever the weights"]:::nous
@@ -202,7 +201,6 @@ flowchart LR
   xM4 --> s46
   xAL --> s47
   xMZ --> s47
-  xSH --> s47
   classDef autre fill:#ffe9c7,stroke:#d98e04,color:#3d2800
   classDef nous fill:#dbe7ff,stroke:#4a6fc3,color:#14264f
 ```
@@ -227,7 +225,6 @@ flowchart LR
 - R. McGehee, [*Triple collision in the collinear three-body problem*](https://doi.org/10.1007/BF01390175), 1974: a start taken at random never leads to a triple collision. XLV, XLVI.
 - A. Albouy, [*The symmetric central configurations of four equal masses*](https://doi.org/10.1090/conm/198/02494), 1996: the complete list of the figures of four equal stars which turn as one block. For three stars the list is in every textbook: it goes back to Euler and Lagrange. XLVII.
 - M. Moczurad, P. Zgliczyński, [*Central configurations in planar n-body problem with equal masses for n = 5, 6, 7*](https://doi.org/10.1007/s10569-019-9920-6), 2019: the same lists for five, six and seven stars. XLVII.
-- M. Shub, [*Appendix to Smale's paper: Diagonals and relative equilibria*](https://doi.org/10.1007/BFb0068619), 1971: in these figures the stars stay at a distance from one another. XLVII, for masses which are almost equal; our paper gives the proof again.
 
 The papers which are cited only for history, or because they asked the question, are in the bibliography of each of our papers.
 

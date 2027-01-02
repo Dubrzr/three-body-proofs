@@ -174,7 +174,6 @@ flowchart LR
   xM4["McGehee 1974<br/>les chocs triples sont rares"]:::autre
   xAL["Albouy 1996<br/>toutes les figures à 4 étoiles"]:::autre
   xMZ["Moczurad, Zgliczyński 2019<br/>pareil pour 5, 6 et 7 étoiles"]:::autre
-  xSH["Shub 1971<br/>pas d'étoiles entassées"]:::autre
   s08["VIII. 2 375 danses<br/>vérifiées une par une"]:::nous
   s42["XLII. N'importe quel<br/>nœud, avec assez d'étoiles"]:::nous
   s43["XLIII. Toutes les danses,<br/>quels que soient les poids"]:::nous
@@ -202,7 +201,6 @@ flowchart LR
   xM4 --> s46
   xAL --> s47
   xMZ --> s47
-  xSH --> s47
   classDef autre fill:#ffe9c7,stroke:#d98e04,color:#3d2800
   classDef nous fill:#dbe7ff,stroke:#4a6fc3,color:#14264f
 ```
@@ -227,7 +225,6 @@ flowchart LR
 - R. McGehee, [*Triple collision in the collinear three-body problem*](https://doi.org/10.1007/BF01390175), 1974 : un départ pris au hasard ne mène jamais à un choc triple. XLV, XLVI.
 - A. Albouy, [*The symmetric central configurations of four equal masses*](https://doi.org/10.1090/conm/198/02494), 1996 : la liste complète des figures de quatre étoiles égales qui tournent d'un bloc. Pour trois étoiles, la liste est dans tous les manuels : elle remonte à Euler et Lagrange. XLVII.
 - M. Moczurad, P. Zgliczyński, [*Central configurations in planar n-body problem with equal masses for n = 5, 6, 7*](https://doi.org/10.1007/s10569-019-9920-6), 2019 : les mêmes listes pour cinq, six et sept étoiles. XLVII.
-- M. Shub, [*Appendix to Smale's paper: Diagonals and relative equilibria*](https://doi.org/10.1007/BFb0068619), 1971 : dans ces figures, les étoiles restent à distance les unes des autres. XLVII, pour des poids presque égaux ; notre papier redonne la preuve.
 
 Les papiers cités seulement pour l'histoire, ou parce qu'ils posent la question, sont dans la bibliographie de chacun de nos papiers.
 

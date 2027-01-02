@@ -1,4 +1,5 @@
-# Rebuilds the Coq part of result XLVII (eight equal masses or more, with all the computations) on GitHub's machines, and runs the C++ programs, which also treat three to seven masses.
+# Rebuilds the Coq part of result XLVII on GitHub's machines : three equal masses, eight or more, and arbitrary masses, from Newton's law on, with all the computations.
+# Also runs the C++ programs, which treat three to seven masses.
 name: Coq, result XLVII
 on:
   push:
@@ -19,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Coq
-        run: sudo apt-get update && sudo apt-get install -y coq libcoq-coquelicot libcoq-interval
+        run: sudo apt-get update && sudo apt-get install -y coq libcoq-coquelicot libcoq-interval libcoq-mathcomp-algebra libcoq-mathcomp-real-closed libcoq-mathcomp-analysis libcoq-mathcomp-algebra-tactics
       - name: The inequalities and the figures of 3 to 7 stars, in C++
         run: |
           bash numerics/run.sh | tee /tmp/n.txt
