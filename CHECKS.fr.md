@@ -51,6 +51,7 @@ Les machines de GitHub ont reconstruit chaque preuve Coq ci-dessous à partir de
 | [XLIV, l'argument central](results/44-boomerang-stars) | 1er janvier 2027, 21 h 32 min 52 s | [`e051e9d`](https://github.com/Dubrzr/three-body-proofs/commit/e051e9d) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/53195594805/job/164730742598) |
 | [XLV, l'algèbre](results/45-on-a-line) | 2 janvier 2027, 3 h 39 min 26 s | [`7fa71cd`](https://github.com/Dubrzr/three-body-proofs/commit/7fa71cd) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/53236941425/job/164863033992) |
 | [XLVI, l'inégalité et la croissance](results/46-helium-on-a-line) | 2 janvier 2027, 6 h 7 min 47 s | [`a1c459a`](https://github.com/Dubrzr/three-body-proofs/commit/a1c459a) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/53251899141/job/164910865061) |
+| [XLVII, à partir de huit étoiles](results/47-equal-stars) | 2 janvier 2027, 8 h 53 min 15 s | [`ba8d2a6`](https://github.com/Dubrzr/three-body-proofs/commit/ba8d2a6) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/53267754223/job/164961035019) |
 
 Les mêmes contrôles sont relancés chaque fois qu'une preuve change : voir l'onglet [Actions](https://github.com/Dubrzr/three-body-proofs/actions). Les résultats V, VII et VIII ne sont pas dans ce tableau, car ils reposent sur des calculs certifiés et non sur Coq.
 
