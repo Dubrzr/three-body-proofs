@@ -1,0 +1,56 @@
+# Workshop: the parts of a search. Nothing here is a published result.
+name: Workshop, parts
+on:
+  push:
+    branches: [calculs]
+    paths: ['cuts/go*']
+concurrency: {group: cuts, cancel-in-progress: true}
+permissions: {contents: write}
+jobs:
+  base:
+    name: base
+    runs-on: ubuntu-24.04
+    outputs: {n: '${{ steps.n.outputs.n }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n
+        run: echo "n=$(cat cuts/go)" >> "$GITHUB_OUTPUT"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q coq libcoq-coquelicot libcoq-interval
+      - run: bash cuts/base.sh
+      - uses: actions/upload-artifact@v4
+        with: {name: base, path: 'cuts/*.vo', retention-days: 5}
+  parts:
+    name: parts ${{ matrix.i }}
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    strategy:
+      fail-fast: false
+      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q coq libcoq-coquelicot libcoq-interval
+      - uses: actions/download-artifact@v4
+        with: {name: base, path: cuts}
+      - run: cd cuts && bash cut.sh ${{ needs.base.outputs.n }} && timeout 340m bash share.sh ${{ needs.base.outputs.n }} ${{ matrix.i }} 20
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'done-${{ matrix.i }}', path: cuts/done, retention-days: 30, if-no-files-found: ignore}
+  together:
+    name: together
+    needs: [base, parts]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q coq libcoq-coquelicot libcoq-interval
+      - uses: actions/download-artifact@v4
+        with: {name: base, path: cuts}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'done-*', path: cuts, merge-multiple: true}
+      - run: cd cuts && bash cut.sh ${{ needs.base.outputs.n }} && bash together.sh ${{ needs.base.outputs.n }} | tee res.txt
+      - if: always()
+        run: |
+          mkdir -p cuts_res; cat cuts/times_*.txt > cuts_res/times_${{ needs.base.outputs.n }}.txt; cp cuts/res.txt cuts_res/res_${{ needs.base.outputs.n }}.txt
+          git config user.name "$(git log -1 --format=%an)"; git config user.email "$(git log -1 --format=%ae)"
+          git add cuts_res; git commit -qm "Outputs of the workshop run ${{ github.run_id }}"; git pull -q --rebase; git push -q
