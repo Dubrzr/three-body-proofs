@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Three bodies, one AI, forty-five results: computer-assisted proofs on the three-body problem"
+title: "Three bodies, one AI, forty-six results: computer-assisted proofs on the three-body problem"
 message: "If you use this work, please cite it as below."
 type: software
 authors:
@@ -23,7 +23,7 @@ keywords:
   - Coq
   - Rocq
 abstract: >-
-  Forty-five results on the three-body problem, most of them in the plane, for three equal masses and zero angular momentum, with their proofs. The main one:
+  Forty-six results on the three-body problem, most of them in the plane, for three equal masses and zero angular momentum, with their proofs. The main one:
   every free homotopy class of loops in the shape sphere minus the three binary collisions is realized by a collision-free solution that is
   periodic up to a rotation. For equal masses, this answers the case left open by Moeckel and Montgomery (2015). Others: every braid on three strands is drawn by a truly periodic solution with equal masses; every syzygy word is written by a motion between two
   instants of rest; some starts at rest have, arbitrarily close to them, starts from which each of the three bodies is the one expelled; for the masses
@@ -59,7 +59,9 @@ abstract: >-
   this bound is the best possible; three bodies which attract one another by the law of Newton and follow the same closed curve with the same
   parametrization, up to arbitrary time shifts, have equal masses and equally spaced time shifts, in a plane or in space; for three equal masses
   released from rest, if the first four syzygies are of types a, b, c, b with a, b, c distinct, then the fifth one is of type a: some cylinder sets of
-  generation 4 have a single child; for the helium atom on a line (two electrons, a fixed nucleus of charge Z >= 2, a negative energy), there is exactly
+  generation 4 have a single child; no relative equilibrium of n equal masses in the plane is spectrally stable, for every n >= 3, and the same holds
+  for nearly equal masses (Coq checks the case n >= 8 from the equation of the relative equilibria to the sign of two traces; the cases n = 3, ..., 7
+  use the known complete lists); for the helium atom on a line (two electrons, a fixed nucleus of charge Z >= 2, a negative energy), there is exactly
   one bound motion for each sequence of collisions in which both electrons occur infinitely often on each side, all the bound motions are unstable, and
   almost every motion loses an electron (Coq checks the increase of a quadratic form along the motions, with its computation; the rest is a proof by
   hand); for three bodies on a line with masses m1 >= 10 m2 and m2 >= 10 m3 > 0 and a negative energy, almost every motion ends with the escape of an
@@ -82,7 +84,7 @@ abstract: >-
   the reduced free homotopy classes are realized by periodic solutions (modulo rotation) which stay in one and the same virial annulus of thickness
   smaller than 1, so with common bounds for the mutual distances and for the kinetic energy.
   Thirty-seven results are checked by
-  Coq from Newton's equations, eight by validated numerics. The mathematics, the programs, the Coq developments and the texts were produced by
+  Coq from Newton's equations, nine by validated numerics. The mathematics, the programs, the Coq developments and the texts were produced by
   Claude (Claude Opus 5.6, Anthropic), in a project started and directed by Julien Dubiel. Preliminary version, not peer reviewed.
 preferred-citation:
   type: unpublished

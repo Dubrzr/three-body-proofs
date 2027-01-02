@@ -1,0 +1,28 @@
+# Rebuilds the Coq part of result XLVII (eight equal masses or more, with all the computations) on GitHub's machines, and runs the C++ programs, which also treat three to seven masses.
+name: Coq, result XLVII
+on:
+  push:
+    paths:
+      - 'results/47-equal-stars/**'
+      - '!results/47-equal-stars/**/*.md'
+      - '!results/47-equal-stars/paper/**'
+      - '.github/workflows/coq-xlvii.yml'
+  workflow_dispatch:
+jobs:
+  coq:
+    name: XLVII
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: results/47-equal-stars
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq
+        run: sudo apt-get update && sudo apt-get install -y coq libcoq-coquelicot libcoq-interval
+      - name: The inequalities and the figures of 3 to 7 stars, in C++
+        run: |
+          bash numerics/run.sh | tee /tmp/n.txt
+          grep -q 'all proved' /tmp/n.txt
+      - name: Compile the proof, and reject the altered versions
+        run: bash coq/verify.sh

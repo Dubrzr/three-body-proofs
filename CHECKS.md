@@ -107,6 +107,7 @@ flowchart TD
   r44["XLIV. Boomerang stars"]
   r45["XLV. On a line, the trio breaks up"]
   r46["XLVI. Helium plays heads or tails"]
+  r47["XLVII. A merry-go-round of equal<br/>stars always breaks"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -197,3 +198,4 @@ flowchart TD
 | [XLIV](results/44-boomerang-stars) | no other result |  | 1 |
 | [XLV](results/45-on-a-line) | no other result |  | 1 |
 | [XLVI](results/46-helium-on-a-line) | no other result |  | 5 |
+| [XLVII](results/47-equal-stars) | no other result |  | 12 |

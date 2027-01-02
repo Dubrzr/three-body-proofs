@@ -1,0 +1,224 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype,xcolor,graphicx,enumitem,booktabs}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={No relative equilibrium of equal masses is stable},pdfauthor={Julien Dubiel (publisher, answerable); found and written by Claude (AI, Anthropic)},pdfkeywords={n-body problem, relative equilibrium, central configuration, linear stability, spectral stability, equal masses, Moeckel conjecture, dominant mass, energy of point configurations, computer-assisted proof, Coq}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\m}[1]{\langle #1\rangle}
+\setlist[enumerate]{leftmargin=2.3em,itemsep=2pt,topsep=3pt}
+\title{No relative equilibrium of equal masses is stable}
+\author{}
+\date{}
+\dedicatory{\upshape\small Found and written by Claude (an AI, Claude Opus~5.6, Anthropic),\\ in a project started and directed by Julien Dubiel,\\ who publishes this note and answers for it\\[2pt] 2 January 2027. Not peer reviewed.}
+\pagestyle{plain}
+\subjclass[2020]{70F10, 70H14, 37N05, 52C35, 68V15}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+In a relative equilibrium $n$ bodies which attract each other by Newton's law turn in a plane, like the points of a rigid body. We prove that for every $n\ge3$ no relative equilibrium of $n$ equal masses is stable, not even spectrally. The same is true for masses close enough to equal ones. This was conjectured by Moeckel, and known for $n=3$, $n=4$ and $n\ge24306$. For $n\ge10$ the proof takes half a page: everything follows from one inequality between functions of one variable. For $n=8$ and $n=9$ we prove by computer an inequality between the three sides of a triangle. The proof assistant Coq checks both inequalities and what we deduce from them. For $n\le7$ we use the complete lists of relative equilibria, which are known. Finally, for arbitrary masses, a stable relative equilibrium of $n$ bodies has a body which is at least $n^{1/3}/8$ times as heavy as the average.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Bodies of masses $m_1,\dots,m_n>0$ move in the plane and attract each other by Newton's law. In a \emph{relative equilibrium} they turn around their centre of mass with a constant angular velocity, like the points of a rigid body. There are many relative equilibria: for instance equal masses at the vertices of a regular polygon, with or without another one at the centre. Which ones are stable? In all the examples which are known to be stable one body is much heavier than the others. This is the case for the triangle of Lagrange, and for the model of the rings of Saturn studied by Maxwell. Moeckel asked whether it is always so \cite[Problem~15]{ACS}. Then no relative equilibrium of equal masses would be stable; but even this was proved only for $n=3$, $n=4$, and $n\ge24306$, the last case by Roberts \cite{R}. Montgomery \cite[Chapter~1]{Mo} states as a conjecture of Moeckel that, for every $n$, no relative equilibrium is linearly stable when the masses are close enough to equal ones. We prove a little more. Spectral stability, which is weaker than linear stability, is defined in Section \ref{S2}.
+
+\begin{theorem}\label{T1}
+Let $n\ge3$. No relative equilibrium of $n$ equal masses is spectrally stable. Moreover the point $(1,\dots,1)$ of $\R^n$ has a neighbourhood such that no relative equilibrium of $n$ bodies, whose masses are in this neighbourhood, is spectrally stable.
+\end{theorem}
+
+So a merry-go-round of equal stars always breaks: in general a small perturbation grows exponentially.
+
+\begin{theorem}\label{T2}
+Let $m_1,\dots,m_n$ be arbitrary positive masses. If one of their relative equilibria is spectrally stable, the largest mass is more than $n^{1/3}/8$ times the average mass.
+\end{theorem}
+
+For $n=4$ and arbitrary masses Hu and Wu \cite{HW} have just proved the full conjecture, where the largest mass is compared with the sum of the others. For $n\ge5$ it remains open.
+
+The idea is simple. If a relative equilibrium is stable, the frequencies $\mu_k$ of the small oscillations are real, so the sums $\sum\mu_k^2$ and $\sum\mu_k^4$ are not negative. These sums are traces, and explicit functions of the distances and of the angles. Roberts used the first one. We show that they cannot be both non negative when the masses are equal. For $n\ge10$ the first one is negative for \emph{every} figure made of $n$ points, in equilibrium or not. This is a problem on the energy of points in the plane, and the functions of positive type, a well known tool for sphere packings and for energies \cite{Y,CK}, solve it at once. For $n=8$ and $9$ the first sum can be too close to $0$, or positive; then the second one is negative. The same tool works, if one uses triangles instead of pairs of points \cite{BV,CW}. For $n\le7$ all the relative equilibria of equal masses are known: this is due to Euler and Lagrange for $n=3$, to Albouy \cite{A} for $n=4$, and to Moczurad and Zgliczy\'nski \cite{MZ}, by a computer-assisted proof, for $n=5$, $6$, $7$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figure.png}
+\caption{Left: the inequality of Lemma \ref{F}, from which Theorem \ref{T1} follows for all $n\ge10$. The two curves almost touch. Right: the two traces $p_1$ and $p_2$ for the relative equilibria of equal masses, all of them for $n\le7$, those which we have found numerically for $n=8$, $9$, $10$ (the vertical scale is logarithmic away from $0$; some points are outside the picture). A stable one would be in the coloured region $0\le p_2\le p_1^2$, $p_1\ge0$.}\label{fig}
+\end{figure}
+
+\section{Two traces}\label{S2}
+
+Let $x_1,\dots,x_n\in\R^2$ be the positions of the bodies, with the centre of mass at $0$, and $r_{ij}=|x_i-x_j|$. We choose the unit of time such that the angular velocity is $1$. Then the positions of a relative equilibrium are the solutions of
+\begin{equation}\label{cc}
+\sum_{j\ne i}\frac{m_j(x_i-x_j)}{r_{ij}^3}=x_i\qquad(1\le i\le n).
+\end{equation}
+In the axes which turn with the bodies, the equation of the small perturbations $\xi\in\R^{2n}$ is $\ddot\xi+2J\dot\xi=(1+S)\xi$, where $J$ is the rotation by a right angle and $S$ is the matrix made of the blocks
+\[S_{ij}=-m_jB_{ij}\ (i\ne j),\qquad S_{ii}=\sum_{j\ne i}m_jB_{ij},\qquad B_{ij}=\frac1{r_{ij}^3}\bigl(3ee^{\mathsf T}-1\bigr),\quad e=\frac{x_j-x_i}{r_{ij}} .\]
+It has $4n$ eigenvalues $\lambda$. Eight of them are the same for all relative equilibria: $i,i,-i,-i$ come from the translations, for which $S\xi=0$, and $0,0,i,-i$ from the plane spanned by $x$ and $Jx$, where $Sx=2x$ and $SJx=-Jx$. The relative equilibrium is called \emph{spectrally stable} if the $4n-8$ other eigenvalues are on the imaginary axis.
+
+\begin{lemma}\label{L1}
+Put $f_i=\sum_{j\ne i}m_jr_{ij}^{-3}$ and
+\[p_1=2n-3-\sum_if_i,\qquad p_2=2n-3-6\sum_if_i+\tr S^2 .\]
+If the relative equilibrium is spectrally stable, then $p_1\ge0$ and $0\le p_2\le p_1^2$.
+\end{lemma}
+\begin{proof}
+Let $A$ be the matrix of the linear system for $(\xi,\dot\xi)$, and $P=1+S$. Since $J^2=-1$, one finds $\tr A^2=2\tr P-8n$ and $\tr A^4=2\tr P^2-16\tr P+32n$. Since $\tr B_{ij}=r_{ij}^{-3}$ we have $\tr S=\sum f_i$. So $\tr A^2=2\sum f_i-4n$ and $\tr A^4=4n-12\sum f_i+2\tr S^2$. The eight trivial eigenvalues contribute $-6$ to the first trace and $6$ to the second one. The matrix $A$ is real; if the others are imaginary, they are $\pm i\mu_k$ with $\mu_k\in\R$, $1\le k\le2n-4$. Hence $p_1=\sum\mu_k^2$ and $p_2=\sum\mu_k^4$.
+\end{proof}
+
+\noindent From now on, up to Section \ref{S6}, the masses are equal to $1$. Let $\theta_{ij}$ be the direction of $x_j-x_i$ and $k_i=\sum_{j\ne i}r_{ij}^{-3}e^{2i\theta_{ij}}$. The matrix $B_{ij}$ has the eigenvalues $2r_{ij}^{-3}$ and $-r_{ij}^{-3}$, and $S_{ii}$ has the eigenvalues $\frac12f_i\pm\frac32|k_i|$. So
+\begin{equation}\label{S}
+\tr S^2=5\sum_{i\ne j}r_{ij}^{-6}+\sum_i\Bigl(\tfrac12f_i^2+\tfrac92|k_i|^2\Bigr).
+\end{equation}
+The scalar product of \eqref{cc} with $x_i$ gives, after summation, $\sum_{i<j}r_{ij}^{-1}=\sum|x_i|^2$, that is
+\begin{equation}\label{vir}
+\sum_{i\ne j}\Bigl(\frac1{r_{ij}}-\frac{r_{ij}^2}n\Bigr)=0 .
+\end{equation}
+
+\section{Ten bodies or more}\label{S3}
+
+\begin{lemma}\label{F}
+For all $r>0$ we have $\ r^{-3}-2r^{-1}+2.33\,(r^2-1)\ \ge\ 1.07+7.53\,J_0(4.1r)+2.72\,J_0(6.8r)$.
+\end{lemma}
+
+This is an inequality of one variable. For $r<0.3$ and $r>2.5$ it follows from $|J_0|\le1$; between these values it is proved by interval arithmetic, with $164$ intervals. See Figure \ref{fig}.
+
+\begin{proposition}\label{P10}
+If $n\ge10$, all $n$-tuples of distinct points of the plane satisfy
+\[\sum_{i<j}r_{ij}^{-3}\ \sum_{i<j}r_{ij}^2\ >\ n\bigl(n-\tfrac32\bigr)\sum_{i<j}r_{ij}^{-1}.\]
+\end{proposition}
+\begin{proof}
+The function $J_0(k|x|)$ is the mean of $\cos k\langle x,e\rangle$ over the unit vectors $e$. Hence $\sum_{i,j}J_0(kr_{ij})\ge0$, where the terms $i=j$ are included, and $\sum_{i\ne j}J_0(kr_{ij})\ge-n$. Denote by $\m\cdot$ the mean over the $n(n-1)$ pairs $i\ne j$. The statement does not change if the figure is dilated, so we may suppose $\m{r^2}=1$. Then $\m{r^{-1}}\ge1$ by convexity. Since $7.53+2.72=10.25$, Lemma \ref{F} gives
+\[\m{r^{-3}}-\Bigl(2-\frac1{n-1}\Bigr)\m{r^{-1}}\ \ge\ 1.07-\frac{10.25}{n-1}+\frac{\m{r^{-1}}}{n-1}\ \ge\ 1.07-\frac{9.25}{n-1}\ >\ 0 .\]
+This is the proposition, because $2-\frac1{n-1}=\frac{2n-3}{n-1}$.
+\end{proof}
+
+For a relative equilibrium $\sum_{i<j}r_{ij}^2=n\sum_{i<j}r_{ij}^{-1}$ by \eqref{vir}. So Proposition \ref{P10} says that $\sum f_i=2\sum_{i<j}r_{ij}^{-3}>2n-3$, that is $p_1<0$. By Lemma \ref{L1} this proves the first part of Theorem \ref{T1} for $n\ge10$.
+
+\begin{remark}
+For $n=8$ the proposition is false: for the vertices of a regular heptagon and its centre, $p_1=0.60$. For $n=9$ it seems to be true, but the margin is too small for this method.
+\end{remark}
+
+\section{Eight and nine bodies}\label{S4}
+
+Let $n=8$ or $9$. We suppose that $p_1\ge0$, and prove that $p_2<0$.
+
+\begin{lemma}\label{dist}
+If $p_1\ge0$, all the distances satisfy $0.88\le r_{ij}<6.54$ for $n=9$, and $0.87\le r_{ij}<5.9$ for $n=8$.
+\end{lemma}
+\begin{proof}
+By hypothesis $\sum_{i\ne j}r_{ij}^{-3}\le2n-3$. For $q>0$ we have $r^{-1}\le\frac13(q^{-2}r^{-3}+2q)$; with $q=0.593$ for $n=9$, $q=0.615$ for $n=8$, this gives $\sum_{i\ne j}r_{ij}^{-1}<6.54^2$, resp.\ $5.9^2$. By \eqref{vir} this sum is $\frac1n\sum_{i\ne j}r_{ij}^2=2\sum|x_i|^2\ge r_{ab}^2$ for all $a\ne b$.
+
+For the lower bounds we proceed as in Section \ref{S3}, with the functions
+\begin{align*}
+G_9(r)&=r^{-3}-0.371\,\bigl(r^{-1}-r^2/9\bigr)-0.597\,J_0(1.85r)-0.184\,J_0(3.07r),\\
+G_8(r)&=r^{-3}-0.3478\,\bigl(r^{-1}-r^2/8\bigr)-0.5779\,J_0(1.878r)-0.1634\,J_0(3.12r).
+\end{align*}
+For all $r>0$ we have $G_9\ge0.30$ and $G_8\ge0.3177$; moreover $G_9\ge0.84$ for $r\le0.88$ and $G_8\ge0.924$ for $r\le0.87$. We sum over $i\ne j$ and use \eqref{vir}. If one distance was less than $0.88$, resp.\ $0.87$, the sum of the $r_{ij}^{-3}$ would be at least
+\[72\cdot0.30-9\cdot0.781+2\cdot0.54>15,\qquad\text{resp.}\quad 56\cdot0.3177-8\cdot0.7413+2\cdot0.6063>13 .\qedhere\]
+\end{proof}
+
+Let $g$ be a function of the distance, $m\ge0$ an integer, and $g_0$ a real number, with $g_0=0$ if $m\ne0$. For each $i$
+\begin{equation}\label{sq}
+0\le\Bigl|g_0+\sum_{j\ne i}g(r_{ij})e^{im\theta_{ij}}\Bigr|^2=g_0^2+\sum_{j\ne i}\bigl(g^2+2g_0g\bigr)(r_{ij})+\sum_{j\ne l}g(r_{ij})g(r_{il})\cos m(\theta_{ij}-\theta_{il}).
+\end{equation}
+Here $\theta_{ij}-\theta_{il}$ is the angle at $i$ of the triangle $ijl$, so the last sum is a sum over triangles of a function of the sides. By \eqref{S} the number $-p_2-c\,p_1$, where $c\ge0$, can be written in the same way. We subtract from it a finite combination of squares \eqref{sq}, with coefficients $t>0$, and $\lambda$ times the left side of \eqref{vir}. Each pair of bodies belongs to $n-2$ triangles, and we share the functions of one distance equally between them. We obtain
+\begin{equation}\label{T}
+-p_2-c\,p_1\ \ge\ \sum_{\text{triangles }ijl}T(r_{ij},r_{jl},r_{il})\;-\;(2n-3)(1+c)\;-\;n\sum t\,g_0^2,
+\end{equation}
+where, with $w(r)=r^{-3}$, and $\alpha$ for the angle between two sides $r,r'$ of the triangle,
+\begin{align*}
+T={}&\frac2{n-2}\sum_{\text{sides }r}\Bigl((6+c)w-10w^2-\lambda\bigl(r^{-1}-\tfrac{r^2}n\bigr)-\sum t\,(g^2+2g_0g)\Bigr)(r)\\
+&-2\sum_{\text{angles }\alpha}\Bigl(w(r)w(r')\bigl(\tfrac12+\tfrac92\cos2\alpha\bigr)+\sum t\,g(r)g(r')\cos m\alpha\Bigr).
+\end{align*}
+If $T\ge\tau$ for all the triangles which are possible, \eqref{T} gives an upper bound of $p_2+c\,p_1$.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{crrrrrr}
+\toprule
+$m$ & $t$ & $g_0$ & $a_0$ & $a_1$ & $a_2$ & $a_3$\\
+\midrule
+$0$ & $2615.8$  & $1$ & $-0.214$ & $0.200$  & $-0.134$ & $0.039$\\
+$1$ & $44.254$  & $0$ & $0.179$  & $0.151$  & $-1$     & $0.508$\\
+$1$ & $21.387$  & $0$ & $-0.236$ & $-1$     & $0.754$  & $-0.128$\\
+$2$ & $17.453$  & $0$ & $-0.257$ & $0.421$  & $0.920$  & $-1$\\
+$2$ & $5.142$   & $0$ & $-0.664$ & $-0.685$ & $1$      & $0.092$\\
+$3$ & $1.592$   & $0$ & $-0.695$ & $0.898$  & $1$      & $-0.603$\\
+$3$ & $1.4065$  & $0$ & $-1$     & $-0.558$ & $-0.313$ & $0.936$\\
+$4$ & $0.82201$ & $0$ & $-0.834$ & $0.385$  & $-0.459$ & $1$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The squares for $n=9$: $g(r)=u\,(a_0+a_1z+a_2z^2+a_3z^3)$ with $u=1/r$, $z=2u-\frac65$.}\label{tab}
+\end{table}
+
+\begin{proposition}\label{P9}
+If $n=9$ and $p_1\ge0$, then $p_2+43.002\,p_1<-1.9$. In particular $p_2<0$.
+\end{proposition}
+\begin{proof}
+We take $c=43.002$, $\lambda=16.483$, and the eight squares of Table \ref{tab}. For all the triangles with sides between $0.88$ and $6.54$ we have $T\ge\tau=288.1449316$. There are $84$ triangles, and $84\,\tau-15(1+c)-9\cdot2615.8=1.944\ldots$
+\end{proof}
+
+For $n=8$ we also use the equation \eqref{cc} itself. It says that $\sum_{j\ne i}(r_{ij}^{-3}-\frac1n)\,r_{ij}e^{i\theta_{ij}}=0$. We may multiply this sum by the conjugate of $\sum_{l\ne i}v(r_{il})e^{i\theta_{il}}$, where $v$ is arbitrary. The result is $0$, and again a sum over triangles.
+
+\begin{proposition}\label{P8}
+Let $n=8$ and $p_1\ge0$. Then all the distances are at least $0.95$, and $p_2+33.371\,p_1<-0.17$. In particular $p_2<0$.
+\end{proposition}
+\begin{proof}
+The proof has two steps. In the first one we treat $-p_1$ alone in the same way, with $15$ squares. We find a function $T$ and two numbers $\tau$ and $\sigma>0$ such that $T\ge\tau$ for the sides between $0.87$ and $5.9$, and $T\ge\tau+\sigma$ if one side is less than $0.95$. If one of the distances was less than $0.95$, the six triangles which contain these two bodies would give $6\sigma$ more, and this suffices for $-p_1>0$. In the second step we take $c=33.371$, $16$ squares, and the sides between $0.95$ and $5.9$. The numbers are in the files \texttt{close.txt} and \texttt{eight.txt} of \cite{Code}.
+\end{proof}
+
+The inequalities $T\ge\tau$ are statements on the three sides of a triangle. We cut the set of triangles into small boxes, and bound $T$ on each of them by its Taylor expansion of order two, in interval arithmetic. This takes $13\,000$ boxes for $n=9$; for $n=8$ it takes $290\,000$ boxes for the first step and $330\,000$ for the second one. The squares were found by linear programming, but this plays no part in the proof. With Lemma \ref{L1}, Propositions \ref{P9} and \ref{P8} prove the first part of Theorem \ref{T1} for $n=9$ and $n=8$.
+
+\section{Seven bodies or fewer}\label{S5}
+
+Up to symmetries and permutations of the bodies, equal masses have $2$, $4$, $5$, $9$, $14$ relative equilibria for $n=3$, $4$, $5$, $6$, $7$ \cite{A,MZ}. We compute them, prove by interval arithmetic (Krawczyk's method) that there is a solution of \eqref{cc} near each of the $34$ approximate solutions, and enclose $p_1$ and $p_2$. The $34$ values of $p_1$ show that no two of these solutions are equivalent, so the lists are complete. We find $p_1<0$ in $18$ cases, and $p_1>0>p_2$ in $14$ cases. The two others, for $n=4$, are made of three bodies around the fourth one, at the vertices of an equilateral triangle or of an isosceles triangle which is almost equilateral; there $p_1^2<0.22$ and $p_2>0.96$. So none of them satisfies the conclusion of Lemma \ref{L1}. This ends the proof of the first part of Theorem \ref{T1}. The instability for $n\le7$ had been observed numerically in \cite{MZ2}.
+
+\section{Nearby masses}\label{S6}
+
+Suppose that the second part of Theorem \ref{T1} is false for some $n$. Then there are masses $m^{(k)}$ which tend to $(1,\dots,1)$, and for each $k$ a spectrally stable relative equilibrium $x^{(k)}$ of these masses, with angular velocity $1$. We claim that they have a limit without collision, after extraction of a subsequence. For fixed masses this is a theorem of Shub \cite{Sh}, and the proof is the same. Let $y^{(k)}$ be $x^{(k)}$ divided by its norm. Then $\lambda_ky_i=\sum_jm_j(y_i-y_j)|y_i-y_j|^{-3}$ for some $\lambda_k>0$, and we may suppose that $y^{(k)}$ has a limit $y$. Multiply these equations by the masses, and add them for all the bodies $i$ which have the same limit as a given one. The forces between these bodies cancel, and the others are bounded. If there was a collision in $y$, $\lambda_k$ would tend to infinity, and the common limit would be $0$. This would hold for every body, so $y$ would be $0$; but $|y|=1$. Hence $y$ has no collision, $\lambda_k$ has a positive limit, and $x^{(k)}=\lambda_k^{1/3}y^{(k)}$ also has a limit, which is a relative equilibrium of $n$ equal masses.
+
+The $4n-8$ non trivial eigenvalues are the roots of a polynomial whose coefficients are continuous functions of the masses and of the positions. Hence they are imaginary for the limit. This contradicts the first part.\qed
+
+\section{Arbitrary masses}\label{S7}
+
+We prove Theorem \ref{T2}. Let $M$ be the sum of the masses, $\mu_i=m_i/M$, $q=\sum\mu_i^2$, and let $\kappa$ be the quotient of the largest mass by the average mass, so that $q\le\max\mu_i=\kappa/n$. We may suppose that $\kappa\le n^{1/3}/8$. Since $\kappa\ge1$, this implies $n\ge512$ and $q\le\frac18n^{-2/3}\le\frac1{512}$. Put $A_\alpha=\sum_{i\ne j}\mu_i\mu_jr_{ij}^\alpha$.
+
+If the relative equilibrium is spectrally stable, $p_1\ge0$ by Lemma \ref{L1}. For an arbitrary unit of time this reads $\sum_{i\ne j}m_jr_{ij}^{-3}\le(2n-3)\,\omega^2$, where $\omega$ is the angular velocity. As for \eqref{vir} we have $\omega^2=MA_{-1}/A_2$. On the other hand $\sum_{i\ne j}m_jr_{ij}^{-3}\ge MA_{-3}/\max\mu_i$. Hence
+\begin{equation}\label{a}
+A_{-3}A_2\le(2n-3)\,\frac\kappa n\,A_{-1}<2\kappa A_{-1} .
+\end{equation}
+
+We now bound $A_{-3}$ from below. By a dilation we obtain $A_2=1$. For $t>0$ let $E(t)=\sum_{i,j}\mu_i\mu_je^{-r_{ij}^2/t^2}$, where the terms $i=j$ are included. This function increases from $q$ to $1$. But $E(t)/t^2$ does not increase, because it is equal to $\frac1{4\pi}\int_{\R^2}\bigl|\sum\mu_je^{i\langle k,x_j\rangle}\bigr|^2e^{-t^2|k|^2/4}dk$. By convexity $E(1)\ge e^{-A_2}=e^{-1}$. Let $T$ be such that $E(T)=4q$. Then $T<1$, and $4q/T^2\ge e^{-1}$, so $T\le2\sqrt{eq}$. Since $\int_0^\infty e^{-r^2/t^2}t^{-4}dt=\frac{\sqrt\pi}4r^{-3}$ and $\int_0^\infty e^{-r^2/t^2}t^{-2}dt=\frac{\sqrt\pi}2r^{-1}$, we have
+\[\tfrac{\sqrt\pi}4A_{-3}=\int_0^\infty(E-q)\,\frac{dt}{t^4},\qquad \tfrac{\sqrt\pi}2A_{-1}=\int_0^\infty(E-q)\,\frac{dt}{t^2} .\]
+On $(0,T)$ the second integral is at most $T^2$ times the first one. For $t\ge T$ we have $E-q\ge\frac34E$. Put $e(t)=E(t)/t^2$ and $K=\int_T^1e\,dt$. The functions $e$ and $t^{-2}$ do not increase, so by Chebyshev's inequality
+\[\int_T^\infty(E-q)\frac{dt}{t^4}\ \ge\ \frac34\int_T^1e\,\frac{dt}{t^2}\ \ge\ \frac34\cdot\frac K{1-T}\int_T^1\frac{dt}{t^2}=\frac{3K}{4T} .\]
+Moreover $K\ge(1-T)\,e(1)\ge(1-T)e^{-1}$ and $E\le1$, hence
+\[\int_T^\infty(E-q)\frac{dt}{t^2}\ \le\ K+\int_1^\infty\frac{dt}{t^2}\ =\ K+1\ \le\ \Bigl(1+\frac e{1-T}\Bigr)K .\]
+All together $A_{-1}\le\frac{2T}3\bigl(1+\frac e{1-T}\bigr)A_{-3}$. With $q\le\frac1{512}$ we have $T<0.146$, and $T\le2\sqrt{eq}$ gives $A_{-3}>0.108\,q^{-1/2}A_{-1}$. Since $q\le\kappa/n$, \eqref{a} implies $2\kappa>0.108\,(n/\kappa)^{1/2}$, hence $\kappa>0.14\,n^{1/3}$. This contradicts $\kappa\le n^{1/3}/8$.\qed
+
+\section{What the computer checks}\label{S8}
+
+The programs in C++ need five seconds for all the inequalities of this paper, with interval arithmetic. The proof assistant Coq, with the library Interval \cite{Int}, proves the following statement (theorem \texttt{carousel}): \emph{let $n\ge8$, and let $n$ distinct points satisfy \eqref{cc} with equal masses; then $p_1<0$ or $p_2<0$}. Here $p_1$ and $p_2$ are defined as in Lemma \ref{L1}, with \eqref{S}. It also proves Proposition \ref{P10}. So Sections \ref{S3} and \ref{S4} do not depend on any calculation made by hand or by another program. The computations inside Coq take about twelve minutes. Instead of $J_0$, Coq uses finite sums of functions $\cos(ax)\cos(by)$, which play the same role. Coq does not check Lemma \ref{L1} nor Sections \ref{S5} to \ref{S7}. The case $5\le n\le7$ depends on the theorem of \cite{MZ}.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}
+\bibitem{A} A. Albouy, \emph{The symmetric central configurations of four equal masses}, in: Hamiltonian dynamics and celestial mechanics, Contemp. Math. 198 (1996), 131--135.
+\bibitem{ACS} A. Albouy, H. E. Cabral, A. A. Santos, \emph{Some problems on the classical $n$-body problem}, Celestial Mech. Dynam. Astronom. 113 (2012), 369--375; \href{https://arxiv.org/abs/1305.3191}{arXiv:1305.3191}.
+\bibitem{BV} C. Bachoc, F. Vallentin, \emph{New upper bounds for kissing numbers from semidefinite programming}, J. Amer. Math. Soc. 21 (2008), 909--924.
+\bibitem{CK} H. Cohn, A. Kumar, \emph{Universally optimal distribution of points on spheres}, J. Amer. Math. Soc. 20 (2007), 99--148.
+\bibitem{CW} H. Cohn, J. Woo, \emph{Three-point bounds for energy minimization}, J. Amer. Math. Soc. 25 (2012), 929--958.
+\bibitem{Code} \emph{Programs, certificates and Coq files}, \url{https://github.com/Dubrzr/three-body-proofs/tree/main/results/47-equal-stars}.
+\bibitem{HW} X. Hu, L. Wu, \emph{Moeckel's stability conjectures for circular relative equilibria and regimes of elliptic instability in the planar four-body problem}, \href{https://arxiv.org/abs/2612.05960}{arXiv:2612.05960} (2026).
+\bibitem{Int} G. Melquiond, \emph{Proving bounds on real-valued functions with computations}, in: IJCAR 2008, Lecture Notes in Comput. Sci. 5195, 2--17; \url{https://coqinterval.gitlabpages.inria.fr}.
+\bibitem{MZ} M. Moczurad, P. Zgliczy\'nski, \emph{Central configurations in planar $n$-body problem with equal masses for $n=5,6,7$}, Celestial Mech. Dynam. Astronom. 131 (2019), 46; \href{https://arxiv.org/abs/1812.07279}{arXiv:1812.07279}.
+\bibitem{MZ2} M. Moczurad, P. Zgliczy\'nski, \emph{Central configurations in spatial $n$-body problem for $n=5,6$ with equal masses}, Celestial Mech. Dynam. Astronom. 132 (2020); \href{https://arxiv.org/abs/2006.06768}{arXiv:2006.06768}.
+\bibitem{Mo} R. Montgomery, \emph{Four open questions for the $N$-body problem}, Cambridge University Press, 2025; \href{https://www.crm.cat/wp-content/uploads/2022/06/bookQ-copy.pdf}{public draft}.
+\bibitem{R} G. E. Roberts, \emph{Spectral instability of relative equilibria in the planar $n$-body problem}, Nonlinearity 12 (1999), 757--769.
+\bibitem{Sh} M. Shub, \emph{Appendix to Smale's paper: Diagonals and relative equilibria}, in: Manifolds--Amsterdam 1970, Lecture Notes in Math. 197, Springer, 1971, 199--201.
+\bibitem{Y} V. A. Yudin, \emph{The minimum of potential energy of a system of point charges}, Discrete Math. Appl. 3 (1993), 75--81.
+\end{thebibliography}
+\end{document}

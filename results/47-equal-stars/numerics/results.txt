@@ -1,0 +1,65 @@
+== one variable (Lemmas 2 and 3)
+F  >= 1.07 for all r > 0 : proved (164 intervals) ;  7.53 + 2.72 = 10.25 < 1 + 9*1.07 = 10.63
+G9 >= 0.30 for all r > 0, >= 0.84 for r <= 0.88 : proved (282 intervals) ;  72*0.30 - 9*0.781 + 2*0.54 - 15 = 0.651 > 0
+G8 >= 0.3177 for all r > 0, >= 0.924 for r <= 0.87 : proved (466 intervals) ;  56*0.3177 - 8*0.7413 + 2*0.6063 - 13 = 0.0734 > 0
+PROVED
+== triangles, n = 9
+n = 9, 8 squares, constant in [1.944255,1.944255]
+sides in [0.88,6.54) : proved, 12914 boxes (6020 final)
+PROVED
+== triangles, n = 8, close pairs
+n = 8, 15 squares, constant in [0.004569,0.004569]
+sides in [0.95,5.9) : proved, 229001 boxes (111922 final)
+smallest side in [0.87,0.95) : proved, 59452 boxes (28580 final)
+PROVED
+== triangles, n = 8
+n = 8, 16 squares, constant in [0.177424,0.177424]
+sides in [0.95,5.9) : proved, 327486 boxes (159299 final)
+PROVED
+== n = 3, ..., 7
+n = 3 : 2 configurations (expected 2)
+  U = 2.080085  p1 in [1.000000,1.000001]  p2 in [-3.50000,-3.49999]  p2 < 0     unstable
+  U = 2.320795  p1 in [-0.400000,-0.399999]  p2 in [16.40000,16.40001]  p1 < 0     unstable
+n = 4 : 4 configurations (expected 4)
+  U = 3.884785  p1 in [1.522408,1.522408]  p2 in [-8.24748,-8.24748]  p2 < 0     unstable
+  U = 4.065097  p1 in [0.465030,0.465030]  p2 in [1.06870,1.06870]  p2 > p1^2  unstable
+  U = 4.065121  p1 in [0.464102,0.464102]  p2 in [0.96926,0.96926]  p2 > p1^2  unstable
+  U = 4.541722  p1 in [-2.559143,-2.559143]  p2 in [79.85037,79.85037]  p1 < 0     unstable
+n = 5 : 5 configurations (expected 5)
+  U = 6.186752  p1 in [1.472136,1.472136]  p2 in [-12.30339,-12.30339]  p2 < 0     unstable
+  U = 6.258493  p1 in [1.211646,1.211646]  p2 in [-6.11101,-6.11100]  p2 < 0     unstable
+  U = 6.265717  p1 in [1.164841,1.164841]  p2 in [-5.24213,-5.24213]  p2 < 0     unstable
+  U = 6.643600  p1 in [-1.295573,-1.295573]  p2 in [44.63324,44.63325]  p1 < 0     unstable
+  U = 7.427124  p1 in [-6.812343,-6.812343]  p2 in [239.44661,239.44663]  p1 < 0     unstable
+n = 6 : 9 configurations (expected 9)
+  U = 8.903912  p1 in [1.590227,1.590227]  p2 in [-15.12401,-15.12401]  p2 < 0     unstable
+  U = 8.968053  p1 in [0.771929,0.771929]  p2 in [-12.14621,-12.14621]  p2 < 0     unstable
+  U = 8.968074  p1 in [0.758887,0.758887]  p2 in [-12.24587,-12.24587]  p2 < 0     unstable
+  U = 8.974832  p1 in [0.926160,0.926161]  p2 in [-9.86086,-9.86086]  p2 < 0     unstable
+  U = 9.176545  p1 in [-0.242275,-0.242275]  p2 in [15.71560,15.71560]  p1 < 0     unstable
+  U = 9.246357  p1 in [-0.774885,-0.774884]  p2 in [27.28731,27.28732]  p1 < 0     unstable
+  U = 9.568288  p1 in [-2.631952,-2.631952]  p2 in [54.67722,54.67723]  p1 < 0     unstable
+  U = 9.867815  p1 in [-5.220019,-5.220019]  p2 in [167.93577,167.93578]  p1 < 0     unstable
+  U = 10.953744  p1 in [-13.477758,-13.477758]  p2 in [563.79294,563.79298]  p1 < 0     unstable
+n = 7 : 14 configurations (expected 14)
+  U = 11.996955  p1 in [1.429414,1.429414]  p2 in [-23.86008,-23.86008]  p2 < 0     unstable
+  U = 12.145702  p1 in [0.418607,0.418607]  p2 in [-13.31504,-13.31503]  p2 < 0     unstable
+  U = 12.170823  p1 in [0.160135,0.160135]  p2 in [-8.90217,-8.90217]  p2 < 0     unstable
+  U = 12.177739  p1 in [0.072936,0.072936]  p2 in [-7.63742,-7.63742]  p2 < 0     unstable
+  U = 12.197936  p1 in [0.052468,0.052468]  p2 in [-0.41955,-0.41954]  p2 < 0     unstable
+  U = 12.213754  p1 in [-0.704103,-0.704102]  p2 in [-3.21101,-3.21101]  p1 < 0     unstable
+  U = 12.330491  p1 in [-1.001210,-1.001210]  p2 in [21.91684,21.91684]  p1 < 0     unstable
+  U = 12.513668  p1 in [-1.953686,-1.953686]  p2 in [31.12351,31.12352]  p1 < 0     unstable
+  U = 12.709323  p1 in [-3.740936,-3.740936]  p2 in [106.69279,106.69281]  p1 < 0     unstable
+  U = 12.817968  p1 in [-4.521474,-4.521474]  p2 in [134.72365,134.72366]  p1 < 0     unstable
+  U = 13.187571  p1 in [-6.790619,-6.790619]  p2 in [147.71277,147.71279]  p1 < 0     unstable
+  U = 13.187850  p1 in [-6.798717,-6.798717]  p2 in [146.16747,146.16749]  p1 < 0     unstable
+  U = 13.706958  p1 in [-11.466870,-11.466870]  p2 in [438.02042,438.02046]  p1 < 0     unstable
+  U = 15.102388  p1 in [-22.860978,-22.860977]  p2 in [1142.94310,1142.94319]  p1 < 0     unstable
+PROVED : all the configurations of the lists are unstable
+== tests, not used in the proof
+nine.txt largest relative error of the identity : 5.1e-14
+eight.txt largest relative error of the identity : 1.8e-14
+close.txt largest relative error of the identity : 3.5e-14
+Theorem 2 : smallest value of A3*A2*sqrt(q)/A1 found 0.762 (the proof gives 0.108)
+RESULT XLVII, numerics : all proved

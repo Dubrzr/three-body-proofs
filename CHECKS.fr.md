@@ -107,6 +107,7 @@ flowchart TD
   r44["XLIV. Les étoiles boomerang"]
   r45["XLV. Sur une ligne, le<br/>trio se sépare"]
   r46["XLVI. L'hélium joue à pile ou face"]
+  r47["XLVII. Un carrousel d'étoiles<br/>égales ne tient jamais"]
   r01 -.-> r02
   r01 --> r03
   r03 --> r04
@@ -197,3 +198,4 @@ flowchart TD
 | [XLIV](results/44-boomerang-stars) | aucun autre résultat |  | 1 |
 | [XLV](results/45-on-a-line) | aucun autre résultat |  | 1 |
 | [XLVI](results/46-helium-on-a-line) | aucun autre résultat |  | 5 |
+| [XLVII](results/47-equal-stars) | aucun autre résultat |  | 12 |
