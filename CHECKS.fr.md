@@ -49,6 +49,7 @@ Les machines de GitHub ont reconstruit chaque preuve Coq ci-dessous à partir de
 | [XLII, le mouvement d'une étoile](results/42-every-braid-of-n-stars) | 30 décembre 2026, 22 h 40 min 31 s | [`99b8f08`](https://github.com/Dubrzr/three-body-proofs/commit/99b8f08) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/52829920079/job/163536728705) |
 | [XLIII, l'algèbre](results/43-every-dance-for-all-masses) | 1er janvier 2027, 13 h 23 min 03 s | [`4c18432`](https://github.com/Dubrzr/three-body-proofs/commit/4c18432) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/53137670873/job/164548094426) |
 | [XLIV, l'argument central](results/44-boomerang-stars) | 1er janvier 2027, 21 h 32 min 52 s | [`e051e9d`](https://github.com/Dubrzr/three-body-proofs/commit/e051e9d) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/53195594805/job/164730742598) |
+| [XLV, l'algèbre](results/45-on-a-line) | 2 janvier 2027, 3 h 39 min 26 s | [`7fa71cd`](https://github.com/Dubrzr/three-body-proofs/commit/7fa71cd) | [journal](https://github.com/Dubrzr/three-body-proofs/actions/runs/53236941425/job/164863033992) |
 
 Les mêmes contrôles sont relancés chaque fois qu'une preuve change : voir l'onglet [Actions](https://github.com/Dubrzr/three-body-proofs/actions). Les résultats V, VII et VIII ne sont pas dans ce tableau, car ils reposent sur des calculs certifiés et non sur Coq.
 
